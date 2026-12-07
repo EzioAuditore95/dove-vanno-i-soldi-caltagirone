@@ -16,19 +16,19 @@
   ],
   "estratto": {
     "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
-    "commit": "3d5a25a885104aee3bc9599204813e6d0e6a4d92",
+    "commit": "498e148bacc5f1c4475755a64cd2b3ce90a48eb6",
     "file": [
       {
         "percorso": "src/data/generated/anac-entity-procurement-page/entities/5a.jsonl.gz",
-        "sha256": "dcf730fafe5f52c405125dadbc6c86246550ee71457ae12da59d637c666cfb90"
+        "sha256": "e4aedbf73922b786dbe55bdab3cfbb1cfdba9ab09cf44dac4e514f1469004a9a"
       },
       {
         "percorso": "src/data/generated/anac-entity-procurement-page/meta.json",
-        "sha256": "9e81be0fd8734c7927cbe38af6a3a6e5ba537f6c7d63d83c9442337fe2770f87"
+        "sha256": "98a2774ffae766dbae874a5fd760f67ec12de6c1bdc8c192c258360537f49ca3"
       }
     ]
   },
-  "generato": "2026-11-30T16:39:08.297Z",
+  "generato": "2026-12-07T16:42:50.972Z",
   "riepilogo": {
     "attributedAwardValue": "13299072.33",
     "awardCount": 188,
