@@ -22,13 +22,21 @@ export const ADDIZIONALE_COMUNALE = { aliquota: 0.008, esenzioneFino: 0 };
 export const ADDIZIONALE_COMUNALE_DESCRIZIONE = "Aliquota unica 0,8%, senza soglia di esenzione";
 
 // TARI 2026 utenze domestiche: quota fissa in €/m² e quota variabile in € all'anno
-// per numero di occupanti. Le tariffe di Caltagirone non sono pubblicate sul portale
-// del Dipartimento delle Finanze: finché non si inseriscono dalla delibera comunale
-// il calcolatore non stima la TARI (null = non disponibile).
-export const TARI_DOMESTICA: Record<number, { fissaMq: number; variabile: number }> | null = null;
-/** Tributo provinciale (TEFA) della Città metropolitana di Catania, sull'importo TARI: misura ordinaria del 5%, da verificare con le tariffe TARI. */
+// per numero di occupanti, al netto della TEFA. Delibera di Consiglio n. 48 del
+// 30/07/2026, allegato B, "Riepilogo tariffa 2026" (pubblicata dal MEF il 03/11/2026).
+// Verifica: 51 m² con 1 occupante = 218,925 €, come nella simulazione della delibera.
+// Se un anno le tariffe mancano, null: il calcolatore non stima la TARI invece di inventarla.
+export const TARI_DOMESTICA: Record<number, { fissaMq: number; variabile: number }> | null = {
+  1: { fissaMq: 1.1461, variabile: 160.4739 },
+  2: { fissaMq: 1.33, variabile: 172.6311 },
+  3: { fissaMq: 1.4432, variabile: 177.4939 },
+  4: { fissaMq: 1.5422, variabile: 198.161 },
+  5: { fissaMq: 1.79526, variabile: 178.94999 },
+  6: { fissaMq: 1.72998, variabile: 194.09919 }, // 6 o più occupanti
+};
+/** Tributo provinciale (TEFA) della Città metropolitana di Catania sull'importo TARI: 5% (punto 3 della delibera n. 48/2026). */
 export const TEFA = 0.05;
-/** Componenti perequative ARERA UR1 + UR2 + UR3, in € all'anno per utenza. */
+/** Componenti perequative ARERA UR1 + UR2 + UR3, in € all'anno per utenza (punto 5 della delibera n. 48/2026). */
 export const COMPONENTI_ARERA = 0.1 + 1.5 + 6;
 
 // IMU: prospetto aliquote MEF n. 231 (delibera di Consiglio n. 4 del 20/02/2025).
@@ -72,9 +80,14 @@ export const FONTI_FISCALI = [
     url: `${FINANZE}/nuova_addcomirpef/risultato.htm?lista=1&r=1&pagina=sicilia.htm&pr=CT&cc=B428`,
   },
   {
-    voce: "TARI 2026 utenze domestiche: non ancora inserita",
-    riferimento: "Le tariffe non sono pubblicate sul portale del Dipartimento delle Finanze: vanno prese dalla delibera comunale",
-    url: `${FINANZE}/nuova_at/risultato.htm?lista=1&r=1&pagina=sicilia.htm&pr=CT&cc=B428`,
+    voce: "TARI 2026 utenze domestiche: quota fissa da 1,15 a 1,80 €/m², quota variabile da 160 a 198 € all'anno secondo gli occupanti",
+    riferimento: "Delibera di Consiglio n. 48 del 30/07/2026, allegato B (riepilogo tariffe)",
+    url: "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/download_lib.php?key=0900f23080d206c4&nome=474703_DIMUNIC-15ct26b428d-at5.pdf",
+  },
+  {
+    voce: "TEFA 5% della Città metropolitana di Catania e componenti perequative ARERA (7,60 € all'anno per utenza)",
+    riferimento: "Delibera di Consiglio n. 48 del 30/07/2026, punti 3 e 5 del dispositivo",
+    url: "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/download_lib.php?key=0900f23080d0bbab&nome=474703_DIMUNIC-15ct26b428d.pdf",
   },
   {
     voce: "IMU: 1,06% seconde case e altri fabbricati, 0,6% abitazione principale di lusso con detrazione di 200 €",
