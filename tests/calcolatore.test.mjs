@@ -69,9 +69,25 @@ test("input non validi danno zero, mai NaN", () => {
 // ---------------------------------------------------------------- TARI e IMU 2026
 import { TARI_DISPONIBILE, stimaImu, stimaTari } from "../src/lib/calcolatore.ts";
 
-test("TARI: senza le tariffe del Comune il calcolatore non stima nulla, invece di inventare", () => {
-  assert.equal(TARI_DISPONIBILE, false);
-  assert.equal(stimaTari({ mq: 80, persone: 3 }).totale, 0);
+test("TARI 2026: coincide con la simulazione della delibera n. 48/2026 (51 m², 1 occupante)", () => {
+  assert.equal(TARI_DISPONIBILE, true);
+  close(stimaTari({ mq: 51, persone: 1 }).tari, 218.925, "TARI");
+});
+
+test("TARI 2026: 100 m² con 4 occupanti, più TEFA 5% e 7,60 € di componenti ARERA", () => {
+  const t = stimaTari({ mq: 100, persone: 4 });
+  close(t.tari, 352.38, "TARI");
+  close(t.tefa, 17.62, "TEFA");
+  close(t.arera, 7.6, "ARERA");
+  close(t.totale, 377.6, "totale");
+});
+
+test("TARI 2026: oltre 6 occupanti vale la tariffa per 6 o più", () => {
+  assert.deepEqual(stimaTari({ mq: 100, persone: 9 }), stimaTari({ mq: 100, persone: 6 }));
+  close(stimaTari({ mq: 100, persone: 6 }).tari, 367.1, "TARI");
+});
+
+test("TARI: superficie nulla o non valida dà zero, mai NaN", () => {
   assert.equal(stimaTari({ mq: 0, persone: 2 }).totale, 0);
   assert.equal(stimaTari({ mq: Number.NaN, persone: 2 }).totale, 0);
 });

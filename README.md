@@ -52,11 +52,10 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 
 Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository originale oppure impronta SHA-256 del file scaricato) e viene riscritto solo se i dati cambiano.
 
-Le aliquote del calcolatore sono in `src/lib/regole-fiscali-2026.ts`, ognuna con il link alla fonte. **Le tariffe TARI di Caltagirone non sono pubblicate sul portale del Dipartimento delle Finanze**: finché non si inseriscono dalla delibera comunale (`TARI_DOMESTICA`), il calcolatore non stima la TARI.
+Le aliquote del calcolatore sono in `src/lib/regole-fiscali-2026.ts`, ognuna con il link alla fonte. Le tariffe TARI 2026 vengono dalla delibera di Consiglio n. 48 del 30/07/2026 (allegato B), pubblicata sul portale del Dipartimento delle Finanze tra gli "altri tributi comunali"; vanno aggiornate a mano ogni anno in `TARI_DOMESTICA` (con `null` il calcolatore non stima la TARI).
 
 ## Da fare
 
-- Tariffe TARI 2026 dalla delibera comunale, e verifica della TEFA della Città metropolitana di Catania.
 - Spesa per missione e programma dai rendiconti OpenBDAP, quando il catalogo open data tornerà disponibile (a dicembre 2026 è in manutenzione straordinaria).
 - Rivedere con chi conosce la città la lista dei Comuni di confronto in `scripts/comune.config.json`.
 
