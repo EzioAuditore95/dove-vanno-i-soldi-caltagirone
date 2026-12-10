@@ -111,7 +111,7 @@ export default function FondiEuropeiPage() {
         <div className="section-head">
           <h2>I {principali.length} progetti più grandi</h2>
           <p>
-            Le righe in giallo, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di
+            Le righe in rosa, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di
             Caltagirone gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono Regione, ASL,
             EAV, imprese private e altri enti.
           </p>

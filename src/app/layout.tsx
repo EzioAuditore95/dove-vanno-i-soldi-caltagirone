@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b2a5e",
+  themeColor: "#a30b08",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -39,6 +39,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip" href="#contenuto">
           Vai al contenuto
         </a>
+        <p className="avviso-non-ufficiale">
+          <strong>Sito non ufficiale:</strong> non è il sito del Comune di Caltagirone. Progetto civico indipendente su
+          dati pubblici. <Link href="/fonti">Fonti e metodo</Link>
+        </p>
         <header className="site-header">
           <div className="wrap">
             <Link className="brand" href="/" aria-label="Dove vanno i soldi dei calatini: pagina iniziale">
@@ -56,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="wrap">
             <p className="footer-brand">Dove vanno i soldi dei calatini</p>
             <p>
-              Progetto civico indipendente. Accanto a ogni numero trovi fonte, periodo e limiti. Un dato insolito ti dice dove
+              Progetto civico indipendente, non è il sito del Comune di Caltagirone. Accanto a ogni numero trovi fonte, periodo e limiti. Un dato insolito ti dice dove
               guardare; per accertare sprechi o illeciti servono gli atti.
             </p>
             <p>

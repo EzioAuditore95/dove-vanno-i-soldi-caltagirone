@@ -76,7 +76,7 @@ export default function PatrimonioPage() {
             label="Beni per ente proprietario"
             items={perEnte.map((e) => ({ id: e.ente, label: leggibile(e.ente), value: e.beni, display: `${numero(e.beni)} beni`, sub: mq(e.mq), alt: isEnteCitta(e.ente) }))}
           />
-          <p className="note">Comprende abitazioni, uffici, aree e terreni dichiarati da ciascun ente. Il Comune ha la barra color oro.</p>
+          <p className="note">Comprende abitazioni, uffici, aree e terreni dichiarati da ciascun ente. Il Comune ha la barra grigio-blu.</p>
         </div>
         <Fonte dataset={patrimonio} />
       </section>

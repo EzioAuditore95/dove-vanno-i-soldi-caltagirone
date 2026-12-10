@@ -92,7 +92,7 @@ export default function PnrrPage() {
         <div className="section-head">
           <h2>Tutti i progetti</h2>
           <p>
-            Le righe in giallo, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di
+            Le righe in rosa, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di
             Caltagirone gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono ministeri,
             Regione, scuole e altri enti.
           </p>

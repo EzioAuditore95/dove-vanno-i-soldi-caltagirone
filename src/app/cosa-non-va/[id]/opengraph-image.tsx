@@ -17,19 +17,19 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0b2a5e", padding: 56, color: "#ffffff" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#c9d6f2" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#a30b08", padding: 56, color: "#ffffff" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#f6e1e0" }}>
           <div style={{ display: "flex", fontWeight: 700, color: "#ffffff" }}>Dove vanno i soldi dei calatini</div>
-          <div style={{ display: "flex", background: "#ffd100", color: "#0b2a5e", padding: "6px 16px", borderRadius: 999, fontWeight: 700 }}>{`Cosa non va · ${s.area}`}</div>
+          <div style={{ display: "flex", background: "#ffffff", color: "#a30b08", padding: "6px 16px", borderRadius: 999, fontWeight: 700 }}>{`Cosa non va · ${s.area}`}</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center", borderLeft: "8px solid #ffd100", paddingLeft: 36, marginTop: 28 }}>
+        <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center", borderLeft: "8px solid #ffc4bf", paddingLeft: 36, marginTop: 28 }}>
           <div style={{ display: "flex", fontSize: 54, fontWeight: 700, lineHeight: 1.12, letterSpacing: -1 }}>{s.titolo}</div>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: "#ffd100", marginTop: 28 }}>{s.dato}</div>
-          <div style={{ display: "flex", fontSize: 30, color: "#c9d6f2", marginTop: 10 }}>{s.confronto}</div>
+          <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: "#ffc4bf", marginTop: 28 }}>{s.dato}</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#f6e1e0", marginTop: 10 }}>{s.confronto}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#c9d6f2", marginTop: 24 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#f6e1e0", marginTop: 24 }}>
           <div style={{ display: "flex" }}>{`Fonte: ${s.fonte}`}</div>
-          <div style={{ display: "flex" }}>Un segnale da verificare, non un&apos;accusa</div>
+          <div style={{ display: "flex" }}>Sito non ufficiale · da verificare, non un&apos;accusa</div>
         </div>
       </div>
     ),
