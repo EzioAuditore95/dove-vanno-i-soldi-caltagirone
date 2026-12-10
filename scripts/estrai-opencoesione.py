@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Progetti delle politiche di coesione (fondi europei FESR/FSE e nazionali
-FSC/POC/PAC) localizzati a Castellammare di Stabia, dal file open data della
-Campania pubblicato da OpenCoesione. Scrive src/data/castellammare/opencoesione.json.
+FSC/POC/PAC) localizzati nella città di scripts/comune.config.json, dal file
+open data della sua Regione pubblicato da OpenCoesione.
+Scrive src/data/caltagirone/opencoesione.json.
 
 Uso:  python3 -I scripts/estrai-opencoesione.py
-Il file regionale (circa 23 MB compressi, 290 MB di CSV) resta in .cache/opencoesione/.
+Il file regionale (alcune decine di MB compressi) resta in .cache/opencoesione/.
 """
 import csv
 import hashlib
@@ -20,11 +21,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "opencoesione"
-OUT = ROOT / "src" / "data" / "castellammare" / "opencoesione.json"
-URL = "https://opencoesione.gov.it/it/opendata/regioni/progetti_esteso_CAM.zip"
-COMUNE = "015063024"  # regione + provincia + comune ISTAT
-CF_COMUNE = "82000270635"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-castellammare)"}
+OUT = ROOT / "src" / "data" / "caltagirone" / "opencoesione.json"
+CITTA = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))["citta"]
+URL = f"https://opencoesione.gov.it/it/opendata/regioni/progetti_esteso_{CITTA['opencoesione']['regione']}.zip"
+COMUNE = "0" + CITTA["regione"]["codice"] + CITTA["istat"]  # regione (3 cifre) + provincia + comune ISTAT
+CF_COMUNE = CITTA["codiceFiscale"]
+UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-civico)"}
 
 
 def _contesto_ssl():
@@ -53,6 +55,7 @@ def lista(v: str):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # la console di Windows non è UTF-8
     CACHE.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(URL, headers=UA)
     try:
@@ -105,8 +108,8 @@ def main():
                     "link": riga.get("OC_LINK") or None,
                 })
 
-    if len(progetti) < 100:
-        raise SystemExit(f"Solo {len(progetti)} progetti per Castellammare: il file è cambiato?")
+    if len(progetti) < 50:
+        raise SystemExit(f"Solo {len(progetti)} progetti per {CITTA['nome']}: il file è cambiato?")
     progetti.sort(key=lambda p: -(p["finanziamentoCentesimi"] or 0))
 
     payload = {
@@ -114,7 +117,7 @@ def main():
         "titolo": "Progetti delle politiche di coesione (fondi europei e nazionali)",
         "fonte": {
             "ente": "OpenCoesione · Presidenza del Consiglio e MEF-RGS-IGRUE (Sistema nazionale di monitoraggio)",
-            "url": "https://opencoesione.gov.it/it/territori/castellammare-di-stabia-comune/",
+            "url": f"https://opencoesione.gov.it/it/dati/territori/{CITTA['opencoesione']['slug']}/",
             "licenza": "CC BY 4.0",
             "periodo": f"Cicli 2000-2006, 2007-2013, 2014-2020 e 2021-2027 · dati al {data_dati or 'n.d.'}",
         },
@@ -134,10 +137,10 @@ def main():
         "esclusiDalPortale": esclusi,
         "progetti": progetti,
     }
-    if OUT.exists() and json.loads(OUT.read_text()) == payload:
+    if OUT.exists() and json.loads(OUT.read_text(encoding="utf-8")) == payload:
         print("= opencoesione.json (invariato)")
         return
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"✓ opencoesione.json (aggiornato): {len(progetti)} progetti, dati al {data_dati}")
 
 

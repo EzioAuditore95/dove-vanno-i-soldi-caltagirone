@@ -1,30 +1,31 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { irpef, opencivitas, redditoMedio, siope, siopeAnno, titolo, totaleProprio, ultimoAnnoSiope } from "@/lib/dati";
-import { euro, numero, percentualeConSegno } from "@/lib/format";
+import { CITTA, importoGruppo, irpef, pagamenti, redditoMedio, siope, siopeAnno, titolo, totaleProprio, ultimoAnnoSiope, ultimoAnnoVoci, voci } from "@/lib/dati";
+import { euro, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Confronto con i Comuni vicini",
-  description: "Castellammare di Stabia confrontata con dodici Comuni vicini o di dimensione simile: spesa, tributi, servizi e redditi.",
+  title: "Confronto con i Comuni siciliani simili",
+  description: "Caltagirone confrontata con tredici Comuni siciliani di dimensione simile: spesa, tributi, debiti e redditi, per abitante.",
 };
 
 export default function ConfrontoPage() {
   const anno = ultimoAnnoSiope;
   const pag = siopeAnno("pagamenti", anno);
   const inc = siopeAnno("incassi", anno);
-  const ocAnno = opencivitas.serie.at(-1)!.anno;
-  const ocCm = opencivitas.serie.at(-1)!.castellammare;
+  const annoVoci = ultimoAnnoVoci;
+  const ultimoDebito = pagamenti.comuni.find((c) => c.ipa === CITTA.ipa)!.debito.filter((d) => d.completo).at(-1)!;
+  const debitoDi = (nome: string) => pagamenti.comuni.find((c) => c.nome === nome)?.debito.find((d) => d.periodo === ultimoDebito.periodo)?.centesimi ?? null;
 
   const righe = [
-    { nome: "Castellammare di Stabia", me: true, p: pag.castellammare, i: inc.castellammare, oc: ocCm, irpef: irpef.castellammare },
+    { nome: CITTA.nome, me: true, p: pag.citta, i: inc.citta, v: annoVoci.citta, irpef: irpef.citta },
     ...pag.confronto.map((p) => ({
       nome: p.nome,
       me: false,
       p,
       i: inc.confronto.find((x) => x.nome === p.nome)!,
-      oc: opencivitas.confronto2022.find((x) => x.nome === p.nome)!,
-      irpef: irpef.confronto.find((x) => x.nome.toUpperCase() === p.nome.toUpperCase())!,
+      v: annoVoci.confronto.find((x) => x.nome === p.nome)!,
+      irpef: irpef.confronto[pag.confronto.indexOf(p)],
     })),
   ].map((r) => ({
     nome: r.nome,
@@ -33,8 +34,12 @@ export default function ConfrontoPage() {
     spesaAb: totaleProprio(r.p, "pagamenti") / r.p.popolazione,
     correnteAb: titolo(r.p, "1") / r.p.popolazione,
     tributiAb: titolo(r.i, "1") / r.i.popolazione,
-    scarto: r.oc ? r.oc.differenzaPuntiBase / 100 : null,
-    servizi: r.oc?.livelloServizi ?? null,
+    personaleAb: importoGruppo(r.v, "personale") / r.v.popolazione,
+    beniServiziAb: importoGruppo(r.v, "beni-servizi") / r.v.popolazione,
+    debitoAb: (() => {
+      const c = debitoDi(r.nome);
+      return c === null ? null : c / 100 / r.p.popolazione;
+    })(),
     reddito: redditoMedio(r.irpef),
   }));
 
@@ -44,10 +49,10 @@ export default function ConfrontoPage() {
     <div className="wrap">
       <section className="hero">
         <p className="kicker">Confronto</p>
-        <h1>Castellammare e i Comuni vicini</h1>
+        <h1>{CITTA.nome} e i Comuni siciliani simili</h1>
         <p className="lead">
-          Dodici Comuni della Città metropolitana di Napoli, vicini o di dimensioni simili. Tutti i valori sono per abitante, così
-          puoi confrontare città grandi e piccole.
+          Tredici Comuni siciliani tra 20 e 70 mila abitanti, quasi tutti dell&apos;entroterra e del sud-est dell&apos;isola. Tutti i
+          valori sono per abitante, così puoi confrontare città grandi e piccole.
         </p>
       </section>
 
@@ -71,8 +76,9 @@ export default function ConfrontoPage() {
                 <th className="n">Abitanti</th>
                 <th className="n">Pagamenti propri / ab. {anno}</th>
                 <th className="n">Tributi incassati / ab. {anno}</th>
-                <th className="n">Spesa vs standard {ocAnno}</th>
-                <th className="n">Servizi {ocAnno} (0-10)</th>
+                <th className="n">Personale / ab. {annoVoci.anno}</th>
+                <th className="n">Beni e servizi / ab. {annoVoci.anno}</th>
+                <th className="n">Debito scaduto / ab. {ultimoDebito.periodo}</th>
                 <th className="n">Reddito medio {irpef.annoImposta}</th>
               </tr>
             </thead>
@@ -83,20 +89,23 @@ export default function ConfrontoPage() {
                   <td className="n">{numero(r.abitanti)}</td>
                   <td className="n">{euro(r.spesaAb)}</td>
                   <td className="n">{euro(r.tributiAb)}</td>
-                  <td className="n">{r.scarto === null ? "Non disponibile" : percentualeConSegno(r.scarto)}</td>
-                  <td className="n">{numero(r.servizi)}</td>
+                  <td className="n">{euro(r.personaleAb)}</td>
+                  <td className="n">{euro(r.beniServiziAb)}</td>
+                  <td className="n">{r.debitoAb === null ? "Non disponibile" : euro(r.debitoAb)}</td>
                   <td className="n">{euro(r.reddito)}</td>
                 </tr>
               ))}
             </tbody>
             <caption>
-              Spesa vs standard: differenza tra spesa storica e fabbisogno standard nelle funzioni fondamentali. Servizi: livello
-              OpenCivitas rispetto ai Comuni della stessa fascia.
+              Personale e beni e servizi: pagamenti di cassa SIOPE per voce economica. Debito scaduto: fatture scadute e non pagate
+              comunicate alla Piattaforma dei crediti commerciali. Per la Sicilia non esiste il confronto OpenCivitas con il
+              fabbisogno standard.
             </caption>
           </table>
         </div>
         <Fonte dataset={siope} avvertenze={false} />
-        <Fonte dataset={opencivitas} avvertenze={false} />
+        <Fonte dataset={voci} avvertenze={false} />
+        <Fonte dataset={pagamenti} avvertenze={false} />
         <Fonte dataset={irpef} avvertenze={false} />
       </section>
     </div>

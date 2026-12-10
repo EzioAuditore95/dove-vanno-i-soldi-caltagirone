@@ -45,3 +45,6 @@ next-env.d.ts
 
 # bozze del brainstorming
 /.superpowers/
+
+# ambiente Python locale
+/.venv/

@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { patrimonio } from "@/lib/dati";
+import { isEnteCitta, patrimonio } from "@/lib/dati";
 import { leggibile, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Immobili pubblici",
-  description: "Gli immobili pubblici a Castellammare di Stabia dichiarati al censimento del MEF, compresi quelli non utilizzati.",
+  description: "Gli immobili pubblici a Caltagirone dichiarati al censimento del MEF, compresi quelli non utilizzati.",
 };
 
 const mq = (n: number | null) => (n === null ? "superficie non dichiarata" : `${numero(Math.round(n))} m²`);
 
 export default function PatrimonioPage() {
   const fermi = patrimonio.fabbricatiFermi;
-  const fermiComune = fermi.filter((f) => /CASTELLAMMARE/.test(f.ente));
+  const fermiComune = fermi.filter((f) => isEnteCitta(f.ente));
   const nonUsati = fermiComune.filter((f) => f.utilizzo !== "In ristrutturazione/manutenzione");
   const totNonUsati = nonUsati.reduce((a, f) => a + (f.fabbricati ?? 0), 0);
 
@@ -32,7 +32,7 @@ export default function PatrimonioPage() {
         <p className="kicker">Il patrimonio</p>
         <h1>Immobili pubblici in città</h1>
         <p className="lead">
-          Il Comune ha dichiarato <strong>{numero(totNonUsati)} fabbricati non utilizzati o inutilizzabili</strong> a Castellammare
+          Il Comune ha dichiarato <strong>{numero(totNonUsati)} fabbricati non utilizzati o inutilizzabili</strong> a Caltagirone
           nel censimento 2023 del Ministero dell&apos;Economia, più altri in ristrutturazione. Un immobile pubblico vuoto costa
           manutenzione e non produce servizi né affitti: qui sotto trovi quali sono.
         </p>
@@ -71,10 +71,10 @@ export default function PatrimonioPage() {
 
       <section className="section">
         <div className="panel">
-          <h2>Chi possiede immobili pubblici a Castellammare</h2>
+          <h2>Chi possiede immobili pubblici a Caltagirone</h2>
           <BarList
             label="Beni per ente proprietario"
-            items={perEnte.map((e) => ({ id: e.ente, label: leggibile(e.ente), value: e.beni, display: `${numero(e.beni)} beni`, sub: mq(e.mq), alt: /CASTELLAMMARE/.test(e.ente) }))}
+            items={perEnte.map((e) => ({ id: e.ente, label: leggibile(e.ente), value: e.beni, display: `${numero(e.beni)} beni`, sub: mq(e.mq), alt: isEnteCitta(e.ente) }))}
           />
           <p className="note">Comprende abitazioni, uffici, aree e terreni dichiarati da ciascun ente. Il Comune ha la barra color oro.</p>
         </div>

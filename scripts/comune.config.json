@@ -1,0 +1,31 @@
+{
+  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono tutti gli script di estrazione. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA).",
+  "citta": {
+    "nome": "Caltagirone",
+    "abitanti": "calatini",
+    "istat": "087011",
+    "catastale": "B428",
+    "codiceFiscale": "82000230878",
+    "ipa": "c_b428",
+    "cap": "95041",
+    "rgsIstituzione": "1325",
+    "regione": { "nome": "Sicilia", "codice": "19" },
+    "provincia": { "nome": "Città metropolitana di Catania", "sigla": "CT", "codice": "087" },
+    "opencoesione": { "regione": "SIC", "slug": "caltagirone-comune" }
+  },
+  "confronto": [
+    { "nome": "Acireale", "istat": "087004", "catastale": "A028" },
+    { "nome": "Paternò", "istat": "087033", "catastale": "G371" },
+    { "nome": "Misterbianco", "istat": "087029", "catastale": "F250" },
+    { "nome": "Adrano", "istat": "087006", "catastale": "A056" },
+    { "nome": "Belpasso", "istat": "087007", "catastale": "A766" },
+    { "nome": "Gela", "istat": "085007", "catastale": "D960" },
+    { "nome": "Caltanissetta", "istat": "085004", "catastale": "B429" },
+    { "nome": "Niscemi", "istat": "085013", "catastale": "F899" },
+    { "nome": "Enna", "istat": "086009", "catastale": "C342" },
+    { "nome": "Piazza Armerina", "istat": "086014", "catastale": "G580" },
+    { "nome": "Vittoria", "istat": "088012", "catastale": "M088" },
+    { "nome": "Modica", "istat": "088006", "catastale": "F258" },
+    { "nome": "Augusta", "istat": "089001", "catastale": "A494" }
+  ]
+}

@@ -3,12 +3,13 @@ import { Calcolatore } from "@/components/calcolatore";
 import { Fonte } from "@/components/fonte";
 import { Scontrino } from "@/components/scontrino";
 import {
+  CITTA,
   appalti,
   irpef,
   opencoesione,
   pagamenti as tempiPagamento,
   isComune,
-  opencivitas,
+  isEnteCitta,
   patrimonio,
   personale,
   pnrr,
@@ -18,44 +19,52 @@ import {
   siopeAnno,
   totaleProprio,
   ultimoAnnoSiope,
+  voci,
 } from "@/lib/dati";
 import { euroCompatto, euro, numero, percentualeConSegno } from "@/lib/format";
 
 export default function Home() {
-  const s = scontrino(2022);
-  const medio = redditoMedio(irpef.castellammare);
+  const s = scontrino();
+  const medio = redditoMedio(irpef.citta);
   const redditoIniziale = Math.round(medio / 500) * 500;
-  const pagamenti = siopeAnno("pagamenti", ultimoAnnoSiope).castellammare;
-  const incassi = siopeAnno("incassi", ultimoAnnoSiope).castellammare;
+  const pagamenti = siopeAnno("pagamenti", ultimoAnnoSiope).citta;
+  const incassi = siopeAnno("incassi", ultimoAnnoSiope).citta;
   const pnrrAttribuito = pnrr.progetti.reduce((a, p) => a + (p.finanziamentoAttribuitoCentesimi ?? 0), 0) / 100;
   const pnrrComune = pnrr.progetti.filter((p) => isComune(p.soggettoAttuatore)).length;
   const dip = personale.dipendenti;
   const primo = dip[0];
   const ultimo = dip.at(-1)!;
   const fermiComune = patrimonio.fabbricatiFermi
-    .filter((f) => /CASTELLAMMARE/.test(f.ente) && f.utilizzo !== "In ristrutturazione/manutenzione")
+    .filter((f) => isEnteCitta(f.ente) && f.utilizzo !== "In ristrutturazione/manutenzione")
     .reduce((a, f) => a + (f.fabbricati ?? 0), 0);
   const medioItalia = redditoMedio(irpef.italia);
   const coesioneSolo = opencoesione.progetti.filter((p) => p.comuni === 1);
   const coesioneQui = coesioneSolo.reduce((a, p) => a + (p.finanziamentoCentesimi ?? 0), 0) / 100;
   const coesionePagati = coesioneSolo.reduce((a, p) => a + (p.pagamentiCentesimi ?? 0), 0) / 100;
   const coesioneN = coesioneSolo.length;
-  const tempiCm = tempiPagamento.comuni.find((c) => c.ipa === "c_c129")!.tempi.filter((t) => t.completo).at(-1)!;
+  const tempiCm = tempiPagamento.comuni.find((c) => c.ipa === CITTA.ipa)!.tempi.filter((t) => t.completo).at(-1)!;
   const ritardoUltimo = tempiCm.ritardoGiorni;
   const periodoUltimo = tempiCm.periodo;
-  const sopra = s.voci.filter((v) => v.scartoPercentuale > 0);
-  const sotto = s.voci.filter((v) => v.scartoPercentuale < 0);
+  const sopra = s.voci.filter((v) => v.scartoPercentuale >= 10);
+  const sotto = s.voci.filter((v) => v.scartoPercentuale <= -10);
+  const elenco = (l: typeof s.voci) =>
+    l.map((v, i) => (
+      <span key={v.id}>
+        {i > 0 && (i === l.length - 1 ? " e " : ", ")}
+        {v.voce.toLowerCase()} ({percentualeConSegno(v.scartoPercentuale)})
+      </span>
+    ));
 
   return (
     <div className="wrap">
       <section className="hero">
-        <p className="kicker">Castellammare di Stabia · dati pubblici ufficiali</p>
+        <p className="kicker">Caltagirone · dati pubblici ufficiali</p>
         <h1>
           Dove vanno i soldi che <em>versi</em>?
         </h1>
         <p className="lead">
           Una parte delle tue tasse resta in città, una parte va a Regione e Stato. Poi ci sono i soldi pubblici che arrivano a
-          Castellammare da fuori, come il PNRR e i fondi europei. Li trovi tutti qui, ognuno con la sua fonte.
+          Caltagirone da fuori, come il PNRR e i fondi europei. Li trovi tutti qui, ognuno con la sua fonte.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#tu">
@@ -74,7 +83,7 @@ export default function Home() {
             <b>1</b> Tu
           </span>
           <h2 id="tu">Quanto versi, e a chi?</h2>
-          <p>Scrivi il tuo reddito: vedrai, in stima, quanto ne va allo Stato, alla Regione Campania e al Comune.</p>
+          <p>Scrivi il tuo reddito: vedrai, in stima, quanto ne va allo Stato, alla Regione Siciliana e al Comune.</p>
         </div>
         <div className="panel">
           <Calcolatore redditoIniziale={redditoIniziale} quoteComune={s.voci.map(({ id, voce, quota }) => ({ id, voce, quota }))} annoScontrino={s.anno} />
@@ -87,10 +96,11 @@ export default function Home() {
           <span className="step">
             <b>2</b> Il Comune
           </span>
-          <h2 id="comune">Per ogni stabiese il Comune ha speso {euro(s.totale)}</h2>
+          <h2 id="comune">Per ogni calatino il Comune ha pagato {euro(s.totale)}</h2>
           <p>
-            È la spesa {s.anno} per le funzioni fondamentali, divisa per abitante. Accanto a ogni voce trovi quanto servirebbe
-            secondo il <strong>fabbisogno standard</strong>, cioè la stima dello Stato per un Comune con le stesse caratteristiche.
+            Sono i pagamenti {s.anno} del Comune, divisi per abitante e raggruppati per <strong>cosa paga</strong>: stipendi,
+            contratti, contributi, debiti, opere. Accanto a ogni voce trovi la <strong>mediana</strong> di {CITTA.confronto} Comuni
+            siciliani di dimensione simile, il valore che sta nel mezzo.
           </p>
         </div>
         <div className="grid-2">
@@ -98,28 +108,25 @@ export default function Home() {
           <div className="panel">
             <p className="panel-title">Come leggerlo</p>
             <p>
-              Il Comune spende <strong>più dello standard</strong> per{" "}
-              {sopra.map((v, i) => (
-                <span key={v.id}>
-                  {i > 0 && (i === sopra.length - 1 ? " e " : ", ")}
-                  {v.voce.toLowerCase()} ({percentualeConSegno(v.scartoPercentuale)})
-                </span>
-              ))}
-              ; <strong>meno</strong> per{" "}
-              {sotto.map((v, i) => (
-                <span key={v.id}>
-                  {i > 0 && (i === sotto.length - 1 ? " e " : ", ")}
-                  {v.voce.toLowerCase()} ({percentualeConSegno(v.scartoPercentuale)})
-                </span>
-              ))}
-              .
+              {sopra.length > 0 && (
+                <>
+                  Il Comune paga <strong>più dei Comuni simili</strong> per {elenco(sopra)}
+                  {sotto.length > 0 ? "; " : "."}
+                </>
+              )}
+              {sotto.length > 0 && (
+                <>
+                  <strong>meno</strong> per {elenco(sotto)}.
+                </>
+              )}
             </p>
             <p className="callout">
-              Dove il Comune spende più dello standard, chiedi perché. Dove spende meno, controlla quali servizi mancano. Il voto
-              dei servizi (da 0 a 10) misura quanto offre il Comune rispetto ai Comuni della stessa dimensione.
+              Per la Sicilia non esiste il fabbisogno standard calcolato dallo Stato (OpenCivitas copre solo le Regioni a statuto
+              ordinario): il confronto con i Comuni simili ti dice dove fare domande, non se una spesa è giusta. Dove il Comune
+              paga di più, chiedi perché; dove paga di meno, controlla quali servizi mancano.
             </p>
-            <Link href="/comune">Entrate, uscite e andamento negli anni →</Link>
-            <Fonte dataset={opencivitas} avvertenze={false} />
+            <Link href="/comune#voci">Le voci nel dettaglio, anno per anno →</Link>
+            <Fonte dataset={voci} avvertenze={false} />
           </div>
         </div>
       </section>
@@ -156,7 +163,7 @@ export default function Home() {
           <span className="step">
             <b>3</b> Tutto il resto
           </span>
-          <h2 id="resto">Gli altri soldi pubblici che girano intorno a Castellammare</h2>
+          <h2 id="resto">Gli altri soldi pubblici che girano intorno a Caltagirone</h2>
         </div>
         <nav className="tiles" aria-label="Approfondimenti">
           <Link className="tile" href="/comune">
@@ -206,7 +213,7 @@ export default function Home() {
             <span className="go">Personale e costi →</span>
           </Link>
           <Link className="tile" href="/redditi">
-            <span className="q">Quanto guadagnano gli stabiesi?</span>
+            <span className="q">Quanto guadagnano gli calatini?</span>
             <span className="a num">{euro(medio)}</span>
             <span className="s">
               reddito medio dichiarato ({irpef.annoImposta}); in Italia {euro(medioItalia)}

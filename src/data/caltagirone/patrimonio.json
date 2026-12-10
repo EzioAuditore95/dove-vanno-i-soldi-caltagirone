@@ -1,0 +1,481 @@
+{
+  "id": "patrimonio",
+  "titolo": "Immobili pubblici a Caltagirone",
+  "fonte": {
+    "ente": "MEF · Dipartimento del Tesoro (censimento immobili pubblici)",
+    "url": "https://www.de.mef.gov.it/it/attivita_istituzionali/patrimonio_pubblico/censimento_immobili_pubblici/",
+    "licenza": "CC BY 4.0",
+    "periodo": "Censimento 2023"
+  },
+  "avvertenze": [
+    "Sono i beni dichiarati dagli enti al censimento del MEF: un bene non dichiarato non compare.",
+    "Comprende immobili di più enti (Comune, Regione, Istituto autonomo case popolari, ecc.), non solo del Comune di Caltagirone.",
+    "“Non utilizzato” è lo stato dichiarato dall'ente proprietario alla data del censimento."
+  ],
+  "estratto": {
+    "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "commit": "c1b7343fd4fae50a867883c0b0eca19ef7d123a7",
+    "file": [
+      {
+        "percorso": "src/data/generated/integrated/rows/mef-patrimonio-*-2023.part-*.jsonl.gz"
+      }
+    ]
+  },
+  "generato": "2026-12-10T19:47:37.222Z",
+  "beni": [
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Abitazione",
+      "utilizzo": "In ristrutturazione/manutenzione",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 29,
+      "superficieMq": 1521.42
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Abitazione",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 10,
+      "superficieMq": 623.77
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Cantina, soffitta, rimessa, box, garage, posto auto aperto/scoperto,…",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 57,
+      "superficieMq": 1588.5
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Locale commerciale, negozio",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 15,
+      "superficieMq": 748.69
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Magazzino e locali di deposito",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 109,
+      "superficieMq": 1690.19
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Abitazione",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 569,
+      "superficieMq": 41014.6
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Cantina, soffitta, rimessa, box, garage, posto auto aperto/scoperto,…",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 10,
+      "superficieMq": 160
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Locale commerciale, negozio",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 20,
+      "superficieMq": 921.88
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaEnte": "Aziende, Enti e Istituti Territoriali per l'Edilizia Residenziale",
+      "tipologiaBene": "Magazzino e locali di deposito",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 31.05
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno agricolo",
+      "utilizzo": "In ristrutturazione/manutenzione",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 11900
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Pascolo",
+      "utilizzo": "Inutilizzabile",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 5,
+      "superficieMq": 11747
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno agricolo",
+      "utilizzo": "Inutilizzabile",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 48
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno boscato o con vegetazione di vario tipo",
+      "utilizzo": "Inutilizzabile",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 2,
+      "superficieMq": 2580
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Abitazione",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 54,
+      "superficieMq": 5060
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Albergo, pensione e assimilabili",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 2,
+      "superficieMq": 300
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Biblioteca, pinacoteca, museo, gallerie",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 2,
+      "superficieMq": 1300
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Edificio scolastico (es.: scuola di ogni ordine e grado, università, scuola di formazione)",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 411
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Fabbricato per attività produttiva (industriale, artigianale o agricola)",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 2,
+      "superficieMq": 1322
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Locale commerciale, negozio",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 5,
+      "superficieMq": 323
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Magazzino e locali di deposito",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 9,
+      "superficieMq": 454
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno agricolo",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 2,
+      "superficieMq": 2500
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Ufficio strutturato ed assimilabili",
+      "utilizzo": "Non indicato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 4,
+      "superficieMq": 3392
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Casa cantoniera",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 130
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Pascolo",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 163,
+      "superficieMq": 8748276
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno agricolo",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 135,
+      "superficieMq": 987638
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno boscato o con vegetazione di vario tipo",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 74,
+      "superficieMq": 8818115
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno urbano",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 9,
+      "superficieMq": 142502
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Biblioteca, pinacoteca, museo, gallerie",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 5,
+      "superficieMq": 2000
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Cantina, soffitta, rimessa, box, garage, posto auto aperto/scoperto,…",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 14
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Edificio scolastico (es.: scuola di ogni ordine e grado, università, scuola di formazione)",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 9,
+      "superficieMq": 7846
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Fabbricato per attività produttiva (industriale, artigianale o agricola)",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 20
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Impianto sportivo",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 850
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Locale commerciale, negozio",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 2,
+      "superficieMq": 30
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Magazzino e locali di deposito",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 50,
+      "superficieMq": 2741
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Palazzo storico, castello",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 1700
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Parcheggio collettivo",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 2500
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno agricolo",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 2,
+      "superficieMq": 27545
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno boscato o con vegetazione di vario tipo",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 1,
+      "superficieMq": 17810
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno urbano",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 5,
+      "superficieMq": 64182
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Ufficio strutturato ed assimilabili",
+      "utilizzo": "Utilizzato direttamente",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 25,
+      "superficieMq": 5664
+    },
+    {
+      "ente": "COMUNE DI NISCEMI (CL)",
+      "tipologiaEnte": "Comuni",
+      "tipologiaBene": "Terreno agricolo",
+      "utilizzo": "Non utilizzato",
+      "datoATerzi": "No",
+      "titolo": "Proprietà",
+      "beni": 9,
+      "superficieMq": 21279
+    }
+  ],
+  "fabbricatiFermi": [
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaBene": "Abitazione",
+      "utilizzo": "In ristrutturazione/manutenzione",
+      "fabbricati": 29,
+      "superficieMq": 1521.42
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaBene": "Abitazione",
+      "utilizzo": "Non utilizzato",
+      "fabbricati": 10,
+      "superficieMq": 623.77
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaBene": "Cantina, soffitta, rimessa, box, garage, posto auto aperto/scoperto,…",
+      "utilizzo": "Non utilizzato",
+      "fabbricati": 57,
+      "superficieMq": 1588.5
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaBene": "Locale commerciale, negozio",
+      "utilizzo": "Non utilizzato",
+      "fabbricati": 15,
+      "superficieMq": 748.69
+    },
+    {
+      "ente": "ISTITUTO AUTONOMO CASE POPOLARI \"R\" - CATANIA",
+      "tipologiaBene": "Magazzino e locali di deposito",
+      "utilizzo": "Non utilizzato",
+      "fabbricati": 109,
+      "superficieMq": 1690.19
+    },
+    {
+      "ente": "COMUNE DI CALTAGIRONE (CT)",
+      "tipologiaBene": "Casa cantoniera",
+      "utilizzo": "Non utilizzato",
+      "fabbricati": 1,
+      "superficieMq": 130
+    }
+  ]
+}

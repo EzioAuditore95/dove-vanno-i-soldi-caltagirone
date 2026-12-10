@@ -6,7 +6,7 @@ import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/form
 
 export const metadata: Metadata = {
   title: "Appalti del Comune",
-  description: "A chi il Comune di Castellammare di Stabia ha affidato lavori, servizi e forniture: aggiudicazioni ANAC con importi e operatori.",
+  description: "A chi il Comune di Caltagirone ha affidato lavori, servizi e forniture: aggiudicazioni ANAC con importi e operatori.",
 };
 
 export default function AppaltiPage() {

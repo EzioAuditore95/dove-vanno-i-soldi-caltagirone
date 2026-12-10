@@ -1,0 +1,2176 @@
+{
+  "id": "appalti",
+  "titolo": "Appalti aggiudicati dal Comune",
+  "fonte": {
+    "ente": "ANAC · Autorità Nazionale Anticorruzione (Banca dati contratti pubblici)",
+    "url": "https://dati.anticorruzione.it/opendata/dataset/aggiudicazioni",
+    "licenza": "CC BY 4.0",
+    "periodo": "Aggiudicazioni dal 2024-08-12 al 2025-12-31"
+  },
+  "avvertenze": [
+    "L'importo è quello di aggiudicazione dichiarato, non quanto è stato effettivamente pagato.",
+    "Quando un appalto è diviso fra più imprese l'importo resta nel totale del Comune ma non viene attribuito alle singole imprese.",
+    "Classifiche e totali descrivono i dati; per valutare un caso servono gli atti.",
+    "CIG, aggiudicazioni, aggiudicatari, stazioni e IPA sono snapshot cross-temporali",
+    "la copertura nazionale corrente non e dichiarata"
+  ],
+  "estratto": {
+    "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "commit": "c1b7343fd4fae50a867883c0b0eca19ef7d123a7",
+    "file": [
+      {
+        "percorso": "src/data/generated/anac-entity-procurement-page/entities/b7.jsonl.gz",
+        "sha256": "275b76294010103360e5d931dc97eec93993879a4e9cab7a1ac53cef4ac133fe"
+      },
+      {
+        "percorso": "src/data/generated/anac-entity-procurement-page/meta.json",
+        "sha256": "98a2774ffae766dbae874a5fd760f67ec12de6c1bdc8c192c258360537f49ca3"
+      }
+    ]
+  },
+  "generato": "2026-12-10T19:47:37.222Z",
+  "riepilogo": {
+    "attributedAwardValue": "10139395.02",
+    "awardCount": 151,
+    "awardValue": "10139395.02",
+    "awardeeCount": 128,
+    "awardsWithStableAwardees": 151,
+    "awardsWithoutStableAwardees": 0,
+    "multipartOrAmbiguousAwards": 0,
+    "positiveAwardCount": 151,
+    "procedureCount": 187,
+    "singleOperatorAwards": 151,
+    "unattributedAwardValue": "0"
+  },
+  "fornitori": [
+    {
+      "nome": "FURFARO CESARE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1638000,
+      "posizionePerImporto": 90
+    },
+    {
+      "nome": "SAGONE FRANCESCO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 4039547,
+      "posizionePerImporto": 51
+    },
+    {
+      "nome": "SATCOM S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 200000,
+      "posizionePerImporto": 125
+    },
+    {
+      "nome": "POSTE ITALIANE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 700000,
+      "posizionePerImporto": 112
+    },
+    {
+      "nome": "LAROCCA MULTISERVIZI S.R.L. UNIPERSONALE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 8953084,
+      "posizionePerImporto": 22
+    },
+    {
+      "nome": "SIKUEL S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2000000,
+      "posizionePerImporto": 77
+    },
+    {
+      "nome": "MULTICAR S.P.A. GRUPPO AMARU'",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2041000,
+      "posizionePerImporto": 75
+    },
+    {
+      "nome": "IM.EL. ASCENSORI S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1862770,
+      "posizionePerImporto": 81
+    },
+    {
+      "nome": "KIBERNETES S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1800000,
+      "posizionePerImporto": 83
+    },
+    {
+      "nome": "ECOH MEDIA S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 640000,
+      "posizionePerImporto": 116
+    },
+    {
+      "nome": "LET'S TRAVEL S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 10400000,
+      "posizionePerImporto": 18
+    },
+    {
+      "nome": "VILLA SERENA DI ISABELLE SEYNS",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1639300,
+      "posizionePerImporto": 88
+    },
+    {
+      "nome": "RTP MAROTTA CAPOGRUPPO MIRIZZI ARCH. ASSOCIATI ING. CIFARELLI ING. CATANIA MANDANTI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3489500,
+      "posizionePerImporto": 59
+    },
+    {
+      "nome": "ALU' SALVATORE MARIA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 5800000,
+      "posizionePerImporto": 38
+    },
+    {
+      "nome": "SINERGIS S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1687400,
+      "posizionePerImporto": 87
+    },
+    {
+      "nome": "ISTITUTO PER LA RICERCA SOCIALE SOCIETA' COOPERATIVA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1639300,
+      "posizionePerImporto": 88
+    },
+    {
+      "nome": "SOMMAMED S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 520000,
+      "posizionePerImporto": 119
+    },
+    {
+      "nome": "RINNOVAPA S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 720000,
+      "posizionePerImporto": 110
+    },
+    {
+      "nome": "MARCOPOLO S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 6000000,
+      "posizionePerImporto": 33
+    },
+    {
+      "nome": "GESTIONI E SERVIZI SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA (S.R.L.S.)",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 4105300,
+      "posizionePerImporto": 50
+    },
+    {
+      "nome": "DOG VILLAGE S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 11512300,
+      "posizionePerImporto": 13
+    },
+    {
+      "nome": "AUTOLINEE REGIONALI S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2016600,
+      "posizionePerImporto": 76
+    },
+    {
+      "nome": "IMPIANTI S.R.R. ATO 4 CALTANISSETTA PROVINCIA SUD S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 75000000,
+      "posizionePerImporto": 3
+    },
+    {
+      "nome": "INTAV S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 354200,
+      "posizionePerImporto": 123
+    },
+    {
+      "nome": "FILIPPO INFUSO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1220000,
+      "posizionePerImporto": 98
+    },
+    {
+      "nome": "WIND TRE S.P.A.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 854244,
+      "posizionePerImporto": 105
+    },
+    {
+      "nome": "MEDIA BROKER SRL",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2565000,
+      "posizionePerImporto": 68
+    },
+    {
+      "nome": "STUDIO CONTINO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 587300,
+      "posizionePerImporto": 118
+    },
+    {
+      "nome": "EMMEDI DI MONTELEONE GIACOMO S.A.S.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 5818910,
+      "posizionePerImporto": 37
+    },
+    {
+      "nome": "CASTELLINO ANGELO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 7564000,
+      "posizionePerImporto": 31
+    },
+    {
+      "nome": "UNIVERSITA' DEGLI STUDI DI CATANIA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1721311,
+      "posizionePerImporto": 85
+    },
+    {
+      "nome": "DAT S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2954000,
+      "posizionePerImporto": 66
+    },
+    {
+      "nome": "FURFARO MASSIMO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 179400,
+      "posizionePerImporto": 126
+    },
+    {
+      "nome": "M.T. COSTRUZIONI S.N.C. DI MANDUCA ANGELO & C.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 8130000,
+      "posizionePerImporto": 26
+    },
+    {
+      "nome": "AREA S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 14000000,
+      "posizionePerImporto": 6
+    },
+    {
+      "nome": "LABCONSULENZE S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 10871000,
+      "posizionePerImporto": 16
+    },
+    {
+      "nome": "VAL DI KAM SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 12704918,
+      "posizionePerImporto": 10
+    },
+    {
+      "nome": "INT.GEO.MOD. S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 13681967,
+      "posizionePerImporto": 8
+    },
+    {
+      "nome": "PATERNITI BARBINO ROSALINDA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 661700,
+      "posizionePerImporto": 114
+    },
+    {
+      "nome": "DEDA NEXT S.R.L.",
+      "aggiudicazioni": 3,
+      "importoAttribuitoCentesimi": 3654266,
+      "posizionePerImporto": 56
+    },
+    {
+      "nome": "SAVATTERI MICHELE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2400000,
+      "posizionePerImporto": 72
+    },
+    {
+      "nome": "PACE MICHELANGELO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1970000,
+      "posizionePerImporto": 78
+    },
+    {
+      "nome": "ING. DI STEFANO GIUSEPPE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2500000,
+      "posizionePerImporto": 69
+    },
+    {
+      "nome": "PROJECT AUTOMATION S.P.A.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 7920000,
+      "posizionePerImporto": 29
+    },
+    {
+      "nome": "VOLATILE BERNARDO S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 9819600,
+      "posizionePerImporto": 20
+    },
+    {
+      "nome": "SAVATORE MATTIA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3495666,
+      "posizionePerImporto": 58
+    },
+    {
+      "nome": "CARFI' GIUSEPPE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 5246000,
+      "posizionePerImporto": 43
+    },
+    {
+      "nome": "KIBERNETES S.R.L.",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 3169500,
+      "posizionePerImporto": 62
+    },
+    {
+      "nome": "ALEO ANTONINO",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 6774810,
+      "posizionePerImporto": 32
+    },
+    {
+      "nome": "CHECKS S.P.A.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 717250,
+      "posizionePerImporto": 111
+    },
+    {
+      "nome": "SAEM FER SRL",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 8120000,
+      "posizionePerImporto": 27
+    },
+    {
+      "nome": "CARLO BOERO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3635000,
+      "posizionePerImporto": 57
+    },
+    {
+      "nome": "CANNAVO' FRANCESCO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 490000,
+      "posizionePerImporto": 121
+    },
+    {
+      "nome": "AZ.LU.CE. S.R.L.",
+      "aggiudicazioni": 3,
+      "importoAttribuitoCentesimi": 5268000,
+      "posizionePerImporto": 42
+    },
+    {
+      "nome": "INTERGREEN S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3194019,
+      "posizionePerImporto": 61
+    },
+    {
+      "nome": "IDEE S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 480000,
+      "posizionePerImporto": 122
+    },
+    {
+      "nome": "A. FABIO CARS S.R.L. CON SOCIO UNICO",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 4848000,
+      "posizionePerImporto": 45
+    },
+    {
+      "nome": "PAPPALARDO FORTUNATO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 105080,
+      "posizionePerImporto": 128
+    },
+    {
+      "nome": "LBC SOCIETA' COOPERATIVA ARTIGIANA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1390000,
+      "posizionePerImporto": 97
+    },
+    {
+      "nome": "MESSINA DANILO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 146000,
+      "posizionePerImporto": 127
+    },
+    {
+      "nome": "FRANCESCO GRASSI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 4300000,
+      "posizionePerImporto": 47
+    },
+    {
+      "nome": "ARIA SOC. COOP. SOCIALE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 13939344,
+      "posizionePerImporto": 7
+    },
+    {
+      "nome": "STEFANIA PADALINO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 676000,
+      "posizionePerImporto": 113
+    },
+    {
+      "nome": "MAMMANA CARMELO",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 5588150,
+      "posizionePerImporto": 40
+    },
+    {
+      "nome": "VINCENZO MORGANTI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1850000,
+      "posizionePerImporto": 82
+    },
+    {
+      "nome": "EREDI FORMAGGIO GIUSEPPE DI GIOVANNI FORMAGGIO & C. S.N.C.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 983606,
+      "posizionePerImporto": 103
+    },
+    {
+      "nome": "EFFELLE ENGINEERING S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2950000,
+      "posizionePerImporto": 67
+    },
+    {
+      "nome": "GECO S.R.L.S. SOCIETA' UNIPERSONALE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 13070000,
+      "posizionePerImporto": 9
+    },
+    {
+      "nome": "SCOLLO GIULIANA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 4148000,
+      "posizionePerImporto": 48
+    },
+    {
+      "nome": "PERSEC S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 9500000,
+      "posizionePerImporto": 21
+    },
+    {
+      "nome": "A.G.S. INFORMATICA E UFFICIO SOCIETA' COOPERATIVA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1524000,
+      "posizionePerImporto": 93
+    },
+    {
+      "nome": "MC SERVICE S.R.L.",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 11695100,
+      "posizionePerImporto": 12
+    },
+    {
+      "nome": "PIROTECNICA D'AMPLO S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3000000,
+      "posizionePerImporto": 64
+    },
+    {
+      "nome": "AUDIOTECH DI LIBERTO SOCIETÀ COOPERATIVA",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 5590000,
+      "posizionePerImporto": 39
+    },
+    {
+      "nome": "MAIOLICHE ARTISTICHE DI GIORGIO & IVANO ALEMANNA S.R.L",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 740000,
+      "posizionePerImporto": 108
+    },
+    {
+      "nome": "CONTRAFATTO FRANCESCA ROMANA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3900000,
+      "posizionePerImporto": 53
+    },
+    {
+      "nome": "GULIZIA VALENTINA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 590000,
+      "posizionePerImporto": 117
+    },
+    {
+      "nome": "E.P. - SOCIETA' PER AZIONI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3822000,
+      "posizionePerImporto": 54
+    },
+    {
+      "nome": "SEMINARA GIOVANNI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 6000000,
+      "posizionePerImporto": 33
+    },
+    {
+      "nome": "CAFICI SALVATORE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 5507690,
+      "posizionePerImporto": 41
+    },
+    {
+      "nome": "CARUSO ALFIO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 807270,
+      "posizionePerImporto": 106
+    },
+    {
+      "nome": "VI.RO SRL",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3300000,
+      "posizionePerImporto": 60
+    },
+    {
+      "nome": "SERVIZI FORNITURE LAVORI INCLUSIONE-SOCIETA' COOPERATIVA SOCIALE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1050000,
+      "posizionePerImporto": 99
+    },
+    {
+      "nome": "CAROBENE SALVATORE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3014620,
+      "posizionePerImporto": 63
+    },
+    {
+      "nome": "LAURIA ROBERTO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 5027543,
+      "posizionePerImporto": 44
+    },
+    {
+      "nome": "AB SERVICE DI ANGELO TROMBINO",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 5985000,
+      "posizionePerImporto": 36
+    },
+    {
+      "nome": "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1500000,
+      "posizionePerImporto": 94
+    },
+    {
+      "nome": "PLUXEE ITALIA SRL",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1887000,
+      "posizionePerImporto": 80
+    },
+    {
+      "nome": "EDIL GIULIANO S.R.L. SEMPLIFICATA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 12281300,
+      "posizionePerImporto": 11
+    },
+    {
+      "nome": "RUSSO MARIO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 800000,
+      "posizionePerImporto": 107
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3688525,
+      "posizionePerImporto": 55
+    },
+    {
+      "nome": "DOMENICO AMOROSO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1900000,
+      "posizionePerImporto": 79
+    },
+    {
+      "nome": "ENEL ENERGIA SPA",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 286260000,
+      "posizionePerImporto": 1
+    },
+    {
+      "nome": "SELETEK S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 500000,
+      "posizionePerImporto": 120
+    },
+    {
+      "nome": "INTAV S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 294700,
+      "posizionePerImporto": 124
+    },
+    {
+      "nome": "PERETTI S.R.L.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 650000,
+      "posizionePerImporto": 115
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 11000000,
+      "posizionePerImporto": 15
+    },
+    {
+      "nome": "ENILIVE S.P.A.",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 1500000,
+      "posizionePerImporto": 94
+    },
+    {
+      "nome": "A2A ENERGIA S.P.A.",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 100638026,
+      "posizionePerImporto": 2
+    },
+    {
+      "nome": "windtre",
+      "aggiudicazioni": 4,
+      "importoAttribuitoCentesimi": 31555408,
+      "posizionePerImporto": 4
+    },
+    {
+      "nome": "BELVEDERE LUIGI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3000000,
+      "posizionePerImporto": 64
+    },
+    {
+      "nome": "CARLO BOERO",
+      "aggiudicazioni": 3,
+      "importoAttribuitoCentesimi": 4437800,
+      "posizionePerImporto": 46
+    },
+    {
+      "nome": "CONTRAFATTO SALVATORE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1000000,
+      "posizionePerImporto": 101
+    },
+    {
+      "nome": "CARUSO GIUSEPPE",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 8232199,
+      "posizionePerImporto": 25
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1580000,
+      "posizionePerImporto": 92
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 10780000,
+      "posizionePerImporto": 17
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1786940,
+      "posizionePerImporto": 84
+    },
+    {
+      "nome": "LO FARO ANNALISA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 881600,
+      "posizionePerImporto": 104
+    },
+    {
+      "nome": "MALANDRINO GUENDALINA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1000000,
+      "posizionePerImporto": 101
+    },
+    {
+      "nome": "MAMMANA CARMELO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1500000,
+      "posizionePerImporto": 94
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 8922519,
+      "posizionePerImporto": 23
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 8791987,
+      "posizionePerImporto": 24
+    },
+    {
+      "nome": "AMATO SIMONE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2490000,
+      "posizionePerImporto": 70
+    },
+    {
+      "nome": "MATAFU' PAOLA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2100000,
+      "posizionePerImporto": 74
+    },
+    {
+      "nome": "ANTONIO ALESIO MAZZOTTA INGEGNERE CIVILE",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1596670,
+      "posizionePerImporto": 91
+    },
+    {
+      "nome": "INTELISANO MAICOL",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 16150000,
+      "posizionePerImporto": 5
+    },
+    {
+      "nome": "POLIZZI SIMONA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 8035000,
+      "posizionePerImporto": 28
+    },
+    {
+      "nome": "PAMPALLONA SALVATORE",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 4109914,
+      "posizionePerImporto": 49
+    },
+    {
+      "nome": "MADRE TERRA DI FULVIO PEPI",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 11142431,
+      "posizionePerImporto": 14
+    },
+    {
+      "nome": "PAPPALARDO FORTUNATO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1721127,
+      "posizionePerImporto": 86
+    },
+    {
+      "nome": "VITO PRIOLO ARCHITETTO",
+      "aggiudicazioni": 2,
+      "importoAttribuitoCentesimi": 7724870,
+      "posizionePerImporto": 30
+    },
+    {
+      "nome": "REGALBUTO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 9959900,
+      "posizionePerImporto": 19
+    },
+    {
+      "nome": "ROMANO LUCIA ANTONIETTA",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2200000,
+      "posizionePerImporto": 73
+    },
+    {
+      "nome": "MARIO RUSSO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 6000000,
+      "posizionePerImporto": 33
+    },
+    {
+      "nome": "SCEBBA MARCO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1037791,
+      "posizionePerImporto": 100
+    },
+    {
+      "nome": "SAIMBENE VINCENZO",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2459016,
+      "posizionePerImporto": 71
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 738461,
+      "posizionePerImporto": 109
+    },
+    {
+      "nome": "VONA COSTRUZIONI DI VONA GIOVANNI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 3932753,
+      "posizionePerImporto": 52
+    }
+  ],
+  "aggiudicazioni": [
+    {
+      "cig": "B9DC293FCF",
+      "data": "2025-12-31",
+      "importoCentesimi": 1000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ENILIVE S.P.A."
+      ]
+    },
+    {
+      "cig": "B9D8D2AC7F",
+      "data": "2025-12-30",
+      "importoCentesimi": 2590000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AUDIOTECH DI LIBERTO SOCIETÀ COOPERATIVA"
+      ]
+    },
+    {
+      "cig": "B9C4D55D75",
+      "data": "2025-12-23",
+      "importoCentesimi": 2950000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "EFFELLE ENGINEERING S.R.L."
+      ]
+    },
+    {
+      "cig": "B9C53D5AA3",
+      "data": "2025-12-23",
+      "importoCentesimi": 8130000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "M.T. COSTRUZIONI S.N.C. DI MANDUCA ANGELO & C."
+      ]
+    },
+    {
+      "cig": "B9C9BF1C4F",
+      "data": "2025-12-23",
+      "importoCentesimi": 10780000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B9CAA9D7DD",
+      "data": "2025-12-23",
+      "importoCentesimi": 1580000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B9B0234BDE",
+      "data": "2025-12-22",
+      "importoCentesimi": 13939344,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ARIA SOC. COOP. SOCIALE"
+      ]
+    },
+    {
+      "cig": "B9BD7352A2",
+      "data": "2025-12-22",
+      "importoCentesimi": 9950000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MADRE TERRA DI FULVIO PEPI"
+      ]
+    },
+    {
+      "cig": "B9BDDFB991",
+      "data": "2025-12-22",
+      "importoCentesimi": 14150000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "INTELISANO MAICOL"
+      ]
+    },
+    {
+      "cig": "B9BE1B2A5B",
+      "data": "2025-12-22",
+      "importoCentesimi": 738461,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B9BE5B8C56",
+      "data": "2025-12-22",
+      "importoCentesimi": 3932753,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VONA COSTRUZIONI DI VONA GIOVANNI"
+      ]
+    },
+    {
+      "cig": "B9BE8B6478",
+      "data": "2025-12-22",
+      "importoCentesimi": 1786940,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B9BECF7723",
+      "data": "2025-12-22",
+      "importoCentesimi": 2200000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ROMANO LUCIA ANTONIETTA"
+      ]
+    },
+    {
+      "cig": "B9C08AF6F1",
+      "data": "2025-12-22",
+      "importoCentesimi": 8791987,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B9AC089AFE",
+      "data": "2025-12-19",
+      "importoCentesimi": 3688525,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B9AC3D7524",
+      "data": "2025-12-19",
+      "importoCentesimi": 10400000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "LET'S TRAVEL S.R.L."
+      ]
+    },
+    {
+      "cig": "B9AC5C7E71",
+      "data": "2025-12-19",
+      "importoCentesimi": 12704918,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VAL DI KAM SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA"
+      ]
+    },
+    {
+      "cig": "B9AC8C5693",
+      "data": "2025-12-19",
+      "importoCentesimi": 11000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B9ACAC3B6F",
+      "data": "2025-12-19",
+      "importoCentesimi": 13681967,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "INT.GEO.MOD. S.R.L."
+      ]
+    },
+    {
+      "cig": "B9B07C1087",
+      "data": "2025-12-19",
+      "importoCentesimi": 8922519,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "Denominazione non disponibile nei dati ANAC"
+      ]
+    },
+    {
+      "cig": "B99DE5E73B",
+      "data": "2025-12-15",
+      "importoCentesimi": 13070000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "GECO S.R.L.S. SOCIETA' UNIPERSONALE"
+      ]
+    },
+    {
+      "cig": "B980B65B92",
+      "data": "2025-12-10",
+      "importoCentesimi": 78000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARLO BOERO"
+      ]
+    },
+    {
+      "cig": "B98709C204",
+      "data": "2025-12-10",
+      "importoCentesimi": 1498000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "A. FABIO CARS S.R.L. CON SOCIO UNICO"
+      ]
+    },
+    {
+      "cig": "B9873912B6",
+      "data": "2025-12-10",
+      "importoCentesimi": 500000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ENILIVE S.P.A."
+      ]
+    },
+    {
+      "cig": "B97A3539E6",
+      "data": "2025-12-09",
+      "importoCentesimi": 1862770,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "IM.EL. ASCENSORI S.R.L."
+      ]
+    },
+    {
+      "cig": "B96B467FC3",
+      "data": "2025-12-04",
+      "importoCentesimi": 7341199,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARUSO GIUSEPPE"
+      ]
+    },
+    {
+      "cig": "B95FE67ED4",
+      "data": "2025-12-02",
+      "importoCentesimi": 480000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "IDEE S.R.L."
+      ]
+    },
+    {
+      "cig": "B95FFFAB66",
+      "data": "2025-12-02",
+      "importoCentesimi": 2490000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AMATO SIMONE"
+      ]
+    },
+    {
+      "cig": "B9601A8E3E",
+      "data": "2025-12-02",
+      "importoCentesimi": 881600,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "LO FARO ANNALISA"
+      ]
+    },
+    {
+      "cig": "B94635A91E",
+      "data": "2025-11-27",
+      "importoCentesimi": 1000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CONTRAFATTO SALVATORE"
+      ]
+    },
+    {
+      "cig": "B930D2EA9C",
+      "data": "2025-11-19",
+      "importoCentesimi": 1500000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA"
+      ]
+    },
+    {
+      "cig": "B907AD83F6",
+      "data": "2025-11-10",
+      "importoCentesimi": 2459016,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SAIMBENE VINCENZO"
+      ]
+    },
+    {
+      "cig": "B9022407D4",
+      "data": "2025-11-07",
+      "importoCentesimi": 2000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "INTELISANO MAICOL"
+      ]
+    },
+    {
+      "cig": "B902368C17",
+      "data": "2025-11-07",
+      "importoCentesimi": 2016600,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AUTOLINEE REGIONALI S.R.L."
+      ]
+    },
+    {
+      "cig": "B8F5415539",
+      "data": "2025-11-05",
+      "importoCentesimi": 766000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AZ.LU.CE. S.R.L."
+      ]
+    },
+    {
+      "cig": "B8E7044536",
+      "data": "2025-10-31",
+      "importoCentesimi": 1192431,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MADRE TERRA DI FULVIO PEPI"
+      ]
+    },
+    {
+      "cig": "B89CCDC448",
+      "data": "2025-10-13",
+      "importoCentesimi": 1887000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PLUXEE ITALIA SRL"
+      ]
+    },
+    {
+      "cig": "B897580CEA",
+      "data": "2025-10-10",
+      "importoCentesimi": 2150000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "DEDA NEXT S.R.L."
+      ]
+    },
+    {
+      "cig": "B887B112DB",
+      "data": "2025-10-07",
+      "importoCentesimi": 3750000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARLO BOERO"
+      ]
+    },
+    {
+      "cig": "B888D95A6B",
+      "data": "2025-10-07",
+      "importoCentesimi": 10250000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MC SERVICE S.R.L."
+      ]
+    },
+    {
+      "cig": "B87A65EC75",
+      "data": "2025-10-02",
+      "importoCentesimi": 3194019,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "INTERGREEN S.R.L."
+      ]
+    },
+    {
+      "cig": "B839979054",
+      "data": "2025-10-01",
+      "importoCentesimi": 11512300,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "DOG VILLAGE S.R.L."
+      ]
+    },
+    {
+      "cig": "B8F3056594",
+      "data": "2025-09-30",
+      "importoCentesimi": 7920000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PROJECT AUTOMATION S.P.A."
+      ]
+    },
+    {
+      "cig": "B857D5074D",
+      "data": "2025-09-26",
+      "importoCentesimi": 695766,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "DEDA NEXT S.R.L."
+      ]
+    },
+    {
+      "cig": "B8691D3695",
+      "data": "2025-09-26",
+      "importoCentesimi": 854244,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "WIND TRE S.P.A."
+      ]
+    },
+    {
+      "cig": "B853FEF088",
+      "data": "2025-09-22",
+      "importoCentesimi": 3862435,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VITO PRIOLO ARCHITETTO"
+      ]
+    },
+    {
+      "cig": "B8542C9AEF",
+      "data": "2025-09-22",
+      "importoCentesimi": 2054957,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PAMPALLONA SALVATORE"
+      ]
+    },
+    {
+      "cig": "B84DD3ABE1",
+      "data": "2025-09-18",
+      "importoCentesimi": 1552000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AZ.LU.CE. S.R.L."
+      ]
+    },
+    {
+      "cig": "B8470FC8DE",
+      "data": "2025-09-17",
+      "importoCentesimi": 1500000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MAMMANA CARMELO"
+      ]
+    },
+    {
+      "cig": "B83921EE69",
+      "data": "2025-09-12",
+      "importoCentesimi": 1596670,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ANTONIO ALESIO MAZZOTTA INGEGNERE CIVILE"
+      ]
+    },
+    {
+      "cig": "B83BF89952",
+      "data": "2025-09-12",
+      "importoCentesimi": 9959900,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "REGALBUTO"
+      ]
+    },
+    {
+      "cig": "B815D296CB",
+      "data": "2025-09-01",
+      "importoCentesimi": 717250,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CHECKS S.P.A."
+      ]
+    },
+    {
+      "cig": "B815ECC092",
+      "data": "2025-09-01",
+      "importoCentesimi": 1037791,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SCEBBA MARCO"
+      ]
+    },
+    {
+      "cig": "B81610AA3D",
+      "data": "2025-09-01",
+      "importoCentesimi": 891000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARUSO GIUSEPPE"
+      ]
+    },
+    {
+      "cig": "B8162B1750",
+      "data": "2025-09-01",
+      "importoCentesimi": 2100000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MATAFU' PAOLA"
+      ]
+    },
+    {
+      "cig": "B7AF8E5CC6",
+      "data": "2025-08-17",
+      "importoCentesimi": 520000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SOMMAMED S.R.L."
+      ]
+    },
+    {
+      "cig": "B7F6E30FE8",
+      "data": "2025-08-12",
+      "importoCentesimi": 1050000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SERVIZI FORNITURE LAVORI INCLUSIONE-SOCIETA' COOPERATIVA SOCIALE"
+      ]
+    },
+    {
+      "cig": "B7F09D9257",
+      "data": "2025-08-08",
+      "importoCentesimi": 2054957,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PAMPALLONA SALVATORE"
+      ]
+    },
+    {
+      "cig": "B7F0CCAFB8",
+      "data": "2025-08-08",
+      "importoCentesimi": 3862435,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VITO PRIOLO ARCHITETTO"
+      ]
+    },
+    {
+      "cig": "B7E81AB14F",
+      "data": "2025-08-07",
+      "importoCentesimi": 8035000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "POLIZZI SIMONA"
+      ]
+    },
+    {
+      "cig": "B7BB39F43E",
+      "data": "2025-07-22",
+      "importoCentesimi": 3000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PIROTECNICA D'AMPLO S.R.L."
+      ]
+    },
+    {
+      "cig": "B7C191B39E",
+      "data": "2025-07-22",
+      "importoCentesimi": 6000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MARIO RUSSO"
+      ]
+    },
+    {
+      "cig": "B7B8149A5F",
+      "data": "2025-07-21",
+      "importoCentesimi": 200000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SATCOM S.R.L."
+      ]
+    },
+    {
+      "cig": "B7A606EB60",
+      "data": "2025-07-16",
+      "importoCentesimi": 14000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AREA S.R.L."
+      ]
+    },
+    {
+      "cig": "B7AC7A4781",
+      "data": "2025-07-16",
+      "importoCentesimi": 590000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "GULIZIA VALENTINA"
+      ]
+    },
+    {
+      "cig": "B7BF015916",
+      "data": "2025-07-16",
+      "importoCentesimi": 983606,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "EREDI FORMAGGIO GIUSEPPE DI GIOVANNI FORMAGGIO & C. S.N.C."
+      ]
+    },
+    {
+      "cig": "B78CDDE6E1",
+      "data": "2025-07-07",
+      "importoCentesimi": 105080,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PAPPALARDO FORTUNATO"
+      ]
+    },
+    {
+      "cig": "B78CF44E4D",
+      "data": "2025-07-07",
+      "importoCentesimi": 146000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MESSINA DANILO"
+      ]
+    },
+    {
+      "cig": "B76E67A1C6",
+      "data": "2025-07-03",
+      "importoCentesimi": 500000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SELETEK S.R.L."
+      ]
+    },
+    {
+      "cig": "B783F48C78",
+      "data": "2025-07-03",
+      "importoCentesimi": 1800000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "KIBERNETES S.R.L."
+      ]
+    },
+    {
+      "cig": "B6F9408A6A",
+      "data": "2025-07-01",
+      "importoCentesimi": 6000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MARCOPOLO S.R.L."
+      ]
+    },
+    {
+      "cig": "B77A83E848",
+      "data": "2025-07-01",
+      "importoCentesimi": 1473150,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MAMMANA CARMELO"
+      ]
+    },
+    {
+      "cig": "B779B6D4B8",
+      "data": "2025-06-30",
+      "importoCentesimi": 294700,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "INTAV S.R.L."
+      ]
+    },
+    {
+      "cig": "B7731CEB6C",
+      "data": "2025-06-27",
+      "importoCentesimi": 674810,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ALEO ANTONINO"
+      ]
+    },
+    {
+      "cig": "B786C53828",
+      "data": "2025-06-27",
+      "importoCentesimi": 3000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AUDIOTECH DI LIBERTO SOCIETÀ COOPERATIVA"
+      ]
+    },
+    {
+      "cig": "B77039DD1F",
+      "data": "2025-06-26",
+      "importoCentesimi": 3350000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "A. FABIO CARS S.R.L. CON SOCIO UNICO"
+      ]
+    },
+    {
+      "cig": "B760184FF4",
+      "data": "2025-06-23",
+      "importoCentesimi": 1524000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "A.G.S. INFORMATICA E UFFICIO SOCIETA' COOPERATIVA"
+      ]
+    },
+    {
+      "cig": "B75E182610",
+      "data": "2025-06-21",
+      "importoCentesimi": 2041000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MULTICAR S.P.A. GRUPPO AMARU'"
+      ]
+    },
+    {
+      "cig": "B75E187A2F",
+      "data": "2025-06-21",
+      "importoCentesimi": 354200,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "INTAV S.R.L."
+      ]
+    },
+    {
+      "cig": "B7570EABBD",
+      "data": "2025-06-19",
+      "importoCentesimi": 808500,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "DEDA NEXT S.R.L."
+      ]
+    },
+    {
+      "cig": "B7548B9100",
+      "data": "2025-06-18",
+      "importoCentesimi": 12281300,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "EDIL GIULIANO S.R.L. SEMPLIFICATA"
+      ]
+    },
+    {
+      "cig": "B74B9384AA",
+      "data": "2025-06-17",
+      "importoCentesimi": 1445100,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MC SERVICE S.R.L."
+      ]
+    },
+    {
+      "cig": "B72F339E66",
+      "data": "2025-06-08",
+      "importoCentesimi": 1638000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "FURFARO CESARE"
+      ]
+    },
+    {
+      "cig": "B7256512BB",
+      "data": "2025-06-05",
+      "importoCentesimi": 2500000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ING. DI STEFANO GIUSEPPE"
+      ]
+    },
+    {
+      "cig": "B725F914DD",
+      "data": "2025-06-05",
+      "importoCentesimi": 3635000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARLO BOERO"
+      ]
+    },
+    {
+      "cig": "B719E86703",
+      "data": "2025-05-30",
+      "importoCentesimi": 100638026,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "A2A ENERGIA S.P.A."
+      ]
+    },
+    {
+      "cig": "B711F0C496",
+      "data": "2025-05-29",
+      "importoCentesimi": 4300000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "FRANCESCO GRASSI"
+      ]
+    },
+    {
+      "cig": "B7120AFE58",
+      "data": "2025-05-29",
+      "importoCentesimi": 3900000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CONTRAFATTO FRANCESCA ROMANA"
+      ]
+    },
+    {
+      "cig": "B7122DA85A",
+      "data": "2025-05-29",
+      "importoCentesimi": 1970000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PACE MICHELANGELO"
+      ]
+    },
+    {
+      "cig": "B717658EBA",
+      "data": "2025-05-29",
+      "importoCentesimi": 5800000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ALU' SALVATORE MARIA"
+      ]
+    },
+    {
+      "cig": "B6F07CAF24",
+      "data": "2025-05-22",
+      "importoCentesimi": 800000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "RUSSO MARIO"
+      ]
+    },
+    {
+      "cig": "B6ECDB400C",
+      "data": "2025-05-21",
+      "importoCentesimi": 1687400,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SINERGIS S.R.L."
+      ]
+    },
+    {
+      "cig": "B6F812EBDF",
+      "data": "2025-05-21",
+      "importoCentesimi": 3990000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AB SERVICE DI ANGELO TROMBINO"
+      ]
+    },
+    {
+      "cig": "B720FC397D",
+      "data": "2025-05-21",
+      "importoCentesimi": 807270,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARUSO ALFIO"
+      ]
+    },
+    {
+      "cig": "B72BB6A069",
+      "data": "2025-05-21",
+      "importoCentesimi": 2950000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AZ.LU.CE. S.R.L."
+      ]
+    },
+    {
+      "cig": "B6E596441C",
+      "data": "2025-05-16",
+      "importoCentesimi": 9500000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PERSEC S.R.L."
+      ]
+    },
+    {
+      "cig": "B6C3B335E6",
+      "data": "2025-05-08",
+      "importoCentesimi": 490000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CANNAVO' FRANCESCO"
+      ]
+    },
+    {
+      "cig": "B6AA0DF8D8",
+      "data": "2025-04-29",
+      "importoCentesimi": 661700,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PATERNITI BARBINO ROSALINDA"
+      ]
+    },
+    {
+      "cig": "B690A0AE5D",
+      "data": "2025-04-18",
+      "importoCentesimi": 7564000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CASTELLINO ANGELO"
+      ]
+    },
+    {
+      "cig": "B690C9FFD6",
+      "data": "2025-04-18",
+      "importoCentesimi": 5507690,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CAFICI SALVATORE"
+      ]
+    },
+    {
+      "cig": "B690DFCFD7",
+      "data": "2025-04-18",
+      "importoCentesimi": 3014620,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CAROBENE SALVATORE"
+      ]
+    },
+    {
+      "cig": "B690FC2681",
+      "data": "2025-04-18",
+      "importoCentesimi": 4148000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SCOLLO GIULIANA"
+      ]
+    },
+    {
+      "cig": "B69133E69B",
+      "data": "2025-04-18",
+      "importoCentesimi": 5246000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARFI' GIUSEPPE"
+      ]
+    },
+    {
+      "cig": "B6914C0525",
+      "data": "2025-04-18",
+      "importoCentesimi": 1220000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "FILIPPO INFUSO"
+      ]
+    },
+    {
+      "cig": "B68CDB00A3",
+      "data": "2025-04-17",
+      "importoCentesimi": 1252728,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "windtre"
+      ]
+    },
+    {
+      "cig": "B681E9503A",
+      "data": "2025-04-16",
+      "importoCentesimi": 2954000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "DAT S.R.L."
+      ]
+    },
+    {
+      "cig": "B6798664E1",
+      "data": "2025-04-11",
+      "importoCentesimi": 6000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SEMINARA GIOVANNI"
+      ]
+    },
+    {
+      "cig": "B65B765503",
+      "data": "2025-04-04",
+      "importoCentesimi": 700000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "POSTE ITALIANE"
+      ]
+    },
+    {
+      "cig": "B630B650A0",
+      "data": "2025-03-25",
+      "importoCentesimi": 1850000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VINCENZO MORGANTI"
+      ]
+    },
+    {
+      "cig": "B6320C21C9",
+      "data": "2025-03-25",
+      "importoCentesimi": 6100000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ALEO ANTONINO"
+      ]
+    },
+    {
+      "cig": "B635197DEC",
+      "data": "2025-03-25",
+      "importoCentesimi": 676000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "STEFANIA PADALINO"
+      ]
+    },
+    {
+      "cig": "B6352C0307",
+      "data": "2025-03-25",
+      "importoCentesimi": 2400000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SAVATTERI MICHELE"
+      ]
+    },
+    {
+      "cig": "B615887380",
+      "data": "2025-03-17",
+      "importoCentesimi": 10871000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "LABCONSULENZE S.R.L."
+      ]
+    },
+    {
+      "cig": "B60FED0A86",
+      "data": "2025-03-14",
+      "importoCentesimi": 1639300,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VILLA SERENA DI ISABELLE SEYNS"
+      ]
+    },
+    {
+      "cig": "B60264CDE3",
+      "data": "2025-03-12",
+      "importoCentesimi": 4105300,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "GESTIONI E SERVIZI SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA (S.R.L.S.)"
+      ]
+    },
+    {
+      "cig": "B604A6DE67",
+      "data": "2025-03-12",
+      "importoCentesimi": 5535000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "windtre"
+      ]
+    },
+    {
+      "cig": "B5DEE2D9D5",
+      "data": "2025-03-03",
+      "importoCentesimi": 1390000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "LBC SOCIETA' COOPERATIVA ARTIGIANA"
+      ]
+    },
+    {
+      "cig": "B5DF1CE878",
+      "data": "2025-03-03",
+      "importoCentesimi": 740000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MAIOLICHE ARTISTICHE DI GIORGIO & IVANO ALEMANNA S.R.L"
+      ]
+    },
+    {
+      "cig": "B5AE6C89A0",
+      "data": "2025-02-25",
+      "importoCentesimi": 587300,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "STUDIO CONTINO"
+      ]
+    },
+    {
+      "cig": "B5C46BB9AC",
+      "data": "2025-02-24",
+      "importoCentesimi": 143130000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ENEL ENERGIA SPA"
+      ]
+    },
+    {
+      "cig": "B5A7498E9C",
+      "data": "2025-02-21",
+      "importoCentesimi": 640000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ECOH MEDIA S.R.L."
+      ]
+    },
+    {
+      "cig": "B5BFF4D797",
+      "data": "2025-02-21",
+      "importoCentesimi": 8953084,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "LAROCCA MULTISERVIZI S.R.L. UNIPERSONALE"
+      ]
+    },
+    {
+      "cig": "B5B6BF0BEE",
+      "data": "2025-02-20",
+      "importoCentesimi": 600000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "KIBERNETES S.R.L."
+      ]
+    },
+    {
+      "cig": "B5B919B199",
+      "data": "2025-02-20",
+      "importoCentesimi": 143130000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ENEL ENERGIA SPA"
+      ]
+    },
+    {
+      "cig": "B587F0CAE2",
+      "data": "2025-02-13",
+      "importoCentesimi": 3822000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "E.P. - SOCIETA' PER AZIONI"
+      ]
+    },
+    {
+      "cig": "B5960DA1EA",
+      "data": "2025-02-11",
+      "importoCentesimi": 3495666,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SAVATORE MATTIA"
+      ]
+    },
+    {
+      "cig": "B57C1F71D3",
+      "data": "2025-02-05",
+      "importoCentesimi": 2000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SIKUEL S.R.L."
+      ]
+    },
+    {
+      "cig": "B57233C4C2",
+      "data": "2025-01-31",
+      "importoCentesimi": 1721127,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PAPPALARDO FORTUNATO"
+      ]
+    },
+    {
+      "cig": "B576C697B7",
+      "data": "2025-01-31",
+      "importoCentesimi": 1995000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "AB SERVICE DI ANGELO TROMBINO"
+      ]
+    },
+    {
+      "cig": "B571FC47F4",
+      "data": "2025-01-29",
+      "importoCentesimi": 3000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "BELVEDERE LUIGI"
+      ]
+    },
+    {
+      "cig": "B60DAF214F",
+      "data": "2025-01-29",
+      "importoCentesimi": 1721311,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "UNIVERSITA' DEGLI STUDI DI CATANIA"
+      ]
+    },
+    {
+      "cig": "B57CA4B135",
+      "data": "2025-01-25",
+      "importoCentesimi": 1000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MALANDRINO GUENDALINA"
+      ]
+    },
+    {
+      "cig": "B5567DF4C5",
+      "data": "2025-01-24",
+      "importoCentesimi": 650000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "PERETTI S.R.L."
+      ]
+    },
+    {
+      "cig": "B54CF7E586",
+      "data": "2025-01-22",
+      "importoCentesimi": 9819600,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VOLATILE BERNARDO S.R.L."
+      ]
+    },
+    {
+      "cig": "B54D5C0F86",
+      "data": "2025-01-22",
+      "importoCentesimi": 2569500,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "KIBERNETES S.R.L."
+      ]
+    },
+    {
+      "cig": "B53D6B57B2",
+      "data": "2025-01-17",
+      "importoCentesimi": 1639300,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "ISTITUTO PER LA RICERCA SOCIALE SOCIETA' COOPERATIVA"
+      ]
+    },
+    {
+      "cig": "B53854C928",
+      "data": "2025-01-16",
+      "importoCentesimi": 1900000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "DOMENICO AMOROSO"
+      ]
+    },
+    {
+      "cig": "B53970CEFA",
+      "data": "2025-01-16",
+      "importoCentesimi": 2565000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MEDIA BROKER SRL"
+      ]
+    },
+    {
+      "cig": "B531CFB380",
+      "data": "2025-01-15",
+      "importoCentesimi": 3300000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "VI.RO SRL"
+      ]
+    },
+    {
+      "cig": "B533715DA6",
+      "data": "2025-01-15",
+      "importoCentesimi": 75000000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "IMPIANTI S.R.R. ATO 4 CALTANISSETTA PROVINCIA SUD S.R.L."
+      ]
+    },
+    {
+      "cig": "B52D36AE01",
+      "data": "2025-01-14",
+      "importoCentesimi": 5027543,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "LAURIA ROBERTO"
+      ]
+    },
+    {
+      "cig": "B525B053B9",
+      "data": "2025-01-10",
+      "importoCentesimi": 4039547,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SAGONE FRANCESCO"
+      ]
+    },
+    {
+      "cig": "B52651D81A",
+      "data": "2025-01-10",
+      "importoCentesimi": 4115000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "MAMMANA CARMELO"
+      ]
+    },
+    {
+      "cig": "B527F16708",
+      "data": "2025-01-10",
+      "importoCentesimi": 609800,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "CARLO BOERO"
+      ]
+    },
+    {
+      "cig": "B52820FB06",
+      "data": "2025-01-10",
+      "importoCentesimi": 5818910,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "EMMEDI DI MONTELEONE GIACOMO S.A.S."
+      ]
+    },
+    {
+      "cig": "B52175CDF8",
+      "data": "2025-01-09",
+      "importoCentesimi": 12383840,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "windtre"
+      ]
+    },
+    {
+      "cig": "B51B11CCDA",
+      "data": "2024-12-31",
+      "importoCentesimi": 179400,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "FURFARO MASSIMO"
+      ]
+    },
+    {
+      "cig": "B520D70DE5",
+      "data": "2024-12-30",
+      "importoCentesimi": 12383840,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "windtre"
+      ]
+    },
+    {
+      "cig": "B4EA2EB0C4",
+      "data": "2024-12-18",
+      "importoCentesimi": 720000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "RINNOVAPA S.R.L."
+      ]
+    },
+    {
+      "cig": "B82C8A4AE7",
+      "data": "2024-11-13",
+      "importoCentesimi": 8120000,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "SAEM FER SRL"
+      ]
+    },
+    {
+      "cig": "B5E3FD4B88",
+      "data": "2024-08-12",
+      "importoCentesimi": 3489500,
+      "attribuzione": "single-operator",
+      "fornitori": [
+        "RTP MAROTTA CAPOGRUPPO MIRIZZI ARCH. ASSOCIATI ING. CIFARELLI ING. CATANIA MANDANTI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1500 @@
+{
+  "id": "irpef",
+  "titolo": "Redditi e IRPEF dichiarati dai contribuenti",
+  "fonte": {
+    "ente": "MEF – Dipartimento delle Finanze",
+    "url": "https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?tree=2025",
+    "fileUfficiale": "https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/contenuti/Redditi_e_principali_variabili_IRPEF_su_base_comunale_CSV_2024.zip",
+    "licenza": "CC BY 3.0",
+    "periodo": "Anno d'imposta 2024 (dichiarazioni 2025)",
+    "pubblicato": "2026-04-23"
+  },
+  "avvertenze": [
+    "Imposta dichiarata non significa imposta incassata: sono gli importi dovuti secondo le dichiarazioni.",
+    "Il Comune è quello del domicilio fiscale del contribuente.",
+    "Quando una cella ha troppo pochi contribuenti il MEF la oscura per privacy: il totale noto è allora un minimo."
+  ],
+  "estratto": {
+    "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "commit": "c1b7343fd4fae50a867883c0b0eca19ef7d123a7",
+    "file": [
+      {
+        "percorso": "src/data/generated/mef-irpef-2024.data.json",
+        "sha256": "ca54bc78ba33ba4dd61b411b51a237245646c6fd859c2c3ea30b567c463b13c3"
+      },
+      {
+        "percorso": "src/data/generated/mef-irpef-2024.meta.json",
+        "sha256": "32c68d8270e675cda02fbc97787c15fedc9a6f45947f72eec3caddf1e966301a"
+      }
+    ]
+  },
+  "generato": "2026-12-10T19:47:11.324Z",
+  "annoImposta": 2024,
+  "misure": [
+    "comprehensiveIncome",
+    "taxableIncome",
+    "netTaxDeclared",
+    "regionalSurtaxDue",
+    "municipalSurtaxDue",
+    "buildingIncome",
+    "employmentIncome",
+    "pensionIncome",
+    "selfEmploymentIncome",
+    "ordinaryBusinessIncome",
+    "simplifiedBusinessIncome",
+    "participationIncome",
+    "nonPositiveComprehensiveIncome",
+    "comprehensiveIncome0To10000",
+    "comprehensiveIncome10000To15000",
+    "comprehensiveIncome15000To26000",
+    "comprehensiveIncome26000To55000",
+    "comprehensiveIncome55000To75000",
+    "comprehensiveIncome75000To120000",
+    "comprehensiveIncomeOver120000"
+  ],
+  "citta": {
+    "istat": "087011",
+    "catastale": "B428",
+    "nome": "CALTAGIRONE",
+    "contribuenti": 21241,
+    "misure": {
+      "comprehensiveIncome": {
+        "frequenza": 20617,
+        "centesimi": 40491756700
+      },
+      "taxableIncome": {
+        "frequenza": 20215,
+        "centesimi": 39023788100
+      },
+      "netTaxDeclared": {
+        "frequenza": 15405,
+        "centesimi": 6467884600
+      },
+      "regionalSurtaxDue": {
+        "frequenza": 14776,
+        "centesimi": 443299500
+      },
+      "municipalSurtaxDue": {
+        "frequenza": 14774,
+        "centesimi": 286253700
+      },
+      "buildingIncome": {
+        "frequenza": 9911,
+        "centesimi": 920616800
+      },
+      "employmentIncome": {
+        "frequenza": 11372,
+        "centesimi": 21361483300
+      },
+      "pensionIncome": {
+        "frequenza": 7349,
+        "centesimi": 14431224200
+      },
+      "selfEmploymentIncome": {
+        "frequenza": 218,
+        "centesimi": 1121410000
+      },
+      "ordinaryBusinessIncome": {
+        "frequenza": 29,
+        "centesimi": 141500400
+      },
+      "simplifiedBusinessIncome": {
+        "frequenza": 558,
+        "centesimi": 1068205300
+      },
+      "participationIncome": {
+        "frequenza": 459,
+        "centesimi": 677260300
+      },
+      "nonPositiveComprehensiveIncome": {
+        "frequenza": 0,
+        "centesimi": 0
+      },
+      "comprehensiveIncome0To10000": {
+        "frequenza": 6738,
+        "centesimi": 3117296800
+      },
+      "comprehensiveIncome10000To15000": {
+        "frequenza": 2950,
+        "centesimi": 3685460100
+      },
+      "comprehensiveIncome15000To26000": {
+        "frequenza": 5424,
+        "centesimi": 11020159600
+      },
+      "comprehensiveIncome26000To55000": {
+        "frequenza": 4852,
+        "centesimi": 16725552000
+      },
+      "comprehensiveIncome55000To75000": {
+        "frequenza": 275,
+        "centesimi": 1750629800
+      },
+      "comprehensiveIncome75000To120000": {
+        "frequenza": 287,
+        "centesimi": 2640808600
+      },
+      "comprehensiveIncomeOver120000": {
+        "frequenza": 91,
+        "centesimi": 1551849800
+      }
+    }
+  },
+  "regione": {
+    "nome": "Sicilia",
+    "contribuenti": 2955617,
+    "misure": {
+      "comprehensiveIncome": {
+        "frequenza": 2868350,
+        "centesimi": 5898764067100,
+        "righeSoppresse": 0
+      },
+      "taxableIncome": {
+        "frequenza": 2797047,
+        "centesimi": 5622516045100,
+        "righeSoppresse": 0
+      },
+      "netTaxDeclared": {
+        "frequenza": 2156716,
+        "centesimi": 969635313700,
+        "righeSoppresse": 0
+      },
+      "regionalSurtaxDue": {
+        "frequenza": 2066231,
+        "centesimi": 64225228600,
+        "righeSoppresse": 0
+      },
+      "municipalSurtaxDue": {
+        "frequenza": 1963218,
+        "centesimi": 40881206200,
+        "righeSoppresse": 0
+      },
+      "buildingIncome": {
+        "frequenza": 1280020,
+        "centesimi": 145946625700,
+        "righeSoppresse": 0
+      },
+      "employmentIncome": {
+        "frequenza": 1602820,
+        "centesimi": 3148035293500,
+        "righeSoppresse": 0
+      },
+      "pensionIncome": {
+        "frequenza": 992575,
+        "centesimi": 1952091103500,
+        "righeSoppresse": 0
+      },
+      "selfEmploymentIncome": {
+        "frequenza": 30867,
+        "centesimi": 168857429600,
+        "righeSoppresse": 50
+      },
+      "ordinaryBusinessIncome": {
+        "frequenza": 6402,
+        "centesimi": 28957183200,
+        "righeSoppresse": 102
+      },
+      "simplifiedBusinessIncome": {
+        "frequenza": 75795,
+        "centesimi": 156249853500,
+        "righeSoppresse": 0
+      },
+      "participationIncome": {
+        "frequenza": 66118,
+        "centesimi": 111506842000,
+        "righeSoppresse": 8
+      },
+      "nonPositiveComprehensiveIncome": {
+        "frequenza": 37,
+        "centesimi": -40204100,
+        "righeSoppresse": 52
+      },
+      "comprehensiveIncome0To10000": {
+        "frequenza": 916518,
+        "centesimi": 419451177100,
+        "righeSoppresse": 0
+      },
+      "comprehensiveIncome10000To15000": {
+        "frequenza": 410518,
+        "centesimi": 513192278200,
+        "righeSoppresse": 0
+      },
+      "comprehensiveIncome15000To26000": {
+        "frequenza": 738368,
+        "centesimi": 1501141166300,
+        "righeSoppresse": 0
+      },
+      "comprehensiveIncome26000To55000": {
+        "frequenza": 686495,
+        "centesimi": 2391527996900,
+        "righeSoppresse": 3
+      },
+      "comprehensiveIncome55000To75000": {
+        "frequenza": 54336,
+        "centesimi": 345220394900,
+        "righeSoppresse": 60
+      },
+      "comprehensiveIncome75000To120000": {
+        "frequenza": 43849,
+        "centesimi": 402599773500,
+        "righeSoppresse": 113
+      },
+      "comprehensiveIncomeOver120000": {
+        "frequenza": 13225,
+        "centesimi": 246760620700,
+        "righeSoppresse": 171
+      }
+    }
+  },
+  "italia": {
+    "contribuenti": 42832658,
+    "misure": {
+      "comprehensiveIncome": {
+        "frequenza": 41686660,
+        "centesimi": 107625819018400,
+        "righeSoppresse": 0
+      },
+      "taxableIncome": {
+        "frequenza": 40704841,
+        "centesimi": 101333491652800,
+        "righeSoppresse": 0
+      },
+      "netTaxDeclared": {
+        "frequenza": 34100328,
+        "centesimi": 19737708031900,
+        "righeSoppresse": 0
+      },
+      "regionalSurtaxDue": {
+        "frequenza": 32551979,
+        "centesimi": 1617054205400,
+        "righeSoppresse": 0
+      },
+      "municipalSurtaxDue": {
+        "frequenza": 29345933,
+        "centesimi": 675502901400,
+        "righeSoppresse": 79
+      },
+      "buildingIncome": {
+        "frequenza": 19616243,
+        "centesimi": 2663312214200,
+        "righeSoppresse": 0
+      },
+      "employmentIncome": {
+        "frequenza": 24144008,
+        "centesimi": 58552129439300,
+        "righeSoppresse": 0
+      },
+      "pensionIncome": {
+        "frequenza": 14536030,
+        "centesimi": 32546500095700,
+        "righeSoppresse": 0
+      },
+      "selfEmploymentIncome": {
+        "frequenza": 510133,
+        "centesimi": 3447590313000,
+        "righeSoppresse": 1256
+      },
+      "ordinaryBusinessIncome": {
+        "frequenza": 94649,
+        "centesimi": 556571976700,
+        "righeSoppresse": 2313
+      },
+      "simplifiedBusinessIncome": {
+        "frequenza": 1000923,
+        "centesimi": 2560472866100,
+        "righeSoppresse": 206
+      },
+      "participationIncome": {
+        "frequenza": 1559601,
+        "centesimi": 3599305195600,
+        "righeSoppresse": 195
+      },
+      "nonPositiveComprehensiveIncome": {
+        "frequenza": 1148,
+        "centesimi": -1018534400,
+        "righeSoppresse": 1053
+      },
+      "comprehensiveIncome0To10000": {
+        "frequenza": 9646506,
+        "centesimi": 4359081494000,
+        "righeSoppresse": 4
+      },
+      "comprehensiveIncome10000To15000": {
+        "frequenza": 4592413,
+        "centesimi": 5759358855600,
+        "righeSoppresse": 107
+      },
+      "comprehensiveIncome15000To26000": {
+        "frequenza": 11444351,
+        "centesimi": 23746944587900,
+        "righeSoppresse": 1
+      },
+      "comprehensiveIncome26000To55000": {
+        "frequenza": 13319455,
+        "centesimi": 46489510587600,
+        "righeSoppresse": 39
+      },
+      "comprehensiveIncome55000To75000": {
+        "frequenza": 1239109,
+        "centesimi": 7865762250900,
+        "righeSoppresse": 1077
+      },
+      "comprehensiveIncome75000To120000": {
+        "frequenza": 932460,
+        "centesimi": 8592994523400,
+        "righeSoppresse": 1841
+      },
+      "comprehensiveIncomeOver120000": {
+        "frequenza": 372337,
+        "centesimi": 8253461676500,
+        "righeSoppresse": 2712
+      }
+    }
+  },
+  "confronto": [
+    {
+      "istat": "087004",
+      "catastale": "A028",
+      "nome": "ACIREALE",
+      "contribuenti": 31453,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 30411,
+          "centesimi": 66631915700
+        },
+        "taxableIncome": {
+          "frequenza": 29533,
+          "centesimi": 63203014700
+        },
+        "netTaxDeclared": {
+          "frequenza": 23377,
+          "centesimi": 11322654500
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 22407,
+          "centesimi": 727135800
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 22467,
+          "centesimi": 470268900
+        },
+        "buildingIncome": {
+          "frequenza": 14460,
+          "centesimi": 2103391900
+        },
+        "employmentIncome": {
+          "frequenza": 17045,
+          "centesimi": 35036296100
+        },
+        "pensionIncome": {
+          "frequenza": 10035,
+          "centesimi": 20866852200
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 375,
+          "centesimi": 2030319400
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 82,
+          "centesimi": 488219200
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 973,
+          "centesimi": 2152250200
+        },
+        "participationIncome": {
+          "frequenza": 855,
+          "centesimi": 1615577000
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": 0,
+          "centesimi": 0
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 9103,
+          "centesimi": 4234993500
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 3961,
+          "centesimi": 4950198400
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 8229,
+          "centesimi": 16766656900
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 7671,
+          "centesimi": 26891368700
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 659,
+          "centesimi": 4149838500
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 566,
+          "centesimi": 5234571500
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": 222,
+          "centesimi": 4404288200
+        }
+      }
+    },
+    {
+      "istat": "087033",
+      "catastale": "G371",
+      "nome": "PATERNO'",
+      "contribuenti": 25218,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 24381,
+          "centesimi": 41406329900
+        },
+        "taxableIncome": {
+          "frequenza": 23692,
+          "centesimi": 40015524500
+        },
+        "netTaxDeclared": {
+          "frequenza": 17609,
+          "centesimi": 5709463100
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 16853,
+          "centesimi": 444442700
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 14540,
+          "centesimi": 274392000
+        },
+        "buildingIncome": {
+          "frequenza": 9919,
+          "centesimi": 870566400
+        },
+        "employmentIncome": {
+          "frequenza": 14326,
+          "centesimi": 24704567700
+        },
+        "pensionIncome": {
+          "frequenza": 7723,
+          "centesimi": 12263420900
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 208,
+          "centesimi": 1021010700
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 63,
+          "centesimi": 172899800
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 594,
+          "centesimi": 1099784700
+        },
+        "participationIncome": {
+          "frequenza": 389,
+          "centesimi": 555679800
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": 0,
+          "centesimi": 0
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 8809,
+          "centesimi": 4070624000
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 4189,
+          "centesimi": 5228737000
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 6740,
+          "centesimi": 13510963400
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 4111,
+          "centesimi": 13878259800
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 257,
+          "centesimi": 1624650400
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 208,
+          "centesimi": 1930516600
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": 67,
+          "centesimi": 1162578700
+        }
+      }
+    },
+    {
+      "istat": "087029",
+      "catastale": "F250",
+      "nome": "MISTERBIANCO",
+      "contribuenti": 25795,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 24881,
+          "centesimi": 47206485600
+        },
+        "taxableIncome": {
+          "frequenza": 24189,
+          "centesimi": 45259941100
+        },
+        "netTaxDeclared": {
+          "frequenza": 19090,
+          "centesimi": 6821162900
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 18263,
+          "centesimi": 512732100
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 15970,
+          "centesimi": 319399900
+        },
+        "buildingIncome": {
+          "frequenza": 9780,
+          "centesimi": 1113813000
+        },
+        "employmentIncome": {
+          "frequenza": 15848,
+          "centesimi": 29531488000
+        },
+        "pensionIncome": {
+          "frequenza": 6625,
+          "centesimi": 11873642500
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 121,
+          "centesimi": 603054400
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 53,
+          "centesimi": 281125200
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 799,
+          "centesimi": 1705637700
+        },
+        "participationIncome": {
+          "frequenza": 429,
+          "centesimi": 755005800
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": 0,
+          "centesimi": 0
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 7765,
+          "centesimi": 3709659900
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 3604,
+          "centesimi": 4499336300
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 7451,
+          "centesimi": 15337866800
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 5539,
+          "centesimi": 18774748600
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 263,
+          "centesimi": 1650665700
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 169,
+          "centesimi": 1579271500
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": 90,
+          "centesimi": 1654936800
+        }
+      }
+    },
+    {
+      "istat": "087006",
+      "catastale": "A056",
+      "nome": "ADRANO",
+      "contribuenti": 17891,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 17382,
+          "centesimi": 25771373500
+        },
+        "taxableIncome": {
+          "frequenza": 16755,
+          "centesimi": 24990014000
+        },
+        "netTaxDeclared": {
+          "frequenza": 11519,
+          "centesimi": 3085187800
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 10991,
+          "centesimi": 267573000
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 11007,
+          "centesimi": 172783300
+        },
+        "buildingIncome": {
+          "frequenza": 7146,
+          "centesimi": 513398400
+        },
+        "employmentIncome": {
+          "frequenza": 9429,
+          "centesimi": 15236914000
+        },
+        "pensionIncome": {
+          "frequenza": 5878,
+          "centesimi": 7942655600
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 87,
+          "centesimi": 418258100
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 28,
+          "centesimi": 82268500
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 511,
+          "centesimi": 833514100
+        },
+        "participationIncome": {
+          "frequenza": 274,
+          "centesimi": 384566700
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": 0,
+          "centesimi": 0
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 6976,
+          "centesimi": 3081743400
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 3218,
+          "centesimi": 4039699200
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 4681,
+          "centesimi": 9121650100
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 2282,
+          "centesimi": 7610026400
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 114,
+          "centesimi": 716616300
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 85,
+          "centesimi": 788295200
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": 26,
+          "centesimi": 413342900
+        }
+      }
+    },
+    {
+      "istat": "087007",
+      "catastale": "A766",
+      "nome": "BELPASSO",
+      "contribuenti": 15771,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 15239,
+          "centesimi": 28530628400
+        },
+        "taxableIncome": {
+          "frequenza": 14772,
+          "centesimi": 27437160600
+        },
+        "netTaxDeclared": {
+          "frequenza": 11515,
+          "centesimi": 4133886300
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 10968,
+          "centesimi": 310668700
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 9723,
+          "centesimi": 149248800
+        },
+        "buildingIncome": {
+          "frequenza": 6433,
+          "centesimi": 549721500
+        },
+        "employmentIncome": {
+          "frequenza": 9600,
+          "centesimi": 18291755300
+        },
+        "pensionIncome": {
+          "frequenza": 3916,
+          "centesimi": 6836596600
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 103,
+          "centesimi": 536957600
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 35,
+          "centesimi": 157703900
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 510,
+          "centesimi": 1045833200
+        },
+        "participationIncome": {
+          "frequenza": 313,
+          "centesimi": 448560400
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": null,
+          "centesimi": null
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 4919,
+          "centesimi": 2220039900
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 2174,
+          "centesimi": 2716253800
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 4311,
+          "centesimi": 8890239400
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 3510,
+          "centesimi": 11948664900
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 189,
+          "centesimi": 1202320000
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 97,
+          "centesimi": 887543900
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": null,
+          "centesimi": null
+        }
+      }
+    },
+    {
+      "istat": "085007",
+      "catastale": "D960",
+      "nome": "GELA",
+      "contribuenti": 41651,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 40498,
+          "centesimi": 83315509800
+        },
+        "taxableIncome": {
+          "frequenza": 39197,
+          "centesimi": 80854512700
+        },
+        "netTaxDeclared": {
+          "frequenza": 30580,
+          "centesimi": 14102341200
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 29274,
+          "centesimi": 935255400
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 29078,
+          "centesimi": 603084600
+        },
+        "buildingIncome": {
+          "frequenza": 19094,
+          "centesimi": 1752265700
+        },
+        "employmentIncome": {
+          "frequenza": 23126,
+          "centesimi": 51053099400
+        },
+        "pensionIncome": {
+          "frequenza": 12436,
+          "centesimi": 23893954500
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 382,
+          "centesimi": 1901861800
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 143,
+          "centesimi": 636410800
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 901,
+          "centesimi": 1604973000
+        },
+        "participationIncome": {
+          "frequenza": 642,
+          "centesimi": 1088933100
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": null,
+          "centesimi": null
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 13132,
+          "centesimi": 5084675000
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 4679,
+          "centesimi": 5891380800
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 10030,
+          "centesimi": 20724942200
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 11209,
+          "centesimi": 38710685200
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 836,
+          "centesimi": 5258231200
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 425,
+          "centesimi": 3864192200
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": null,
+          "centesimi": null
+        }
+      }
+    },
+    {
+      "istat": "085004",
+      "catastale": "B429",
+      "nome": "CALTANISSETTA",
+      "contribuenti": 37915,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 36714,
+          "centesimi": 81051007600
+        },
+        "taxableIncome": {
+          "frequenza": 35877,
+          "centesimi": 77680822500
+        },
+        "netTaxDeclared": {
+          "frequenza": 28077,
+          "centesimi": 14397977400
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 26942,
+          "centesimi": 899275100
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 26757,
+          "centesimi": 580562400
+        },
+        "buildingIncome": {
+          "frequenza": 18177,
+          "centesimi": 1752189400
+        },
+        "employmentIncome": {
+          "frequenza": 20362,
+          "centesimi": 41128493000
+        },
+        "pensionIncome": {
+          "frequenza": 13199,
+          "centesimi": 29925319500
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 511,
+          "centesimi": 2834592300
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 85,
+          "centesimi": 264169500
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 795,
+          "centesimi": 1964208100
+        },
+        "participationIncome": {
+          "frequenza": 820,
+          "centesimi": 1303894200
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": 0,
+          "centesimi": 0
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 11427,
+          "centesimi": 4920698300
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 4456,
+          "centesimi": 5529376300
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 8835,
+          "centesimi": 18231334400
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 10216,
+          "centesimi": 36128970400
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 841,
+          "centesimi": 5366703300
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 677,
+          "centesimi": 6152048300
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": 262,
+          "centesimi": 4721876600
+        }
+      }
+    },
+    {
+      "istat": "085013",
+      "catastale": "F899",
+      "nome": "NISCEMI",
+      "contribuenti": 13298,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 12817,
+          "centesimi": 20020375700
+        },
+        "taxableIncome": {
+          "frequenza": 12587,
+          "centesimi": 19560636800
+        },
+        "netTaxDeclared": {
+          "frequenza": 8480,
+          "centesimi": 2700618200
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 8089,
+          "centesimi": 211490500
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 8059,
+          "centesimi": 136176100
+        },
+        "buildingIncome": {
+          "frequenza": 4981,
+          "centesimi": 274923400
+        },
+        "employmentIncome": {
+          "frequenza": 6892,
+          "centesimi": 11647953600
+        },
+        "pensionIncome": {
+          "frequenza": 4512,
+          "centesimi": 6620588900
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 82,
+          "centesimi": 368050500
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 18,
+          "centesimi": 53572800
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 259,
+          "centesimi": 499157500
+        },
+        "participationIncome": {
+          "frequenza": 165,
+          "centesimi": 248295700
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": 0,
+          "centesimi": 0
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 5407,
+          "centesimi": 2448057200
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 2189,
+          "centesimi": 2771945900
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 2830,
+          "centesimi": 5655927700
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 2187,
+          "centesimi": 7401506700
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 114,
+          "centesimi": 716578700
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 53,
+          "centesimi": 489718000
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": 37,
+          "centesimi": 536641500
+        }
+      }
+    },
+    {
+      "istat": "086009",
+      "catastale": "C342",
+      "nome": "ENNA",
+      "contribuenti": 17608,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 17108,
+          "centesimi": 40725743800
+        },
+        "taxableIncome": {
+          "frequenza": 16739,
+          "centesimi": 38657807400
+        },
+        "netTaxDeclared": {
+          "frequenza": 13506,
+          "centesimi": 7226343500
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 13045,
+          "centesimi": 451697300
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 7672,
+          "centesimi": 230281100
+        },
+        "buildingIncome": {
+          "frequenza": 8849,
+          "centesimi": 898591300
+        },
+        "employmentIncome": {
+          "frequenza": 9122,
+          "centesimi": 20119050700
+        },
+        "pensionIncome": {
+          "frequenza": 6621,
+          "centesimi": 15617589800
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 224,
+          "centesimi": 991106800
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 92,
+          "centesimi": 292717400
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 344,
+          "centesimi": 667194100
+        },
+        "participationIncome": {
+          "frequenza": 398,
+          "centesimi": 736336100
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": null,
+          "centesimi": null
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 4529,
+          "centesimi": 1932381400
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 1932,
+          "centesimi": 2425888200
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 4250,
+          "centesimi": 8812472100
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 5418,
+          "centesimi": 19240441900
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 507,
+          "centesimi": 3213118400
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 367,
+          "centesimi": 3329394800
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": null,
+          "centesimi": null
+        }
+      }
+    },
+    {
+      "istat": "086014",
+      "catastale": "G580",
+      "nome": "PIAZZA ARMERINA",
+      "contribuenti": 12677,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 12376,
+          "centesimi": 24892042200
+        },
+        "taxableIncome": {
+          "frequenza": 12162,
+          "centesimi": 24060124200
+        },
+        "netTaxDeclared": {
+          "frequenza": 9346,
+          "centesimi": 4084758200
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 9003,
+          "centesimi": 276433600
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 8971,
+          "centesimi": 178323700
+        },
+        "buildingIncome": {
+          "frequenza": 6533,
+          "centesimi": 524515500
+        },
+        "employmentIncome": {
+          "frequenza": 6823,
+          "centesimi": 13503818800
+        },
+        "pensionIncome": {
+          "frequenza": 4546,
+          "centesimi": 8924868900
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 112,
+          "centesimi": 586950400
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 23,
+          "centesimi": 84958400
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 307,
+          "centesimi": 593193800
+        },
+        "participationIncome": {
+          "frequenza": 167,
+          "centesimi": 228512300
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": 0,
+          "centesimi": 0
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 3973,
+          "centesimi": 1822990600
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 1631,
+          "centesimi": 2043603500
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 3120,
+          "centesimi": 6328075900
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 3270,
+          "centesimi": 11406012800
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 193,
+          "centesimi": 1223005500
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 142,
+          "centesimi": 1319715100
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": 47,
+          "centesimi": 748638800
+        }
+      }
+    },
+    {
+      "istat": "088012",
+      "catastale": "M088",
+      "nome": "VITTORIA",
+      "contribuenti": 40264,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 39060,
+          "centesimi": 58221063600
+        },
+        "taxableIncome": {
+          "frequenza": 38179,
+          "centesimi": 55990875000
+        },
+        "netTaxDeclared": {
+          "frequenza": 26588,
+          "centesimi": 7541721800
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 25427,
+          "centesimi": 600744400
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 25287,
+          "centesimi": 386189000
+        },
+        "buildingIncome": {
+          "frequenza": 13914,
+          "centesimi": 1544333900
+        },
+        "employmentIncome": {
+          "frequenza": 25301,
+          "centesimi": 35187690100
+        },
+        "pensionIncome": {
+          "frequenza": 10047,
+          "centesimi": 15602212900
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 280,
+          "centesimi": 1461203500
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 58,
+          "centesimi": 164046800
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 877,
+          "centesimi": 1706760700
+        },
+        "participationIncome": {
+          "frequenza": 1016,
+          "centesimi": 1074904900
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": null,
+          "centesimi": null
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 17129,
+          "centesimi": 8235109000
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 8099,
+          "centesimi": 10226521900
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 8253,
+          "centesimi": 16081319000
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 4795,
+          "centesimi": 16280423500
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 375,
+          "centesimi": 2404442800
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 291,
+          "centesimi": 2683042500
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": null,
+          "centesimi": null
+        }
+      }
+    },
+    {
+      "istat": "088006",
+      "catastale": "F258",
+      "nome": "MODICA",
+      "contribuenti": 35896,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 34887,
+          "centesimi": 69753467100
+        },
+        "taxableIncome": {
+          "frequenza": 34214,
+          "centesimi": 66521725300
+        },
+        "netTaxDeclared": {
+          "frequenza": 27054,
+          "centesimi": 10728408000
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 26018,
+          "centesimi": 759466400
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 24477,
+          "centesimi": 485258500
+        },
+        "buildingIncome": {
+          "frequenza": 16746,
+          "centesimi": 1901719400
+        },
+        "employmentIncome": {
+          "frequenza": 20045,
+          "centesimi": 37403052700
+        },
+        "pensionIncome": {
+          "frequenza": 11430,
+          "centesimi": 21165004800
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 432,
+          "centesimi": 2276361800
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 139,
+          "centesimi": 723977000
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 1155,
+          "centesimi": 2180390900
+        },
+        "participationIncome": {
+          "frequenza": 1346,
+          "centesimi": 2363268100
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": null,
+          "centesimi": null
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 10328,
+          "centesimi": 4901241600
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 5453,
+          "centesimi": 6851735200
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 10486,
+          "centesimi": 21256775100
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 7434,
+          "centesimi": 25346917800
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 519,
+          "centesimi": 3300583100
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 473,
+          "centesimi": 4374115400
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": null,
+          "centesimi": null
+        }
+      }
+    },
+    {
+      "istat": "089001",
+      "catastale": "A494",
+      "nome": "AUGUSTA",
+      "contribuenti": 23829,
+      "misure": {
+        "comprehensiveIncome": {
+          "frequenza": 23264,
+          "centesimi": 54716637300
+        },
+        "taxableIncome": {
+          "frequenza": 22580,
+          "centesimi": 52784173800
+        },
+        "netTaxDeclared": {
+          "frequenza": 18788,
+          "centesimi": 10204238900
+        },
+        "regionalSurtaxDue": {
+          "frequenza": 18074,
+          "centesimi": 624746900
+        },
+        "municipalSurtaxDue": {
+          "frequenza": 18006,
+          "centesimi": 400275500
+        },
+        "buildingIncome": {
+          "frequenza": 11352,
+          "centesimi": 1082764600
+        },
+        "employmentIncome": {
+          "frequenza": 13747,
+          "centesimi": 31578859800
+        },
+        "pensionIncome": {
+          "frequenza": 7522,
+          "centesimi": 17928815600
+        },
+        "selfEmploymentIncome": {
+          "frequenza": 186,
+          "centesimi": 1290904900
+        },
+        "ordinaryBusinessIncome": {
+          "frequenza": 31,
+          "centesimi": 95837900
+        },
+        "simplifiedBusinessIncome": {
+          "frequenza": 417,
+          "centesimi": 872418500
+        },
+        "participationIncome": {
+          "frequenza": 321,
+          "centesimi": 619537000
+        },
+        "nonPositiveComprehensiveIncome": {
+          "frequenza": null,
+          "centesimi": null
+        },
+        "comprehensiveIncome0To10000": {
+          "frequenza": 6833,
+          "centesimi": 2721598000
+        },
+        "comprehensiveIncome10000To15000": {
+          "frequenza": 2363,
+          "centesimi": 2954279700
+        },
+        "comprehensiveIncome15000To26000": {
+          "frequenza": 5202,
+          "centesimi": 10823875700
+        },
+        "comprehensiveIncome26000To55000": {
+          "frequenza": 7520,
+          "centesimi": 26846737200
+        },
+        "comprehensiveIncome55000To75000": {
+          "frequenza": 805,
+          "centesimi": 5079884100
+        },
+        "comprehensiveIncome75000To120000": {
+          "frequenza": 423,
+          "centesimi": 3864705100
+        },
+        "comprehensiveIncomeOver120000": {
+          "frequenza": null,
+          "centesimi": null
+        }
+      }
+    }
+  ]
+}

@@ -1,79 +1,61 @@
-// Accesso tipizzato ai dati estratti (src/data/castellammare) e alcuni valori
+// Accesso tipizzato ai dati estratti (src/data/caltagirone) e alcuni valori
 // derivati usati da più pagine. Tutti i calcoli restano qui, non nei componenti.
 
-import appaltiJson from "@/data/castellammare/appalti.json";
-import irpefJson from "@/data/castellammare/irpef.json";
-import ocJson from "@/data/castellammare/opencivitas.json";
-import coesioneJson from "@/data/castellammare/opencoesione.json";
-import pagamentiJson from "@/data/castellammare/pagamenti.json";
-import patrimonioJson from "@/data/castellammare/patrimonio.json";
-import personaleJson from "@/data/castellammare/personale.json";
-import pnrrJson from "@/data/castellammare/pnrr.json";
-import scuoleJson from "@/data/castellammare/scuole.json";
-import siopeJson from "@/data/castellammare/siope.json";
+import appaltiJson from "@/data/caltagirone/appalti.json";
+import irpefJson from "@/data/caltagirone/irpef.json";
+import coesioneJson from "@/data/caltagirone/opencoesione.json";
+import pagamentiJson from "@/data/caltagirone/pagamenti.json";
+import patrimonioJson from "@/data/caltagirone/patrimonio.json";
+import personaleJson from "@/data/caltagirone/personale.json";
+import pnrrJson from "@/data/caltagirone/pnrr.json";
+import scuoleJson from "@/data/caltagirone/scuole.json";
+import siopeJson from "@/data/caltagirone/siope.json";
+import vociJson from "@/data/caltagirone/voci.json";
+import config from "../../scripts/comune.config.json";
 
 export type Fonte = { ente: string; url: string; licenza: string; periodo: string; fileUfficiale?: string; pubblicato?: string };
 export type Dataset = { id: string; titolo: string; fonte: Fonte; avvertenze: string[]; estratto: { repository: string; commit?: string; scaricato?: string | null } };
 
-export const CITTA = { nome: "Castellammare di Stabia", cap: "80053", istat: "063024" } as const;
+/** Il Comune scelto in scripts/comune.config.json, lo stesso usato dagli script di estrazione. */
+export const CITTA = {
+  nome: config.citta.nome,
+  abitanti: config.citta.abitanti,
+  cap: config.citta.cap,
+  istat: config.citta.istat,
+  ipa: config.citta.ipa,
+  regione: config.citta.regione.nome,
+  provincia: config.citta.provincia.nome,
+  confronto: config.confronto.length,
+} as const;
 
-// ------------------------------------------------------------------ OpenCivitas
-type OcSlim = {
-  spesaStoricaCentesimi: number;
-  spesaStandardCentesimi: number;
-  storicaPerAbitanteCentesimi: number;
-  standardPerAbitanteCentesimi: number;
-  differenzaPuntiBase: number;
-  serviziDifferenzaPuntiBase: number;
-  livelloSpesa: number | null;
-  livelloServizi: number | null;
-};
-type OcFunzione = { id: string; voce: string; castellammare: OcSlim; confronto: (OcSlim & { nome: string })[] };
-type Oc = Dataset & {
-  metodologia: Record<string, string>;
-  serie: { anno: number; castellammare: OcSlim }[];
-  funzioni: { anno: number; funzioni: OcFunzione[] }[];
-  confronto2022: (OcSlim & { nome: string; istat: string })[];
-};
-export const opencivitas = ocJson as unknown as Oc;
+/** Vero se l'ente (soggetto attuatore, proprietario, ecc.) è il Comune stesso. */
+export const isEnteCitta = (ente: string) => ente.toUpperCase().startsWith(`COMUNE DI ${CITTA.nome.toUpperCase()}`);
 
-export type VoceScontrino = {
-  id: string;
-  voce: string;
-  perAbitante: number;
-  standardPerAbitante: number;
-  scartoPercentuale: number;
-  quota: number;
-  livelloServizi: number | null;
+// ------------------------------------------------------------------ Voci economiche (SIOPE)
+import { calcolaScontrino, type EnteVoci } from "./conti";
+export { GRUPPI, importoGruppo, mediana, type VoceScontrino, type IdGruppo } from "./conti";
+export type AnnoVoci = {
+  anno: number;
+  ultimoMese: number;
+  completo: boolean;
+  citta: EnteVoci & { voci: { codice: string; voce: string; centesimi: number }[] };
+  confronto: EnteVoci[];
+  gestioneCommissariale: { nome: string; dal: string; al: string | null; totaleCentesimi: number; macro: { codice: string; centesimi: number }[] }[];
 };
+export const voci = vociJson as unknown as Dataset & { macroaggregati: Record<string, string>; anni: AnnoVoci[] };
+export const ultimoAnnoVoci = voci.anni.filter((a) => a.completo).at(-1)!;
 
-/** Lo "scontrino": spesa per abitante per funzione, ordinata dalla più grande. */
-export function scontrino(anno = 2022): { anno: number; totale: number; voci: VoceScontrino[] } {
-  const blocco = opencivitas.funzioni.find((f) => f.anno === anno);
-  if (!blocco) throw new Error(`OpenCivitas ${anno} non disponibile`);
-  const totale = blocco.funzioni.reduce((a, f) => a + f.castellammare.storicaPerAbitanteCentesimi, 0) / 100;
-  const voci = blocco.funzioni
-    .map((f) => {
-      const c = f.castellammare;
-      const perAbitante = c.storicaPerAbitanteCentesimi / 100;
-      return {
-        id: f.id,
-        voce: f.voce,
-        perAbitante,
-        standardPerAbitante: c.standardPerAbitanteCentesimi / 100,
-        scartoPercentuale: c.differenzaPuntiBase / 100,
-        quota: perAbitante / totale,
-        livelloServizi: c.livelloServizi,
-      };
-    })
-    .sort((a, b) => b.perAbitante - a.perAbitante);
-  return { anno, totale, voci };
+/** Lo "scontrino": pagamenti del Comune per abitante, voce per voce, nell'ultimo anno completo. */
+export function scontrino(anno = ultimoAnnoVoci.anno) {
+  const a = voci.anni.find((x) => x.anno === anno);
+  if (!a) throw new Error(`SIOPE per voce ${anno} non disponibile`);
+  return calcolaScontrino(a);
 }
 
 // ------------------------------------------------------------------ SIOPE
 import type { EnteSiope } from "./conti";
 export { titolo, totaleProprio, type EnteSiope, type Titolo } from "./conti";
-type AnnoSiope = { anno: number; ultimoMese: number; completo: boolean; tipo: "pagamenti" | "incassi"; castellammare: EnteSiope; confronto: EnteSiope[] };
+type AnnoSiope = { anno: number; ultimoMese: number; completo: boolean; tipo: "pagamenti" | "incassi"; citta: EnteSiope; confronto: EnteSiope[] };
 export const siope = siopeJson as unknown as Dataset & { anni: AnnoSiope[] };
 
 export function siopeAnno(tipo: "pagamenti" | "incassi", anno: number) {
@@ -90,8 +72,8 @@ type Misura = { frequenza: number; centesimi: number; righeSoppresse?: number };
 type ContribuentiBlocco = { contribuenti: number; misure: Record<string, Misura> };
 type Irpef = Dataset & {
   annoImposta: number;
-  castellammare: ContribuentiBlocco & { nome: string; istat: string };
-  campania: ContribuentiBlocco;
+  citta: ContribuentiBlocco & { nome: string; istat: string };
+  regione: ContribuentiBlocco & { nome: string };
   italia: ContribuentiBlocco;
   confronto: (ContribuentiBlocco & { nome: string; istat: string })[];
 };
@@ -145,7 +127,7 @@ export type ProgettoPnrr = {
   quotaPercentuale: number | null;
 };
 export const pnrr = pnrrJson as unknown as Dataset & { dataEstrazione: string | null; progetti: ProgettoPnrr[] };
-export const isComune = (soggetto: string) => /COMUNE DI CASTELLAMMARE/i.test(soggetto);
+export const isComune = isEnteCitta;
 
 // ------------------------------------------------------------------ Personale
 export const personale = personaleJson as unknown as Dataset & {
@@ -202,8 +184,8 @@ export const opencoesione = coesioneJson as unknown as Dataset & { dataDati: str
 
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { opencivitas, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione } as unknown as DatiSegnali;
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione } as unknown as DatiSegnali;
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, opencivitas, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, scuole];

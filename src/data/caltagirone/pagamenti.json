@@ -16,7 +16,7 @@
   "metodologia": "https://www.rgs.mef.gov.it/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/cosa_sapere/indicatori_dei_tempi_di_pagamento/",
   "estratto": {
     "repository": "https://www.rgs.mef.gov.it/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/monitoraggio/dati_per_singola_amministrazione/",
-    "scaricato": "2026-11-06",
+    "scaricato": "2026-12-10",
     "file": [
       {
         "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/monitoraggio_dei_tempi_di_pagamento_delle_pubbliche_amministrazioni/il_monitoraggio_dello_stock_di_debiti_commerciali_residui/2023/Tempi-di-pagamento/Fatture-del-2023-Pagamenti-e-relativi-tempi-medi-ponderati-di-pagamento-e-di-ritardo.xlsx",
@@ -54,48 +54,48 @@
   },
   "comuni": [
     {
-      "ipa": "c_c129",
-      "nome": "Castellammare di Stabia",
+      "ipa": "c_b428",
+      "nome": "Caltagirone",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": -12.8,
-          "pagamentoGiorni": 19.2,
-          "fatture": 4996,
-          "dovutoCentesimi": 4151682387,
-          "pagatoCentesimi": 3978200834
+          "ritardoGiorni": 57.4,
+          "pagamentoGiorni": 77.7,
+          "fatture": 4335,
+          "dovutoCentesimi": 2136860632,
+          "pagatoCentesimi": 1795579444
         },
         {
           "periodo": "2024",
           "anno": 2024,
           "completo": true,
-          "ritardoGiorni": -18.7,
-          "pagamentoGiorni": 18.5,
-          "fatture": 3465,
-          "dovutoCentesimi": 3621598267,
-          "pagatoCentesimi": 3482299934
+          "ritardoGiorni": 42.8,
+          "pagamentoGiorni": 66.1,
+          "fatture": 4543,
+          "dovutoCentesimi": 2148743616,
+          "pagatoCentesimi": 1962900481
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
-          "ritardoGiorni": -18.0,
-          "pagamentoGiorni": 12.3,
-          "fatture": 4088,
-          "dovutoCentesimi": 4215460334,
-          "pagatoCentesimi": 4167228521
+          "ritardoGiorni": 16.2,
+          "pagamentoGiorni": 45.3,
+          "fatture": 4913,
+          "dovutoCentesimi": 2686278715,
+          "pagatoCentesimi": 2503543790
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -18.5,
-          "pagamentoGiorni": 11.5,
-          "fatture": 2004,
-          "dovutoCentesimi": 2061493889,
-          "pagatoCentesimi": 2013490335
+          "ritardoGiorni": 4.7,
+          "pagamentoGiorni": 36.0,
+          "fatture": 2586,
+          "dovutoCentesimi": 1394961499,
+          "pagatoCentesimi": 1343568845
         }
       ],
       "debito": [
@@ -103,75 +103,75 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 844183753,
+          "centesimi": 4504492949,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 543286908,
-          "tipo": "comunicato dal Comune"
+          "centesimi": 4449062334,
+          "tipo": "calcolato dalla piattaforma"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 122598114,
+          "centesimi": 3728187242,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 142784529,
-          "tipo": "comunicato dal Comune"
+          "centesimi": 3732823242,
+          "tipo": "calcolato dalla piattaforma"
         }
       ]
     },
     {
-      "ipa": "c_l259",
-      "nome": "Torre del Greco",
+      "ipa": "c_a028",
+      "nome": "Acireale",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": 6.5,
-          "pagamentoGiorni": 39.3,
-          "fatture": 5726,
-          "dovutoCentesimi": 3831594905,
-          "pagatoCentesimi": 3408468534
+          "ritardoGiorni": -32.8,
+          "pagamentoGiorni": 23.6,
+          "fatture": 4435,
+          "dovutoCentesimi": 3711637616,
+          "pagatoCentesimi": 3693957793
         },
         {
           "periodo": "2024",
           "anno": 2024,
           "completo": true,
-          "ritardoGiorni": 13.4,
-          "pagamentoGiorni": 43.4,
-          "fatture": 4393,
-          "dovutoCentesimi": 3975776544,
-          "pagatoCentesimi": 3950559251
+          "ritardoGiorni": -9.4,
+          "pagamentoGiorni": 23.7,
+          "fatture": 4601,
+          "dovutoCentesimi": 3009402845,
+          "pagatoCentesimi": 3010226346
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
-          "ritardoGiorni": -10.3,
-          "pagamentoGiorni": 19.7,
-          "fatture": 4063,
-          "dovutoCentesimi": 4996143527,
-          "pagatoCentesimi": 4928580766
+          "ritardoGiorni": -14.4,
+          "pagamentoGiorni": 15.7,
+          "fatture": 4804,
+          "dovutoCentesimi": 3639646494,
+          "pagatoCentesimi": 3629115250
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -12.8,
-          "pagamentoGiorni": 17.2,
-          "fatture": 2242,
-          "dovutoCentesimi": 2584429909,
-          "pagatoCentesimi": 2575186751
+          "ritardoGiorni": -13.9,
+          "pagamentoGiorni": 16.2,
+          "fatture": 2597,
+          "dovutoCentesimi": 1892405040,
+          "pagatoCentesimi": 1882801413
         }
       ],
       "debito": [
@@ -179,75 +179,144 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 796056046,
+          "centesimi": 165120045,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 673986631,
+          "centesimi": 127322958,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 99800435,
+          "centesimi": 94567459,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 140862664,
+          "centesimi": 91789835,
           "tipo": "comunicato dal Comune"
         }
       ]
     },
     {
-      "ipa": "c_l245",
-      "nome": "Torre Annunziata",
+      "ipa": "c_g371",
+      "nome": "Paternò",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": 3.2,
-          "pagamentoGiorni": 50.9,
-          "fatture": 5566,
-          "dovutoCentesimi": 2123539532,
-          "pagatoCentesimi": 1966244339
+          "ritardoGiorni": 48.6,
+          "pagamentoGiorni": 81.4,
+          "fatture": 2830,
+          "dovutoCentesimi": 2016224742,
+          "pagatoCentesimi": 1897470116
         },
         {
           "periodo": "2024",
           "anno": 2024,
           "completo": true,
-          "ritardoGiorni": -7.5,
-          "pagamentoGiorni": 23.2,
-          "fatture": 6096,
-          "dovutoCentesimi": 2508853451,
-          "pagatoCentesimi": 2392655468
+          "ritardoGiorni": 34.3,
+          "pagamentoGiorni": 67.4,
+          "fatture": 2724,
+          "dovutoCentesimi": 1930204060,
+          "pagatoCentesimi": 1846353485
+        },
+        {
+          "periodo": "2025",
+          "anno": 2025,
+          "completo": true,
+          "ritardoGiorni": 24.2,
+          "pagamentoGiorni": 57.6,
+          "fatture": 2667,
+          "dovutoCentesimi": 2470336898,
+          "pagatoCentesimi": 2310735086
+        },
+        {
+          "periodo": "1° semestre 2026",
+          "anno": 2026,
+          "completo": false,
+          "ritardoGiorni": 2.2,
+          "pagamentoGiorni": 37.8,
+          "fatture": 1515,
+          "dovutoCentesimi": 1643809324,
+          "pagatoCentesimi": 1438591137
+        }
+      ],
+      "debito": [
+        {
+          "periodo": "31/12/2024",
+          "anno": 2024,
+          "completo": true,
+          "centesimi": 483251534,
+          "tipo": "calcolato dalla piattaforma"
+        },
+        {
+          "periodo": "31/12/2025",
+          "anno": 2025,
+          "completo": true,
+          "centesimi": 558885344,
+          "tipo": "calcolato dalla piattaforma"
+        },
+        {
+          "periodo": "30/06/2026",
+          "anno": 2026,
+          "completo": false,
+          "centesimi": 610065972,
+          "tipo": "calcolato dalla piattaforma"
+        }
+      ]
+    },
+    {
+      "ipa": "c_f250",
+      "nome": "Misterbianco",
+      "tempi": [
+        {
+          "periodo": "2023",
+          "anno": 2023,
+          "completo": true,
+          "ritardoGiorni": -3.1,
+          "pagamentoGiorni": 30.0,
+          "fatture": 5229,
+          "dovutoCentesimi": 2404564744,
+          "pagatoCentesimi": 2358805814
+        },
+        {
+          "periodo": "2024",
+          "anno": 2024,
+          "completo": true,
+          "ritardoGiorni": -6.3,
+          "pagamentoGiorni": 26.5,
+          "fatture": 3477,
+          "dovutoCentesimi": 2638536582,
+          "pagatoCentesimi": 2625652073
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
           "ritardoGiorni": -13.7,
-          "pagamentoGiorni": 19.3,
-          "fatture": 6083,
-          "dovutoCentesimi": 2526382682,
-          "pagatoCentesimi": 2455211374
+          "pagamentoGiorni": 18.2,
+          "fatture": 2699,
+          "dovutoCentesimi": 3036501044,
+          "pagatoCentesimi": 3022424734
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -11.2,
-          "pagamentoGiorni": 21.3,
-          "fatture": 2805,
-          "dovutoCentesimi": 1438289209,
-          "pagatoCentesimi": 1410420241
+          "ritardoGiorni": -14.9,
+          "pagamentoGiorni": 17.1,
+          "fatture": 1378,
+          "dovutoCentesimi": 1681833841,
+          "pagatoCentesimi": 1676596236
         }
       ],
       "debito": [
@@ -255,75 +324,296 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 1200619894,
+          "centesimi": 92481535,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 645574140,
+          "centesimi": 103660759,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 370001243,
+          "centesimi": 64626650,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 405454619,
+          "centesimi": 54351896,
           "tipo": "calcolato dalla piattaforma"
         }
       ]
     },
     {
-      "ipa": "c_h243",
-      "nome": "Ercolano",
+      "ipa": "c_a056",
+      "nome": "Adrano",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
+          "completo": true,
+          "ritardoGiorni": 21.8,
+          "pagamentoGiorni": 51.7,
+          "fatture": 2586,
+          "dovutoCentesimi": 1410192358,
+          "pagatoCentesimi": 1231803147
+        },
+        {
+          "periodo": "2024",
+          "anno": 2024,
+          "completo": true,
+          "ritardoGiorni": 0.3,
+          "pagamentoGiorni": 30.3,
+          "fatture": 2688,
+          "dovutoCentesimi": 1890838152,
+          "pagatoCentesimi": 1868795823
+        },
+        {
+          "periodo": "2025",
+          "anno": 2025,
+          "completo": true,
+          "ritardoGiorni": -5.0,
+          "pagamentoGiorni": 25.0,
+          "fatture": 2792,
+          "dovutoCentesimi": 2119180100,
+          "pagatoCentesimi": 2110906828
+        },
+        {
+          "periodo": "1° semestre 2026",
+          "anno": 2026,
+          "completo": false,
+          "ritardoGiorni": -11.1,
+          "pagamentoGiorni": 18.9,
+          "fatture": 1568,
+          "dovutoCentesimi": 1339939956,
+          "pagatoCentesimi": 1313768486
+        }
+      ],
+      "debito": [
+        {
+          "periodo": "31/12/2023",
+          "anno": 2023,
+          "completo": true,
+          "centesimi": 866062841,
+          "tipo": "comunicato dal Comune"
+        },
+        {
+          "periodo": "31/12/2024",
+          "anno": 2024,
+          "completo": true,
+          "centesimi": 585461005,
+          "tipo": "calcolato dalla piattaforma"
+        },
+        {
+          "periodo": "31/12/2025",
+          "anno": 2025,
+          "completo": true,
+          "centesimi": 537285452,
+          "tipo": "calcolato dalla piattaforma"
+        },
+        {
+          "periodo": "30/06/2026",
+          "anno": 2026,
+          "completo": false,
+          "centesimi": 500165280,
+          "tipo": "calcolato dalla piattaforma"
+        }
+      ]
+    },
+    {
+      "ipa": "c_a766",
+      "nome": "Belpasso",
+      "tempi": [
+        {
+          "periodo": "2023",
+          "anno": 2023,
+          "completo": true,
+          "ritardoGiorni": 16.4,
+          "pagamentoGiorni": 46.7,
+          "fatture": 2196,
+          "dovutoCentesimi": 930332059,
+          "pagatoCentesimi": 879290392
+        },
+        {
+          "periodo": "2024",
+          "anno": 2024,
+          "completo": true,
+          "ritardoGiorni": 14.8,
+          "pagamentoGiorni": 41.2,
+          "fatture": 2169,
+          "dovutoCentesimi": 1234067843,
+          "pagatoCentesimi": 1201805259
+        },
+        {
+          "periodo": "2025",
+          "anno": 2025,
+          "completo": true,
+          "ritardoGiorni": 3.7,
+          "pagamentoGiorni": 33.3,
+          "fatture": 1969,
+          "dovutoCentesimi": 1364687549,
+          "pagatoCentesimi": 1344257736
+        },
+        {
+          "periodo": "1° semestre 2026",
+          "anno": 2026,
+          "completo": false,
+          "ritardoGiorni": -9.4,
+          "pagamentoGiorni": 21.2,
+          "fatture": 908,
+          "dovutoCentesimi": 757003723,
+          "pagatoCentesimi": 753904655
+        }
+      ],
+      "debito": [
+        {
+          "periodo": "31/12/2023",
+          "anno": 2023,
+          "completo": true,
+          "centesimi": 248161926,
+          "tipo": "comunicato dal Comune"
+        },
+        {
+          "periodo": "31/12/2024",
+          "anno": 2024,
+          "completo": true,
+          "centesimi": 200413702,
+          "tipo": "comunicato dal Comune"
+        },
+        {
+          "periodo": "31/12/2025",
+          "anno": 2025,
+          "completo": true,
+          "centesimi": 123513867,
+          "tipo": "comunicato dal Comune"
+        },
+        {
+          "periodo": "30/06/2026",
+          "anno": 2026,
+          "completo": false,
+          "centesimi": 97074948,
+          "tipo": "calcolato dalla piattaforma"
+        }
+      ]
+    },
+    {
+      "ipa": "c_d960",
+      "nome": "Gela",
+      "tempi": [
+        {
+          "periodo": "2023",
+          "anno": 2023,
+          "completo": true,
+          "ritardoGiorni": 23.4,
+          "pagamentoGiorni": 55.9,
+          "fatture": 7966,
+          "dovutoCentesimi": 2676020192,
+          "pagatoCentesimi": 2345130738
+        },
+        {
+          "periodo": "2024",
+          "anno": 2024,
+          "completo": true,
+          "ritardoGiorni": 16.0,
+          "pagamentoGiorni": 47.5,
+          "fatture": 7315,
+          "dovutoCentesimi": 2957926107,
+          "pagatoCentesimi": 2655272851
+        },
+        {
+          "periodo": "2025",
+          "anno": 2025,
           "completo": true,
           "ritardoGiorni": 19.3,
-          "pagamentoGiorni": 52.6,
-          "fatture": 3145,
-          "dovutoCentesimi": 2470145255,
-          "pagatoCentesimi": 2373554027
-        },
-        {
-          "periodo": "2024",
-          "anno": 2024,
-          "completo": true,
-          "ritardoGiorni": 13.8,
-          "pagamentoGiorni": 45.9,
-          "fatture": 3400,
-          "dovutoCentesimi": 2731332913,
-          "pagatoCentesimi": 2617800511
-        },
-        {
-          "periodo": "2025",
-          "anno": 2025,
-          "completo": true,
-          "ritardoGiorni": 1.1,
-          "pagamentoGiorni": 31.0,
-          "fatture": 3351,
-          "dovutoCentesimi": 2670050454,
-          "pagatoCentesimi": 2640366526
+          "pagamentoGiorni": 51.3,
+          "fatture": 7388,
+          "dovutoCentesimi": 3749281388,
+          "pagatoCentesimi": 3546180320
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": 7.5,
-          "pagamentoGiorni": 33.5,
-          "fatture": 1704,
-          "dovutoCentesimi": 1546827179,
-          "pagatoCentesimi": 1541680159
+          "ritardoGiorni": 19.6,
+          "pagamentoGiorni": 50.2,
+          "fatture": 3402,
+          "dovutoCentesimi": 1750713548,
+          "pagatoCentesimi": 1650812857
+        }
+      ],
+      "debito": [
+        {
+          "periodo": "31/12/2024",
+          "anno": 2024,
+          "completo": true,
+          "centesimi": 1089579290,
+          "tipo": "comunicato dal Comune"
+        },
+        {
+          "periodo": "31/12/2025",
+          "anno": 2025,
+          "completo": true,
+          "centesimi": 667155930,
+          "tipo": "comunicato dal Comune"
+        },
+        {
+          "periodo": "30/06/2026",
+          "anno": 2026,
+          "completo": false,
+          "centesimi": 636347072,
+          "tipo": "calcolato dalla piattaforma"
+        }
+      ]
+    },
+    {
+      "ipa": "c_b429",
+      "nome": "Caltanissetta",
+      "tempi": [
+        {
+          "periodo": "2023",
+          "anno": 2023,
+          "completo": true,
+          "ritardoGiorni": 4.4,
+          "pagamentoGiorni": 46.3,
+          "fatture": 7894,
+          "dovutoCentesimi": 3847308769,
+          "pagatoCentesimi": 3653115909
+        },
+        {
+          "periodo": "2024",
+          "anno": 2024,
+          "completo": true,
+          "ritardoGiorni": -6.1,
+          "pagamentoGiorni": 31.1,
+          "fatture": 7780,
+          "dovutoCentesimi": 3642162806,
+          "pagatoCentesimi": 3607012434
+        },
+        {
+          "periodo": "2025",
+          "anno": 2025,
+          "completo": true,
+          "ritardoGiorni": -8.7,
+          "pagamentoGiorni": 22.4,
+          "fatture": 7744,
+          "dovutoCentesimi": 3794801366,
+          "pagatoCentesimi": 3786571642
+        },
+        {
+          "periodo": "1° semestre 2026",
+          "anno": 2026,
+          "completo": false,
+          "ritardoGiorni": -11.9,
+          "pagamentoGiorni": 20.2,
+          "fatture": 3826,
+          "dovutoCentesimi": 1933281674,
+          "pagatoCentesimi": 1921748468
         }
       ],
       "debito": [
@@ -331,75 +621,75 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 136102232,
+          "centesimi": 739349584,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 418646874,
+          "centesimi": 248523755,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 317791149,
+          "centesimi": 82224972,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 333026144,
+          "centesimi": 39760085,
           "tipo": "calcolato dalla piattaforma"
         }
       ]
     },
     {
-      "ipa": "c_g902",
-      "nome": "Portici",
+      "ipa": "c_f899",
+      "nome": "Niscemi",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": 26.3,
-          "pagamentoGiorni": 56.0,
-          "fatture": 5387,
-          "dovutoCentesimi": 3933395066,
-          "pagatoCentesimi": 3698129065
+          "ritardoGiorni": 73.6,
+          "pagamentoGiorni": 106.9,
+          "fatture": 2285,
+          "dovutoCentesimi": 932695897,
+          "pagatoCentesimi": 723909593
         },
         {
           "periodo": "2024",
           "anno": 2024,
           "completo": true,
-          "ritardoGiorni": 5.9,
-          "pagamentoGiorni": 36.1,
-          "fatture": 5450,
-          "dovutoCentesimi": 3733318774,
-          "pagatoCentesimi": 3673147085
+          "ritardoGiorni": 53.5,
+          "pagamentoGiorni": 85.0,
+          "fatture": 2143,
+          "dovutoCentesimi": 1168741590,
+          "pagatoCentesimi": 1054874830
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
-          "ritardoGiorni": -13.0,
-          "pagamentoGiorni": 17.0,
-          "fatture": 5071,
-          "dovutoCentesimi": 4152806505,
-          "pagatoCentesimi": 4125811852
+          "ritardoGiorni": 33.5,
+          "pagamentoGiorni": 65.8,
+          "fatture": 2415,
+          "dovutoCentesimi": 1383187624,
+          "pagatoCentesimi": 1201777477
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -14.7,
-          "pagamentoGiorni": 15.5,
-          "fatture": 2375,
-          "dovutoCentesimi": 1733795634,
-          "pagatoCentesimi": 1719550220
+          "ritardoGiorni": 25.4,
+          "pagamentoGiorni": 55.4,
+          "fatture": 1288,
+          "dovutoCentesimi": 517052879,
+          "pagatoCentesimi": 471102967
         }
       ],
       "debito": [
@@ -407,144 +697,68 @@
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 83614127,
+          "centesimi": 444502714,
           "tipo": "calcolato dalla piattaforma"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 33888638,
-          "tipo": "comunicato dal Comune"
+          "centesimi": 486384566,
+          "tipo": "calcolato dalla piattaforma"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 25081154,
+          "centesimi": 425257099,
           "tipo": "calcolato dalla piattaforma"
         }
       ]
     },
     {
-      "ipa": "c_g964",
-      "nome": "Pozzuoli",
+      "ipa": "c_c342",
+      "nome": "Enna",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": -20.7,
-          "pagamentoGiorni": 17.5,
-          "fatture": 17345,
-          "dovutoCentesimi": 7083987929,
-          "pagatoCentesimi": 7031696383
-        },
-        {
-          "periodo": "2024",
-          "anno": 2024,
-          "completo": true,
-          "ritardoGiorni": -22.0,
-          "pagamentoGiorni": 17.6,
-          "fatture": 15831,
-          "dovutoCentesimi": 6347951767,
-          "pagatoCentesimi": 6311265130
-        },
-        {
-          "periodo": "2025",
-          "anno": 2025,
-          "completo": true,
-          "ritardoGiorni": -21.9,
-          "pagamentoGiorni": 14.0,
-          "fatture": 15569,
-          "dovutoCentesimi": 6826816613,
-          "pagatoCentesimi": 6813254916
-        },
-        {
-          "periodo": "1° semestre 2026",
-          "anno": 2026,
-          "completo": false,
-          "ritardoGiorni": -16.4,
-          "pagamentoGiorni": 16.7,
-          "fatture": 7654,
-          "dovutoCentesimi": 4382226531,
-          "pagatoCentesimi": 4347792008
-        }
-      ],
-      "debito": [
-        {
-          "periodo": "31/12/2023",
-          "anno": 2023,
-          "completo": true,
-          "centesimi": 80819377,
-          "tipo": "comunicato dal Comune"
-        },
-        {
-          "periodo": "31/12/2024",
-          "anno": 2024,
-          "completo": true,
-          "centesimi": 85994848,
-          "tipo": "comunicato dal Comune"
-        },
-        {
-          "periodo": "31/12/2025",
-          "anno": 2025,
-          "completo": true,
-          "centesimi": 67900755,
-          "tipo": "comunicato dal Comune"
-        },
-        {
-          "periodo": "30/06/2026",
-          "anno": 2026,
-          "completo": false,
-          "centesimi": 103143117,
-          "tipo": "calcolato dalla piattaforma"
-        }
-      ]
-    },
-    {
-      "ipa": "c_b990",
-      "nome": "Casoria",
-      "tempi": [
-        {
-          "periodo": "2023",
-          "anno": 2023,
-          "completo": true,
-          "ritardoGiorni": 10.4,
-          "pagamentoGiorni": 40.6,
-          "fatture": 4976,
-          "dovutoCentesimi": 3896981411,
-          "pagatoCentesimi": 3754318541
-        },
-        {
-          "periodo": "2024",
-          "anno": 2024,
-          "completo": true,
-          "ritardoGiorni": -2.6,
-          "pagamentoGiorni": 27.4,
-          "fatture": 3683,
-          "dovutoCentesimi": 3346861269,
-          "pagatoCentesimi": 3290837020
-        },
-        {
-          "periodo": "2025",
-          "anno": 2025,
-          "completo": true,
-          "ritardoGiorni": -11.1,
-          "pagamentoGiorni": 26.6,
-          "fatture": 3696,
-          "dovutoCentesimi": 3874112106,
-          "pagatoCentesimi": 3765826924
-        },
-        {
-          "periodo": "1° semestre 2026",
-          "anno": 2026,
-          "completo": false,
-          "ritardoGiorni": -13.8,
+          "ritardoGiorni": -10.2,
           "pagamentoGiorni": 22.6,
-          "fatture": 1864,
-          "dovutoCentesimi": 1739278252,
-          "pagatoCentesimi": 1733215156
+          "fatture": 3017,
+          "dovutoCentesimi": 2407152627,
+          "pagatoCentesimi": 2431077156
+        },
+        {
+          "periodo": "2024",
+          "anno": 2024,
+          "completo": true,
+          "ritardoGiorni": -13.3,
+          "pagamentoGiorni": 18.7,
+          "fatture": 2939,
+          "dovutoCentesimi": 2358519948,
+          "pagatoCentesimi": 2391564575
+        },
+        {
+          "periodo": "2025",
+          "anno": 2025,
+          "completo": true,
+          "ritardoGiorni": -11.9,
+          "pagamentoGiorni": 18.9,
+          "fatture": 3107,
+          "dovutoCentesimi": 2429917197,
+          "pagatoCentesimi": 2430351036
+        },
+        {
+          "periodo": "1° semestre 2026",
+          "anno": 2026,
+          "completo": false,
+          "ritardoGiorni": -12.6,
+          "pagamentoGiorni": 19.1,
+          "fatture": 1648,
+          "dovutoCentesimi": 1329232435,
+          "pagatoCentesimi": 1330643765
         }
       ],
       "debito": [
@@ -552,75 +766,75 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 862781067,
+          "centesimi": 5756605,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 373657787,
+          "centesimi": 17284091,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 74273021,
+          "centesimi": 3058675,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 45761153,
-          "tipo": "comunicato dal Comune"
+          "centesimi": 26633217,
+          "tipo": "calcolato dalla piattaforma"
         }
       ]
     },
     {
-      "ipa": "c_a064",
-      "nome": "Afragola",
+      "ipa": "c_g580",
+      "nome": "Piazza Armerina",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": 30.3,
-          "pagamentoGiorni": 60.4,
-          "fatture": 4242,
-          "dovutoCentesimi": 3331976225,
-          "pagatoCentesimi": 3150481987
+          "ritardoGiorni": 4.6,
+          "pagamentoGiorni": 33.7,
+          "fatture": 3077,
+          "dovutoCentesimi": 1083077005,
+          "pagatoCentesimi": 1042049588
         },
         {
           "periodo": "2024",
           "anno": 2024,
           "completo": true,
-          "ritardoGiorni": 5.6,
-          "pagamentoGiorni": 35.7,
-          "fatture": 4214,
-          "dovutoCentesimi": 4173538156,
-          "pagatoCentesimi": 4042157390
+          "ritardoGiorni": -1.3,
+          "pagamentoGiorni": 27.3,
+          "fatture": 3183,
+          "dovutoCentesimi": 1170396611,
+          "pagatoCentesimi": 1046746877
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
-          "ritardoGiorni": 0.4,
-          "pagamentoGiorni": 27.0,
-          "fatture": 4411,
-          "dovutoCentesimi": 4850030245,
-          "pagatoCentesimi": 4841056932
+          "ritardoGiorni": -5.0,
+          "pagamentoGiorni": 23.3,
+          "fatture": 3212,
+          "dovutoCentesimi": 1187719361,
+          "pagatoCentesimi": 1271948021
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -2.1,
-          "pagamentoGiorni": 24.7,
-          "fatture": 2063,
-          "dovutoCentesimi": 2123145563,
-          "pagatoCentesimi": 2096235681
+          "ritardoGiorni": -4.6,
+          "pagamentoGiorni": 23.0,
+          "fatture": 1427,
+          "dovutoCentesimi": 787666554,
+          "pagatoCentesimi": 771562704
         }
       ],
       "debito": [
@@ -628,75 +842,75 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 2593233704,
+          "centesimi": 788090844,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 453315212,
-          "tipo": "comunicato dal Comune"
+          "centesimi": 853468927,
+          "tipo": "calcolato dalla piattaforma"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 84431334,
-          "tipo": "comunicato dal Comune"
+          "centesimi": 721402259,
+          "tipo": "calcolato dalla piattaforma"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 211766087,
-          "tipo": "comunicato dal Comune"
+          "centesimi": 724787271,
+          "tipo": "calcolato dalla piattaforma"
         }
       ]
     },
     {
-      "ipa": "c_a024",
-      "nome": "Acerra",
+      "ipa": "c_m088",
+      "nome": "Vittoria",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": 21.4,
-          "pagamentoGiorni": 57.4,
-          "fatture": 3076,
-          "dovutoCentesimi": 2878824859,
-          "pagatoCentesimi": 2906553186
+          "ritardoGiorni": 43.0,
+          "pagamentoGiorni": 73.2,
+          "fatture": 3351,
+          "dovutoCentesimi": 3138523427,
+          "pagatoCentesimi": 2878467921
         },
         {
           "periodo": "2024",
           "anno": 2024,
           "completo": true,
-          "ritardoGiorni": -10.5,
-          "pagamentoGiorni": 27.9,
-          "fatture": 3007,
-          "dovutoCentesimi": 3085289580,
-          "pagatoCentesimi": 3022330339
+          "ritardoGiorni": 22.0,
+          "pagamentoGiorni": 52.3,
+          "fatture": 2998,
+          "dovutoCentesimi": 3212370205,
+          "pagatoCentesimi": 3129696809
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
-          "ritardoGiorni": -19.0,
-          "pagamentoGiorni": 10.9,
-          "fatture": 2951,
-          "dovutoCentesimi": 3383113594,
-          "pagatoCentesimi": 3386152192
+          "ritardoGiorni": 10.6,
+          "pagamentoGiorni": 40.8,
+          "fatture": 3454,
+          "dovutoCentesimi": 4114314566,
+          "pagatoCentesimi": 4018268100
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -17.4,
-          "pagamentoGiorni": 12.6,
-          "fatture": 1485,
-          "dovutoCentesimi": 1707083148,
-          "pagatoCentesimi": 1706348723
+          "ritardoGiorni": 15.7,
+          "pagamentoGiorni": 45.6,
+          "fatture": 1682,
+          "dovutoCentesimi": 2306993799,
+          "pagatoCentesimi": 2112156165
         }
       ],
       "debito": [
@@ -704,75 +918,75 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 333729192,
+          "centesimi": 1337789172,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 321606215,
+          "centesimi": 290276489,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 237529488,
+          "centesimi": 246426316,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 278579783,
+          "centesimi": 484835714,
           "tipo": "comunicato dal Comune"
         }
       ]
     },
     {
-      "ipa": "c_e131",
-      "nome": "Gragnano",
+      "ipa": "c_f258",
+      "nome": "Modica",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": -14.5,
-          "pagamentoGiorni": 24.1,
-          "fatture": 2469,
-          "dovutoCentesimi": 1052600239,
-          "pagatoCentesimi": 1049098859
+          "ritardoGiorni": 49.2,
+          "pagamentoGiorni": 79.3,
+          "fatture": 4255,
+          "dovutoCentesimi": 3730245227,
+          "pagatoCentesimi": 2743654660
         },
         {
           "periodo": "2024",
           "anno": 2024,
           "completo": true,
-          "ritardoGiorni": -13.7,
-          "pagamentoGiorni": 24.6,
-          "fatture": 2323,
-          "dovutoCentesimi": 1138229861,
-          "pagatoCentesimi": 1122340114
+          "ritardoGiorni": 72.4,
+          "pagamentoGiorni": 102.4,
+          "fatture": 3335,
+          "dovutoCentesimi": 4286130769,
+          "pagatoCentesimi": 2456723243
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
-          "ritardoGiorni": -11.6,
-          "pagamentoGiorni": 19.2,
-          "fatture": 2363,
-          "dovutoCentesimi": 1504125761,
-          "pagatoCentesimi": 1504837558
+          "ritardoGiorni": 50.0,
+          "pagamentoGiorni": 81.6,
+          "fatture": 4461,
+          "dovutoCentesimi": 3485721462,
+          "pagatoCentesimi": 2937928579
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -8.5,
-          "pagamentoGiorni": 22.2,
-          "fatture": 1263,
-          "dovutoCentesimi": 698302714,
-          "pagatoCentesimi": 691734020
+          "ritardoGiorni": 19.6,
+          "pagamentoGiorni": 58.6,
+          "fatture": 2245,
+          "dovutoCentesimi": 1983002042,
+          "pagatoCentesimi": 1560735305
         }
       ],
       "debito": [
@@ -780,220 +994,75 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 2730460,
+          "centesimi": 3793956850,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 719321,
-          "tipo": "comunicato dal Comune"
-        },
-        {
-          "periodo": "31/12/2025",
-          "anno": 2025,
-          "completo": true,
-          "centesimi": 2199553,
-          "tipo": "calcolato dalla piattaforma"
-        },
-        {
-          "periodo": "30/06/2026",
-          "anno": 2026,
-          "completo": false,
-          "centesimi": -55077,
-          "tipo": "calcolato dalla piattaforma"
-        }
-      ]
-    },
-    {
-      "ipa": "c_g813",
-      "nome": "Pompei",
-      "tempi": [
-        {
-          "periodo": "2023",
-          "anno": 2023,
-          "completo": true,
-          "ritardoGiorni": -4.1,
-          "pagamentoGiorni": 28.7,
-          "fatture": 2268,
-          "dovutoCentesimi": 1641392029,
-          "pagatoCentesimi": 1633832860
-        },
-        {
-          "periodo": "2024",
-          "anno": 2024,
-          "completo": true,
-          "ritardoGiorni": -7.5,
-          "pagamentoGiorni": 25.3,
-          "fatture": 2269,
-          "dovutoCentesimi": 2075426011,
-          "pagatoCentesimi": 2006128170
-        },
-        {
-          "periodo": "2025",
-          "anno": 2025,
-          "completo": true,
-          "ritardoGiorni": -2.8,
-          "pagamentoGiorni": 29.7,
-          "fatture": 1979,
-          "dovutoCentesimi": 2094768328,
-          "pagatoCentesimi": 2076037627
-        },
-        {
-          "periodo": "1° semestre 2026",
-          "anno": 2026,
-          "completo": false,
-          "ritardoGiorni": -13.4,
-          "pagamentoGiorni": 16.7,
-          "fatture": 995,
-          "dovutoCentesimi": 1042114743,
-          "pagatoCentesimi": 993254911
-        }
-      ],
-      "debito": [
-        {
-          "periodo": "31/12/2023",
-          "anno": 2023,
-          "completo": true,
-          "centesimi": 31886293,
-          "tipo": "comunicato dal Comune"
-        },
-        {
-          "periodo": "31/12/2024",
-          "anno": 2024,
-          "completo": true,
-          "centesimi": 101768872,
-          "tipo": "comunicato dal Comune"
-        },
-        {
-          "periodo": "31/12/2025",
-          "anno": 2025,
-          "completo": true,
-          "centesimi": 131681937,
-          "tipo": "comunicato dal Comune"
-        },
-        {
-          "periodo": "30/06/2026",
-          "anno": 2026,
-          "completo": false,
-          "centesimi": 107227714,
-          "tipo": "comunicato dal Comune"
-        }
-      ]
-    },
-    {
-      "ipa": "c_i862",
-      "nome": "Sorrento",
-      "tempi": [
-        {
-          "periodo": "2023",
-          "anno": 2023,
-          "completo": true,
-          "ritardoGiorni": 1.0,
-          "pagamentoGiorni": 35.3,
-          "fatture": 3842,
-          "dovutoCentesimi": 1788439880,
-          "pagatoCentesimi": 1724153642
-        },
-        {
-          "periodo": "2024",
-          "anno": 2024,
-          "completo": true,
-          "ritardoGiorni": -17.7,
-          "pagamentoGiorni": 16.7,
-          "fatture": 3975,
-          "dovutoCentesimi": 2390164852,
-          "pagatoCentesimi": 2367097723
-        },
-        {
-          "periodo": "2025",
-          "anno": 2025,
-          "completo": true,
-          "ritardoGiorni": -19.2,
-          "pagamentoGiorni": 13.8,
-          "fatture": 3571,
-          "dovutoCentesimi": 2033931587,
-          "pagatoCentesimi": 1991864799
-        },
-        {
-          "periodo": "1° semestre 2026",
-          "anno": 2026,
-          "completo": false,
-          "ritardoGiorni": -14.4,
-          "pagamentoGiorni": 16.4,
-          "fatture": 1625,
-          "dovutoCentesimi": 799185348,
-          "pagatoCentesimi": 804431084
-        }
-      ],
-      "debito": [
-        {
-          "periodo": "31/12/2024",
-          "anno": 2024,
-          "completo": true,
-          "centesimi": 174650065,
+          "centesimi": 9875739551,
           "tipo": "calcolato dalla piattaforma"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 129818796,
+          "centesimi": 9122034317,
           "tipo": "calcolato dalla piattaforma"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 172690387,
+          "centesimi": 9500753445,
           "tipo": "calcolato dalla piattaforma"
         }
       ]
     },
     {
-      "ipa": "c_l845",
-      "nome": "Vico Equense",
+      "ipa": "c_a494",
+      "nome": "Augusta",
       "tempi": [
         {
           "periodo": "2023",
           "anno": 2023,
           "completo": true,
-          "ritardoGiorni": 1.5,
-          "pagamentoGiorni": 29.6,
-          "fatture": 2579,
-          "dovutoCentesimi": 1461548157,
-          "pagatoCentesimi": 1435837843
-        },
-        {
-          "periodo": "2024",
-          "anno": 2024,
-          "completo": true,
-          "ritardoGiorni": -5.2,
-          "pagamentoGiorni": 29.5,
+          "ritardoGiorni": -9.7,
+          "pagamentoGiorni": 22.7,
           "fatture": 2216,
-          "dovutoCentesimi": 1270563281,
-          "pagatoCentesimi": 1495918595
+          "dovutoCentesimi": 2704724347,
+          "pagatoCentesimi": 2698343742
+        },
+        {
+          "periodo": "2024",
+          "anno": 2024,
+          "completo": true,
+          "ritardoGiorni": -20.1,
+          "pagamentoGiorni": 12.7,
+          "fatture": 1930,
+          "dovutoCentesimi": 2788306428,
+          "pagatoCentesimi": 2770391145
         },
         {
           "periodo": "2025",
           "anno": 2025,
           "completo": true,
-          "ritardoGiorni": -12.2,
-          "pagamentoGiorni": 19.9,
-          "fatture": 1983,
-          "dovutoCentesimi": 930510628,
-          "pagatoCentesimi": 948541630
+          "ritardoGiorni": -21.6,
+          "pagamentoGiorni": 10.0,
+          "fatture": 2267,
+          "dovutoCentesimi": 3417590351,
+          "pagatoCentesimi": 3414313786
         },
         {
           "periodo": "1° semestre 2026",
           "anno": 2026,
           "completo": false,
-          "ritardoGiorni": -9.9,
-          "pagamentoGiorni": 18.1,
-          "fatture": 976,
-          "dovutoCentesimi": 511410817,
-          "pagatoCentesimi": 490085909
+          "ritardoGiorni": -20.6,
+          "pagamentoGiorni": 11.7,
+          "fatture": 1305,
+          "dovutoCentesimi": 2023901444,
+          "pagatoCentesimi": 2012931220
         }
       ],
       "debito": [
@@ -1001,28 +1070,28 @@
           "periodo": "31/12/2023",
           "anno": 2023,
           "completo": true,
-          "centesimi": 67076041,
+          "centesimi": 18393804,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2024",
           "anno": 2024,
           "completo": true,
-          "centesimi": 12650396,
+          "centesimi": 44149294,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "31/12/2025",
           "anno": 2025,
           "completo": true,
-          "centesimi": 11179525,
+          "centesimi": 25808247,
           "tipo": "comunicato dal Comune"
         },
         {
           "periodo": "30/06/2026",
           "anno": 2026,
           "completo": false,
-          "centesimi": 20876540,
+          "centesimi": 24789149,
           "tipo": "calcolato dalla piattaforma"
         }
       ]

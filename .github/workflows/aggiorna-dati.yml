@@ -1,5 +1,5 @@
-# Ogni lunedì riscarica i dati ufficiali (repository originale, Ragioneria dello
-# Stato, OpenCoesione), rifà l'estrazione e i controlli.
+# Ogni lunedì riscarica i dati ufficiali (repository originale, SIOPE, Ragioneria
+# dello Stato, OpenCoesione), rifà l'estrazione e i controlli.
 # Se i dati sono cambiati e tutti i controlli passano, salva le modifiche:
 # Vercel vede il nuovo commit e ripubblica il sito da solo.
 # Se un controllo fallisce non pubblica nulla: GitHub manda un'email di errore.
@@ -35,8 +35,13 @@ jobs:
       - name: Scarica gli snapshot del progetto originale
         run: bash scripts/scarica-upstream.sh
 
-      - name: Estrai i dati di Castellammare
+      - name: Estrai i dati della città
         run: npm run dati:estrai
+
+      # Pagamenti per voce economica dagli open data SIOPE (sostituiscono OpenCivitas,
+      # che per la Sicilia non esiste). Se SIOPE non risponde il workflow va in errore.
+      - name: Pagamenti per voce economica da SIOPE
+        run: npm run dati:voci
 
       # Le fonti scaricate direttamente possono non rispondere (o bloccare i server
       # di GitHub): in quel caso si tengono i dati della settimana prima, si

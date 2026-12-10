@@ -1,5 +1,5 @@
 {
-  "name": "dove-vanno-i-soldi-castellammare",
+  "name": "dove-vanno-i-soldi-caltagirone",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,7 +13,8 @@
     "dati:scarica": "bash scripts/scarica-upstream.sh",
     "dati:pagamenti": "python3 -I scripts/estrai-pagamenti.py",
     "dati:coesione": "python3 -I scripts/estrai-opencoesione.py",
-    "dati:aggiorna": "npm run dati:scarica && npm run dati:estrai && npm run dati:pagamenti && npm run dati:coesione"
+    "dati:voci": "python3 -I scripts/estrai-siope-voci.py",
+    "dati:aggiorna": "npm run dati:scarica && npm run dati:estrai && npm run dati:voci && npm run dati:pagamenti && npm run dati:coesione"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -29,7 +30,7 @@
     "typescript": "^5"
   },
   "type": "module",
-  "description": "Dove vanno i soldi pubblici di Castellammare di Stabia, con dati ufficiali e fonti verificabili.",
+  "description": "Dove vanno i soldi pubblici di Caltagirone, con dati ufficiali e fonti verificabili.",
   "license": "AGPL-3.0-or-later",
   "engines": {
     "node": ">=22.19.0"

@@ -19,13 +19,13 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  openGraph: { locale: "it_IT", siteName: "Dove vanno i soldi degli stabiesi", type: "website" },
+  openGraph: { locale: "it_IT", siteName: "Dove vanno i soldi dei calatini", type: "website" },
   title: {
-    default: "Dove vanno i soldi degli stabiesi",
-    template: "%s · Dove vanno i soldi degli stabiesi",
+    default: "Dove vanno i soldi dei calatini",
+    template: "%s · Dove vanno i soldi dei calatini",
   },
   description:
-    "Quanto versi, come spende il Comune e quali altri soldi pubblici arrivano a Castellammare di Stabia: dati ufficiali, ogni numero con fonte e data.",
+    "Quanto versi, come spende il Comune e quali altri soldi pubblici arrivano a Caltagirone: dati ufficiali, ogni numero con fonte e data.",
 };
 
 export const viewport: Viewport = {
@@ -41,11 +41,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <header className="site-header">
           <div className="wrap">
-            <Link className="brand" href="/" aria-label="Dove vanno i soldi degli stabiesi: pagina iniziale">
+            <Link className="brand" href="/" aria-label="Dove vanno i soldi dei calatini: pagina iniziale">
               <Marchio className="brand-mark" />
               <span className="brand-text">
                 <strong>Dove vanno i soldi</strong>
-                <span className="brand-sub">degli stabiesi</span>
+                <span className="brand-sub">dei calatini</span>
               </span>
             </Link>
             <Nav />
@@ -54,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenuto">{children}</main>
         <footer className="site-footer">
           <div className="wrap">
-            <p className="footer-brand">Dove vanno i soldi degli stabiesi</p>
+            <p className="footer-brand">Dove vanno i soldi dei calatini</p>
             <p>
               Progetto civico indipendente. Accanto a ogni numero trovi fonte, periodo e limiti. Un dato insolito ti dice dove
               guardare; per accertare sprechi o illeciti servono gli atti.

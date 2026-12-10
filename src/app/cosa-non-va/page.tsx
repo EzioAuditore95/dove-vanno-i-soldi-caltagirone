@@ -6,7 +6,7 @@ import { SOGLIE } from "@/lib/segnali";
 export const metadata: Metadata = {
   title: "Cosa non va",
   description:
-    "Lo specchietto dei punti critici nei dati ufficiali su Castellammare di Stabia: cosa misura ogni punto, con cosa lo confrontiamo e cosa chiedere.",
+    "Lo specchietto dei punti critici nei dati ufficiali su Caltagirone: cosa misura ogni punto, con cosa lo confrontiamo e cosa chiedere.",
 };
 
 export default function CosaNonVaPage() {
@@ -70,7 +70,7 @@ export default function CosaNonVaPage() {
         <section className="section" aria-labelledby="cosa-va-bene">
           <div className="section-head">
             <h2 id="cosa-va-bene">E cosa va bene</h2>
-            <p>Con le stesse regole abbiamo cercato anche dove il Comune fa meglio dei vicini o migliora.</p>
+            <p>Con le stesse regole abbiamo cercato anche dove il Comune fa meglio dei Comuni simili o migliora.</p>
           </div>
           <div className="grid-2">
             {coseCheVanno.map((x) => (
@@ -96,8 +96,9 @@ export default function CosaNonVaPage() {
           supera una soglia:
         </p>
         <ul style={{ maxWidth: "70ch", paddingLeft: 20, margin: 0 }}>
-          <li>spesa per una funzione almeno il {SOGLIE.sopraStandard}% sopra lo standard, o almeno il {Math.abs(SOGLIE.sottoStandard)}% sotto;</li>
-          <li>livello dei servizi OpenCivitas pari o inferiore a {SOGLIE.serviziBassi} su 10;</li>
+          <li>una voce di spesa per abitante almeno il {SOGLIE.sopraMediana}% sopra la mediana dei Comuni siciliani di confronto, o investimenti almeno il {Math.abs(SOGLIE.investimentiSottoMediana)}% sotto;</li>
+          <li>pagamenti della gestione commissariale che liquida i debiti del dissesto, nell&apos;ultimo anno completo;</li>
+          <li>debito commerciale scaduto per abitante almeno {SOGLIE.debitoMultiploMediana} volte la mediana dei Comuni di confronto;</li>
           <li>tributi incassati in calo di almeno il {Math.abs(SOGLIE.caloTributi)}% tra gli ultimi due anni completi;</li>
           <li>pagamenti dell&apos;anno superiori agli incassi, al netto delle partite di giro;</li>
           <li>progetti PNRR ancora in corso dopo la data di fine prevista, alla data della fonte;</li>

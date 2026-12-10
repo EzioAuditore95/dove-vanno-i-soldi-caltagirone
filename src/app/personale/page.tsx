@@ -7,7 +7,7 @@ import { euro, euroCompatto, leggibile, numero, percentualeConSegno } from "@/li
 
 export const metadata: Metadata = {
   title: "Chi lavora per il Comune",
-  description: "Quanti dipendenti ha il Comune di Castellammare di Stabia dal 2010 a oggi e quanto costa il personale.",
+  description: "Quanti dipendenti ha il Comune di Caltagirone dal 2010 a oggi e quanto costa il personale.",
 };
 
 export default function PersonalePage() {

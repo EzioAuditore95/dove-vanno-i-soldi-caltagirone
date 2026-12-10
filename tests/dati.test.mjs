@@ -1,11 +1,13 @@
-// Controlli di coerenza sui dati estratti in src/data/castellammare.
+// Controlli di coerenza sui dati estratti in src/data/caltagirone.
 // Se uno di questi fallisce dopo una nuova estrazione, la fonte è cambiata:
 // non pubblicare finché non è chiaro perché.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
-const dir = new URL("../src/data/castellammare/", import.meta.url);
+const dir = new URL("../src/data/caltagirone/", import.meta.url);
+const CONFIG = JSON.parse(readFileSync(new URL("../scripts/comune.config.json", import.meta.url), "utf8"));
+const N_CONFRONTO = CONFIG.confronto.length;
 const load = (name) => JSON.parse(readFileSync(new URL(`${name}.json`, dir), "utf8"));
 
 test("ogni file dichiara fonte, link, licenza, periodo e provenienza", () => {
@@ -22,30 +24,37 @@ test("ogni file dichiara fonte, link, licenza, periodo e provenienza", () => {
   }
 });
 
-test("SIOPE: per ogni anno i titoli riconciliano col totale, per Castellammare e per i Comuni di confronto", () => {
+test("SIOPE: per ogni anno i titoli riconciliano col totale, per la città e per i Comuni di confronto", () => {
   const { anni } = load("siope");
   assert.ok(anni.length >= 4);
   for (const y of anni) {
-    for (const c of [y.castellammare, ...y.confronto]) {
+    for (const c of [y.citta, ...y.confronto]) {
       const somma = c.perTitolo.reduce((a, t) => a + (t.centesimi ?? 0), 0);
       assert.equal(somma, c.totaleCentesimi, `${y.tipo} ${y.anno} ${c.nome}`);
     }
-    assert.equal(y.castellammare.codiceFiscale, "82000270635");
+    assert.equal(y.citta.codiceFiscale, CONFIG.citta.codiceFiscale);
+    assert.equal(y.confronto.length, N_CONFRONTO);
   }
 });
 
-test("OpenCivitas: le sei funzioni sommano al totale per abitante (scontrino coerente)", () => {
-  const oc = load("opencivitas");
-  for (const { anno, funzioni } of oc.funzioni) {
-    const tot = oc.serie.find((s) => s.anno === anno)?.castellammare;
-    assert.ok(tot, `totale ${anno} mancante`);
-    const somma = funzioni.reduce((a, f) => a + f.castellammare.storicaPerAbitanteCentesimi, 0);
-    // Gli arrotondamenti della fonte possono differire di qualche centesimo.
-    assert.ok(Math.abs(somma - tot.storicaPerAbitanteCentesimi) <= 10, `${anno}: ${somma} vs ${tot.storicaPerAbitanteCentesimi}`);
+test("Voci SIOPE: le voci riconciliano col totale e, per gli anni in comune, con lo snapshot SIOPE per titolo", () => {
+  const v = load("voci");
+  const siope = load("siope");
+  assert.ok(v.anni.some((a) => a.completo), "serve almeno un anno completo");
+  for (const a of v.anni) {
+    for (const e of [a.citta, ...a.confronto]) {
+      assert.equal(e.macro.reduce((x, m) => x + m.centesimi, 0), e.totaleCentesimi, `${a.anno} ${e.nome}`);
+      assert.ok(e.popolazione > 1000, `${a.anno} ${e.nome}: popolazione`);
+      for (const m of e.macro) assert.ok(m.codice in v.macroaggregati, `${a.anno} ${e.nome}: macroaggregato ${m.codice} senza nome`);
+    }
+    assert.equal(a.confronto.length, N_CONFRONTO);
+    // Lo snapshot del progetto originale e i file SIOPE scaricati qui devono dare lo stesso totale per gli anni chiusi.
+    const s = siope.anni.find((x) => x.tipo === "pagamenti" && x.anno === a.anno && x.completo);
+    if (s && a.completo) assert.equal(a.citta.totaleCentesimi, s.citta.totaleCentesimi, `${a.anno}: voci e titoli SIOPE non tornano`);
   }
 });
 
-test("PNRR: ogni progetto è localizzato a Castellammare e la quota attribuita non supera il totale", () => {
+test("PNRR: ogni progetto è localizzato in città e la quota attribuita non supera il totale", () => {
   const { progetti } = load("pnrr");
   assert.ok(progetti.length > 100);
   const cups = new Set();
@@ -61,7 +70,7 @@ test("Personale: serie annuale senza buchi e solo del Comune", () => {
   const { dipendenti } = load("personale");
   const anni = dipendenti.map((d) => d.anno);
   assert.deepEqual(anni, Array.from({ length: anni.length }, (_, i) => anni[0] + i));
-  for (const d of dipendenti) assert.ok(d.tempoIndeterminato > 100 && d.tempoIndeterminato < 1000, `${d.anno}`);
+  for (const d of dipendenti) assert.ok(d.tempoIndeterminato > 50 && d.tempoIndeterminato < 1000, `${d.anno}`);
 });
 
 test("Appalti: il totale aggiudicato è la somma delle aggiudicazioni del Comune", () => {
@@ -71,17 +80,17 @@ test("Appalti: il totale aggiudicato è la somma delle aggiudicazioni del Comune
   assert.equal(a.aggiudicazioni.length, a.riepilogo.awardCount);
 });
 
-test("IRPEF: Castellammare e tutti i Comuni di confronto presenti con i contribuenti", () => {
+test("IRPEF: la città e tutti i Comuni di confronto presenti con i contribuenti", () => {
   const i = load("irpef");
-  assert.equal(i.castellammare.istat, "063024");
-  assert.equal(i.confronto.length, 12);
-  for (const c of [i.castellammare, ...i.confronto]) assert.ok(c.contribuenti > 1000, c.nome);
+  assert.equal(i.citta.istat, CONFIG.citta.istat);
+  assert.equal(i.confronto.length, N_CONFRONTO);
+  for (const c of [i.citta, ...i.confronto]) assert.ok(c.contribuenti > 1000, c.nome);
 });
 
-test("Tempi di pagamento: Castellammare e i 12 Comuni, con almeno due anni interi", () => {
+test("Tempi di pagamento: la città e i Comuni di confronto, con almeno due anni interi", () => {
   const p = load("pagamenti");
-  assert.equal(p.comuni.length, 13);
-  const cm = p.comuni.find((c) => c.ipa === "c_c129");
+  assert.equal(p.comuni.length, N_CONFRONTO + 1);
+  const cm = p.comuni.find((c) => c.ipa === CONFIG.citta.ipa);
   assert.ok(cm.tempi.filter((t) => t.completo).length >= 2);
   for (const t of cm.tempi) assert.ok(Number.isFinite(t.ritardoGiorni) && Number.isFinite(t.pagamentoGiorni), t.periodo);
   assert.ok(cm.debito.length >= 2);
@@ -89,7 +98,7 @@ test("Tempi di pagamento: Castellammare e i 12 Comuni, con almeno due anni inter
 
 test("OpenCoesione: progetti solo pubblicati, localizzati in città, senza codici duplicati", () => {
   const o = load("opencoesione");
-  assert.ok(o.progetti.length > 1000);
+  assert.ok(o.progetti.length > 500);
   assert.equal(new Set(o.progetti.map((p) => p.codice)).size, o.progetti.length);
   for (const p of o.progetti) {
     assert.ok(p.comuni >= 1, p.codice);

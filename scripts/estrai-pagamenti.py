@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tempi di pagamento e debito commerciale di Castellammare e dei Comuni di
-confronto, dai file della Ragioneria Generale dello Stato (Piattaforma dei
-Crediti Commerciali). Scrive src/data/castellammare/pagamenti.json.
+"""Tempi di pagamento e debito commerciale della città e dei Comuni di
+confronto (scripts/comune.config.json), dai file della Ragioneria Generale dello Stato (Piattaforma dei
+Crediti Commerciali). Scrive src/data/caltagirone/pagamenti.json.
 
 Uso:  python3 -I scripts/estrai-pagamenti.py
 Serve openpyxl (requirements.txt). I file scaricati restano in .cache/rgs/.
@@ -23,39 +23,27 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "rgs"
-OUT = ROOT / "src" / "data" / "castellammare" / "pagamenti.json"
+OUT = ROOT / "src" / "data" / "caltagirone" / "pagamenti.json"
+CONFIG = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))
 SITO = "https://www.rgs.mef.gov.it"
 PAGINA = f"{SITO}/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/monitoraggio/dati_per_singola_amministrazione/"
 PAGINE = [PAGINA, PAGINA + "archivio/"]
 METODO = f"{SITO}/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/cosa_sapere/indicatori_dei_tempi_di_pagamento/"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-castellammare)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-civico)"}
 
-# Codice IPA → nome. Il codice è l'unico identificativo affidabile nei file
-# (attenzione: C_C130 è Castellammare del Golfo).
-COMUNI = {
-    "C_C129": "Castellammare di Stabia",
-    "C_L259": "Torre del Greco",
-    "C_L245": "Torre Annunziata",
-    "C_H243": "Ercolano",
-    "C_G902": "Portici",
-    "C_G964": "Pozzuoli",
-    "C_B990": "Casoria",
-    "C_A064": "Afragola",
-    "C_A024": "Acerra",
-    "C_E131": "Gragnano",
-    "C_G813": "Pompei",
-    "C_I862": "Sorrento",
-    "C_L845": "Vico Equense",
-}
+# Codice IPA → nome. Il codice ("C_" + codice catastale) è l'unico identificativo
+# affidabile nei file: i nomi cambiano tra un file e l'altro.
+CITTA_IPA = "C_" + CONFIG["citta"]["catastale"]
+COMUNI = {CITTA_IPA: CONFIG["citta"]["nome"], **{"C_" + c["catastale"]: c["nome"] for c in CONFIG["confronto"]}}
 
 # Il debito al 31/12/2023 è pubblicato dalla RGS solo in PDF: valori trascritti
-# da quel file (importi comunicati dagli enti). Portici e Sorrento non compaiono.
+# da quel file (importi comunicati dagli enti). Paternò, Gela e Niscemi non compaiono.
 DEBITO_2023_PDF = {
     "url": f"{SITO}/_Documenti/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/monitoraggio_dei_tempi_di_pagamento_delle_pubbliche_amministrazioni/il_monitoraggio_dello_stock_di_debiti_commerciali_residui/2025/Debito/Debito-scaduto-al-31-dicembre-2023.pdf",
     "valori": {
-        "C_C129": 8441837.53, "C_L259": 7960560.46, "C_L245": 12006198.94, "C_H243": 1361022.32,
-        "C_G964": 808193.77, "C_B990": 8627810.67, "C_A064": 25932337.04, "C_A024": 3337291.92,
-        "C_E131": 27304.60, "C_G813": 318862.93, "C_L845": 670760.41,
+        "C_B428": 45044929.49, "C_A028": 1651200.45, "C_F250": 924815.35, "C_A056": 8660628.41,
+        "C_A766": 2481619.26, "C_B429": 7393495.84, "C_C342": 57566.05, "C_G580": 7880908.44,
+        "C_M088": 13377891.72, "C_F258": 37939568.50, "C_A494": 183938.04,
     },
 }
 
@@ -181,6 +169,7 @@ def periodo(anno: int, mese: int, tipo: str) -> str:
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # la console di Windows non è UTF-8
     tempi_url, debito_url = scegli(link_xlsx())
     if not any(m == 12 for (_, m) in tempi_url):
         raise SystemExit("Nessun file annuale dei tempi di pagamento trovato sulla pagina RGS")
@@ -191,8 +180,8 @@ def main():
         rows, sha = leggi(url)
         file_usati.append({"url": url, "sha256": sha})
         dati = estrai_tempi(rows)
-        if "C_C129" not in dati:
-            raise SystemExit(f"Castellammare assente in {url}")
+        if CITTA_IPA not in dati:
+            raise SystemExit(f"{COMUNI[CITTA_IPA]} assente in {url}")
         for codice, v in dati.items():
             comuni[codice]["tempi"].append({"periodo": periodo(anno, mese, "tempi"), "anno": anno, "completo": mese == 12, **v})
 
@@ -229,12 +218,12 @@ def main():
 
     # Non riscrivere se cambia solo la data di scaricamento.
     if OUT.exists():
-        prima = json.loads(OUT.read_text())
+        prima = json.loads(OUT.read_text(encoding="utf-8"))
         confronta = lambda d: json.dumps({**d, "estratto": {**d["estratto"], "scaricato": None}}, sort_keys=True)  # noqa: E731
         if confronta(prima) == confronta(payload):
             print("= pagamenti.json (invariato)")
             return
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"✓ pagamenti.json (aggiornato): {len(tempi_url)} periodi di tempi, {len(debito_url)} di debito")
 
 

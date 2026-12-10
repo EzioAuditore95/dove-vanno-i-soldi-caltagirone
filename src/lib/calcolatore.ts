@@ -1,5 +1,5 @@
 // Stima indicativa delle imposte sul reddito 2026 per chi ha il domicilio
-// fiscale a Castellammare di Stabia. Non è un calcolo fiscale: ignora oneri
+// fiscale a Caltagirone. Non è un calcolo fiscale: ignora oneri
 // deducibili, detrazioni per familiari, spese e crediti d'imposta.
 //
 // Nota: questo file è importato anche dai test con Node (type stripping),
@@ -94,9 +94,12 @@ export function stimaImposte({ reddito, tipo }: { reddito: number; tipo: TipoRed
 
 export type StimaTari = { tari: number; tefa: number; arera: number; totale: number };
 
+/** Vero se le tariffe TARI del Comune sono state inserite in regole-fiscali-2026.ts. */
+export const TARI_DISPONIBILE = TARI_DOMESTICA !== null;
+
 /** TARI 2026 per un'abitazione: m² × quota fissa + quota variabile, più TEFA e componenti ARERA. */
 export function stimaTari({ mq, persone }: { mq: number; persone: number }): StimaTari {
-  if (!Number.isFinite(mq) || mq <= 0) return { tari: 0, tefa: 0, arera: 0, totale: 0 };
+  if (TARI_DOMESTICA === null || !Number.isFinite(mq) || mq <= 0) return { tari: 0, tefa: 0, arera: 0, totale: 0 };
   const n = Math.min(6, Math.max(1, Math.round(Number.isFinite(persone) ? persone : 1)));
   const { fissaMq, variabile } = TARI_DOMESTICA[n];
   const tari = mq * fissaMq + variabile;

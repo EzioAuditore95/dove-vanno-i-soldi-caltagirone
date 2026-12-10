@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { segnali } from "@/lib/dati";
 
-export const alt = "Un punto critico dei conti pubblici di Castellammare di Stabia, con fonte";
+export const alt = "Un punto critico dei conti pubblici di Caltagirone, con fonte";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +19,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0b2a5e", padding: 56, color: "#ffffff" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#c9d6f2" }}>
-          <div style={{ display: "flex", fontWeight: 700, color: "#ffffff" }}>Dove vanno i soldi degli stabiesi</div>
+          <div style={{ display: "flex", fontWeight: 700, color: "#ffffff" }}>Dove vanno i soldi dei calatini</div>
           <div style={{ display: "flex", background: "#ffd100", color: "#0b2a5e", padding: "6px 16px", borderRadius: 999, fontWeight: 700 }}>{`Cosa non va · ${s.area}`}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center", borderLeft: "8px solid #ffd100", paddingLeft: 36, marginTop: 28 }}>

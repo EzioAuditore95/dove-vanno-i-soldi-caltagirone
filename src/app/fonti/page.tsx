@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TUTTI_I_DATASET } from "@/lib/dati";
+import { CITTA, TUTTI_I_DATASET } from "@/lib/dati";
 import { ANNO_FISCALE, FONTI_FISCALI } from "@/lib/regole-fiscali-2026";
 
 export const metadata: Metadata = {
@@ -92,14 +92,25 @@ export default function FontiPage() {
           Molti dati arrivano dalle copie verificate del progetto open source{" "}
           <a href="https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi">DoveVannoINostriSoldi</a> (versione{" "}
           <code>{commit.slice(0, 12)}</code>), che scarica le fonti ufficiali e ne conserva provenienza e impronte di controllo. Da lì
-          prendiamo solo le righe di Castellammare di Stabia e dei Comuni di confronto. Tre fonti le scarichiamo direttamente:
-          i tempi di pagamento e i debiti verso i fornitori dalla Ragioneria Generale dello Stato, i progetti dei fondi di
-          coesione da OpenCoesione, e aliquote e tariffe del calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì
-          un controllo automatico riscarica tutto, rifà i test e aggiorna il sito solo se i dati sono cambiati e coerenti.
+          prendiamo solo le righe di Caltagirone e dei Comuni di confronto. Quattro fonti le scarichiamo direttamente: i
+          pagamenti per voce economica dagli open data SIOPE, i tempi di pagamento e i debiti verso i fornitori dalla
+          Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, e aliquote e tariffe del
+          calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì un controllo automatico riscarica tutto, rifà i
+          test e aggiorna il sito solo se i dati sono cambiati e coerenti.
+        </p>
+        <p style={{ maxWidth: "70ch" }}>
+          <strong>Perché manca il fabbisogno standard.</strong> Nei Comuni delle Regioni a statuto ordinario il sito originale
+          confronta la spesa con il fabbisogno standard calcolato da SOSE e pubblicato su OpenCivitas. Per i Comuni siciliani
+          quel dato non esiste: qui la spesa si legge per voce economica e si confronta con la mediana di{" "}
+          {CITTA.confronto} Comuni siciliani di dimensione simile. Quando il catalogo open data OpenBDAP tornerà disponibile
+          aggiungeremo la spesa per missione e programma dei rendiconti.
         </p>
         <p className="note">
-          Hai trovato un errore o vuoi proporre una fonte? Il codice è aperto (licenza AGPL v3):{" "}
-          <a href="https://github.com/salvy99/dove-vanno-i-soldi-degli-stabiesi/issues">scrivici su GitHub</a>.
+          Il codice è aperto (licenza AGPL v3) ed è derivato da{" "}
+          <a href="https://github.com/salvy99/dove-vanno-i-soldi-degli-stabiesi">Dove vanno i soldi degli stabiesi</a>, la versione
+          per Castellammare di Stabia del progetto{" "}
+          <a href="https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi">DoveVannoINostriSoldi</a>. Questo sito non è
+          del Comune di {CITTA.nome} e non ne rappresenta la posizione.
         </p>
       </section>
     </div>

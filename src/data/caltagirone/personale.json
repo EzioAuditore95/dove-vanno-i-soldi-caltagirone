@@ -1,0 +1,261 @@
+{
+  "id": "personale",
+  "titolo": "Chi lavora per il Comune",
+  "fonte": {
+    "ente": "Ragioneria Generale dello Stato · Conto annuale",
+    "url": "https://contoannuale.rgs.mef.gov.it/",
+    "licenza": "CC BY 3.0 (occupazione) · CC BY 4.0 (costo del lavoro)",
+    "periodo": "Dipendenti 2010-2024; costo del lavoro 2020"
+  },
+  "avvertenze": [
+    "Il personale a tempo indeterminato (anche part-time) è contato al 31 dicembre di ogni anno.",
+    "Il lavoro flessibile (tempo determinato, interinale, LSU) dal 2021 è espresso dalla fonte in unità annue, quindi può avere decimali.",
+    "Il costo del lavoro dettagliato è disponibile, per ora, solo per il 2020."
+  ],
+  "estratto": {
+    "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "commit": "c1b7343fd4fae50a867883c0b0eca19ef7d123a7",
+    "file": [
+      {
+        "percorso": "src/data/generated/integrated/rows/rgs-conto-annuale-*.jsonl.gz"
+      }
+    ]
+  },
+  "generato": "2026-12-10T19:47:37.222Z",
+  "dipendenti": [
+    {
+      "anno": 2010,
+      "donne": 171,
+      "uomini": 240,
+      "tempoIndeterminato": 311,
+      "flessibili": 100
+    },
+    {
+      "anno": 2011,
+      "donne": 172,
+      "uomini": 231,
+      "tempoIndeterminato": 299,
+      "flessibili": 104
+    },
+    {
+      "anno": 2012,
+      "donne": 162,
+      "uomini": 222,
+      "tempoIndeterminato": 280,
+      "flessibili": 104
+    },
+    {
+      "anno": 2013,
+      "donne": 155,
+      "uomini": 218,
+      "tempoIndeterminato": 276,
+      "flessibili": 97
+    },
+    {
+      "anno": 2014,
+      "donne": 137,
+      "uomini": 211,
+      "tempoIndeterminato": 270,
+      "flessibili": 78
+    },
+    {
+      "anno": 2015,
+      "donne": 134,
+      "uomini": 191,
+      "tempoIndeterminato": 247,
+      "flessibili": 78
+    },
+    {
+      "anno": 2016,
+      "donne": 124,
+      "uomini": 170,
+      "tempoIndeterminato": 215,
+      "flessibili": 79
+    },
+    {
+      "anno": 2017,
+      "donne": 123,
+      "uomini": 165,
+      "tempoIndeterminato": 209,
+      "flessibili": 79
+    },
+    {
+      "anno": 2018,
+      "donne": 122,
+      "uomini": 159,
+      "tempoIndeterminato": 198,
+      "flessibili": 83
+    },
+    {
+      "anno": 2019,
+      "donne": 138,
+      "uomini": 163,
+      "tempoIndeterminato": 232,
+      "flessibili": 69
+    },
+    {
+      "anno": 2020,
+      "donne": 150,
+      "uomini": 153,
+      "tempoIndeterminato": 283,
+      "flessibili": 20
+    },
+    {
+      "anno": 2021,
+      "donne": 147.63,
+      "uomini": 141.69,
+      "tempoIndeterminato": 266,
+      "flessibili": 23.32
+    },
+    {
+      "anno": 2022,
+      "donne": 147.22,
+      "uomini": 130.06,
+      "tempoIndeterminato": 248,
+      "flessibili": 29.28
+    },
+    {
+      "anno": 2023,
+      "donne": 144.21,
+      "uomini": 112,
+      "tempoIndeterminato": 225,
+      "flessibili": 31.21
+    },
+    {
+      "anno": 2024,
+      "donne": 136.06,
+      "uomini": 102.27,
+      "tempoIndeterminato": 215,
+      "flessibili": 23.33
+    }
+  ],
+  "annoCosto": 2020,
+  "costo2020": [
+    {
+      "voce": "STIPENDIO",
+      "codice": "A015",
+      "contratto": "RALN",
+      "centesimi": 517631000
+    },
+    {
+      "voce": "TREDICESIMA MENSILITA'",
+      "codice": "A035",
+      "contratto": "RALN",
+      "centesimi": 44956000
+    },
+    {
+      "voce": "RETRIBUZIONE DI POSIZIONE",
+      "codice": "I207",
+      "contratto": "RALN",
+      "centesimi": 18451300
+    },
+    {
+      "voce": "RETRIBUZIONI PERSONALE  A TEMPO DETERMINATO",
+      "codice": "P015",
+      "contratto": "RALN",
+      "centesimi": 14339200
+    },
+    {
+      "voce": "INDENNITA DI COMPARTO",
+      "codice": "I222",
+      "contratto": "RALN",
+      "centesimi": 12221200
+    },
+    {
+      "voce": "ARRETRATI PER ANNI PRECEDENTI",
+      "codice": "A045",
+      "contratto": "RALN",
+      "centesimi": 7191700
+    },
+    {
+      "voce": "ASSEGNI PER IL NUCLEO FAMILIARE",
+      "codice": "L005",
+      "contratto": "RALN",
+      "centesimi": 6776000
+    },
+    {
+      "voce": "COMPENSI ONERI RISCHI E DISAGI",
+      "codice": "S604",
+      "contratto": "RALN",
+      "centesimi": 6318500
+    },
+    {
+      "voce": "ELEMENTO PEREQUATIVO",
+      "codice": "S770",
+      "contratto": "RALN",
+      "centesimi": 6291900
+    },
+    {
+      "voce": "ALTRE SPESE ACCESSORIE ED INDENNITA' VARIE",
+      "codice": "S999",
+      "contratto": "RALN",
+      "centesimi": 6120600
+    },
+    {
+      "voce": "INDENNIT� ART. 42, COMMA 5-TER, D.LGS. 151/2001",
+      "codice": "I424",
+      "contratto": "RALN",
+      "centesimi": 4547600
+    },
+    {
+      "voce": "CONTRATTI DI COLLABORAZIONE COORDINATA E CONTINUATIVA",
+      "codice": "L108",
+      "contratto": "RALN",
+      "centesimi": 4406200
+    },
+    {
+      "voce": "IND. DI VIGILANZA",
+      "codice": "I125",
+      "contratto": "RALN",
+      "centesimi": 4119800
+    },
+    {
+      "voce": "IND. DI VACANZA CONTRATTUALE",
+      "codice": "I422",
+      "contratto": "RALN",
+      "centesimi": 3754400
+    },
+    {
+      "voce": "ALTRE SPESE",
+      "codice": "L110",
+      "contratto": "RALN",
+      "centesimi": 3115600
+    },
+    {
+      "voce": "R.I.A.",
+      "codice": "A031",
+      "contratto": "RALN",
+      "centesimi": 2867200
+    },
+    {
+      "voce": "PERSONALE SCOLASTICO",
+      "codice": "I143",
+      "contratto": "RALN",
+      "centesimi": 2674200
+    },
+    {
+      "voce": "ARRETRATI ANNI PRECEDENTI",
+      "codice": "S998",
+      "contratto": "RALN",
+      "centesimi": 2589900
+    },
+    {
+      "voce": "PROGRESSIONE PER CLASSI E SCATTI/FASCE RETRIBUTIVE",
+      "codice": "A032",
+      "contratto": "RALN",
+      "centesimi": 1094200
+    },
+    {
+      "voce": "STRAORDINARIO",
+      "codice": "T101",
+      "contratto": "RALN",
+      "centesimi": 652100
+    },
+    {
+      "voce": "ASSEGNO AD PERSONAM",
+      "codice": "I418",
+      "contratto": "RALN",
+      "centesimi": 230200
+    }
+  ]
+}

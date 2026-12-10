@@ -2,9 +2,9 @@
 
 import { useId, useState } from "react";
 import { BarList } from "@/components/bar-list";
-import { stimaImposte, stimaImu, stimaTari, type TipoImmobile, type TipoReddito } from "@/lib/calcolatore";
+import { TARI_DISPONIBILE, stimaImposte, stimaImu, stimaTari, type TipoImmobile, type TipoReddito } from "@/lib/calcolatore";
 import { euro } from "@/lib/format";
-import { ANNO_FISCALE } from "@/lib/regole-fiscali-2026";
+import { ADDIZIONALE_COMUNALE, ADDIZIONALE_COMUNALE_DESCRIZIONE, ADDIZIONALE_REGIONALE_DESCRIZIONE, ANNO_FISCALE } from "@/lib/regole-fiscali-2026";
 
 type Quota = { id: string; voce: string; quota: number };
 
@@ -67,7 +67,7 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
             aria-describedby={`${id}-hint`}
           />
           <span id={`${id}-hint`} className="hint">
-            È il lordo meno i contributi: lo trovi nella Certificazione Unica. Parte dal reddito medio di chi vive a Castellammare.
+            È il lordo meno i contributi: lo trovi nella Certificazione Unica. Parte dal reddito medio di chi vive a Caltagirone.
           </span>
         </div>
         <fieldset className="field" style={{ border: 0, margin: 0, padding: 0 }}>
@@ -84,8 +84,10 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
       </form>
 
       <details className="more casa" open={conCasa || undefined}>
-        <summary>Hai una casa? Aggiungi TARI e IMU</summary>
+        <summary>{TARI_DISPONIBILE ? "Hai una casa? Aggiungi TARI e IMU" : "Hai un'altra casa? Aggiungi l'IMU"}</summary>
         <div className="calc-form">
+          {TARI_DISPONIBILE && (
+          <>
           <div className="field">
             <label htmlFor={`${id}-mq`}>Metri quadri della casa in cui vivi</label>
             <input id={`${id}-mq`} className="input" inputMode="decimal" autoComplete="off" placeholder="es. 80" value={mq} onChange={(e) => setMq(e.target.value)} />
@@ -101,6 +103,8 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
               ))}
             </select>
           </div>
+          </>
+          )}
           <div className="field">
             <label htmlFor={`${id}-rendita`}>Rendita catastale di un&apos;altra casa</label>
             <input id={`${id}-rendita`} className="input" inputMode="decimal" autoComplete="off" placeholder="es. 500" value={rendita} onChange={(e) => setRendita(e.target.value)} />
@@ -130,16 +134,16 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
           max={Math.max(s.stato, s.regione, alComune, 1)}
           items={[
             { id: "stato", label: "Allo Stato · IRPEF", value: s.stato, display: euro(s.stato), sub: `IRPEF lorda ${euro(s.irpefLorda)} meno ${euro(Math.min(s.detrazioni, s.irpefLorda))} di detrazioni` },
-            { id: "regione", label: "Alla Regione Campania · addizionale regionale", value: s.regione, display: euro(s.regione), sub: "Da 1,73% a 3,33% a scaglioni" },
+            { id: "regione", label: "Alla Regione Siciliana · addizionale regionale", value: s.regione, display: euro(s.regione), sub: ADDIZIONALE_REGIONALE_DESCRIZIONE },
             {
               id: "comune",
-              label: conCasa ? "Al Comune di Castellammare · addizionale, TARI e IMU" : "Al Comune di Castellammare · addizionale comunale",
+              label: conCasa ? "Al Comune di Caltagirone · addizionale, TARI e IMU" : "Al Comune di Caltagirone · addizionale comunale",
               value: alComune,
               display: euro(alComune),
               alt: true,
               sub: conCasa
                 ? `Addizionale ${euro(s.comune)} · TARI ${euro(tari.tari)} · IMU ${euro(imu)}`
-                : "0,7%, esente fino a 10.000 €",
+                : ADDIZIONALE_COMUNALE_DESCRIZIONE,
             },
             ...(altriEnti > 0
               ? [
@@ -158,7 +162,7 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
         {tari.totale > 0 && (
           <p className="callout">
             La tua bolletta TARI stimata è di <strong>{euro(tari.totale, true)}</strong> l&apos;anno: {euro(tari.tari, true)} di tariffa comunale,{" "}
-            {euro(tari.tefa, true)} di TEFA e {euro(tari.arera, true)} di componenti nazionali ARERA. Con la TARI il Comune copre solo il servizio rifiuti, che nel {ANNO_FISCALE} gli costa circa 15,7 milioni di euro.
+            {euro(tari.tefa, true)} di TEFA e {euro(tari.arera, true)} di componenti nazionali ARERA. Con la TARI il Comune copre solo il servizio rifiuti.
           </p>
         )}
 
@@ -168,7 +172,7 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
             <div>
               <p className="note">
                 Il Comune mette {imu > 0 ? "addizionale e IMU" : "l'addizionale"} nel bilancio insieme agli altri tributi e può usarli per qualsiasi
-                spesa. Se li dividessimo come la spesa per le funzioni fondamentali ({annoScontrino}), andrebbero così:
+                spesa. Se li dividessimo come i pagamenti del Comune nel {annoScontrino}, andrebbero così:
               </p>
               <BarList
                 label="I tuoi soldi al Comune, divisi come la spesa comunale"
@@ -178,14 +182,15 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
           </details>
         ) : (
           <p className="callout">
-            Con questo reddito non paghi l&apos;addizionale comunale: sei sotto la soglia di esenzione di 10.000 € oppure non devi
-            IRPEF dopo le detrazioni.
+            Con questo reddito non paghi l&apos;addizionale comunale:{" "}
+            {ADDIZIONALE_COMUNALE.esenzioneFino > 0 ? `sei sotto la soglia di esenzione di ${euro(ADDIZIONALE_COMUNALE.esenzioneFino)} oppure ` : ""}non devi IRPEF dopo le
+            detrazioni.
           </p>
         )}
 
         <p className="note">
-          Stima indicativa con le regole {ANNO_FISCALE}: scaglioni IRPEF, detrazioni per tipo di reddito, aliquote di Regione Campania e Comune, tariffe TARI
-          e aliquote IMU deliberate. Non considera familiari a carico, spese detraibili, oneri deducibili, riduzioni TARI (ISEE, compostaggio, disabilità) né
+          Stima indicativa con le regole {ANNO_FISCALE}: scaglioni IRPEF, detrazioni per tipo di reddito, aliquote di Regione Siciliana e Comune
+          {TARI_DISPONIBILE ? ", tariffe TARI" : ""} e aliquote IMU deliberate.{!TARI_DISPONIBILE && " La TARI non è ancora stimata: le tariffe del Comune non sono pubblicate sul portale delle Finanze."} Non considera familiari a carico, spese detraibili, oneri deducibili, riduzioni TARI (ISEE, compostaggio, disabilità) né
           altri immobili.
           {tipo === "dipendente" && reddito > 0 && reddito <= 20000 &&
             " Se sei un dipendente e guadagni fino a 20.000 €, ricevi anche un bonus in busta paga (dal 4,8% al 7,1% del reddito da lavoro) che qui non togliamo."}{" "}

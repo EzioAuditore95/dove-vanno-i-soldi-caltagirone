@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Estrae dal repository DoveVannoINostriSoldi solo i dati che riguardano
-// Castellammare di Stabia (e un gruppo di Comuni di confronto) e li scrive in
-// src/data/castellammare/*.json.
+// Estrae dal repository DoveVannoINostriSoldi solo i dati che riguardano il
+// Comune scelto in scripts/comune.config.json (e i suoi Comuni di confronto) e
+// li scrive in src/data/caltagirone/*.json.
 //
 // Uso:
 //   git clone --depth 1 https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi .cache/upstream
@@ -20,34 +20,20 @@ import { gunzipSync } from "node:zlib";
 const ROOT = resolve(import.meta.dirname, "..");
 const UPSTREAM = resolve(ROOT, process.env.UPSTREAM_DIR ?? ".cache/upstream");
 const GEN = join(UPSTREAM, "src/data/generated");
-const OUT = join(ROOT, "src/data/castellammare");
+const OUT = join(ROOT, "src/data/caltagirone");
 const UPSTREAM_REPO = "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi";
 
-const CITTA = {
-  nome: "Castellammare di Stabia",
-  istat: "063024",
-  catastale: "C129",
-  codiceFiscale: "82000270635",
-  ipa: "c_c129",
-  cap: "80053",
-};
+const CONFIG = JSON.parse(readFileSync(join(ROOT, "scripts/comune.config.json"), "utf8"));
+const CITTA = CONFIG.citta;
+const CONFRONTO = CONFIG.confronto;
 
-// Comuni di confronto: vicini della costa stabiese-vesuviana e Comuni della
-// Città metropolitana di Napoli con popolazione simile (40-80 mila abitanti).
-const CONFRONTO = [
-  { nome: "Torre del Greco", istat: "063084" },
-  { nome: "Torre Annunziata", istat: "063083" },
-  { nome: "Ercolano", istat: "063064" },
-  { nome: "Portici", istat: "063059" },
-  { nome: "Pozzuoli", istat: "063060" },
-  { nome: "Casoria", istat: "063023" },
-  { nome: "Afragola", istat: "063002" },
-  { nome: "Acerra", istat: "063001" },
-  { nome: "Gragnano", istat: "063035" },
-  { nome: "Pompei", istat: "063058" },
-  { nome: "Sorrento", istat: "063080" },
-  { nome: "Vico Equense", istat: "063086" },
-];
+// I nomi nelle fonti sono in maiuscolo con l'apostrofo al posto dell'accento
+// ("PATERNO'"): si confrontano sempre in questa forma.
+const ACCENTI = { À: "A'", È: "E'", É: "E'", Ì: "I'", Ò: "O'", Ù: "U'" };
+const nomeFonte = (n) => n.toUpperCase().replace(/[ÀÈÉÌÒÙ]/g, (c) => ACCENTI[c]);
+// I nomi dei Comuni contengono solo lettere, spazi e apostrofi: nessun carattere speciale da proteggere.
+const nomeRegex = (n) => new RegExp(nomeFonte(n), "i");
+const CITTA_RE = nomeRegex(CITTA.nome);
 
 if (!existsSync(GEN)) {
   console.error(`Cartella dati non trovata: ${GEN}\nClona il repository originale e imposta UPSTREAM_DIR.`);
@@ -170,10 +156,12 @@ const irpefByIstat = new Map(irpefFile.data.municipalities.filter((r) => istatCo
 for (const code of istatCodes) if (!irpefByIstat.has(code)) throw new Error(`IRPEF: Comune ${code} mancante`);
 for (const c of CONFRONTO) {
   const name = irpefByIstat.get(c.istat).nome;
-  if (name.toUpperCase() !== c.nome.toUpperCase()) throw new Error(`Codice ISTAT ${c.istat} è ${name}, non ${c.nome}`);
+  if (name !== nomeFonte(c.nome)) throw new Error(`Codice ISTAT ${c.istat} è ${name}, non ${c.nome}`);
 }
 const regions = Array.isArray(irpefFile.data.regions) ? irpefFile.data.regions : Object.values(irpefFile.data.regions);
-const campania = regions.find((r) => r.name === "Campania");
+const regione = regions.find((r) => r.name === CITTA.regione.nome);
+if (!regione) throw new Error(`IRPEF: regione ${CITTA.regione.nome} mancante`);
+if (irpefByIstat.get(CITTA.istat).nome !== nomeFonte(CITTA.nome)) throw new Error("IRPEF: nome del Comune inatteso");
 const meta = irpefMeta.data;
 write("irpef", {
   id: "irpef",
@@ -195,8 +183,8 @@ write("irpef", {
   generato: generatedAt,
   annoImposta: meta.period.taxYear,
   misure: irpefMeasures,
-  castellammare: irpefByIstat.get(CITTA.istat),
-  campania: decodeIrpefAggregate(campania),
+  citta: irpefByIstat.get(CITTA.istat),
+  regione: { nome: CITTA.regione.nome, ...decodeIrpefAggregate(regione) },
   italia: decodeIrpefAggregate(irpefFile.data.national.assigned),
   confronto: CONFRONTO.map((c) => irpefByIstat.get(c.istat)),
 });
@@ -205,7 +193,7 @@ write("irpef", {
 function siopeYear(kind, rel) {
   const f = readJson(rel);
   const d = f.data;
-  const pick = (name) => d.municipalities.find((r) => r[2] === `COMUNE DI ${name.toUpperCase()}`);
+  const pick = (name) => d.municipalities.find((r) => r[2] === `COMUNE DI ${nomeFonte(name)}`);
   const decode = (row, nome) => {
     if (!row) throw new Error(`SIOPE ${rel}: ${nome} mancante`);
     const [codiceFiscale, ipa, , , , popolazione, totale, perTitolo] = row;
@@ -224,7 +212,7 @@ function siopeYear(kind, rel) {
     ultimoMese: d.latestMonth,
     completo: d.latestMonth === 12,
     tipo: kind,
-    castellammare: decode(pick(CITTA.nome), CITTA.nome),
+    citta: decode(pick(CITTA.nome), CITTA.nome),
     confronto: CONFRONTO.map((c) => decode(pick(c.nome), c.nome)),
   };
 }
@@ -245,9 +233,9 @@ const siopeFiles = [
 ];
 if (siopeFiles.filter((y) => y.completo).length < 4) throw new Error("SIOPE: servono almeno due anni completi di pagamenti e incassi");
 for (const y of siopeFiles) {
-  if (y.castellammare.codiceFiscale !== CITTA.codiceFiscale) throw new Error("SIOPE: codice fiscale del Comune inatteso");
-  const sum = y.castellammare.perTitolo.reduce((a, t) => a + (t.centesimi ?? 0), 0);
-  if (sum !== y.castellammare.totaleCentesimi) throw new Error(`SIOPE ${y.anno} ${y.tipo}: i titoli non tornano col totale`);
+  if (y.citta.codiceFiscale !== CITTA.codiceFiscale) throw new Error("SIOPE: codice fiscale del Comune inatteso");
+  const sum = y.citta.perTitolo.reduce((a, t) => a + (t.centesimi ?? 0), 0);
+  if (sum !== y.citta.totaleCentesimi) throw new Error(`SIOPE ${y.anno} ${y.tipo}: i titoli non tornano col totale`);
 }
 write("siope", {
   id: "siope",
@@ -256,93 +244,26 @@ write("siope", {
     ente: "Banca d'Italia · Ragioneria Generale dello Stato (SIOPE)",
     url: "https://www.siope.it/Siope/",
     licenza: "IODL 2.0 / CC BY",
-    periodo: "2024, 2025 e 2026 (fino all'ultimo mese disponibile)",
+    periodo: `${siopeFiles.map((y) => y.anno).filter((a, i, l) => l.indexOf(a) === i).join(", ")} (l'anno in corso fino all'ultimo mese disponibile)`,
   },
   avvertenze: [
     "Sono movimenti di cassa: soldi effettivamente entrati o usciti nell'anno, anche se riferiti a impegni di anni precedenti.",
     "Le partite di giro e i conti per terzi sono soldi che il Comune incassa e gira ad altri (ritenute, depositi): non sono spesa del Comune.",
-    "Il 2026 è parziale: arriva fino all'ultimo mese pubblicato.",
+    "L'anno in corso è parziale: arriva fino all'ultimo mese pubblicato.",
   ],
   estratto: estratto(...siopeFiles.map((y) => y.file)),
   generato: generatedAt,
   anni: siopeFiles.map(({ file, ...rest }) => rest),
 });
 
-// ---------------------------------------------------------------- OpenCivitas: spesa storica vs fabbisogno standard
-const ocYears = anniDa(/^opencivitas-(\d{4})\.json$/);
-const ocFunctions = [
-  ["rifiuti", "Rifiuti"],
-  ["amministrazione", "Uffici e amministrazione"],
-  ["sociale-asili", "Sociale e asili nido"],
-  ["polizia", "Polizia locale"],
-  ["istruzione", "Scuole (servizi comunali)"],
-  ["viabilita", "Strade e territorio"],
-];
-const ocFiles = [];
-function ocRows(rel) {
-  const f = readJson(rel);
-  ocFiles.push(f);
-  const cols = f.data.municipalityColumns;
-  const toObj = (r) => Object.fromEntries(cols.map((c, i) => [c, r[i]]));
-  return { f, rows: new Map(f.data.municipalityRows.filter((r) => istatCodes.has(r[0])).map((r) => [r[0], toObj(r)])) };
-}
-const ocSlim = (o) =>
-  o && {
-    spesaStoricaCentesimi: o.historicalSpendingCents,
-    spesaStandardCentesimi: o.standardSpendingCents,
-    storicaPerAbitanteCentesimi: o.historicalPerCapitaCents,
-    standardPerAbitanteCentesimi: o.standardPerCapitaCents,
-    differenzaPuntiBase: o.differenceBasisPoints,
-    serviziDifferenzaPuntiBase: o.serviceDifferenceBasisPoints,
-    livelloSpesa: o.spendingLevel,
-    livelloServizi: o.serviceLevel,
-  };
-const ocSeries = ocYears.map((year) => {
-  const { f, rows } = ocRows(`opencivitas-${year}.json`);
-  return { anno: year, fonte: f.data.source ?? null, castellammare: ocSlim(rows.get(CITTA.istat)) };
-});
-// Anni in cui la fonte pubblica tutte e sei le funzioni (servono per lo scontrino).
-const ocAnniFunzioni = ocYears.filter((y) => ocFunctions.every(([slug]) => generatedFiles.includes(`opencivitas-${y}-${slug}.json`)));
-const ocFunctionYears = ocAnniFunzioni.slice(-3).map((year) => ({
-  anno: year,
-  funzioni: ocFunctions.map(([slug, label]) => {
-    const { rows } = ocRows(`opencivitas-${year}-${slug}.json`);
-    return { id: slug, voce: label, castellammare: ocSlim(rows.get(CITTA.istat)), confronto: CONFRONTO.map((c) => ({ nome: c.nome, ...ocSlim(rows.get(c.istat)) })) };
-  }),
-}));
-const oc2022 = ocRows("opencivitas-2022.json");
-const ocSource = oc2022.f.data.source;
-write("opencivitas", {
-  id: "opencivitas",
-  titolo: "Spesa del Comune per le funzioni fondamentali, confrontata con il fabbisogno standard",
-  fonte: {
-    ente: ocSource.owner,
-    url: ocSource.landingUrl,
-    licenza: ocSource.license,
-    periodo: (() => {
-      const mancanti = [];
-      for (let y = ocYears[0]; y <= ocYears.at(-1); y++) if (!ocYears.includes(y)) mancanti.push(y);
-      return `${ocYears[0]}-${ocYears.at(-1)}${mancanti.length ? ` (manca${mancanti.length > 1 ? "no" : ""} il ${mancanti.join(", ")})` : ""}`;
-    })(),
-  },
-  avvertenze: [
-    "La spesa standard è quanto lo Stato stima che servirebbe a un Comune con le stesse caratteristiche: non è un tetto né un obiettivo di legge.",
-    "Una spesa sopra lo standard chiede una spiegazione; una spesa sotto lo standard può corrispondere a meno servizi.",
-    "Riguarda solo le funzioni fondamentali (amministrazione, polizia locale, istruzione, strade, rifiuti, sociale), non tutto il bilancio.",
-    "Il livello dei servizi confronta i servizi offerti con la media dei Comuni della stessa fascia di popolazione.",
-  ],
-  metodologia: oc2022.f.data.methodology,
-  estratto: estratto(...ocFiles.filter((f, i, a) => a.findIndex((g) => g.file === f.file) === i)),
-  generato: generatedAt,
-  serie: ocSeries.map(({ fonte, ...rest }) => rest),
-  funzioni: ocFunctionYears,
-  confronto2022: CONFRONTO.map((c) => ({ nome: c.nome, istat: c.istat, ...ocSlim(oc2022.rows.get(c.istat)) })),
-});
+// OpenCivitas (spesa storica e fabbisogno standard) copre solo i Comuni delle
+// Regioni a statuto ordinario: per la Sicilia non esiste. La spesa per voce
+// viene da SIOPE (scripts/estrai-siope-voci.py).
 
-// ---------------------------------------------------------------- PNRR: progetti localizzati a Castellammare
+// ---------------------------------------------------------------- PNRR: progetti localizzati in città
 const pnrrRows = [];
 const pnrrEstrazioni = new Set();
-for (const r of integratedRows("pnrr-progetti", /CASTELLAMMARE DI STABIA/i)) {
+for (const r of integratedRows("pnrr-progetti", CITTA_RE)) {
   const c = r.cells;
   if (c["Data di Estrazione"]) pnrrEstrazioni.add(c["Data di Estrazione"]);
   let locs = [];
@@ -351,7 +272,7 @@ for (const r of integratedRows("pnrr-progetti", /CASTELLAMMARE DI STABIA/i)) {
   } catch {
     throw new Error(`PNRR: localizzazioni illeggibili per ${c.CUP}`);
   }
-  const here = locs.find((l) => l[2] === "063" && l[4] === "024");
+  const here = locs.find((l) => l[2] === CITTA.istat.slice(0, 3) && l[4] === CITTA.istat.slice(3));
   if (!here) continue; // la parola compare altrove (es. nel nome del soggetto), ma il progetto non è localizzato qui
   pnrrRows.push({
     cup: c["CUP"],
@@ -373,7 +294,7 @@ for (const r of integratedRows("pnrr-progetti", /CASTELLAMMARE DI STABIA/i)) {
     finePrevista: c["Data Fine Progetto Prevista"],
     fineEffettiva: c["Data Fine Progetto Effettiva"] || null,
     localizzazioni: locs.length,
-    // Quota del progetto attribuita dalla fonte a Castellammare ("50,00" = metà).
+    // Quota del progetto attribuita dalla fonte alla città ("50,00" = metà).
     quotaPercentuale: toInt(here[6]),
     finanziamentoAttribuitoCentesimi:
       toInt(here[6]) === null || euroToCents(c["Finanziamento Totale"]) === null
@@ -385,7 +306,7 @@ pnrrRows.sort((a, b) => (b.finanziamentoTotaleCentesimi ?? 0) - (a.finanziamento
 const pnrrCatalog = catalogEntry("pnrr-progetti");
 write("pnrr", {
   id: "pnrr",
-  titolo: "Progetti PNRR localizzati a Castellammare di Stabia",
+  titolo: `Progetti PNRR localizzati a ${CITTA.nome}`,
   fonte: {
     ente: "Italia Domani · Presidenza del Consiglio / MEF (ReGiS)",
     url: "https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html",
@@ -394,7 +315,7 @@ write("pnrr", {
   },
   avvertenze: [
     "Il finanziamento è quello assegnato al progetto, non quanto è già stato pagato.",
-    "Alcuni progetti sono localizzati in più Comuni: per questi indichiamo anche la quota che la fonte attribuisce a Castellammare.",
+    `Alcuni progetti sono localizzati in più Comuni: per questi indichiamo anche la quota che la fonte attribuisce a ${CITTA.nome}.`,
     "Comprende anche crediti d'imposta a imprese (Transizione 5.0) e progetti di scuole ed enti diversi dal Comune.",
   ],
   estratto: { repository: UPSTREAM_REPO, commit: upstreamCommit, file: [{ percorso: "src/data/generated/integrated/rows/pnrr-progetti.part-*.jsonl.gz" }] },
@@ -406,11 +327,11 @@ write("pnrr", {
 
 // ---------------------------------------------------------------- Personale del Comune (Conto annuale RGS)
 const staffRows = [];
-for (const r of integratedRows(ultimoDatasetIntegrato(/^rgs-conto-annuale-occupazione-ente-\d{4}-\d{4}$/), /CASTELLAMMARE DI STABIA/i)) {
+for (const r of integratedRows(ultimoDatasetIntegrato(/^rgs-conto-annuale-occupazione-ente-\d{4}-\d{4}$/), CITTA_RE)) {
   const c = r.cells;
-  // Il nome dell'ente cambia nel 2021 ("COMUNE DI ..."): il codice istituzione RGS 1889 resta stabile
-  // ed esclude l'AAST e Castellammare del Golfo.
-  if (c["Codice istituzione"] !== "1889" || c["Tipo istituzione"] !== "COMUNI") continue;
+  // Il nome dell'ente cambia nel 2021 ("COMUNE DI ..."): il codice istituzione RGS resta stabile
+  // ed esclude gli altri enti con lo stesso nome (ordini professionali, aziende).
+  if (c["Codice istituzione"] !== CITTA.rgsIstituzione || c["Tipo istituzione"] !== "COMUNI") continue;
   const n = (k) => toInt(c[k]) ?? 0;
   const fissi = (s) => n(`Numero Dipendenti ${s} Tempo Pieno`) + n(`Numero Dipendenti ${s} Part time Inf. 50%`) + n(`Numero Dipendenti ${s} Part time Sup. 50%`);
   const flessibili = (s) =>
@@ -428,9 +349,9 @@ staffRows.sort((a, b) => a.anno - b.anno);
 const DS_COSTO = ultimoDatasetIntegrato(/^rgs-conto-annuale-costo-\d{4}$/);
 const ANNO_COSTO = Number(DS_COSTO.slice(-4));
 const costRows = [];
-for (const r of integratedRows(DS_COSTO, /CASTELLAMMARE DI STABIA/i)) {
+for (const r of integratedRows(DS_COSTO, CITTA_RE)) {
   const c = r.cells;
-  if (c["Codice istituzione"] !== "1889" || c["Descrizione tipo"] !== "COMUNI") continue;
+  if (c["Codice istituzione"] !== CITTA.rgsIstituzione || c["Descrizione tipo"] !== "COMUNI") continue;
   const cents = euroToCents(c["Importo euro"]);
   costRows.push({ voce: c["Descrizione voce"], codice: c["Voce spesa"], contratto: c["Contratto"], centesimi: c["Segno fonte"] === "-" ? -cents : cents });
 }
@@ -458,7 +379,7 @@ write("personale", {
 
 // ---------------------------------------------------------------- Patrimonio immobiliare pubblico in città
 const beni = [];
-for (const r of integratedRows(ultimoDatasetIntegrato(/^mef-patrimonio-beni-\d{4}$/), /C129/)) {
+for (const r of integratedRows(ultimoDatasetIntegrato(/^mef-patrimonio-beni-\d{4}$/), new RegExp(CITTA.catastale))) {
   const c = r.cells;
   if (c["Codice catastale comune del bene"] !== CITTA.catastale) continue;
   beni.push({
@@ -473,7 +394,7 @@ for (const r of integratedRows(ultimoDatasetIntegrato(/^mef-patrimonio-beni-\d{4
   });
 }
 const fermi = [];
-for (const r of integratedRows(ultimoDatasetIntegrato(/^mef-patrimonio-fabbricati-fermi-\d{4}$/), /C129/)) {
+for (const r of integratedRows(ultimoDatasetIntegrato(/^mef-patrimonio-fabbricati-fermi-\d{4}$/), new RegExp(CITTA.catastale))) {
   const c = r.cells;
   if (c["Codice catastale comune del bene"] !== CITTA.catastale) continue;
   fermi.push({
@@ -486,7 +407,7 @@ for (const r of integratedRows(ultimoDatasetIntegrato(/^mef-patrimonio-fabbricat
 }
 write("patrimonio", {
   id: "patrimonio",
-  titolo: "Immobili pubblici a Castellammare",
+  titolo: `Immobili pubblici a ${CITTA.nome}`,
   fonte: {
     ente: "MEF · Dipartimento del Tesoro (censimento immobili pubblici)",
     url: "https://www.de.mef.gov.it/it/attivita_istituzionali/patrimonio_pubblico/censimento_immobili_pubblici/",
@@ -495,7 +416,7 @@ write("patrimonio", {
   },
   avvertenze: [
     "Sono i beni dichiarati dagli enti al censimento del MEF: un bene non dichiarato non compare.",
-    "Comprende immobili di più enti (Comune, Comune di Napoli, Agenzia regionale per l'edilizia residenziale, ecc.), non solo del Comune di Castellammare.",
+    `Comprende immobili di più enti (Comune, Regione, Istituto autonomo case popolari, ecc.), non solo del Comune di ${CITTA.nome}.`,
     "“Non utilizzato” è lo stato dichiarato dall'ente proprietario alla data del censimento.",
   ],
   estratto: { repository: UPSTREAM_REPO, commit: upstreamCommit, file: [{ percorso: "src/data/generated/integrated/rows/mef-patrimonio-*-2023.part-*.jsonl.gz" }] },
@@ -554,7 +475,7 @@ write("appalti", {
 
 // ---------------------------------------------------------------- Scuole statali in città
 let scuole = null;
-for (const r of integratedRows("mim-scuole-statali-comuni", /063024/)) {
+for (const r of integratedRows("mim-scuole-statali-comuni", new RegExp(CITTA.istat))) {
   if (r.cells["Codice ISTAT comune"] === CITTA.istat) scuole = { annoScolastico: r.cells["Anno scolastico"], sedi: toInt(r.cells["Sedi scolastiche statali"]) };
 }
 const scuoleCatalog = catalogEntry("mim-scuole-statali-comuni");

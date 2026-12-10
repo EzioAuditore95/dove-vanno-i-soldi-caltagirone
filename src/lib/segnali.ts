@@ -4,16 +4,16 @@
 //
 // Funzione pura: riceve i dati già caricati, così i test la eseguono con Node.
 
-import { titolo, totaleProprio, type EnteSiope } from "./conti.ts";
+import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type EnteVoci, type IdGruppo } from "./conti.ts";
 import { data, euro, euroMln, numero, percentualeConSegno } from "./format.ts";
 
 export const SOGLIE = {
-  /** Spesa sopra lo standard da segnalare (punti percentuali). */
-  sopraStandard: 15,
-  /** Spesa sotto lo standard da segnalare. */
-  sottoStandard: -30,
-  /** Livello dei servizi OpenCivitas (0-10) considerato basso. */
-  serviziBassi: 3,
+  /** Voce di spesa per abitante sopra la mediana dei Comuni di confronto (per cento). */
+  sopraMediana: 30,
+  /** Investimenti per abitante sotto la mediana dei Comuni di confronto (per cento). */
+  investimentiSottoMediana: -30,
+  /** Debito commerciale scaduto per abitante, in multipli della mediana dei Comuni di confronto. */
+  debitoMultiploMediana: 2,
   /** Calo del personale stabile dal primo anno disponibile. */
   caloPersonale: -25,
   /** Calo dei tributi incassati tra gli ultimi due anni completi. */
@@ -26,7 +26,7 @@ export const SOGLIE = {
   caloDebito: -25,
 } as const;
 
-export type Area = "Servizi" | "Spesa" | "Entrate" | "PNRR" | "Fondi europei" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti";
+export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti";
 
 export type Segnale = {
   id: string;
@@ -40,17 +40,19 @@ export type Segnale = {
   link: string;
 };
 
-type OcSlim = {
-  storicaPerAbitanteCentesimi: number;
-  standardPerAbitanteCentesimi: number;
-  differenzaPuntiBase: number;
-  serviziDifferenzaPuntiBase: number;
-  livelloServizi: number | null;
+type AnnoVoci = {
+  anno: number;
+  completo: boolean;
+  citta: EnteVoci;
+  confronto: EnteVoci[];
+  gestioneCommissariale: { totaleCentesimi: number; dal: string }[];
 };
 
 export type DatiSegnali = {
-  opencivitas: { serie: { anno: number; castellammare: OcSlim | null }[]; funzioni: { anno: number; funzioni: { id: string; voce: string; castellammare: OcSlim }[] }[] };
-  siope: { anni: { anno: number; completo: boolean; tipo: "pagamenti" | "incassi"; castellammare: EnteSiope }[] };
+  /** Il Comune: nome per i testi e codice IPA per trovarlo nelle fonti. */
+  citta: { nome: string; ipa: string };
+  voci: { anni: AnnoVoci[] };
+  siope: { anni: { anno: number; completo: boolean; tipo: "pagamenti" | "incassi"; citta: EnteSiope; confronto: EnteSiope[] }[] };
   personale: { dipendenti: { anno: number; tempoIndeterminato: number }[] };
   patrimonio: { fabbricatiFermi: { ente: string; utilizzo: string; fabbricati: number | null }[] };
   pnrr: { dataEstrazione: string | null; progetti: { stato: string; finePrevista: string; soggettoAttuatore: string; finanziamentoAttribuitoCentesimi: number | null }[] };
@@ -68,93 +70,89 @@ export type DatiSegnali = {
   };
   irpef: {
     annoImposta: number;
-    castellammare: { misure: Record<string, { frequenza: number; centesimi: number }> };
+    citta: { misure: Record<string, { frequenza: number; centesimi: number }> };
     italia: { misure: Record<string, { frequenza: number; centesimi: number }> };
   };
 };
 
-const DOMANDE_SOPRA: Record<string, string> = {
-  amministrazione: "Quali costi fanno salire la spesa per uffici e amministrazione: personale, consulenze, contenziosi, organi istituzionali?",
-  rifiuti: "Perché la gestione dei rifiuti costa più dello standard e quali risultati ottiene in raccolta differenziata e pulizia?",
+const DOMANDE_SOPRA: Partial<Record<IdGruppo, string>> = {
+  personale: "Il costo del personale è più alto dei Comuni simili per numero di dipendenti, per inquadramenti o per arretrati pagati nell'anno?",
+  "beni-servizi": "Quali contratti pesano di più (rifiuti, energia, servizi sociali) e perché costano più che nei Comuni simili?",
+  trasferimenti: "A chi vanno i contributi e i trasferimenti del Comune, e con quali criteri?",
+  interessi: "Quanto debito ha il Comune, a quali tassi, e si può rinegoziare?",
+  mutui: "Quanto resta da restituire dei mutui e dei piani di rientro, e fino a quando peseranno sul bilancio?",
+  altro: "Quali spese ci sono dentro le voci residue: sentenze, risarcimenti, rimborsi, imposte?",
 };
 
-// Nomi brevi delle funzioni OpenCivitas, per elenchi leggibili.
-const BREVE: Record<string, string> = {
-  amministrazione: "uffici",
-  istruzione: "scuole",
-  viabilita: "strade",
-  "sociale-asili": "sociale e asili nido",
-  polizia: "polizia locale",
-  rifiuti: "rifiuti",
+const NOMI_BREVI: Record<IdGruppo, string> = {
+  personale: "personale",
+  "beni-servizi": "beni e servizi",
+  trasferimenti: "contributi e trasferimenti",
+  interessi: "interessi sui debiti",
+  mutui: "rate dei mutui",
+  investimenti: "investimenti",
+  altro: "altre spese",
 };
-const breve = (f: { id: string; voce: string }) => BREVE[f.id] ?? f.voce.toLowerCase();
 
 const variazione = (nuovo: number, vecchio: number) => ((nuovo - vecchio) / vecchio) * 100;
 const daGgMmAaaa = (s: string) => {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s ?? "");
   return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
 };
-const elenco = (voci: string[]) => (voci.length <= 1 ? voci.join("") : `${voci.slice(0, -1).join(", ")} e ${voci.at(-1)}`);
 const redditoMedio = (b: { misure: Record<string, { frequenza: number; centesimi: number }> }) =>
   b.misure.comprehensiveIncome.centesimi / 100 / b.misure.comprehensiveIncome.frequenza;
 
 export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   const out: Segnale[] = [];
 
-  // ---------------------------------------------------------------- OpenCivitas
-  const ultimaSerie = d.opencivitas.serie.filter((s) => s.castellammare).at(-1);
-  if (ultimaSerie?.castellammare && (ultimaSerie.castellammare.livelloServizi ?? 99) <= SOGLIE.serviziBassi) {
-    const c = ultimaSerie.castellammare;
-    out.push({
-      id: "servizi-bassi",
-      area: "Servizi",
-      titolo: "Il livello dei servizi è molto basso",
-      dato: `${numero(c.livelloServizi)}/10 nel ${ultimaSerie.anno}`,
-      confronto: `servizi ${percentualeConSegno(c.serviziDifferenzaPuntiBase / 100)} rispetto ai Comuni della stessa dimensione`,
-      spiegazione:
-        "È l'indicatore OpenCivitas che confronta quanti servizi offre il Comune con la media dei Comuni della stessa fascia di popolazione.",
-      domanda: "Quali servizi offerti dai Comuni simili mancano a Castellammare, e perché?",
-      fonte: `OpenCivitas ${ultimaSerie.anno}`,
-      link: "/comune",
-    });
-  }
-
-  const blocco = d.opencivitas.funzioni.at(-1);
-  if (blocco) {
-    for (const f of blocco.funzioni) {
-      const c = f.castellammare;
-      const scarto = c.differenzaPuntiBase / 100;
-      if (scarto < SOGLIE.sopraStandard) continue;
-      const serviziBassi = c.livelloServizi !== null && c.livelloServizi <= SOGLIE.serviziBassi;
+  // ---------------------------------------------------------------- Voci di spesa (SIOPE)
+  const annoVoci = d.voci.anni.filter((a) => a.completo).at(-1);
+  if (annoVoci) {
+    const sc = calcolaScontrino(annoVoci);
+    for (const v of sc.voci) {
+      if (v.id === "investimenti" || v.scartoPercentuale < SOGLIE.sopraMediana) continue;
       out.push({
-        id: `sopra-standard-${f.id}`,
+        id: `sopra-mediana-${v.id}`,
         area: "Spesa",
-        titolo: serviziBassi ? `${f.voce}: si spende di più, ma i servizi sono bassi` : `${f.voce}: si spende molto più dello standard`,
-        dato: `${euro(c.storicaPerAbitanteCentesimi / 100)} per abitante nel ${blocco.anno}`,
-        confronto: `standard ${euro(c.standardPerAbitanteCentesimi / 100)} (${percentualeConSegno(scarto)})${serviziBassi ? ` · servizi ${numero(c.livelloServizi)}/10` : ""}`,
-        spiegazione: `La spesa standard è la stima dello Stato per un Comune con le stesse caratteristiche. Se il Comune spende di più, chi amministra dovrebbe spiegare perché.${
-          serviziBassi ? ` Qui però il livello dei servizi è ${numero(c.livelloServizi)}/10 rispetto ai Comuni della stessa dimensione.` : ""
-        }`,
-        domanda: DOMANDE_SOPRA[f.id] ?? `Cosa spiega la spesa sopra lo standard per ${f.voce.toLowerCase()}?`,
-        fonte: `OpenCivitas ${blocco.anno}`,
-        link: "/comune",
+        titolo: `${v.voce}: il Comune paga molto più dei Comuni simili`,
+        dato: `${euro(v.perAbitante)} per abitante nel ${sc.anno}`,
+        confronto: `mediana di ${annoVoci.confronto.length} Comuni siciliani di confronto ${euro(v.medianaConfronto)} (${percentualeConSegno(v.scartoPercentuale)})`,
+        spiegazione: `${v.spiegazione}. I Comuni organizzano i servizi in modo diverso (in proprio, in appalto, con società partecipate), quindi una voce più alta va spiegata, non è per forza uno spreco.`,
+        domanda: DOMANDE_SOPRA[v.id] ?? `Perché la spesa per ${NOMI_BREVI[v.id]} è così più alta che nei Comuni simili?`,
+        fonte: `SIOPE ${sc.anno}`,
+        link: "/comune#voci",
+      });
+    }
+    const inv = sc.voci.find((v) => v.id === "investimenti");
+    if (inv && inv.scartoPercentuale <= SOGLIE.investimentiSottoMediana) {
+      out.push({
+        id: "investimenti-bassi",
+        area: "Spesa",
+        titolo: "Si investe poco rispetto ai Comuni simili",
+        dato: `${euro(inv.perAbitante)} per abitante in opere e investimenti nel ${sc.anno}`,
+        confronto: `mediana dei Comuni di confronto ${euro(inv.medianaConfronto)} (${percentualeConSegno(inv.scartoPercentuale)})`,
+        spiegazione: "Pochi investimenti oggi vogliono dire strade, scuole ed edifici che invecchiano. Parte delle opere può però essere pagata da altri enti o essere registrata in anni diversi.",
+        domanda: "Quali opere sono programmate, con quali fondi, e cosa ne blocca la spesa?",
+        fonte: `SIOPE ${sc.anno}`,
+        link: "/comune#voci",
       });
     }
 
-    const sotto = blocco.funzioni
-      .filter((f) => f.castellammare.differenzaPuntiBase / 100 <= SOGLIE.sottoStandard)
-      .sort((a, b) => a.castellammare.differenzaPuntiBase - b.castellammare.differenzaPuntiBase);
-    if (sotto.length > 0) {
+    // Gestione commissariale: i debiti del dissesto si pagano su un conto separato.
+    const osl = annoVoci.gestioneCommissariale.reduce((a, g) => a + g.totaleCentesimi, 0) / 100;
+    if (osl > 0) {
+      const dal = annoVoci.gestioneCommissariale.map((g) => g.dal).sort()[0];
       out.push({
-        id: "sotto-standard",
-        area: "Spesa",
-        titolo: "Per alcuni servizi si spende molto meno del necessario",
-        dato: sotto.map((f) => `${breve(f)} ${percentualeConSegno(f.castellammare.differenzaPuntiBase / 100)}`).join(" · "),
-        confronto: `rispetto al fabbisogno standard, ${blocco.anno}`,
-        spiegazione: "Una spesa sotto lo standard spesso corrisponde a servizi ridotti o assenti.",
-        domanda: `Quali servizi mancano o sono ridotti per ${elenco(sotto.map(breve))}?`,
-        fonte: `OpenCivitas ${blocco.anno}`,
-        link: "/comune",
+        id: "gestione-commissariale",
+        area: "Debiti",
+        titolo: "Si pagano ancora i debiti del dissesto",
+        dato: `${euroMln(osl)} pagati nel ${annoVoci.anno} dalla gestione commissariale`,
+        confronto: `conto separato dal bilancio del Comune, aperto in SIOPE il ${data(dal)}`,
+        spiegazione:
+          "Quando un Comune dichiara il dissesto, un organismo straordinario di liquidazione paga i vecchi debiti con fondi propri, separati dal bilancio ordinario. Finché non chiude, parte delle risorse della città va al passato.",
+        domanda: "Quanti debiti del dissesto restano da pagare, con quali fondi, e quando si chiuderà la liquidazione?",
+        fonte: `SIOPE ${annoVoci.anno}`,
+        link: "/comune#voci",
       });
     }
   }
@@ -163,7 +161,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   const anniCompleti = [...new Set(d.siope.anni.filter((a) => a.completo).map((a) => a.anno))].sort((a, b) => a - b);
   const ultimo = anniCompleti.at(-1);
   const precedente = anniCompleti.at(-2);
-  const ente = (tipo: "pagamenti" | "incassi", anno: number | undefined) => d.siope.anni.find((a) => a.tipo === tipo && a.anno === anno)?.castellammare;
+  const ente = (tipo: "pagamenti" | "incassi", anno: number | undefined) => d.siope.anni.find((a) => a.tipo === tipo && a.anno === anno)?.citta;
 
   const tribNow = ente("incassi", ultimo);
   const tribPrev = ente("incassi", precedente);
@@ -216,7 +214,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       return p.stato === "In Corso" && fine !== null && fine < rif;
     });
     if (ritardo.length > 0) {
-      const delComune = ritardo.filter((p) => /COMUNE DI CASTELLAMMARE/i.test(p.soggettoAttuatore));
+      const delComune = ritardo.filter((p) => p.soggettoAttuatore.toUpperCase().startsWith(`COMUNE DI ${d.citta.nome.toUpperCase()}`));
       const valore = ritardo.reduce((a, p) => a + (p.finanziamentoAttribuitoCentesimi ?? 0), 0) / 100;
       out.push({
         id: "pnrr-in-ritardo",
@@ -257,7 +255,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   }
 
   // ---------------------------------------------------------------- Pagamenti ai fornitori
-  const cmPag = d.pagamenti?.comuni.find((c) => c.ipa === "c_c129");
+  const cmPag = d.pagamenti?.comuni.find((c) => c.ipa === d.citta.ipa);
   const ultimoTempi = cmPag?.tempi.filter((t) => t.completo && t.ritardoGiorni !== null).at(-1);
   if (ultimoTempi && (ultimoTempi.ritardoGiorni ?? 0) > SOGLIE.ritardoPagamenti) {
     out.push({
@@ -271,6 +269,35 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       fonte: "MEF-RGS · Piattaforma crediti commerciali",
       link: "/comune#pagamenti",
     });
+  }
+
+  const ultimoDebito = cmPag?.debito.filter((x) => x.completo && x.centesimi !== null).at(-1);
+  const popolazione = d.siope.anni.find((a) => a.tipo === "pagamenti" && a.anno === ultimo)?.citta.popolazione;
+  const popVicini = new Map(d.siope.anni.find((a) => a.tipo === "pagamenti" && a.anno === ultimo)?.confronto.map((e) => [e.nome, e.popolazione]) ?? []);
+  if (ultimoDebito && popolazione) {
+    const vicini = (d.pagamenti?.comuni ?? [])
+      .filter((c) => c.ipa !== d.citta.ipa)
+      .map((c) => {
+        const x = c.debito.find((y) => y.periodo === ultimoDebito.periodo);
+        const pop = popVicini.get(c.nome);
+        return x?.centesimi != null && pop ? x.centesimi / 100 / pop : null;
+      })
+      .filter((v): v is number => v !== null);
+    const perAb = ultimoDebito.centesimi! / 100 / popolazione;
+    const med = mediana(vicini);
+    if (vicini.length >= 5 && perAb >= med * SOGLIE.debitoMultiploMediana) {
+      out.push({
+        id: "debito-commerciale-alto",
+        area: "Debiti",
+        titolo: "Il Comune ha molte fatture scadute e non pagate",
+        dato: `${euroMln(ultimoDebito.centesimi! / 100)} di debito scaduto al ${ultimoDebito.periodo}, ${euro(perAb)} per abitante`,
+        confronto: `mediana di ${vicini.length} Comuni di confronto ${euro(med)} per abitante (${numero(Math.round(perAb / med))} volte tanto)`,
+        spiegazione: "È il totale delle fatture scadute e non pagate comunicato alla piattaforma nazionale. Un debito alto costa interessi di mora e mette in difficoltà le imprese che lavorano per il Comune.",
+        domanda: "Quanto di questo debito è del dissesto e quanto della gestione ordinaria, e con quali tempi verrà pagato?",
+        fonte: "MEF-RGS · Piattaforma crediti commerciali",
+        link: "/comune#pagamenti",
+      });
+    }
   }
 
   // ---------------------------------------------------------------- Personale
@@ -295,7 +322,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   }
 
   // ---------------------------------------------------------------- Patrimonio
-  const fermi = d.patrimonio.fabbricatiFermi.filter((f) => /CASTELLAMMARE/i.test(f.ente));
+  const fermi = d.patrimonio.fabbricatiFermi.filter((f) => f.ente.toUpperCase().startsWith(`COMUNE DI ${d.citta.nome.toUpperCase()}`));
   const nonUsati = fermi.filter((f) => f.utilizzo === "Non utilizzato").reduce((a, f) => a + (f.fabbricati ?? 0), 0);
   const inutilizzabili = fermi.filter((f) => f.utilizzo === "Inutilizzabile").reduce((a, f) => a + (f.fabbricati ?? 0), 0);
   if (nonUsati + inutilizzabili > 0) {
@@ -303,7 +330,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       id: "immobili-vuoti",
       area: "Patrimonio",
       titolo: "Edifici del Comune fermi",
-      dato: `${numero(nonUsati + inutilizzabili)} fabbricati non utilizzati o inutilizzabili`,
+      dato: nonUsati + inutilizzabili === 1 ? "1 fabbricato non utilizzato o inutilizzabile" : `${numero(nonUsati + inutilizzabili)} fabbricati non utilizzati o inutilizzabili`,
       confronto: `${numero(nonUsati)} non utilizzati e ${numero(inutilizzabili)} inutilizzabili, censimento 2023`,
       spiegazione: "Un immobile pubblico fermo non produce servizi né entrate, e spesso costa in manutenzione e sicurezza.",
       domanda: "Quali sono questi immobili e cosa si intende farne: riuso, affitto o vendita?",
@@ -313,7 +340,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   }
 
   // ---------------------------------------------------------------- Contesto
-  const medio = redditoMedio(d.irpef.castellammare);
+  const medio = redditoMedio(d.irpef.citta);
   const italia = redditoMedio(d.irpef.italia);
   const v = variazione(medio, italia);
   if (v <= SOGLIE.redditoSottoItalia) {
@@ -339,19 +366,19 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
  */
 export function calcolaCoseCheVanno(d: DatiSegnali): Segnale[] {
   const out: Segnale[] = [];
-  const cm = d.pagamenti?.comuni.find((c) => c.ipa === "c_c129");
+  const cm = d.pagamenti?.comuni.find((c) => c.ipa === d.citta.ipa);
   if (!cm) return out;
 
   const ultimo = cm.tempi.filter((t) => t.completo && t.ritardoGiorni !== null).at(-1);
   if (ultimo && (ultimo.ritardoGiorni ?? 0) < 0) {
-    const vicini = d.pagamenti!.comuni.filter((c) => c.ipa !== "c_c129").map((c) => c.tempi.find((t) => t.periodo === ultimo.periodo)?.ritardoGiorni);
+    const vicini = d.pagamenti!.comuni.filter((c) => c.ipa !== d.citta.ipa).map((c) => c.tempi.find((t) => t.periodo === ultimo.periodo)?.ritardoGiorni);
     const piuLenti = vicini.filter((v) => v !== null && v !== undefined && v > ultimo.ritardoGiorni!).length;
     out.push({
       id: "paga-in-anticipo",
       area: "Pagamenti",
       titolo: "Il Comune paga i fornitori prima della scadenza",
       dato: `in media ${numero(Math.round(-ultimo.ritardoGiorni!))} giorni prima della scadenza nel ${ultimo.periodo}`,
-      confronto: `tempo medio di pagamento ${numero(Math.round(ultimo.pagamentoGiorni ?? 0))} giorni · più puntuale di ${piuLenti} Comuni vicini su ${vicini.length}`,
+      confronto: `tempo medio di pagamento ${numero(Math.round(ultimo.pagamentoGiorni ?? 0))} giorni · più puntuale di ${piuLenti} Comuni di confronto su ${vicini.length}`,
       spiegazione: "Pagare in tempo evita interessi di mora e rende il Comune un cliente affidabile per le imprese.",
       domanda: "Come si mantiene questa puntualità anche con meno personale?",
       fonte: "MEF-RGS · Piattaforma crediti commerciali",

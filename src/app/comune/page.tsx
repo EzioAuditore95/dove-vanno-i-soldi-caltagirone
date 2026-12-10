@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { LineChart } from "@/components/line-chart";
-import { opencivitas, pagamenti, siope, siopeAnno, totaleProprio, ultimoAnnoSiope, type EnteSiope } from "@/lib/dati";
-import { euro, euroCompatto, euroMln, nomeMese, numero, percentualeConSegno } from "@/lib/format";
+import { CITTA, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
+import { euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Il Comune: entrate e uscite",
-  description: "Quanto incassa e quanto paga il Comune di Castellammare di Stabia, voce per voce, e come spende rispetto al fabbisogno standard.",
+  description: "Quanto incassa e quanto paga il Comune di Caltagirone, voce per voce, confrontato con i Comuni siciliani simili, e quanto paga ancora per i debiti del dissesto.",
 };
 
 const SPIEGAZIONI: Record<string, string> = {
@@ -43,13 +42,10 @@ function Titoli({ ente, tipo }: { ente: EnteSiope; tipo: "incassi" | "pagamenti"
 
 export default function ComunePage() {
   const anno = ultimoAnnoSiope;
-  const inc = siopeAnno("incassi", anno).castellammare;
-  const pag = siopeAnno("pagamenti", anno).castellammare;
+  const inc = siopeAnno("incassi", anno).citta;
+  const pag = siopeAnno("pagamenti", anno).citta;
   const pop = pag.popolazione;
   const anniTabella = [...new Set(siope.anni.map((a) => a.anno))].sort();
-  const serie = opencivitas.serie.filter((s) => s.castellammare);
-  const ultimaOc = serie.at(-1)!;
-  const funzioni = opencivitas.funzioni;
 
   return (
     <div className="wrap">
@@ -133,7 +129,7 @@ export default function ComunePage() {
                     {label}
                   </td>
                   {anniTabella.map((a) => {
-                    const t = siopeAnno(tipo, a).castellammare.perTitolo.find((x) => x.codice === cod);
+                    const t = siopeAnno(tipo, a).citta.perTitolo.find((x) => x.codice === cod);
                     return (
                       <td key={a} className="n">
                         {euroMln((t?.centesimi ?? 0) / 100)}
@@ -149,62 +145,125 @@ export default function ComunePage() {
         <Fonte dataset={siope} />
       </section>
 
-      <section className="section">
-        <div className="section-head">
-          <h2>Spesa rispetto al fabbisogno standard, negli anni</h2>
-          <p>
-            Spesa del Comune per le funzioni fondamentali, per abitante. Nel {ultimaOc.anno}:{" "}
-            <strong>{euro(ultimaOc.castellammare.storicaPerAbitanteCentesimi / 100)}</strong> contro uno standard di{" "}
-            {euro(ultimaOc.castellammare.standardPerAbitanteCentesimi / 100)} (
-            {percentualeConSegno(ultimaOc.castellammare.differenzaPuntiBase / 100)}). Livello dei servizi:{" "}
-            {numero(ultimaOc.castellammare.livelloServizi)}/10.
-          </p>
-        </div>
-        <div className="panel">
-          <p className="panel-title">Spesa storica per abitante</p>
-          <LineChart
-            label="Spesa del Comune per abitante nelle funzioni fondamentali, anni 2015-2022"
-            punti={serie.map((s) => ({ x: s.anno, y: s.castellammare.storicaPerAbitanteCentesimi / 100, display: euro(s.castellammare.storicaPerAbitanteCentesimi / 100) }))}
-            unita="euro"
-          />
-          <p className="note">OpenCivitas non pubblica il 2020: la linea va dal 2019 al 2021.</p>
-        </div>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Voce (per abitante)</th>
-                {funzioni.map((f) => (
-                  <th key={f.anno} className="n">
-                    {f.anno}
-                  </th>
-                ))}
-                <th className="n">Standard {funzioni.at(-1)!.anno}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {funzioni.at(-1)!.funzioni.map((f) => (
-                <tr key={f.id}>
-                  <td>{f.voce}</td>
-                  {funzioni.map((y) => {
-                    const v = y.funzioni.find((x) => x.id === f.id)?.castellammare;
-                    return (
-                      <td key={y.anno} className="n">
-                        {v ? euro(v.storicaPerAbitanteCentesimi / 100) : "Non disponibile"}
-                      </td>
-                    );
-                  })}
-                  <td className="n">{euro(f.castellammare.standardPerAbitanteCentesimi / 100)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <Fonte dataset={opencivitas} />
-      </section>
+      <Voci />
 
       <Pagamenti />
     </div>
+  );
+}
+
+/** Per cosa paga il Comune: voci economiche SIOPE, confronto con i Comuni simili e gestione commissariale. */
+function Voci() {
+  const sc = scontrino();
+  const anni = voci.anni;
+  const perAb = (e: { macro: { codice: string; centesimi: number }[]; popolazione: number }, id: (typeof GRUPPI)[number]["id"]) => importoGruppo(e, id) / e.popolazione;
+  const principali = ultimoAnnoVoci.citta.voci.slice(0, 12);
+  const osl = anni.filter((a) => a.gestioneCommissariale.length > 0);
+  return (
+    <section className="section" id="voci">
+      <div className="section-head">
+        <h2>Per cosa paga il Comune</h2>
+        <p>
+          I pagamenti propri del Comune raggruppati per voce economica, per abitante. Nel {sc.anno} il totale è{" "}
+          <strong>{euro(sc.totale)}</strong> per abitante. Accanto, la mediana dei {ultimoAnnoVoci.confronto.length} Comuni
+          siciliani di confronto: per la Sicilia non esiste il fabbisogno standard di OpenCivitas.
+        </p>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Voce (per abitante)</th>
+              {anni.map((a) => (
+                <th key={a.anno} className="n">
+                  {a.anno}
+                  {!a.completo && (a.ultimoMese === 12 ? " (in corso)" : ` (gen-${nomeMese(a.ultimoMese).slice(0, 3)})`)}
+                </th>
+              ))}
+              <th className="n">Comuni simili {sc.anno}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {GRUPPI.map((g) => (
+              <tr key={g.id}>
+                <td>
+                  {g.voce}
+                  <br />
+                  <small className="note">{g.spiegazione}</small>
+                </td>
+                {anni.map((a) => (
+                  <td key={a.anno} className="n">
+                    {euro(perAb(a.citta, g.id))}
+                  </td>
+                ))}
+                <td className="n">{euro(mediana(ultimoAnnoVoci.confronto.map((e) => perAb(e, g.id))))}</td>
+              </tr>
+            ))}
+          </tbody>
+          <caption>
+            Comuni simili: mediana per abitante di {ultimoAnnoVoci.confronto.map((e) => e.nome).join(", ")}. L&apos;anno in corso è
+            parziale.
+          </caption>
+        </table>
+      </div>
+
+      <div className="grid-2" style={{ marginTop: 16 }}>
+        <div className="panel">
+          <p className="panel-title">Le dodici voci più grandi, {ultimoAnnoVoci.anno}</p>
+          <BarList
+            label={`Voci di pagamento più grandi del Comune nel ${ultimoAnnoVoci.anno}`}
+            items={principali.map((v) => ({
+              id: v.codice,
+              label: v.voce,
+              value: v.centesimi / 100,
+              display: euroMln(v.centesimi / 100),
+              sub: `${euro(v.centesimi / 100 / ultimoAnnoVoci.citta.popolazione)} per abitante · codice ${v.codice}`,
+              alt: true,
+            }))}
+          />
+        </div>
+        <div className="panel">
+          <p className="panel-title">I debiti del dissesto</p>
+          {osl.length > 0 ? (
+            <>
+              <p>
+                Il Comune di {CITTA.nome} ha dichiarato il dissesto finanziario (l&apos;ultima volta con delibera del Consiglio
+                comunale n. 22 del 16 giugno 2022). I debiti accumulati fino ad allora li paga un organismo straordinario di
+                liquidazione, con un conto SIOPE separato dal bilancio ordinario: questi pagamenti non sono nei totali qui sopra.
+              </p>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Anno</th>
+                      <th className="n">Pagato dalla gestione commissariale</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {osl.map((a) => (
+                      <tr key={a.anno}>
+                        <td>
+                          {a.anno}
+                          {!a.completo && (a.ultimoMese === 12 ? " (in corso)" : ` (gen-${nomeMese(a.ultimoMese).slice(0, 3)})`)}
+                        </td>
+                        <td className="n">{euro(a.gestioneCommissariale.reduce((x, g) => x + g.totaleCentesimi, 0) / 100)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="note">
+                Data della delibera dalla sentenza del CGA per la Regione Siciliana richiamata in{" "}
+                <a href="https://www.eius.it/giurisprudenza/2024/6297671">eius.it</a>: per i dettagli servono gli atti del Comune.
+              </p>
+            </>
+          ) : (
+            <p>Nessun pagamento di una gestione commissariale negli anni considerati.</p>
+          )}
+        </div>
+      </div>
+      <Fonte dataset={voci} />
+    </section>
   );
 }
 
@@ -212,10 +271,10 @@ const giorni = (n: number | null) => (n === null ? "Non disponibile" : `${n > 0 
 
 /** Puntualità nei pagamenti ai fornitori e debito commerciale scaduto. */
 function Pagamenti() {
-  const cm = pagamenti.comuni.find((c) => c.ipa === "c_c129")!;
+  const cm = pagamenti.comuni.find((c) => c.ipa === CITTA.ipa)!;
   const ultimo = cm.tempi.filter((t) => t.completo).at(-1)!;
   const vicini = pagamenti.comuni
-    .map((c) => ({ nome: c.nome, me: c.ipa === "c_c129", t: c.tempi.find((t) => t.periodo === ultimo.periodo) }))
+    .map((c) => ({ nome: c.nome, me: c.ipa === CITTA.ipa, t: c.tempi.find((t) => t.periodo === ultimo.periodo) }))
     .filter((x) => x.t && x.t.pagamentoGiorni !== null)
     .sort((a, b) => (a.t!.pagamentoGiorni as number) - (b.t!.pagamentoGiorni as number));
   return (
@@ -244,7 +303,7 @@ function Pagamenti() {
           <p className="note">Dal più veloce al più lento. Un numero negativo vuol dire che il Comune paga in media prima della scadenza.</p>
         </div>
         <div className="panel">
-          <p className="panel-title">Castellammare nel tempo</p>
+          <p className="panel-title">{CITTA.nome} nel tempo</p>
           <div className="table-wrap">
             <table>
               <thead>

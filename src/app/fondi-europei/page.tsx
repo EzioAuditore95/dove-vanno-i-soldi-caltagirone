@@ -7,7 +7,7 @@ import { data, euro, euroMln, leggibile, numero, percentuale } from "@/lib/forma
 export const metadata: Metadata = {
   title: "Fondi europei e di coesione",
   description:
-    "I progetti finanziati a Castellammare di Stabia con fondi europei (FESR, FSE) e nazionali per la coesione (FSC, POC, PAC): soldi assegnati, soldi spesi e progetti fermi.",
+    "I progetti finanziati a Caltagirone con fondi europei (FESR, FSE) e nazionali per la coesione (FSC, POC, PAC): soldi assegnati, soldi spesi e progetti fermi.",
 };
 
 const fin = (p: ProgettoCoesione) => (p.finanziamentoCentesimi ?? 0) / 100;
@@ -48,7 +48,7 @@ export default function FondiEuropeiPage() {
         <h1>Fondi europei e di coesione</h1>
         <p className="lead">
           {numero(qui.length)} progetti finanziati con le politiche di coesione (fondi europei e nazionali) riguardano solo
-          Castellammare: <strong>{euroMln(totFin)}</strong> assegnati, di cui <strong>{euroMln(totPag)}</strong> già pagati (
+          Caltagirone: <strong>{euroMln(totFin)}</strong> assegnati, di cui <strong>{euroMln(totPag)}</strong> già pagati (
           {percentuale((totPag / totFin) * 100)}). Altri {numero(altrove.length)} progetti coinvolgono anche altri Comuni.
         </p>
       </section>
@@ -112,12 +112,12 @@ export default function FondiEuropeiPage() {
           <h2>I {principali.length} progetti più grandi</h2>
           <p>
             Le righe in giallo, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di
-            Castellammare gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono Regione, ASL,
+            Caltagirone gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono Regione, ASL,
             EAV, imprese private e altri enti.
           </p>
           <p>
             Trovi tutti i {numero(tutti.length)} progetti, con le schede di dettaglio, su{" "}
-            <a href="https://opencoesione.gov.it/it/territori/castellammare-di-stabia-comune/">OpenCoesione</a>.
+            <a href={opencoesione.fonte.url}>OpenCoesione</a>.
           </p>
         </div>
         <div className="table-wrap">

@@ -1,4 +1,6 @@
-Copyright (C) 2026 Contributori di "Dove vanno i soldi · Castellammare di Stabia"
+Copyright (C) 2026 Contributori di "Dove vanno i soldi dei calatini · Caltagirone"
+Basato su "Dove vanno i soldi · Castellammare di Stabia", Copyright (C) 2026 i suoi contributori
+(https://github.com/salvy99/dove-vanno-i-soldi-degli-stabiesi)
 Basato su DoveVannoINostriSoldi, Copyright (C) 2026 Francesco Giannicola and DoveVannoINostriSoldi contributors
 (https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi)
 
@@ -12,7 +14,7 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU Affero General Public License for more details.
 
-I dati in src/data/castellammare restano soggetti alle licenze delle
+I dati in src/data/caltagirone restano soggetti alle licenze delle
 rispettive fonti ufficiali, indicate in ogni file e nella pagina /fonti.
 
 ========================================================================

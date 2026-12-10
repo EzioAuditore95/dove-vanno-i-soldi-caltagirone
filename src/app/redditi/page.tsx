@@ -5,15 +5,15 @@ import { FASCE_REDDITO, FONTI_REDDITO, irpef, redditoMedio } from "@/lib/dati";
 import { euro, euroCompatto, numero, percentuale } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Redditi degli stabiesi",
-  description: "Quanto dichiarano e quanta IRPEF pagano i contribuenti di Castellammare di Stabia, confrontati con Campania e Italia.",
+  title: "Redditi dei calatini",
+  description: "Quanto dichiarano e quanta IRPEF pagano i contribuenti di Caltagirone, confrontati con Sicilia e Italia.",
 };
 
 export default function RedditiPage() {
-  const c = irpef.castellammare;
+  const c = irpef.citta;
   const m = c.misure;
   const medio = redditoMedio(c);
-  const campania = redditoMedio(irpef.campania);
+  const regione = redditoMedio(irpef.regione);
   const italia = redditoMedio(irpef.italia);
   const totaleFasce = FASCE_REDDITO.reduce((a, [k]) => a + m[k].frequenza, 0);
   const sotto15 = (m.comprehensiveIncome0To10000.frequenza + m.comprehensiveIncome10000To15000.frequenza + m.nonPositiveComprehensiveIncome.frequenza) / totaleFasce;
@@ -22,10 +22,10 @@ export default function RedditiPage() {
     <div className="wrap">
       <section className="hero">
         <p className="kicker">I cittadini</p>
-        <h1>Quanto dichiarano gli stabiesi</h1>
+        <h1>Quanto dichiarano gli calatini</h1>
         <p className="lead">
-          Nel {irpef.annoImposta} a Castellammare {numero(c.contribuenti)} contribuenti hanno dichiarato in media{" "}
-          <strong>{euro(medio)}</strong> di reddito, contro {euro(campania)} in Campania e {euro(italia)} in Italia. Più di{" "}
+          Nel {irpef.annoImposta} a Caltagirone {numero(c.contribuenti)} contribuenti hanno dichiarato in media{" "}
+          <strong>{euro(medio)}</strong> di reddito, contro {euro(regione)} in Sicilia e {euro(italia)} in Italia. Più di{" "}
           {percentuale(Math.floor(sotto15 * 100))} dichiara meno di 15.000 € l&apos;anno.
         </p>
       </section>
@@ -39,12 +39,12 @@ export default function RedditiPage() {
         <div className="panel figure">
           <span className="label">Addizionale regionale dovuta</span>
           <span className="value">{euroCompatto(m.regionalSurtaxDue.centesimi / 100)}</span>
-          <span className="exact">alla Regione Campania</span>
+          <span className="exact">alla Regione Siciliana</span>
         </div>
         <div className="panel figure">
           <span className="label">Addizionale comunale dovuta</span>
           <span className="value">{euroCompatto(m.municipalSurtaxDue.centesimi / 100)}</span>
-          <span className="exact">al Comune di Castellammare</span>
+          <span className="exact">al Comune di Caltagirone</span>
         </div>
       </div>
 
@@ -54,8 +54,8 @@ export default function RedditiPage() {
           <BarList
             label="Reddito medio dichiarato"
             items={[
-              { id: "cmare", label: "Castellammare di Stabia", value: medio, display: euro(medio), alt: true },
-              { id: "campania", label: "Campania", value: campania, display: euro(campania) },
+              { id: "cmare", label: "Caltagirone", value: medio, display: euro(medio), alt: true },
+              { id: "regione", label: "Sicilia", value: regione, display: euro(regione) },
               { id: "italia", label: "Italia", value: italia, display: euro(italia) },
             ]}
           />
