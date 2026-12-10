@@ -1,11 +1,21 @@
-/** Segno del sito: un sole rosso su fondo bianco. Non è lo stemma del Comune. */
+/** Segno del sito: un fiore a quattro petali, come le piastrelle di maiolica di Caltagirone, con una moneta al centro. Disegno originale, non è lo stemma del Comune. */
 export function Marchio({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <rect width="32" height="32" rx="9" fill="#ffffff" />
-      <circle cx="16" cy="13" r="6" fill="#a30b08" />
-      <path d="M4 22 Q 8 18 12 22 T 20 22 T 28 22" fill="none" stroke="#a30b08" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M4 27 Q 8 23 12 27 T 20 27 T 28 27" fill="none" stroke="#a30b08" strokeWidth="2.6" strokeLinecap="round" opacity=".55" />
+      <g fill="#a30b08">
+        <circle cx="16" cy="9.8" r="5.2" />
+        <circle cx="16" cy="22.2" r="5.2" />
+        <circle cx="9.8" cy="16" r="5.2" />
+        <circle cx="22.2" cy="16" r="5.2" />
+      </g>
+      <circle cx="16" cy="16" r="3.3" fill="#ffffff" />
+      <g fill="#a30b08" opacity=".55">
+        <circle cx="6" cy="6" r="1.7" />
+        <circle cx="26" cy="6" r="1.7" />
+        <circle cx="6" cy="26" r="1.7" />
+        <circle cx="26" cy="26" r="1.7" />
+      </g>
     </svg>
   );
 }
