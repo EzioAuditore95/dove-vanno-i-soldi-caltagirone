@@ -4,6 +4,7 @@ import { Fonte } from "@/components/fonte";
 import { opencoesione, type ProgettoCoesione } from "@/lib/dati";
 import { data, euro, euroMln, leggibile, numero, percentuale } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Fondi europei e di coesione",
@@ -48,7 +49,7 @@ export default function FondiEuropeiPage() {
         <p className="kicker">Soldi che arrivano da fuori</p>
         <h1>Fondi europei e di coesione</h1>
         <p className="lead">
-          {numero(qui.length)} progetti finanziati con le politiche di coesione (fondi europei e nazionali) riguardano solo{" "}
+          {numero(qui.length)} progetti finanziati con le <Spiega id="coesione">politiche di coesione</Spiega> (fondi europei e nazionali) riguardano solo{" "}
           {CITTA.nome}: <strong>{euroMln(totFin)}</strong> assegnati, di cui <strong>{euroMln(totPag)}</strong> già pagati (
           {percentuale((totPag / totFin) * 100)}). Altri {numero(altrove.length)} progetti coinvolgono anche altri Comuni.
         </p>

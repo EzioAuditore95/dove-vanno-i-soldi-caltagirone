@@ -3,6 +3,7 @@ import Link from "next/link";
 import { coseCheVanno, segnali } from "@/lib/dati";
 import { SOGLIE } from "@/lib/segnali";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Cosa non va",
@@ -99,11 +100,11 @@ export default function CosaNonVaPage() {
           supera una soglia:
         </p>
         <ul style={{ maxWidth: "70ch", paddingLeft: 20, margin: 0 }}>
-          <li>una voce di spesa per abitante almeno il {SOGLIE.sopraMediana}% sopra la mediana dei Comuni di confronto, o investimenti almeno il {Math.abs(SOGLIE.investimentiSottoMediana)}% sotto;</li>
-          <li>pagamenti della gestione commissariale che liquida i debiti del dissesto, nell&apos;ultimo anno completo;</li>
-          <li>debito commerciale scaduto per abitante almeno {SOGLIE.debitoMultiploMediana} volte la mediana dei Comuni di confronto;</li>
+          <li>una voce di spesa per abitante almeno il {SOGLIE.sopraMediana}% sopra la <Spiega id="mediana">mediana</Spiega> dei <Spiega id="comuni-simili">Comuni di confronto</Spiega>, o investimenti almeno il {Math.abs(SOGLIE.investimentiSottoMediana)}% sotto;</li>
+          <li>pagamenti della <Spiega id="organismo-liquidazione">gestione commissariale</Spiega> che liquida i debiti del dissesto, nell&apos;ultimo anno completo;</li>
+          <li><Spiega id="debito-scaduto">debito commerciale scaduto</Spiega> per abitante almeno {SOGLIE.debitoMultiploMediana} volte la mediana dei Comuni di confronto;</li>
           <li>tributi incassati in calo di almeno il {Math.abs(SOGLIE.caloTributi)}% tra gli ultimi due anni completi;</li>
-          <li>pagamenti dell&apos;anno superiori agli incassi, al netto delle partite di giro;</li>
+          <li>pagamenti dell&apos;anno superiori agli incassi, al netto delle <Spiega id="partite-di-giro">partite di giro</Spiega>;</li>
           <li>progetti PNRR ancora in corso dopo la data di fine prevista, alla data della fonte;</li>
           <li>progetti dei fondi di coesione localizzati solo in città ancora in corso dopo la fine prevista;</li>
           <li>fatture pagate in media dopo la scadenza (per le cose che vanno bene: pagate prima, e debito scaduto calato di almeno il {Math.abs(SOGLIE.caloDebito)}%);</li>

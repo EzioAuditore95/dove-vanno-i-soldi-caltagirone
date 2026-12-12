@@ -4,6 +4,7 @@ import { Fonte } from "@/components/fonte";
 import { appalti } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Appalti del Comune",
@@ -25,7 +26,7 @@ export default function AppaltiPage() {
         <p className="kicker">Appalti</p>
         <h1>A chi affida lavori e servizi il Comune</h1>
         <p className="lead">
-          {numero(r.awardCount)} aggiudicazioni per <strong>{euroCompatto(totale)}</strong> a {numero(r.awardeeCount)} operatori diversi,
+          {numero(r.awardCount)} <Spiega id="aggiudicazione">aggiudicazioni</Spiega> per <strong>{euroCompatto(totale)}</strong> a {numero(r.awardeeCount)} operatori diversi,
           secondo la banca dati nazionale dei contratti pubblici. L&apos;importo è quello con cui il Comune ha assegnato
           l&apos;appalto; quanto ha già pagato può essere diverso.
         </p>
