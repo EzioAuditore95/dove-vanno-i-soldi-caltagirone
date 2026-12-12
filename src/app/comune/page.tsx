@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
@@ -174,7 +175,8 @@ function Entrate() {
         <p>
           Gli incassi propri del Comune per abitante: i tributi pagati dai {CITTA.abitanti}, i fondi dello Stato e della Regione,
           i servizi. Nel {ult.anno} sono stati <strong>{euro(ult.citta.propriCentesimi / 100 / ult.citta.popolazione)}</strong> per
-          abitante. Accanto, la mediana dei {ult.confronto.length} Comuni siciliani di confronto.
+          abitante. Accanto, la mediana dei {ult.confronto.length} Comuni siciliani di confronto. Quanto costa il servizio che la
+          TARI paga è nella pagina <Link href="/rifiuti">Rifiuti</Link>.
         </p>
       </div>
       <div className="table-wrap">

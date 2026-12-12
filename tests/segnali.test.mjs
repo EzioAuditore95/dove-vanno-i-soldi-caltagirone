@@ -16,6 +16,7 @@ const dati = () => ({
   irpef: load("irpef"),
   pagamenti: load("pagamenti"),
   opencoesione: load("opencoesione"),
+  rifiuti: load("rifiuti"),
 });
 const byId = (segnali, id) => segnali.find((s) => s.id === id);
 
@@ -139,4 +140,31 @@ test("se il Comune pagasse in ritardo, comparirebbe tra i punti critici", () => 
   assert.ok(s);
   assert.match(s.dato, /25 giorni/);
   assert.equal(calcolaCoseCheVanno(d).find((x) => x.id === "paga-in-anticipo"), undefined);
+});
+
+test("rifiuti: Caltagirone è sopra l'obiettivo del 65% e sotto la mediana dei costi, quindi tra le cose che vanno", () => {
+  const d = dati();
+  const ultimo = d.rifiuti.anni.at(-1);
+  assert.ok(ultimo.citta.differenziataPercentuale >= 65);
+  assert.ok(byId(calcolaCoseCheVanno(d), "differenziata-sopra-obiettivo"));
+  assert.equal(byId(calcolaSegnali(d), "differenziata-bassa"), undefined);
+  assert.equal(byId(calcolaSegnali(d), "rifiuti-costo-alto"), undefined);
+});
+
+test("rifiuti: sotto l'obiettivo o con un costo molto sopra la mediana diventa un punto critico", () => {
+  const d = dati();
+  const c = d.rifiuti.anni.at(-1).citta;
+  c.differenziataPercentuale = 48.2;
+  c.costoAbitante = 400;
+  const s = calcolaSegnali(d);
+  const rd = byId(s, "differenziata-bassa");
+  assert.ok(rd && rd.dato.startsWith("48,2%"), rd?.dato);
+  assert.ok(byId(s, "rifiuti-costo-alto"));
+  assert.equal(byId(calcolaCoseCheVanno(d), "differenziata-sopra-obiettivo"), undefined);
+});
+
+test("rifiuti: senza dati ISPRA nessuna regola sui rifiuti", () => {
+  const d = dati();
+  delete d.rifiuti;
+  assert.ok(![...calcolaSegnali(d), ...calcolaCoseCheVanno(d)].some((x) => x.area === "Rifiuti"));
 });

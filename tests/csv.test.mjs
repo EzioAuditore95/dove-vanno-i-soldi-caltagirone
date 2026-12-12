@@ -25,7 +25,7 @@ test("toCsv: BOM, punto e virgola, virgolette solo dove servono", () => {
 });
 
 test("ogni riga ha tante celle quante sono le colonne", () => {
-  for (const id of ["siope", "entrate", "voci", "pagamenti", "irpef", "pnrr", "opencoesione", "appalti", "personale", "patrimonio"]) {
+  for (const id of ["siope", "entrate", "rifiuti", "voci", "pagamenti", "irpef", "pnrr", "opencoesione", "appalti", "personale", "patrimonio"]) {
     const t = tabellaDataset(load(id));
     assert.ok(t && t.righe.length > 0, `${id}: tabella vuota`);
     for (const r of t.righe) assert.equal(r.length, t.colonne.length, `${id}: riga con ${r.length} celle`);

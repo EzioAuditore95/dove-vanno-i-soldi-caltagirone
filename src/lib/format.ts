@@ -73,3 +73,4 @@ export function leggibile(s: string): string {
     .replace(/\b(Di|Del|Della|Delle|Dei|Degli|E|Per|In|Con|Da|Al|Alla|Ai)\b/g, (x) => x.toLowerCase())
     .replace(/^./, (c) => c.toUpperCase());
 }
+

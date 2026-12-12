@@ -7,6 +7,7 @@ import coesioneJson from "@/data/caltagirone/opencoesione.json";
 import entrateJson from "@/data/caltagirone/entrate.json";
 import pagamentiJson from "@/data/caltagirone/pagamenti.json";
 import patrimonioJson from "@/data/caltagirone/patrimonio.json";
+import rifiutiJson from "@/data/caltagirone/rifiuti.json";
 import personaleJson from "@/data/caltagirone/personale.json";
 import pnrrJson from "@/data/caltagirone/pnrr.json";
 import scuoleJson from "@/data/caltagirone/scuole.json";
@@ -206,10 +207,28 @@ export type ProgettoCoesione = {
 };
 export const opencoesione = coesioneJson as unknown as Dataset & { dataDati: string; esclusiDalPortale: number; progetti: ProgettoCoesione[] };
 
+// ------------------------------------------------------------------ Rifiuti (ISPRA)
+export type EnteRifiuti = {
+  nome: string;
+  istat: string;
+  popolazione: number;
+  totaleTonnellate: number;
+  differenziataTonnellate: number;
+  differenziataPercentuale: number | null;
+  kgAbitante: number | null;
+  costoAbitante: number | null;
+  costi: Record<string, number | null> | null;
+};
+export const rifiuti = rifiutiJson as unknown as Dataset & {
+  vociCosto: Record<string, string>;
+  obiettivoDifferenziata: number;
+  anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[];
+};
+
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione } as unknown as DatiSegnali;
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti } as unknown as DatiSegnali;
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, scuole];

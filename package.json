@@ -15,7 +15,8 @@
     "dati:coesione": "python3 -I scripts/estrai-opencoesione.py",
     "dati:voci": "python3 -I scripts/estrai-siope-voci.py",
     "dati:entrate": "python3 -I scripts/estrai-siope-entrate.py",
-    "dati:aggiorna": "npm run dati:scarica && npm run dati:estrai && npm run dati:voci && npm run dati:entrate && npm run dati:pagamenti && npm run dati:coesione"
+    "dati:rifiuti": "python3 -I scripts/estrai-rifiuti.py",
+    "dati:aggiorna": "npm run dati:scarica && npm run dati:estrai && npm run dati:voci && npm run dati:entrate && npm run dati:rifiuti && npm run dati:pagamenti && npm run dati:coesione"
   },
   "dependencies": {
     "next": "16.4.5",

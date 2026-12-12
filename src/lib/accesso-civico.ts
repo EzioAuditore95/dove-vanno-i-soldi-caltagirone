@@ -37,6 +37,10 @@ export const DOCUMENTI_PER_AREA: Record<Area, string[]> = {
     "gli indicatori trimestrali e annuali di tempestività dei pagamenti degli ultimi tre anni",
     "le misure adottate per ridurre i tempi di pagamento ai fornitori",
   ],
+  Rifiuti: [
+    "il piano economico finanziario (PEF) del servizio rifiuti in vigore, con la ripartizione dei costi tra le voci",
+    "il contratto di affidamento del servizio di raccolta e la relazione annuale sulla qualità del servizio",
+  ],
   Contesto: ["i documenti di programmazione che tengono conto di questo dato, con le misure previste"],
 };
 
