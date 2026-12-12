@@ -1,0 +1,67 @@
+{
+  "id": "corte-conti",
+  "titolo": "Cosa ha detto la Corte dei conti sul Comune",
+  "fonte": {
+    "ente": "Corte dei conti · Sezione di controllo per la Regione siciliana · raccolta a mano",
+    "url": "https://banchedati.corteconti.it/",
+    "licenza": "provvedimenti pubblici della Corte dei conti, citando la fonte",
+    "periodo": "pronunce depositate dal 2022 al 12/12/2026"
+  },
+  "avvertenze": [
+    "Sono le pronunce della Sezione di controllo per la Regione siciliana che hanno il Comune di Caltagirone nell'oggetto, trovate nella banca dati della Corte dei conti cercando «Comune di Caltagirone». Le sintesi sono nostre: fa fede il testo della pronuncia.",
+    "Non sono comprese le sentenze delle sezioni giurisdizionali (responsabilità di singole persone) né i referti generali sulla Regione o su tutti i Comuni che citano Caltagirone solo di passaggio.",
+    "La banca dati avverte che i testi pubblicati non hanno carattere di ufficialità: il PDF collegato è quello scaricato dalla banca dati."
+  ],
+  "curato": {
+    "aggiornato": "2026-12-12",
+    "prossimoControllo": "2027-06-30"
+  },
+  "pronunce": [
+    {
+      "numero": "333/2024/GEST",
+      "deciso": "2024-12-12",
+      "depositato": "2024-12-17",
+      "tipo": "Controllo sulla gestione",
+      "oggetto": "Referto sull'attuazione dei progetti PNRR del Comune al 30 giugno 2024",
+      "sintesi": "La Corte approva il referto sui progetti PNRR del Comune e lo invita a recuperare il ritardo sul cronoprogramma di 15 progetti, a registrare in bilancio le risorse PNRR secondo le regole previste, ad allineare i dati della piattaforma ReGiS (dove ha trovato discordanze) e a risolvere i problemi di personale assegnato ai progetti. Si riserva di ricontrollare i progetti in ritardo nel prossimo ciclo.",
+      "esito": "rilievi",
+      "temi": ["pnrr"],
+      "url": "https://banchedati.corteconti.it/documentDetail/SRCSIC/333/2024/GEST",
+      "pdf": "https://corteconti-iit.almawave.cloud/api/portal/downloadDocument/deliberazioni_pu/SRCSIC/333/2024/GEST"
+    },
+    {
+      "numero": "278/2025/PRSP",
+      "deciso": "2025-11-19",
+      "depositato": "2025-12-04",
+      "tipo": "Controllo sui bilanci",
+      "oggetto": "Relazioni dei revisori sui rendiconti 2022 e 2023 non inviate",
+      "sintesi": "La Corte accerta che al 19 novembre 2025 il Comune non le aveva ancora inviato le relazioni (i questionari dell'organo di revisione) sui rendiconti 2022 e 2023, che servono alla Corte per controllare i conti. Chiede al Comune di inviarle, di spiegare entro 20 giorni perché non l'ha fatto e trasmette la pronuncia anche al Consiglio comunale e alla Regione.",
+      "esito": "rilievi",
+      "temi": ["bilancio", "dissesto"],
+      "url": "https://banchedati.corteconti.it/documentDetail/SRCSIC/278/2025/PRSP",
+      "pdf": "https://corteconti-iit.almawave.cloud/api/portal/downloadDocument/deliberazioni_pu/SRCSIC/278/2025/PRSP"
+    },
+    {
+      "numero": "91/2026/PAR",
+      "deciso": "2026-05-28",
+      "depositato": "2026-06-04",
+      "tipo": "Parere chiesto dal Comune",
+      "oggetto": "Costi delle società d'ambito dei rifiuti in liquidazione",
+      "sintesi": "Il sindaco ha chiesto se il Comune deve coprire i costi di gestione delle società d'ambito dei rifiuti messe in liquidazione dalla legge regionale 9/2010. La Corte dichiara la richiesta inammissibile: riguarda un caso concreto, e su questi rapporti tra Comuni e società c'è già un contenzioso davanti al giudice ordinario.",
+      "esito": "inammissibile",
+      "temi": ["rifiuti"],
+      "url": "https://banchedati.corteconti.it/documentDetail/SRCSIC/91/2026/PAR",
+      "pdf": "https://corteconti-iit.almawave.cloud/api/portal/downloadDocument/deliberazioni_pu/SRCSIC/91/2026/PAR"
+    }
+  ],
+  "estratto": {
+    "repository": "https://banchedati.corteconti.it/",
+    "scaricato": "2026-12-12",
+    "file": [
+      { "url": "https://corteconti-iit.almawave.cloud/api/portal/downloadDocument/deliberazioni_pu/SRCSIC/333/2024/GEST", "sha256": "0c307ba584e8d3b97bd04bc38e306c6890a2651bac55af39155b1f07fbae5281" },
+      { "url": "https://corteconti-iit.almawave.cloud/api/portal/downloadDocument/deliberazioni_pu/SRCSIC/278/2025/PRSP", "sha256": "352c463f609101b18832d446e9cc4e5494173843af83646e6f41e1b321a9ef30" },
+      { "url": "https://corteconti-iit.almawave.cloud/api/portal/downloadDocument/deliberazioni_pu/SRCSIC/91/2026/PAR", "sha256": "5f285c71c0dc42e96d5e517f4822b6e920b2f6578d089e48a9f02c0b54a23c04" }
+    ]
+  },
+  "generato": "2026-12-12T00:00:00+00:00"
+}

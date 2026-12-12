@@ -5,6 +5,7 @@ import appaltiJson from "@/data/caltagirone/appalti.json";
 import irpefJson from "@/data/caltagirone/irpef.json";
 import coesioneJson from "@/data/caltagirone/opencoesione.json";
 import dissestoJson from "@/data/caltagirone/dissesto.json";
+import corteContiJson from "@/data/caltagirone/corte-conti.json";
 import entrateJson from "@/data/caltagirone/entrate.json";
 import pagamentiJson from "@/data/caltagirone/pagamenti.json";
 import patrimonioJson from "@/data/caltagirone/patrimonio.json";
@@ -234,10 +235,16 @@ export const dissesto = dissestoJson as unknown as Dataset & {
   pagamentiGestione: { codiceSiope: string; dal: string; anni: { anno: number; centesimi: number; completo: boolean; pubblicato?: string }[] };
 };
 
+// ------------------------------------------------------------------ Corte dei conti (curato a mano)
+export const corteConti = corteContiJson as unknown as Dataset & {
+  curato: { aggiornato: string; prossimoControllo: string };
+  pronunce: { numero: string; deciso: string; depositato: string; tipo: string; oggetto: string; sintesi: string; esito: string; temi: string[]; url: string; pdf: string }[];
+};
+
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
 const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti } as unknown as DatiSegnali;
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, dissesto, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, dissesto, corteConti, scuole];
