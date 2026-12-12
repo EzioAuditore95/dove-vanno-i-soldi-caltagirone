@@ -5,7 +5,7 @@
 // Funzione pura: riceve i dati già caricati, così i test la eseguono con Node.
 
 import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type EnteVoci, type IdGruppo } from "./conti.ts";
-import { data, euro, euroMln, numero, percentualeConSegno } from "./format.ts";
+import { data, euro, euroMln, numero, percentuale, percentualeConSegno } from "./format.ts";
 
 export const SOGLIE = {
   /** Voce di spesa per abitante sopra la mediana dei Comuni di confronto (per cento). */
@@ -26,7 +26,7 @@ export const SOGLIE = {
   caloDebito: -25,
 } as const;
 
-export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti";
+export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti" | "Rifiuti";
 
 export type Segnale = {
   id: string;
@@ -48,6 +48,20 @@ type AnnoVoci = {
   gestioneCommissariale: { totaleCentesimi: number; dal: string }[];
 };
 
+type EnteRifiuti = { nome: string; differenziataPercentuale: number | null; kgAbitante: number | null; costoAbitante: number | null };
+
+/** Rifiuti nell'ultimo anno ISPRA: differenziata contro l'obiettivo di legge e costo per abitante contro i Comuni simili. */
+function rifiuti(d: DatiSegnali) {
+  const r = d.rifiuti;
+  const a = r?.anni.at(-1);
+  if (!r || !a) return null;
+  const costi = a.confronto.map((e) => e.costoAbitante).filter((v): v is number => v !== null);
+  // Con meno di 5 Comuni che dichiarano i costi la mediana non è affidabile.
+  const medCosto = costi.length >= 5 ? mediana(costi) : null;
+  return { anno: a.anno, obiettivo: r.obiettivoDifferenziata, rd: a.citta.differenziataPercentuale, costo: a.citta.costoAbitante, medCosto, nCosti: costi.length };
+}
+const fonteRifiuti = (anno: number) => `ISPRA · Catasto nazionale rifiuti ${anno}`;
+
 export type DatiSegnali = {
   /** Il Comune: nome per i testi e codice IPA per trovarlo nelle fonti. */
   citta: { nome: string; ipa: string };
@@ -64,6 +78,7 @@ export type DatiSegnali = {
       debito: { periodo: string; anno: number; completo: boolean; centesimi: number | null }[];
     }[];
   };
+  rifiuti?: { obiettivoDifferenziata: number; anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[] };
   opencoesione?: {
     dataDati: string | null;
     progetti: { stato: string | null; finePrevista: string | null; comuni: number; delComune: boolean; finanziamentoCentesimi: number | null; pagamentiCentesimi: number | null }[];
@@ -357,6 +372,35 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
     });
   }
 
+  // ---------------------------------------------------------------- Rifiuti
+  const rf = rifiuti(d);
+  if (rf && rf.rd !== null && rf.rd < rf.obiettivo) {
+    out.push({
+      id: "differenziata-bassa",
+      area: "Rifiuti",
+      titolo: "La raccolta differenziata è sotto l'obiettivo di legge",
+      dato: `${percentuale(rf.rd, 1)} di raccolta differenziata nel ${rf.anno}`,
+      confronto: `obiettivo di legge ${rf.obiettivo}%`,
+      spiegazione: "Sotto l'obiettivo finiscono più rifiuti in discarica, che è la parte più cara dello smaltimento.",
+      domanda: "Quali misure sono previste per arrivare al 65% di raccolta differenziata, e con quali tempi?",
+      fonte: fonteRifiuti(rf.anno),
+      link: "/rifiuti",
+    });
+  }
+  if (rf && rf.costo !== null && rf.medCosto !== null && variazione(rf.costo, rf.medCosto) >= SOGLIE.sopraMediana) {
+    out.push({
+      id: "rifiuti-costo-alto",
+      area: "Rifiuti",
+      titolo: "Il servizio rifiuti costa più che nei Comuni simili",
+      dato: `${euro(rf.costo)} per abitante nel ${rf.anno}`,
+      confronto: `mediana di ${rf.nCosti} Comuni di confronto ${euro(rf.medCosto)} (${percentualeConSegno(variazione(rf.costo, rf.medCosto))})`,
+      spiegazione: "È il costo totale di raccolta, trattamento, spazzamento e gestione dichiarato a ISPRA: lo pagano famiglie e imprese con la TARI.",
+      domanda: "Quali voci del piano finanziario dei rifiuti costano di più, e come sono stati affidati i servizi?",
+      fonte: fonteRifiuti(rf.anno),
+      link: "/rifiuti",
+    });
+  }
+
   return out;
 }
 
@@ -366,6 +410,33 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
  */
 export function calcolaCoseCheVanno(d: DatiSegnali): Segnale[] {
   const out: Segnale[] = [];
+  const rf = rifiuti(d);
+  if (rf && rf.rd !== null && rf.rd >= rf.obiettivo) {
+    out.push({
+      id: "differenziata-sopra-obiettivo",
+      area: "Rifiuti",
+      titolo: "La raccolta differenziata supera l'obiettivo di legge",
+      dato: `${percentuale(rf.rd, 1)} di raccolta differenziata nel ${rf.anno}`,
+      confronto: `obiettivo di legge ${rf.obiettivo}%`,
+      spiegazione: "Più differenziata vuol dire meno rifiuti in discarica, che è la parte più cara dello smaltimento.",
+      domanda: "Quanto ricava il Comune dalla vendita dei materiali differenziati, e quei soldi riducono la TARI?",
+      fonte: fonteRifiuti(rf.anno),
+      link: "/rifiuti",
+    });
+  }
+  if (rf && rf.costo !== null && rf.medCosto !== null && rf.costo < rf.medCosto) {
+    out.push({
+      id: "rifiuti-costo-basso",
+      area: "Rifiuti",
+      titolo: "Il servizio rifiuti costa meno che nei Comuni simili",
+      dato: `${euro(rf.costo)} per abitante nel ${rf.anno}`,
+      confronto: `mediana di ${rf.nCosti} Comuni di confronto ${euro(rf.medCosto)} (${percentualeConSegno(variazione(rf.costo, rf.medCosto))})`,
+      spiegazione: "È il costo totale del servizio dichiarato a ISPRA, la base su cui si calcola la TARI.",
+      domanda: "Il costo basso corrisponde a un servizio completo, con spazzamento, centri di raccolta e porta a porta?",
+      fonte: fonteRifiuti(rf.anno),
+      link: "/rifiuti",
+    });
+  }
   const cm = d.pagamenti?.comuni.find((c) => c.ipa === d.citta.ipa);
   if (!cm) return out;
 

@@ -1,0 +1,834 @@
+{
+  "id": "rifiuti",
+  "titolo": "Rifiuti: raccolta differenziata e costo del servizio",
+  "fonte": {
+    "ente": "ISPRA · Catasto nazionale rifiuti",
+    "url": "https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune",
+    "licenza": "CC BY 4.0",
+    "periodo": "2022, 2023, 2024"
+  },
+  "avvertenze": [
+    "ISPRA pubblica i dati di un anno a fine dell'anno successivo: l'ultimo anno disponibile è sempre quello di due anni prima o dell'anno prima.",
+    "L'obiettivo di legge per la raccolta differenziata è il 65% (art. 205 del D.Lgs. 152/2006).",
+    "I costi vengono dai dati economici che i Comuni dichiarano a ISPRA (MUD e piani finanziari): non tutti i Comuni li comunicano ogni anno, e alcuni gestiscono il servizio insieme ad altri.",
+    "Il costo per abitante non è la TARI pagata da una famiglia: la TARI copre il costo del servizio, ma si divide tra famiglie e attività secondo superficie e componenti."
+  ],
+  "vociCosto": {
+    "CRTab": "Raccolta e trasporto dell'indifferenziato",
+    "CTSab": "Trattamento e smaltimento dell'indifferenziato",
+    "CRDab": "Raccolta differenziata",
+    "CTRab": "Trattamento e riciclo del differenziato",
+    "CSLab": "Spazzamento e lavaggio delle strade",
+    "CCab": "Costi comuni (amministrazione, riscossione)",
+    "CKab": "Costi d'uso del capitale",
+    "Altri costi": "Altri costi"
+  },
+  "obiettivoDifferenziata": 65,
+  "estratto": {
+    "repository": "https://www.catasto-rifiuti.isprambiente.it",
+    "scaricato": "2026-12-12",
+    "file": [
+      {
+        "url": "https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2024",
+        "sha256": "68a281f39dfbdc02bafb463e1c2ec07ea9d64807f60002fd478026752caa104b"
+      },
+      {
+        "url": "https://www.catasto-rifiuti.isprambiente.it/costi/getCostiComunaleproc.csv.php?costicomuneproc&aa=2024&regid=1&regid2=Italia&reg1=Italia&p=1",
+        "sha256": "be2fd114c86a067262f9529fd431ead0316c6b884bf539f6d58f7da018ad8b18"
+      },
+      {
+        "url": "https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2023",
+        "sha256": "6f7c1dca7b2dd0573185096adea299c405152d7c55d7e4d781c6cbbca42cc6cd"
+      },
+      {
+        "url": "https://www.catasto-rifiuti.isprambiente.it/costi/getCostiComunaleproc.csv.php?costicomuneproc&aa=2023&regid=1&regid2=Italia&reg1=Italia&p=1",
+        "sha256": "5f81987fc659254f9545af6d4b5901aead61e36560aebc37989b0e2670704556"
+      },
+      {
+        "url": "https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2022",
+        "sha256": "ab242d30cd19e47fba406b72d65ad7281cca7c3f746970aa62cb4adcb9363c2d"
+      },
+      {
+        "url": "https://www.catasto-rifiuti.isprambiente.it/costi/getCostiComunaleproc.csv.php?costicomuneproc&aa=2022&regid=1&regid2=Italia&reg1=Italia&p=1",
+        "sha256": "82efcce05516e464c1b2f1901eae5c721dc3731ca00d8bbc5e0174ab1e3d8ff3"
+      }
+    ]
+  },
+  "generato": "2026-12-12T14:47:11.751972+00:00",
+  "anni": [
+    {
+      "anno": 2022,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "popolazione": 35765,
+        "totaleTonnellate": 13702.081,
+        "differenziataTonnellate": 9107.761,
+        "differenziataPercentuale": 66.47,
+        "kgAbitante": 383.1,
+        "costoAbitante": 161.82,
+        "costi": {
+          "CRTab": 9.97,
+          "CTSab": 20.4,
+          "CRDab": 61.73,
+          "CTRab": 14.53,
+          "CSLab": 22.65,
+          "CCab": 16.57,
+          "CKab": 9.79,
+          "Altri costi": 6.18
+        }
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "popolazione": 50515,
+          "totaleTonnellate": 23715.356,
+          "differenziataTonnellate": 14082.228,
+          "differenziataPercentuale": 59.38,
+          "kgAbitante": 469.5,
+          "costoAbitante": 289.05,
+          "costi": {
+            "CRTab": 66.23,
+            "CTSab": 19.78,
+            "CRDab": 39.74,
+            "CTRab": 17.91,
+            "CSLab": 26.49,
+            "CCab": 9.64,
+            "CKab": 69.06,
+            "Altri costi": 40.19
+          }
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "popolazione": 45162,
+          "totaleTonnellate": 16834.6,
+          "differenziataTonnellate": 11095.774,
+          "differenziataPercentuale": 65.91,
+          "kgAbitante": 372.8,
+          "costoAbitante": 175.75,
+          "costi": {
+            "CRTab": 8.26,
+            "CTSab": 22.03,
+            "CRDab": 62.13,
+            "CTRab": 18.26,
+            "CSLab": 10.91,
+            "CCab": 43.29,
+            "CKab": 10.86,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "popolazione": 49017,
+          "totaleTonnellate": 17725.051,
+          "differenziataTonnellate": 11107.251,
+          "differenziataPercentuale": 62.66,
+          "kgAbitante": 361.6,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "popolazione": 33899,
+          "totaleTonnellate": 12057.17,
+          "differenziataTonnellate": 7498.43,
+          "differenziataPercentuale": 62.19,
+          "kgAbitante": 355.7,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "popolazione": 27977,
+          "totaleTonnellate": 10771.326,
+          "differenziataTonnellate": 7578.326,
+          "differenziataPercentuale": 70.36,
+          "kgAbitante": 385.0,
+          "costoAbitante": 154.35,
+          "costi": {
+            "CRTab": 15.45,
+            "CTSab": 26.66,
+            "CRDab": 47.32,
+            "CTRab": 26.4,
+            "CSLab": 14.53,
+            "CCab": 9.11,
+            "CKab": 14.87,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "popolazione": 71217,
+          "totaleTonnellate": 26632.545,
+          "differenziataTonnellate": 14927.944,
+          "differenziataPercentuale": 56.05,
+          "kgAbitante": 374.0,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "popolazione": 58532,
+          "totaleTonnellate": 28677.128,
+          "differenziataTonnellate": 16572.308,
+          "differenziataPercentuale": 57.79,
+          "kgAbitante": 489.9,
+          "costoAbitante": 223.55,
+          "costi": {
+            "CRTab": 8.69,
+            "CTSab": 32.61,
+            "CRDab": 65.23,
+            "CTRab": 35.96,
+            "CSLab": 20.05,
+            "CCab": 42.98,
+            "CKab": 18.02,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "popolazione": 24934,
+          "totaleTonnellate": 9942.688,
+          "differenziataTonnellate": 4717.221,
+          "differenziataPercentuale": 47.44,
+          "kgAbitante": 398.8,
+          "costoAbitante": 124.43,
+          "costi": {
+            "CRTab": 16.62,
+            "CTSab": 15.25,
+            "CRDab": 33.89,
+            "CTRab": 21.59,
+            "CSLab": 20.48,
+            "CCab": 12.62,
+            "CKab": 3.98,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "popolazione": 25512,
+          "totaleTonnellate": 10567.019,
+          "differenziataTonnellate": 7104.241,
+          "differenziataPercentuale": 67.23,
+          "kgAbitante": 414.2,
+          "costoAbitante": 204.34,
+          "costi": {
+            "CRTab": 13.94,
+            "CTSab": 10.71,
+            "CRDab": 85.23,
+            "CTRab": 33.84,
+            "CSLab": 18.07,
+            "CCab": 28.18,
+            "CKab": 14.18,
+            "Altri costi": 0.2
+          }
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "popolazione": 20642,
+          "totaleTonnellate": 7261.998,
+          "differenziataTonnellate": 4592.658,
+          "differenziataPercentuale": 63.24,
+          "kgAbitante": 351.8,
+          "costoAbitante": 175.53,
+          "costi": {
+            "CRTab": 15.24,
+            "CTSab": 21.91,
+            "CRDab": 81.74,
+            "CTRab": 4.28,
+            "CSLab": 15.95,
+            "CCab": 10.05,
+            "CKab": 8.43,
+            "Altri costi": 17.92
+          }
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "popolazione": 63316,
+          "totaleTonnellate": 24700.9,
+          "differenziataTonnellate": 16159.24,
+          "differenziataPercentuale": 65.42,
+          "kgAbitante": 390.1,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "popolazione": 53503,
+          "totaleTonnellate": 19170.806,
+          "differenziataTonnellate": 13061.216,
+          "differenziataPercentuale": 68.13,
+          "kgAbitante": 358.3,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "popolazione": 34658,
+          "totaleTonnellate": 21506.625,
+          "differenziataTonnellate": 7159.165,
+          "differenziataPercentuale": 33.29,
+          "kgAbitante": 620.5,
+          "costoAbitante": 269.3,
+          "costi": {
+            "CRTab": 41.42,
+            "CTSab": 38.41,
+            "CRDab": 75.69,
+            "CTRab": 16.39,
+            "CSLab": 54.61,
+            "CCab": 4.46,
+            "CKab": 35.57,
+            "Altri costi": 2.76
+          }
+        }
+      ]
+    },
+    {
+      "anno": 2023,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "popolazione": 35628,
+        "totaleTonnellate": 14116.162,
+        "differenziataTonnellate": 9438.082,
+        "differenziataPercentuale": 66.86,
+        "kgAbitante": 396.2,
+        "costoAbitante": 163.97,
+        "costi": {
+          "CRTab": 10.0,
+          "CTSab": 20.97,
+          "CRDab": 61.91,
+          "CTRab": 18.75,
+          "CSLab": 22.72,
+          "CCab": 20.22,
+          "CKab": 9.4,
+          "Altri costi": null
+        }
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "popolazione": 50590,
+          "totaleTonnellate": 24544.024,
+          "differenziataTonnellate": 13966.227,
+          "differenziataPercentuale": 56.9,
+          "kgAbitante": 485.2,
+          "costoAbitante": 319.79,
+          "costi": {
+            "CRTab": 69.08,
+            "CTSab": 22.77,
+            "CRDab": 41.45,
+            "CTRab": 19.69,
+            "CSLab": 27.59,
+            "CCab": 8.76,
+            "CKab": 68.6,
+            "Altri costi": 61.87
+          }
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "popolazione": 44970,
+          "totaleTonnellate": 17398.94,
+          "differenziataTonnellate": 11266.534,
+          "differenziataPercentuale": 64.75,
+          "kgAbitante": 386.9,
+          "costoAbitante": 182.57,
+          "costi": {
+            "CRTab": 8.29,
+            "CTSab": 23.65,
+            "CRDab": 62.33,
+            "CTRab": 23.04,
+            "CSLab": 10.94,
+            "CCab": 41.56,
+            "CKab": 12.76,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "popolazione": 48793,
+          "totaleTonnellate": 23370.384,
+          "differenziataTonnellate": 15317.849,
+          "differenziataPercentuale": 65.54,
+          "kgAbitante": 479.0,
+          "costoAbitante": 231.64,
+          "costi": {
+            "CRTab": 14.4,
+            "CTSab": 19.86,
+            "CRDab": 47.71,
+            "CTRab": 13.52,
+            "CSLab": 24.16,
+            "CCab": 26.87,
+            "CKab": null,
+            "Altri costi": 85.11
+          }
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "popolazione": 33720,
+          "totaleTonnellate": 10787.01,
+          "differenziataTonnellate": 7615.94,
+          "differenziataPercentuale": 70.6,
+          "kgAbitante": 319.9,
+          "costoAbitante": 146.09,
+          "costi": {
+            "CRTab": 17.84,
+            "CTSab": 21.03,
+            "CRDab": 61.33,
+            "CTRab": 24.17,
+            "CSLab": 11.1,
+            "CCab": 10.62,
+            "CKab": null,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "popolazione": 28133,
+          "totaleTonnellate": 11049.423,
+          "differenziataTonnellate": 7834.53,
+          "differenziataPercentuale": 70.9,
+          "kgAbitante": 392.8,
+          "costoAbitante": 162.57,
+          "costi": {
+            "CRTab": 11.12,
+            "CTSab": 22.78,
+            "CRDab": 51.61,
+            "CTRab": 28.76,
+            "CSLab": 20.91,
+            "CCab": 12.65,
+            "CKab": 14.75,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "popolazione": 70811,
+          "totaleTonnellate": 26648.447,
+          "differenziataTonnellate": 15471.507,
+          "differenziataPercentuale": 58.06,
+          "kgAbitante": 376.3,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "popolazione": 58342,
+          "totaleTonnellate": 26173.949,
+          "differenziataTonnellate": 16185.089,
+          "differenziataPercentuale": 61.84,
+          "kgAbitante": 448.6,
+          "costoAbitante": 204.37,
+          "costi": {
+            "CRTab": 8.71,
+            "CTSab": 25.23,
+            "CRDab": 65.38,
+            "CTRab": 29.68,
+            "CSLab": 20.09,
+            "CCab": 41.39,
+            "CKab": 13.88,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "popolazione": 24810,
+          "totaleTonnellate": 9088.662,
+          "differenziataTonnellate": 6258.046,
+          "differenziataPercentuale": 68.86,
+          "kgAbitante": 366.3,
+          "costoAbitante": 141.84,
+          "costi": {
+            "CRTab": 10.14,
+            "CTSab": 7.81,
+            "CRDab": 66.01,
+            "CTRab": 15.24,
+            "CSLab": 16.78,
+            "CCab": 8.87,
+            "CKab": 16.98,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "popolazione": 25367,
+          "totaleTonnellate": 10573.584,
+          "differenziataTonnellate": 7295.758,
+          "differenziataPercentuale": 69.0,
+          "kgAbitante": 416.8,
+          "costoAbitante": 205.72,
+          "costi": {
+            "CRTab": 14.0,
+            "CTSab": 6.69,
+            "CRDab": 85.64,
+            "CTRab": 38.4,
+            "CSLab": 18.15,
+            "CCab": 28.31,
+            "CKab": 14.33,
+            "Altri costi": 0.2
+          }
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "popolazione": 20709,
+          "totaleTonnellate": 7213.012,
+          "differenziataTonnellate": 4445.212,
+          "differenziataPercentuale": 61.63,
+          "kgAbitante": 348.3,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "popolazione": 64678,
+          "totaleTonnellate": 23917.03,
+          "differenziataTonnellate": 15506.76,
+          "differenziataPercentuale": 64.84,
+          "kgAbitante": 369.8,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "popolazione": 53442,
+          "totaleTonnellate": 22468.089,
+          "differenziataTonnellate": 14780.039,
+          "differenziataPercentuale": 65.78,
+          "kgAbitante": 420.4,
+          "costoAbitante": 231.66,
+          "costi": {
+            "CRTab": 19.87,
+            "CTSab": 16.27,
+            "CRDab": 73.19,
+            "CTRab": 29.57,
+            "CSLab": 21.09,
+            "CCab": 36.18,
+            "CKab": 7.62,
+            "Altri costi": 27.87
+          }
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "popolazione": 34618,
+          "totaleTonnellate": 21661.442,
+          "differenziataTonnellate": 7349.422,
+          "differenziataPercentuale": 33.93,
+          "kgAbitante": 625.7,
+          "costoAbitante": 333.03,
+          "costi": {
+            "CRTab": 44.25,
+            "CTSab": 51.88,
+            "CRDab": 77.0,
+            "CTRab": 19.95,
+            "CSLab": 58.33,
+            "CCab": 6.36,
+            "CKab": 13.03,
+            "Altri costi": 62.23
+          }
+        }
+      ]
+    },
+    {
+      "anno": 2024,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "popolazione": 35439,
+        "totaleTonnellate": 13564.436,
+        "differenziataTonnellate": 8865.096,
+        "differenziataPercentuale": 65.36,
+        "kgAbitante": 382.8,
+        "costoAbitante": 182.2,
+        "costi": {
+          "CRTab": 16.24,
+          "CTSab": 21.73,
+          "CRDab": 77.44,
+          "CTRab": 14.43,
+          "CSLab": 25.52,
+          "CCab": 17.94,
+          "CKab": 8.9,
+          "Altri costi": null
+        }
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "popolazione": 50579,
+          "totaleTonnellate": 24476.562,
+          "differenziataTonnellate": 13938.49,
+          "differenziataPercentuale": 56.95,
+          "kgAbitante": 483.9,
+          "costoAbitante": 316.69,
+          "costi": {
+            "CRTab": 64.63,
+            "CTSab": 60.31,
+            "CRDab": 41.36,
+            "CTRab": 37.9,
+            "CSLab": 23.27,
+            "CCab": 14.31,
+            "CKab": 74.92,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "popolazione": 44677,
+          "totaleTonnellate": 16823.415,
+          "differenziataTonnellate": 11220.635,
+          "differenziataPercentuale": 66.7,
+          "kgAbitante": 376.6,
+          "costoAbitante": 217.35,
+          "costi": {
+            "CRTab": 12.98,
+            "CTSab": 23.52,
+            "CRDab": 73.05,
+            "CTRab": 29.36,
+            "CSLab": 14.79,
+            "CCab": 32.86,
+            "CKab": 10.99,
+            "Altri costi": 19.79
+          }
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "popolazione": 48612,
+          "totaleTonnellate": 23742.916,
+          "differenziataTonnellate": 14697.524,
+          "differenziataPercentuale": 61.9,
+          "kgAbitante": 488.4,
+          "costoAbitante": 254.86,
+          "costi": {
+            "CRTab": 16.22,
+            "CTSab": 57.1,
+            "CRDab": 63.62,
+            "CTRab": 33.8,
+            "CSLab": 25.59,
+            "CCab": 24.69,
+            "CKab": null,
+            "Altri costi": 33.84
+          }
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "popolazione": 33610,
+          "totaleTonnellate": 10464.17,
+          "differenziataTonnellate": 7161.13,
+          "differenziataPercentuale": 68.44,
+          "kgAbitante": 311.3,
+          "costoAbitante": 155.8,
+          "costi": {
+            "CRTab": 17.58,
+            "CTSab": 26.86,
+            "CRDab": null,
+            "CTRab": 28.35,
+            "CSLab": 10.62,
+            "CCab": 10.19,
+            "CKab": null,
+            "Altri costi": 62.2
+          }
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "popolazione": 28197,
+          "totaleTonnellate": 10882.635,
+          "differenziataTonnellate": 7529.195,
+          "differenziataPercentuale": 69.19,
+          "kgAbitante": 386.0,
+          "costoAbitante": 157.08,
+          "costi": {
+            "CRTab": 9.62,
+            "CTSab": 25.09,
+            "CRDab": 47.25,
+            "CTRab": 27.08,
+            "CSLab": 20.98,
+            "CCab": 23.32,
+            "CKab": 3.75,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "popolazione": 70341,
+          "totaleTonnellate": 27522.533,
+          "differenziataTonnellate": 18017.415,
+          "differenziataPercentuale": 65.46,
+          "kgAbitante": 391.3,
+          "costoAbitante": null,
+          "costi": null
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "popolazione": 58045,
+          "totaleTonnellate": 27757.88,
+          "differenziataTonnellate": 17430.88,
+          "differenziataPercentuale": 62.8,
+          "kgAbitante": 478.2,
+          "costoAbitante": 225.92,
+          "costi": {
+            "CRTab": 11.89,
+            "CTSab": 33.29,
+            "CRDab": 59.41,
+            "CTRab": 33.4,
+            "CSLab": 19.13,
+            "CCab": 49.1,
+            "CKab": 19.7,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "popolazione": 24669,
+          "totaleTonnellate": 9259.16,
+          "differenziataTonnellate": 6459.038,
+          "differenziataPercentuale": 69.76,
+          "kgAbitante": 375.3,
+          "costoAbitante": 131.71,
+          "costi": {
+            "CRTab": 10.2,
+            "CTSab": 6.23,
+            "CRDab": 66.39,
+            "CTRab": 15.32,
+            "CSLab": 16.88,
+            "CCab": 8.92,
+            "CKab": 7.76,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "popolazione": 25079,
+          "totaleTonnellate": 10667.796,
+          "differenziataTonnellate": 7321.418,
+          "differenziataPercentuale": 68.63,
+          "kgAbitante": 425.4,
+          "costoAbitante": 216.54,
+          "costi": {
+            "CRTab": 15.64,
+            "CTSab": 9.25,
+            "CRDab": 95.63,
+            "CTRab": 27.24,
+            "CSLab": 20.27,
+            "CCab": 31.8,
+            "CKab": 16.71,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "popolazione": 20529,
+          "totaleTonnellate": 7304.221,
+          "differenziataTonnellate": 4524.597,
+          "differenziataPercentuale": 61.95,
+          "kgAbitante": 355.8,
+          "costoAbitante": 165.92,
+          "costi": {
+            "CRTab": 24.6,
+            "CTSab": 6.97,
+            "CRDab": 70.61,
+            "CTRab": 14.98,
+            "CSLab": 16.94,
+            "CCab": 12.55,
+            "CKab": 2.22,
+            "Altri costi": 17.05
+          }
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "popolazione": 65714,
+          "totaleTonnellate": 24867.791,
+          "differenziataTonnellate": 16008.811,
+          "differenziataPercentuale": 64.38,
+          "kgAbitante": 378.4,
+          "costoAbitante": 189.97,
+          "costi": {
+            "CRTab": 26.9,
+            "CTSab": 36.2,
+            "CRDab": 35.73,
+            "CTRab": 18.36,
+            "CSLab": 26.59,
+            "CCab": 16.94,
+            "CKab": 29.24,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "popolazione": 53413,
+          "totaleTonnellate": 23734.295,
+          "differenziataTonnellate": 15551.715,
+          "differenziataPercentuale": 65.52,
+          "kgAbitante": 444.4,
+          "costoAbitante": 245.17,
+          "costi": {
+            "CRTab": 26.3,
+            "CTSab": 20.71,
+            "CRDab": 84.69,
+            "CTRab": 28.57,
+            "CSLab": 17.21,
+            "CCab": 49.9,
+            "CKab": 17.78,
+            "Altri costi": null
+          }
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "popolazione": 34623,
+          "totaleTonnellate": 21153.528,
+          "differenziataTonnellate": 6799.608,
+          "differenziataPercentuale": 32.14,
+          "kgAbitante": 611.0,
+          "costoAbitante": 363.62,
+          "costi": {
+            "CRTab": 52.37,
+            "CTSab": 140.97,
+            "CRDab": 63.94,
+            "CTRab": 19.28,
+            "CSLab": 69.05,
+            "CCab": 3.48,
+            "CKab": 14.53,
+            "Altri costi": null
+          }
+        }
+      ]
+    }
+  ]
+}

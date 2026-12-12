@@ -35,6 +35,17 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       righe: d.anni.flatMap((y: J) => [...righe(y, y.citta, "città"), ...y.confronto.flatMap((c: J) => righe(y, c, "confronto"))]),
     };
   },
+  rifiuti: (d) => {
+    const voci = Object.keys(d.vociCosto);
+    const riga = (y: J, e: J, ambito: string): Cella[] => [
+      y.anno, ambito, e.nome, e.istat, e.popolazione, e.totaleTonnellate, e.differenziataTonnellate, e.differenziataPercentuale, e.kgAbitante, e.costoAbitante,
+      ...voci.map((k) => e.costi?.[k] ?? null),
+    ];
+    return {
+      colonne: ["anno", "ente", "comune", "codice ISTAT", "popolazione", "rifiuti urbani (t)", "raccolta differenziata (t)", "raccolta differenziata (%)", "kg per abitante", "costo per abitante (€)", ...voci.map((k) => `${d.vociCosto[k]} (€ per abitante)`)],
+      righe: d.anni.flatMap((y: J) => [riga(y, y.citta, "città"), ...y.confronto.map((c: J) => riga(y, c, "confronto"))]),
+    };
+  },
   pagamenti: (d) => ({
     colonne: ["comune", "codice IPA", "misura", "anno", "periodo", "anno completo", "ritardo medio (giorni)", "tempo medio di pagamento (giorni)", "fatture", "dovuto (€)", "pagato (€)", "debito scaduto (€)"],
     righe: d.comuni.flatMap((c: J) => [

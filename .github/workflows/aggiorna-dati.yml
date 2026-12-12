@@ -46,6 +46,12 @@ jobs:
       - name: Incassi per voce da SIOPE
         run: npm run dati:entrate
 
+      # ISPRA pubblica un anno nuovo all'anno: se non risponde restano i dati precedenti.
+      - name: Rifiuti da ISPRA
+        id: rifiuti
+        continue-on-error: true
+        run: npm run dati:rifiuti
+
       # Le fonti scaricate direttamente possono non rispondere (o bloccare i server
       # di GitHub): in quel caso si tengono i dati della settimana prima, si
       # aggiornano le altre fonti e alla fine il workflow segnala l'errore.
@@ -89,6 +95,12 @@ jobs:
         run: |
           echo "::warning title=OpenCoesione::Fondi europei non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:coesione."
           echo "- OpenCoesione (fondi europei): non aggiornato da GitHub, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avviso se ISPRA non ha risposto
+        if: steps.rifiuti.outcome == 'failure'
+        run: |
+          echo "::warning title=ISPRA::Rifiuti non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:rifiuti."
+          echo "- ISPRA (rifiuti): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       # La Ragioneria invece di solito risponde: se fallisce, il workflow va in errore e arriva l'email.
       - name: Errore se la Ragioneria non ha risposto
