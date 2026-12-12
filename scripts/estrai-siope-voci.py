@@ -21,6 +21,7 @@ import urllib.error
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,9 @@ OUT = ROOT / "src" / "data" / "caltagirone" / "voci.json"
 CONFIG = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))
 BASE = "https://www.siope.it/documenti/siope2/open/last"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-civico)"}
+# Data di pubblicazione di ogni file (Last-Modified del server): per l'anno in corso
+# dice fin dove arrivano i dati meglio del mese, che di solito è appena iniziato.
+PUBBLICATO: dict[str, str] = {}
 
 # Macroaggregati delle uscite (secondo livello del piano dei conti finanziario,
 # D.Lgs. 118/2011, allegato 6/1), con un nome comprensibile.
@@ -82,6 +86,8 @@ def scarica(nome: str, obbligatorio: bool) -> Path | None:
     try:
         with urllib.request.urlopen(req, timeout=60, context=contesto_ssl()) as r:
             remoto = int(r.headers.get("Content-Length") or 0)
+            if r.headers.get("Last-Modified"):
+                PUBBLICATO[nome] = parsedate_to_datetime(r.headers["Last-Modified"]).date().isoformat()
     except urllib.error.HTTPError as e:
         if e.code == 404 and not obbligatorio:
             return None
@@ -104,6 +110,14 @@ def sha256(p: Path) -> str:
         while b := f.read(1 << 20):
             h.update(b)
     return h.hexdigest()
+
+
+def periodo_parziale(a: dict) -> str:
+    """Anno in corso: la data di pubblicazione del file, se c'è, sennò l'ultimo mese con pagamenti."""
+    if a.get("pubblicato"):
+        g, m, y = a["pubblicato"][8:], a["pubblicato"][5:7], a["pubblicato"][:4]
+        return f"anno in corso, dati pubblicati il {g}/{m}/{y}"
+    return f"anno in corso, fino al mese {a['ultimoMese']}"
 
 
 def righe_csv(zip_path: Path, prefisso: str):
@@ -166,7 +180,10 @@ def main():
             m = macro[ente]
             m[cod[:4]] = m.get(cod[:4], 0) + cent
             if ente == ente_citta:
-                mesi.add(int(r[2]))
+                # Il file dell'anno in corso contiene già righe del mese appena iniziato, anche a zero:
+                # conta solo i mesi con pagamenti, sennò il periodo indicato sarebbe più lungo dei dati.
+                if cent != 0:
+                    mesi.add(int(r[2]))
                 quinto[cod] = quinto.get(cod, 0) + cent
         if not mesi:
             sys.exit(f"SIOPE {anno}: nessun pagamento per {citta['nome']}")
@@ -187,6 +204,7 @@ def main():
             "ultimoMese": max(mesi),
             # L'anno in corso non è mai completo, anche se ci sono già pagamenti di dicembre.
             "completo": max(mesi) == 12 and anno < adesso.year,
+            "pubblicato": PUBBLICATO.get(f"SIOPE_USCITE.{anno}.zip"),
             "citta": {**{k: comuni[ente_citta][k] for k in ("nome", "istat", "popolazione")}, **blocco(ente_citta), "voci": voci[:40]},
             "confronto": [
                 {**{k: comuni[e][k] for k in ("nome", "istat", "popolazione")}, **blocco(e)}
@@ -209,7 +227,7 @@ def main():
             "url": "https://www.siope.it/Siope/",
             "fileUfficiale": f"{BASE}/",
             "licenza": "IODL 2.0 / CC BY",
-            "periodo": ", ".join(str(a["anno"]) if a["completo"] else f"{a['anno']} (anno in corso, fino al mese {a['ultimoMese']})" for a in anni),
+            "periodo": ", ".join(str(a["anno"]) if a["completo"] else f"{a['anno']} ({periodo_parziale(a)})" for a in anni),
         },
         "avvertenze": [
             "Sono pagamenti di cassa: soldi usciti nell'anno, anche per impegni presi in anni precedenti.",
