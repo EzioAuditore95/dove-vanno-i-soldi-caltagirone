@@ -14,7 +14,7 @@ import {
   TARI_DOMESTICA,
   TEFA,
   type Scaglione,
-} from "./regole-fiscali-2026.ts";
+} from "./regole-fiscali.ts";
 
 export type TipoReddito = "dipendente" | "pensionato" | "autonomo";
 
@@ -94,7 +94,7 @@ export function stimaImposte({ reddito, tipo }: { reddito: number; tipo: TipoRed
 
 export type StimaTari = { tari: number; tefa: number; arera: number; totale: number };
 
-/** Vero se le tariffe TARI del Comune sono state inserite in regole-fiscali-2026.ts. */
+/** Vero se le tariffe TARI del Comune sono state inserite in regole-fiscali.ts. */
 export const TARI_DISPONIBILE = TARI_DOMESTICA !== null;
 
 /** TARI 2026 per un'abitazione: m² × quota fissa + quota variabile, più TEFA e componenti ARERA. */

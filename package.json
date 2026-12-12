@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:py": "python3 -I -m unittest discover -s tests/python",
     "dati:estrai": "node scripts/estrai-dati.mjs",
     "dati:scarica": "bash scripts/scarica-upstream.sh",
     "dati:pagamenti": "python3 -I scripts/estrai-pagamenti.py",

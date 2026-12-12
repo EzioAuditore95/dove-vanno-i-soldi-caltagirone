@@ -34,6 +34,7 @@ Serve Node.js 22.19 o successivo.
 npm ci
 npm run dev      # http://localhost:3000
 npm test         # calcolatore, coerenza dei dati, segnali
+npm run test:py  # funzioni degli estrattori Python (serve Python 3)
 npm run build
 ```
 
@@ -47,12 +48,16 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 | `npm run dati:estrai` | Estrae le righe della città e dei Comuni di confronto; scopre da solo i nuovi anni | SIOPE, MEF, Italia Domani, ANAC, RGS, MIM |
 | `npm run dati:voci` | Pagamenti per voce economica degli ultimi tre anni (circa 80 MB per anno) | SIOPE open data |
 | `npm run dati:pagamenti` | Tempi di pagamento e debito commerciale | MEF-RGS, Piattaforma crediti commerciali |
+| `npm run dati:entrate` | Incassi per voce (IMU, TARI, addizionale IRPEF, trasferimenti) | SIOPE open data |
+| `npm run dati:rifiuti` | Raccolta differenziata e costi del servizio rifiuti | ISPRA, Catasto rifiuti |
 | `npm run dati:coesione` | Progetti dei fondi di coesione localizzati in città | OpenCoesione (file della Sicilia) |
 | `npm run dati:aggiorna` | Tutti i precedenti, in ordine | |
 
 Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository originale oppure impronta SHA-256 del file scaricato) e viene riscritto solo se i dati cambiano.
 
-Le aliquote del calcolatore sono in `src/lib/regole-fiscali-2026.ts`, ognuna con il link alla fonte. Le tariffe TARI 2026 vengono dalla delibera di Consiglio n. 48 del 30/07/2026 (allegato B), pubblicata sul portale del Dipartimento delle Finanze tra gli "altri tributi comunali"; vanno aggiornate a mano ogni anno in `TARI_DOMESTICA` (con `null` il calcolatore non stima la TARI).
+Le aliquote del calcolatore sono in `src/lib/regole-fiscali.ts`, ognuna con il link alla fonte. Le tariffe TARI 2026 vengono dalla delibera di Consiglio n. 48 del 30/07/2026 (allegato B), pubblicata sul portale del Dipartimento delle Finanze tra gli "altri tributi comunali"; vanno aggiornate a mano ogni anno in `TARI_DOMESTICA` (con `null` il calcolatore non stima la TARI), insieme ad `ANNO_FISCALE`.
+
+Alcuni file sono curati a mano dagli atti (`dissesto.json`, `corte-conti.json`) e hanno una data `curato.prossimoControllo`. Il primo di ogni mese il workflow **Promemoria** apre una issue quando: è agosto o dopo e `ANNO_FISCALE` è dell'anno prima; un file curato ha superato la data di controllo; il catalogo OpenBDAP non è più in manutenzione. Ogni promemoria si apre una volta sola (etichetta `promemoria:<chiave>`). Per provarlo in locale: `node scripts/promemoria.mjs --data 2027-08-01`.
 
 ## Da fare
 

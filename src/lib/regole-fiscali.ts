@@ -1,5 +1,5 @@
-// Regole fiscali 2026 usate dal calcolatore. Ogni valore ha la sua fonte
-// ufficiale: aggiornarle ogni anno quando escono le nuove delibere.
+// Regole fiscali usate dal calcolatore, per l'anno ANNO_FISCALE. Ogni valore ha la sua fonte
+// ufficiale. Ogni anno, quando escono le nuove delibere: aggiornare i valori e ANNO_FISCALE.
 
 export type Scaglione = { fino: number | null; aliquota: number };
 

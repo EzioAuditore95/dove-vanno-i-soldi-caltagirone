@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// Calcola i promemoria per chi cura il sito e li stampa come JSON
+// ([{chiave, titolo, corpo}]). Il workflow promemoria.yml apre una issue per
+// ognuno, se non ne esiste già una con la stessa etichetta.
+//
+// Uso:  node scripts/promemoria.mjs [--data AAAA-MM-GG] [--senza-rete]
+import { readFileSync, readdirSync } from "node:fs";
+import { calcolaPromemoria } from "../src/lib/promemoria.ts";
+import { ANNO_FISCALE } from "../src/lib/regole-fiscali.ts";
+
+const arg = (nome, def) => {
+  const i = process.argv.indexOf(nome);
+  return i > 0 ? process.argv[i + 1] : def;
+};
+const oggi = arg("--data", new Date().toISOString().slice(0, 10));
+
+const CONFIG = JSON.parse(readFileSync(new URL("./comune.config.json", import.meta.url), "utf8"));
+const cartella = new URL(`../src/data/${CONFIG.slug ?? "caltagirone"}/`, import.meta.url);
+const curati = readdirSync(cartella)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => JSON.parse(readFileSync(new URL(f, cartella), "utf8")))
+  .filter((d) => d.curato?.prossimoControllo)
+  .map((d) => ({ id: d.id, titolo: d.titolo, prossimoControllo: d.curato.prossimoControllo }));
+
+async function openBdap() {
+  if (process.argv.includes("--senza-rete")) return null;
+  try {
+    const r = await fetch("https://openbdap.rgs.mef.gov.it/", { signal: AbortSignal.timeout(30_000), headers: { "user-agent": "Mozilla/5.0" } });
+    return r.ok ? await r.text() : null;
+  } catch {
+    return null;
+  }
+}
+
+const promemoria = calcolaPromemoria({ oggi, annoFiscale: ANNO_FISCALE, curati, openBdap: await openBdap() });
+process.stdout.write(JSON.stringify(promemoria, null, 2) + "\n");

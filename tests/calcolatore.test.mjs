@@ -1,6 +1,6 @@
 // Verifica la stima delle imposte sul reddito 2026 per un residente a
 // Caltagirone. I valori attesi sono calcolati a mano dalle norme
-// citate in src/lib/regole-fiscali-2026.ts.
+// citate in src/lib/regole-fiscali.ts.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { stimaImposte } from "../src/lib/calcolatore.ts";
