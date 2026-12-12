@@ -77,6 +77,10 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
     colonne: ["anno", "donne", "uomini", "a tempo indeterminato", "flessibili"],
     righe: d.dipendenti.map((r: J) => [r.anno, r.donne, r.uomini, r.tempoIndeterminato, r.flessibili]),
   }),
+  "corte-conti": (d) => ({
+    colonne: ["numero", "deciso il", "depositato il", "tipo", "oggetto", "esito", "sintesi", "link"],
+    righe: d.pronunce.map((p: J) => [p.numero, p.deciso, p.depositato, p.tipo, p.oggetto, p.esito, p.sintesi, p.url]),
+  }),
   patrimonio: (d) => ({
     colonne: ["ente", "tipo di ente", "tipo di bene", "utilizzo", "dato a terzi", "titolo", "beni", "superficie (m²)"],
     righe: d.beni.map((b: J) => [b.ente, b.tipologiaEnte, b.tipologiaBene, b.utilizzo, b.datoATerzi, b.titolo, b.beni, b.superficieMq]),

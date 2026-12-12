@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
-import { CITTA, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
+import { CITTA, corteConti, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -152,6 +152,8 @@ export default function ComunePage() {
       <Voci />
 
       <Dissesto />
+
+      <CorteConti />
 
       <Pagamenti />
     </div>
@@ -450,9 +452,61 @@ function Dissesto() {
       </div>
       <p className="callout" style={{ marginTop: 16 }}>
         Il piano di estinzione dei debiti, con l&apos;elenco dei creditori ammessi, non risulta pubblicato sul sito del Comune. Si può
-        chiedere con una <Link href="/cosa-non-va">richiesta di accesso civico</Link>.
+        chiedere con una <Link href="/cosa-non-va">richiesta di accesso civico</Link>. Sui controlli dei conti, vedi anche{" "}
+        <a href="#corte-conti">cosa ha detto la Corte dei conti</a>.
       </p>
       <Fonte dataset={dissesto} />
+    </section>
+  );
+}
+
+const ESITI: Record<string, string> = { rilievi: "Con rilievi", inammissibile: "Richiesta inammissibile", positivo: "Nessun rilievo" };
+const PAGINE_TEMI: Record<string, { href: string; nome: string }> = {
+  pnrr: { href: "/pnrr", nome: "i progetti PNRR" },
+  rifiuti: { href: "/rifiuti", nome: "i rifiuti" },
+  dissesto: { href: "#dissesto", nome: "il dissesto" },
+};
+
+/** Le pronunce della Sezione di controllo della Corte dei conti sul Comune, dalla più recente. */
+function CorteConti() {
+  const pronunce = [...corteConti.pronunce].sort((a, b) => b.depositato.localeCompare(a.depositato));
+  return (
+    <section className="section" id="corte-conti">
+      <div className="section-head">
+        <h2>Cosa ha detto la Corte dei conti</h2>
+        <p>
+          La Sezione di controllo per la Regione siciliana controlla i conti dei Comuni e ne segnala i problemi. Queste sono le sue
+          pronunce dal 2022 che riguardano {CITTA.nome}, riassunte in parole semplici: fa fede il testo della pronuncia.
+        </p>
+      </div>
+      <div style={{ display: "grid", gap: 16 }}>
+        {pronunce.map((p) => (
+          <div key={p.numero} className="panel">
+            <strong>{p.oggetto}</strong>
+            <small className="muted">
+              Deliberazione n. {p.numero}, depositata il {data(p.depositato)} · {p.tipo} · {ESITI[p.esito] ?? p.esito}
+            </small>
+            <p>{p.sintesi}</p>
+            <small className="note">
+              <a href={p.url}>Scheda nella banca dati</a> · <a href={p.pdf}>Testo in PDF</a>
+              {p.temi
+                .filter((t) => PAGINE_TEMI[t])
+                .map((t) => (
+                  <span key={t}>
+                    {" "}
+                    · <Link href={PAGINE_TEMI[t].href}>Vedi {PAGINE_TEMI[t].nome}</Link>
+                  </span>
+                ))}
+            </small>
+          </div>
+        ))}
+      </div>
+      <p className="callout" style={{ marginTop: 16 }}>
+        A dicembre 2025 la Corte ha rilevato che le relazioni dei revisori sui rendiconti 2022 e 2023 non le erano ancora arrivate:
+        sono il documento con cui la Corte controlla i conti di ogni anno. Si può chiedere al Comune se le ha inviate, con una{" "}
+        <Link href="/cosa-non-va">richiesta di accesso civico</Link>.
+      </p>
+      <Fonte dataset={corteConti} />
     </section>
   );
 }
