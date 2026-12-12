@@ -153,7 +153,7 @@ strong { font-weight: 700; }
 .menu-button[aria-expanded="true"] .menu-icon i { opacity: 0; }
 .menu-button[aria-expanded="true"] .menu-icon::after { transform: translateY(-5px) rotate(-45deg); }
 
-@media (max-width: 1000px) {
+@media (max-width: 1240px) {
   .menu-button { display: inline-flex; }
   .nav { display: none; }
   .nav.open { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; background: var(--brand); padding: var(--space-2) var(--space-4) var(--space-5); gap: 4px; font-size: 18px; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.5); border-top: 1px solid rgba(255, 255, 255, 0.08); }

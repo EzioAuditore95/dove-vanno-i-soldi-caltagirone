@@ -213,7 +213,7 @@ export default function Home() {
             <span className="go">Personale e costi →</span>
           </Link>
           <Link className="tile" href="/redditi">
-            <span className="q">Quanto guadagnano gli calatini?</span>
+            <span className="q">Quanto guadagnano i calatini?</span>
             <span className="a num">{euro(medio)}</span>
             <span className="s">
               reddito medio dichiarato ({irpef.annoImposta}); in Italia {euro(medioItalia)}
