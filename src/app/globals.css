@@ -109,6 +109,7 @@ h3 { font-size: 21px; }
 p { margin: 0; text-wrap: pretty; }
 strong { font-weight: 700; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muted { color: var(--muted); font-size: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

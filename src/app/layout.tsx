@@ -3,6 +3,7 @@ import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import Link from "next/link";
 import { Marchio } from "@/components/marchio";
 import { Nav } from "@/components/nav";
+import { SITE_URL } from "@/lib/sito";
 import "./globals.css";
 
 // Barlow Condensed per titoli e numeri grandi, Barlow per il testo: leggibili e
@@ -11,14 +12,8 @@ const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: [
 const barlowCondensed = Barlow_Condensed({ variable: "--font-barlow-condensed", subsets: ["latin"], weight: ["600", "700", "800"] });
 const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "600"] });
 
-// Indirizzo pubblico del sito, per i link assoluti delle anteprime social.
-// Su Vercel arriva da solo; altrimenti si imposta NEXT_PUBLIC_SITE_URL.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   openGraph: { locale: "it_IT", siteName: "Dove vanno i soldi dei calatini", type: "website" },
   title: {
     default: "Dove vanno i soldi dei calatini",
@@ -68,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <a href="https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi">DoveVannoINostriSoldi</a>, che ci fornisce
               le copie verificate di molti dati ufficiali. Il codice è libero, con licenza{" "}
               <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a>; per i dati valgono le licenze
-              dei singoli enti. <Link href="/fonti">Fonti e metodo</Link>.
+              dei singoli enti. <Link href="/fonti">Fonti e metodo</Link> · <Link href="/dati">Scarica i dati</Link>.
             </p>
           </div>
         </footer>
