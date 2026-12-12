@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { euroCsv, toCsv } from "../src/lib/csv.ts";
 import { tabellaDataset } from "../src/lib/tabelle.ts";
 
-const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/caltagirone/${name}.json`, import.meta.url), "utf8"));
+const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/comune/${name}.json`, import.meta.url), "utf8"));
 const daEuro = (s) => (s === "" ? 0 : Math.round(Number(s.replace(",", ".")) * 100));
 
 test("euroCsv: centesimi in euro con la virgola, senza migliaia", () => {

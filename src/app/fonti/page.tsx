@@ -93,7 +93,7 @@ export default function FontiPage() {
           Molti dati arrivano dalle copie verificate del progetto open source{" "}
           <a href="https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi">DoveVannoINostriSoldi</a> (versione{" "}
           <code>{commit.slice(0, 12)}</code>), che scarica le fonti ufficiali e ne conserva provenienza e impronte di controllo. Da lì
-          prendiamo solo le righe di Caltagirone e dei Comuni di confronto. Quattro fonti le scarichiamo direttamente: i
+          prendiamo solo le righe di {CITTA.nome} e dei Comuni di confronto. Quattro fonti le scarichiamo direttamente: i
           pagamenti per voce economica dagli open data SIOPE, i tempi di pagamento e i debiti verso i fornitori dalla
           Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, e aliquote e tariffe del
           calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì un controllo automatico riscarica tutto, rifà i
@@ -103,7 +103,7 @@ export default function FontiPage() {
           <strong>Perché manca il fabbisogno standard.</strong> Nei Comuni delle Regioni a statuto ordinario il sito originale
           confronta la spesa con il fabbisogno standard calcolato da SOSE e pubblicato su OpenCivitas. Per i Comuni siciliani
           quel dato non esiste: qui la spesa si legge per voce economica e si confronta con la mediana di{" "}
-          {CITTA.confronto} Comuni siciliani di dimensione simile. Quando il catalogo open data OpenBDAP tornerà disponibile
+          {CITTA.confronto} Comuni della regione di dimensione simile. Quando il catalogo open data OpenBDAP tornerà disponibile
           aggiungeremo la spesa per missione e programma dei rendiconti.
         </p>
         <p className="note">

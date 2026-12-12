@@ -8,7 +8,7 @@ const pc = (n: number | null) => (n === null ? numero(null) : percentuale(n, 1))
 
 export const metadata: Metadata = {
   title: "Rifiuti",
-  description: "Raccolta differenziata, rifiuti prodotti e costo del servizio per abitante a Caltagirone, a confronto con i Comuni simili (dati ISPRA).",
+  description: `Raccolta differenziata, rifiuti prodotti e costo del servizio per abitante a ${CITTA.nome}, a confronto con i Comuni simili (dati ISPRA).`,
 };
 
 export default function RifiutiPage() {
@@ -62,7 +62,7 @@ export default function RifiutiPage() {
           <h2>Raccolta differenziata, {ultimo.anno}</h2>
           <p className="note">La tacca segna l&apos;obiettivo di legge del {obiettivo}%.</p>
           <BarList
-            label={`Raccolta differenziata nel ${ultimo.anno}, Caltagirone e Comuni di confronto`}
+            label={`Raccolta differenziata nel ${ultimo.anno}, ${CITTA.nome} e Comuni di confronto`}
             max={100}
             items={[...tutti]
               .sort((a, b) => (b.differenziataPercentuale ?? 0) - (a.differenziataPercentuale ?? 0))

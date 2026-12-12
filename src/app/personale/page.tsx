@@ -4,10 +4,11 @@ import { Fonte } from "@/components/fonte";
 import { LineChart } from "@/components/line-chart";
 import { personale } from "@/lib/dati";
 import { euro, euroCompatto, leggibile, numero, percentualeConSegno } from "@/lib/format";
+import { CITTA } from "@/lib/comune";
 
 export const metadata: Metadata = {
   title: "Chi lavora per il Comune",
-  description: "Quanti dipendenti ha il Comune di Caltagirone dal 2010 a oggi e quanto costa il personale.",
+  description: `Quanti dipendenti ha il Comune di ${CITTA.nome} dal 2010 a oggi e quanto costa il personale.`,
 };
 
 export default function PersonalePage() {

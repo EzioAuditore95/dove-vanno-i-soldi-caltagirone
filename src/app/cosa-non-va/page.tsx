@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { coseCheVanno, segnali } from "@/lib/dati";
 import { SOGLIE } from "@/lib/segnali";
+import { CITTA } from "@/lib/comune";
 
 export const metadata: Metadata = {
   title: "Cosa non va",
   description:
-    "Lo specchietto dei punti critici nei dati ufficiali su Caltagirone: cosa misura ogni punto, con cosa lo confrontiamo e cosa chiedere.",
+    `Lo specchietto dei punti critici nei dati ufficiali su ${CITTA.nome}: cosa misura ogni punto, con cosa lo confrontiamo e cosa chiedere.`,
 };
 
 export default function CosaNonVaPage() {
@@ -98,7 +99,7 @@ export default function CosaNonVaPage() {
           supera una soglia:
         </p>
         <ul style={{ maxWidth: "70ch", paddingLeft: 20, margin: 0 }}>
-          <li>una voce di spesa per abitante almeno il {SOGLIE.sopraMediana}% sopra la mediana dei Comuni siciliani di confronto, o investimenti almeno il {Math.abs(SOGLIE.investimentiSottoMediana)}% sotto;</li>
+          <li>una voce di spesa per abitante almeno il {SOGLIE.sopraMediana}% sopra la mediana dei Comuni di confronto, o investimenti almeno il {Math.abs(SOGLIE.investimentiSottoMediana)}% sotto;</li>
           <li>pagamenti della gestione commissariale che liquida i debiti del dissesto, nell&apos;ultimo anno completo;</li>
           <li>debito commerciale scaduto per abitante almeno {SOGLIE.debitoMultiploMediana} volte la mediana dei Comuni di confronto;</li>
           <li>tributi incassati in calo di almeno il {Math.abs(SOGLIE.caloTributi)}% tra gli ultimi due anni completi;</li>

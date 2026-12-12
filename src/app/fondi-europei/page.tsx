@@ -3,11 +3,12 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { opencoesione, type ProgettoCoesione } from "@/lib/dati";
 import { data, euro, euroMln, leggibile, numero, percentuale } from "@/lib/format";
+import { CITTA } from "@/lib/comune";
 
 export const metadata: Metadata = {
   title: "Fondi europei e di coesione",
   description:
-    "I progetti finanziati a Caltagirone con fondi europei (FESR, FSE) e nazionali per la coesione (FSC, POC, PAC): soldi assegnati, soldi spesi e progetti fermi.",
+    `I progetti finanziati a ${CITTA.nome} con fondi europei (FESR, FSE) e nazionali per la coesione (FSC, POC, PAC): soldi assegnati, soldi spesi e progetti fermi.`,
 };
 
 const fin = (p: ProgettoCoesione) => (p.finanziamentoCentesimi ?? 0) / 100;
@@ -47,8 +48,8 @@ export default function FondiEuropeiPage() {
         <p className="kicker">Soldi che arrivano da fuori</p>
         <h1>Fondi europei e di coesione</h1>
         <p className="lead">
-          {numero(qui.length)} progetti finanziati con le politiche di coesione (fondi europei e nazionali) riguardano solo
-          Caltagirone: <strong>{euroMln(totFin)}</strong> assegnati, di cui <strong>{euroMln(totPag)}</strong> già pagati (
+          {numero(qui.length)} progetti finanziati con le politiche di coesione (fondi europei e nazionali) riguardano solo{" "}
+          {CITTA.nome}: <strong>{euroMln(totFin)}</strong> assegnati, di cui <strong>{euroMln(totPag)}</strong> già pagati (
           {percentuale((totPag / totFin) * 100)}). Altri {numero(altrove.length)} progetti coinvolgono anche altri Comuni.
         </p>
       </section>
@@ -111,8 +112,8 @@ export default function FondiEuropeiPage() {
         <div className="section-head">
           <h2>I {principali.length} progetti più grandi</h2>
           <p>
-            Le righe in rosa, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di
-            Caltagirone gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono Regione, ASL,
+            Le righe in rosa, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di{" "}
+            {CITTA.nome} gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono Regione, ASL,
             EAV, imprese private e altri enti.
           </p>
           <p>

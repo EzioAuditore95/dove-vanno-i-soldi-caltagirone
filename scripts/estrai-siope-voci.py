@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Per cosa paga il Comune: pagamenti di cassa SIOPE per voce economica
 (piano dei conti finanziario), per la città e per i Comuni di confronto.
-Scrive src/data/caltagirone/voci.json.
+Scrive src/data/comune/voci.json.
 
 Sostituisce OpenCivitas, che per la Sicilia non esiste (copre solo le Regioni
 a statuto ordinario). Quando il catalogo open data OpenBDAP tornerà
@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "siope"
-OUT = ROOT / "src" / "data" / "caltagirone" / "voci.json"
+OUT = ROOT / "src" / "data" / "comune" / "voci.json"
 CONFIG = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))
 BASE = "https://www.siope.it/documenti/siope2/open/last"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-civico)"}

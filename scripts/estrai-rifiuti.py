@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rifiuti urbani: produzione, raccolta differenziata e costi di gestione per
 abitante dal Catasto nazionale rifiuti di ISPRA, per la città e per i Comuni di
-confronto, ultimi tre anni pubblicati. Scrive src/data/caltagirone/rifiuti.json.
+confronto, ultimi tre anni pubblicati. Scrive src/data/comune/rifiuti.json.
 
 Uso:  python3 -I scripts/estrai-rifiuti.py
 I CSV di ISPRA (circa 4 MB per anno) restano in .cache/ispra/. Non servono
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "ispra"
-OUT = ROOT / "src" / "data" / "caltagirone" / "rifiuti.json"
+OUT = ROOT / "src" / "data" / "comune" / "rifiuti.json"
 CONFIG = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))
 BASE = "https://www.catasto-rifiuti.isprambiente.it"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-civico)"}

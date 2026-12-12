@@ -1,8 +1,11 @@
 {
-  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono tutti gli script di estrazione. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente.",
+  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito (nome, abitanti con il loro articolo, codici). Per un altro Comune: node scripts/nuovo-comune.mjs <codice ISTAT>. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente.",
   "citta": {
     "nome": "Caltagirone",
     "abitanti": "calatini",
+    "abitante": "calatino",
+    "iAbitanti": "i calatini",
+    "deiAbitanti": "dei calatini",
     "istat": "087011",
     "catastale": "B428",
     "codiceFiscale": "82000230878",

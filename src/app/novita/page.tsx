@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import registro from "@/data/caltagirone/registro/novita.json";
+import registro from "@/data/comune/registro/novita.json";
 import { data } from "@/lib/format";
 
 export const metadata: Metadata = {

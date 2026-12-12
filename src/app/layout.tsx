@@ -5,6 +5,7 @@ import { Marchio } from "@/components/marchio";
 import { Nav } from "@/components/nav";
 import { SITE_URL } from "@/lib/sito";
 import "./globals.css";
+import { CITTA, NOME_SITO } from "@/lib/comune";
 
 // Barlow Condensed per titoli e numeri grandi, Barlow per il testo: leggibili e
 // con un carattere un po' "da stadio", diversi dal sito nazionale.
@@ -15,13 +16,13 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { types: { "application/rss+xml": "/novita/feed.xml" } },
-  openGraph: { locale: "it_IT", siteName: "Dove vanno i soldi dei calatini", type: "website" },
+  openGraph: { locale: "it_IT", siteName: NOME_SITO, type: "website" },
   title: {
-    default: "Dove vanno i soldi dei calatini",
-    template: "%s · Dove vanno i soldi dei calatini",
+    default: NOME_SITO,
+    template: `%s · ${NOME_SITO}`,
   },
   description:
-    "Quanto versi, come spende il Comune e quali altri soldi pubblici arrivano a Caltagirone: dati ufficiali, ogni numero con fonte e data.",
+    `Quanto versi, come spende il Comune e quali altri soldi pubblici arrivano a ${CITTA.nome}: dati ufficiali, ogni numero con fonte e data.`,
 };
 
 export const viewport: Viewport = {
@@ -36,16 +37,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Vai al contenuto
         </a>
         <p className="avviso-non-ufficiale">
-          <strong>Sito non ufficiale:</strong> non è il sito del Comune di Caltagirone. Progetto civico indipendente su
+          <strong>Sito non ufficiale:</strong> non è il sito del Comune di {CITTA.nome}. Progetto civico indipendente su
           dati pubblici. <Link href="/fonti">Fonti e metodo</Link>
         </p>
         <header className="site-header">
           <div className="wrap">
-            <Link className="brand" href="/" aria-label="Dove vanno i soldi dei calatini: pagina iniziale">
+            <Link className="brand" href="/" aria-label={`${NOME_SITO}: pagina iniziale`}>
               <Marchio className="brand-mark" />
               <span className="brand-text">
                 <strong>Dove vanno i soldi</strong>
-                <span className="brand-sub">dei calatini</span>
+                <span className="brand-sub">{CITTA.deiAbitanti}</span>
               </span>
             </Link>
             <Nav />
@@ -54,9 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenuto">{children}</main>
         <footer className="site-footer">
           <div className="wrap">
-            <p className="footer-brand">Dove vanno i soldi dei calatini</p>
+            <p className="footer-brand">{NOME_SITO}</p>
             <p>
-              Progetto civico indipendente, non è il sito del Comune di Caltagirone. Accanto a ogni numero trovi fonte, periodo e limiti. Un dato insolito ti dice dove
+              Progetto civico indipendente, non è il sito del Comune di {CITTA.nome}. Accanto a ogni numero trovi fonte, periodo e limiti. Un dato insolito ti dice dove
               guardare; per accertare sprechi o illeciti servono gli atti.
             </p>
             <p>

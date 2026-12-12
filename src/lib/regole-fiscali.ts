@@ -75,7 +75,7 @@ export const FONTI_FISCALI = [
     url: `${FINANZE}/addregirpef/addregirpef.php?reg=16`,
   },
   {
-    voce: "Addizionale comunale Caltagirone: 0,8% aliquota unica",
+    voce: "Addizionale comunale: 0,8% aliquota unica",
     riferimento: "MEF · Dipartimento delle Finanze, delibera n. 29 del 13/07/2022 (confermata per il 2025)",
     url: `${FINANZE}/nuova_addcomirpef/risultato.htm?lista=1&r=1&pagina=sicilia.htm&pr=CT&cc=B428`,
   },

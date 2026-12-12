@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { aggiungi, confronta } from "../src/lib/novita.ts";
 
-const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/caltagirone/${name}.json`, import.meta.url), "utf8"));
-const IPA = "c_b428";
+const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/comune/${name}.json`, import.meta.url), "utf8"));
+const IPA = JSON.parse(readFileSync(new URL("../scripts/comune.config.json", import.meta.url), "utf8")).citta.ipa;
 const copia = (o) => structuredClone(o);
 const base = () => ({ siope: load("siope"), pagamenti: load("pagamenti"), pnrr: load("pnrr"), appalti: load("appalti"), opencoesione: load("opencoesione") });
 

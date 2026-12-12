@@ -14,8 +14,7 @@ const arg = (nome, def) => {
 };
 const oggi = arg("--data", new Date().toISOString().slice(0, 10));
 
-const CONFIG = JSON.parse(readFileSync(new URL("./comune.config.json", import.meta.url), "utf8"));
-const cartella = new URL(`../src/data/${CONFIG.slug ?? "caltagirone"}/`, import.meta.url);
+const cartella = new URL("../src/data/comune/", import.meta.url);
 const curati = readdirSync(cartella)
   .filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(new URL(f, cartella), "utf8")))

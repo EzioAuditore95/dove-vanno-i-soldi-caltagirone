@@ -8,7 +8,7 @@ import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/forma
 
 export const metadata: Metadata = {
   title: "Il Comune: entrate e uscite",
-  description: "Quanto incassa e quanto paga il Comune di Caltagirone, voce per voce, confrontato con i Comuni siciliani simili, e quanto paga ancora per i debiti del dissesto.",
+  description: `Quanto incassa e quanto paga il Comune di ${CITTA.nome}, voce per voce, confrontato con i Comuni simili della regione, e quanto paga ancora per i debiti del dissesto.`,
 };
 
 const SPIEGAZIONI: Record<string, string> = {
@@ -179,7 +179,7 @@ function Entrate() {
         <p>
           Gli incassi propri del Comune per abitante: i tributi pagati dai {CITTA.abitanti}, i fondi dello Stato e della Regione,
           i servizi. Nel {ult.anno} sono stati <strong>{euro(ult.citta.propriCentesimi / 100 / ult.citta.popolazione)}</strong> per
-          abitante. Accanto, la mediana dei {ult.confronto.length} Comuni siciliani di confronto. Quanto costa il servizio che la
+          abitante. Accanto, la mediana dei {ult.confronto.length} Comuni di confronto. Quanto costa il servizio che la
           TARI paga è nella pagina <Link href="/rifiuti">Rifiuti</Link>.
         </p>
       </div>
@@ -288,7 +288,7 @@ function Voci() {
         <p>
           I pagamenti propri del Comune raggruppati per voce economica, per abitante. Nel {sc.anno} il totale è{" "}
           <strong>{euro(sc.totale)}</strong> per abitante. Accanto, la mediana dei {ultimoAnnoVoci.confronto.length} Comuni
-          siciliani di confronto: per la Sicilia non esiste il fabbisogno standard di OpenCivitas.
+          di confronto: per la Sicilia non esiste il fabbisogno standard di OpenCivitas.
         </p>
       </div>
       <div className="table-wrap">
