@@ -25,7 +25,7 @@ test("toCsv: BOM, punto e virgola, virgolette solo dove servono", () => {
 });
 
 test("ogni riga ha tante celle quante sono le colonne", () => {
-  for (const id of ["siope", "voci", "pagamenti", "irpef", "pnrr", "opencoesione", "appalti", "personale", "patrimonio"]) {
+  for (const id of ["siope", "entrate", "voci", "pagamenti", "irpef", "pnrr", "opencoesione", "appalti", "personale", "patrimonio"]) {
     const t = tabellaDataset(load(id));
     assert.ok(t && t.righe.length > 0, `${id}: tabella vuota`);
     for (const r of t.righe) assert.equal(r.length, t.colonne.length, `${id}: riga con ${r.length} celle`);
@@ -52,4 +52,13 @@ test("voci e PNRR: totali del CSV uguali al JSON", () => {
   const p = load("pnrr");
   const tp = tabellaDataset(p);
   assert.equal(tp.righe.reduce((s, r) => s + daEuro(r[8]), 0), p.progetti.reduce((s, x) => s + x.finanziamentoPnrrCentesimi, 0));
+});
+
+test("entrate: nel CSV le voci della città sommano agli incassi propri, anno per anno", () => {
+  const d = load("entrate");
+  const t = tabellaDataset(d);
+  for (const y of d.anni) {
+    const somma = t.righe.filter((r) => r[0] === y.anno && r[2] === "città" && !String(r[5]).startsWith("di cui")).reduce((s, r) => s + daEuro(r[6]), 0);
+    assert.equal(somma, y.citta.propriCentesimi, `${y.anno}`);
+  }
 });

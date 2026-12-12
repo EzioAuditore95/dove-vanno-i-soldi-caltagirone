@@ -25,6 +25,16 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       ...(y.gestioneCommissariale ?? []).flatMap((g: J) => perMacro(y, g, "gestione commissariale", d.macroaggregati)),
     ]),
   }),
+  entrate: (d) => {
+    const righe = (y: J, e: J, ambito: string): Cella[][] => [
+      ...d.gruppi.map((g: J) => [y.anno, y.completo, ambito, e.nome, e.popolazione, g.nome, euroCsv(e.gruppi[g.id])]),
+      [y.anno, y.completo, ambito, e.nome, e.popolazione, "di cui recupero dell'evasione", euroCsv(e.recuperoEvasioneCentesimi)],
+    ];
+    return {
+      colonne: ["anno", "anno completo", "ente", "comune", "popolazione", "voce", "incassi (€)"],
+      righe: d.anni.flatMap((y: J) => [...righe(y, y.citta, "città"), ...y.confronto.flatMap((c: J) => righe(y, c, "confronto"))]),
+    };
+  },
   pagamenti: (d) => ({
     colonne: ["comune", "codice IPA", "misura", "anno", "periodo", "anno completo", "ritardo medio (giorni)", "tempo medio di pagamento (giorni)", "fatture", "dovuto (€)", "pagato (€)", "debito scaduto (€)"],
     righe: d.comuni.flatMap((c: J) => [
