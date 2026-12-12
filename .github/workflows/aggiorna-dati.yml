@@ -43,6 +43,9 @@ jobs:
       - name: Pagamenti per voce economica da SIOPE
         run: npm run dati:voci
 
+      - name: Incassi per voce da SIOPE
+        run: npm run dati:entrate
+
       # Le fonti scaricate direttamente possono non rispondere (o bloccare i server
       # di GitHub): in quel caso si tengono i dati della settimana prima, si
       # aggiornano le altre fonti e alla fine il workflow segnala l'errore.

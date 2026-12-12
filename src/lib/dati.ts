@@ -4,6 +4,7 @@
 import appaltiJson from "@/data/caltagirone/appalti.json";
 import irpefJson from "@/data/caltagirone/irpef.json";
 import coesioneJson from "@/data/caltagirone/opencoesione.json";
+import entrateJson from "@/data/caltagirone/entrate.json";
 import pagamentiJson from "@/data/caltagirone/pagamenti.json";
 import patrimonioJson from "@/data/caltagirone/patrimonio.json";
 import personaleJson from "@/data/caltagirone/personale.json";
@@ -51,6 +52,27 @@ export function scontrino(anno = ultimoAnnoVoci.anno) {
   if (!a) throw new Error(`SIOPE per voce ${anno} non disponibile`);
   return calcolaScontrino(a);
 }
+
+// ------------------------------------------------------------------ Entrate per voce (SIOPE)
+export type EnteEntrate = {
+  nome: string;
+  istat: string;
+  popolazione: number;
+  totaleCentesimi: number;
+  propriCentesimi: number;
+  recuperoEvasioneCentesimi: number;
+  gruppi: Record<string, number>;
+};
+export type AnnoEntrate = {
+  anno: number;
+  ultimoMese: number;
+  completo: boolean;
+  pubblicato: string | null;
+  citta: EnteEntrate & { mesiCentesimi: number[]; voci: { codice: string; voce: string; centesimi: number }[] };
+  confronto: EnteEntrate[];
+};
+export const entrate = entrateJson as unknown as Dataset & { gruppi: { id: string; nome: string; spiegazione: string }[]; anni: AnnoEntrate[] };
+export const ultimoAnnoEntrate = entrate.anni.filter((a) => a.completo).at(-1)!;
 
 // ------------------------------------------------------------------ SIOPE
 import type { EnteSiope } from "./conti";
@@ -188,4 +210,4 @@ const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, 
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, scuole];
