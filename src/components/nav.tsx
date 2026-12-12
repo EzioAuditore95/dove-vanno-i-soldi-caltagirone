@@ -12,6 +12,8 @@ const VOCI = [
   ["/fondi-europei", "Fondi UE"],
   ["/appalti", "Appalti"],
   ["/redditi", "Redditi"],
+  ["/personale", "Personale"],
+  ["/patrimonio", "Patrimonio"],
   ["/confronto", "Confronto"],
   ["/fonti", "Fonti"],
 ] as const;

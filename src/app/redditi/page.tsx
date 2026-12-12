@@ -22,7 +22,7 @@ export default function RedditiPage() {
     <div className="wrap">
       <section className="hero">
         <p className="kicker">I cittadini</p>
-        <h1>Quanto dichiarano gli calatini</h1>
+        <h1>Quanto dichiarano i calatini</h1>
         <p className="lead">
           Nel {irpef.annoImposta} a Caltagirone {numero(c.contribuenti)} contribuenti hanno dichiarato in media{" "}
           <strong>{euro(medio)}</strong> di reddito, contro {euro(regione)} in Sicilia e {euro(italia)} in Italia. Più di{" "}
