@@ -3,6 +3,7 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { CITTA, mediana, rifiuti } from "@/lib/dati";
 import { euro, numero, percentuale } from "@/lib/format";
+import { Spiega } from "@/components/spiega";
 
 const pc = (n: number | null) => (n === null ? numero(null) : percentuale(n, 1));
 
@@ -29,9 +30,9 @@ export default function RifiutiPage() {
         <p className="kicker">Rifiuti</p>
         <h1>Quanto differenzia la città e quanto costa il servizio</h1>
         <p className="lead">
-          Nel {ultimo.anno} a {CITTA.nome} la raccolta differenziata è stata del <strong>{pc(c.differenziataPercentuale)}</strong>
+          Nel {ultimo.anno} a {CITTA.nome} la <Spiega id="raccolta-differenziata">raccolta differenziata</Spiega> è stata del <strong>{pc(c.differenziataPercentuale)}</strong>
           {(c.differenziataPercentuale ?? 0) >= obiettivo ? ", sopra" : ", sotto"} l&apos;obiettivo di legge del {obiettivo}%. Il servizio
-          è costato {euro(c.costoAbitante)} per abitante: è la cifra che famiglie e imprese pagano, divisa tra loro, con la TARI.
+          è costato {euro(c.costoAbitante)} per abitante: è la cifra che famiglie e imprese pagano, divisa tra loro, con la <Spiega id="tari">TARI</Spiega>.
         </p>
       </section>
 
@@ -39,7 +40,7 @@ export default function RifiutiPage() {
         <div className="panel figure">
           <span className="label">Raccolta differenziata {ultimo.anno}</span>
           <span className="value">{pc(c.differenziataPercentuale)}</span>
-          <span className="exact">mediana dei Comuni simili {pc(medRd)} · obiettivo {obiettivo}%</span>
+          <span className="exact"><Spiega id="mediana">mediana</Spiega> dei Comuni simili {pc(medRd)} · obiettivo {obiettivo}%</span>
         </div>
         <div className="panel figure">
           <span className="label">Rifiuti prodotti {ultimo.anno}</span>
@@ -79,7 +80,7 @@ export default function RifiutiPage() {
         </div>
         <div className="panel">
           <h2>Costo per abitante, {ultimo.anno}</h2>
-          <p className="note">Solo i Comuni che hanno dichiarato i costi a ISPRA per quell&apos;anno.</p>
+          <p className="note">Solo i Comuni che hanno dichiarato i <Spiega id="costo-rifiuti">costi</Spiega> a ISPRA per quell&apos;anno.</p>
           <BarList
             label={`Costo del servizio rifiuti per abitante nel ${ultimo.anno}`}
             items={tutti
@@ -92,6 +93,7 @@ export default function RifiutiPage() {
 
       <section className="section">
         <h2>Dove vanno i soldi del servizio</h2>
+        <p className="note">Le voci del <Spiega id="costo-rifiuti">costo del servizio</Spiega> dichiarate a ISPRA.</p>
         <div className="table-wrap">
           <table>
             <thead>

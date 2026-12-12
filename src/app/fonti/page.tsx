@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CITTA, TUTTI_I_DATASET } from "@/lib/dati";
 import { ANNO_FISCALE, FONTI_FISCALI } from "@/lib/regole-fiscali";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Fonti e metodo",
@@ -42,7 +43,7 @@ export default function FontiPage() {
                 <a href={d.fonte.url}>{d.fonte.ente}</a>
               </p>
               <p className="note">
-                Periodo: {d.fonte.periodo} · Licenza: {d.fonte.licenza}
+                Periodo: {d.fonte.periodo} · <Spiega id="licenze">Licenza</Spiega>: {d.fonte.licenza}
                 {d.fonte.pubblicato && <> · Pubblicato il {d.fonte.pubblicato}</>}
               </p>
               {d.avvertenze.length > 0 && (
@@ -60,9 +61,9 @@ export default function FontiPage() {
       <section className="section" id="calcolatore">
         <h2>Le regole del calcolatore ({ANNO_FISCALE})</h2>
         <p className="note" style={{ maxWidth: "70ch" }}>
-          Il calcolatore applica al reddito imponibile gli scaglioni IRPEF, le detrazioni per tipo di reddito, l&apos;ulteriore
+          Il calcolatore applica al <Spiega id="reddito-imponibile">reddito imponibile</Spiega> gli <Spiega id="irpef">scaglioni IRPEF, le detrazioni</Spiega> per tipo di reddito, l&apos;ulteriore
           detrazione per i lavoratori dipendenti e le aliquote delle addizionali. Le addizionali sono dovute solo se, dopo le
-          detrazioni, resta IRPEF da pagare. Per la casa applica le tariffe TARI 2026 (quota per metro quadro e per numero di persone, più TEFA e componenti ARERA) e le aliquote IMU 2026 alla rendita catastale. Non considera familiari a carico, spese detraibili, oneri deducibili né le riduzioni TARI: è una
+          detrazioni, resta IRPEF da pagare. Per la casa applica le tariffe TARI 2026 (quota per metro quadro e per numero di persone, più <Spiega id="tari">TEFA e componenti ARERA</Spiega>) e le aliquote IMU 2026 alla <Spiega id="imu">rendita catastale</Spiega>. Non considera familiari a carico, spese detraibili, oneri deducibili né le riduzioni TARI: è una
           stima per capire l&apos;ordine di grandezza, non un calcolo fiscale.
         </p>
         <div className="table-wrap">
@@ -94,15 +95,15 @@ export default function FontiPage() {
           <a href="https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi">DoveVannoINostriSoldi</a> (versione{" "}
           <code>{commit.slice(0, 12)}</code>), che scarica le fonti ufficiali e ne conserva provenienza e impronte di controllo. Da lì
           prendiamo solo le righe di {CITTA.nome} e dei Comuni di confronto. Quattro fonti le scarichiamo direttamente: i
-          pagamenti per voce economica dagli open data SIOPE, i tempi di pagamento e i debiti verso i fornitori dalla
+          pagamenti per <Spiega id="voce-economica">voce economica</Spiega> dagli open data <Spiega id="siope">SIOPE</Spiega>, i tempi di pagamento e i debiti verso i fornitori dalla
           Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, e aliquote e tariffe del
           calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì un controllo automatico riscarica tutto, rifà i
           test e aggiorna il sito solo se i dati sono cambiati e coerenti.
         </p>
         <p style={{ maxWidth: "70ch" }}>
           <strong>Perché manca il fabbisogno standard.</strong> Nei Comuni delle Regioni a statuto ordinario il sito originale
-          confronta la spesa con il fabbisogno standard calcolato da SOSE e pubblicato su OpenCivitas. Per i Comuni siciliani
-          quel dato non esiste: qui la spesa si legge per voce economica e si confronta con la mediana di{" "}
+          confronta la spesa con il <Spiega id="fabbisogno-standard">fabbisogno standard</Spiega> calcolato da SOSE e pubblicato su OpenCivitas. Per i Comuni siciliani
+          quel dato non esiste: qui la spesa si legge per voce economica e si confronta con la <Spiega id="mediana">mediana</Spiega> di{" "}
           {CITTA.confronto} Comuni della regione di dimensione simile. Quando il catalogo open data OpenBDAP tornerà disponibile
           aggiungeremo la spesa per missione e programma dei rendiconti.
         </p>

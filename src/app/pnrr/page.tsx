@@ -79,10 +79,12 @@ export default function PnrrPage() {
       <section className="section grid-2">
         <div className="panel">
           <h2>Per obiettivo del Piano</h2>
+          <p className="note">Le <Spiega id="pnrr">missioni</Spiega> del PNRR.</p>
           <BarList label="Finanziamento PNRR per missione" items={perMissione.map((m) => ({ id: m.nome, label: m.nome, value: m.euro, display: euroMln(m.euro), sub: `${m.n} ${m.n === 1 ? "progetto" : "progetti"}` }))} />
         </div>
         <div className="panel">
           <h2>Chi gestisce i progetti</h2>
+          <p className="note">I <Spiega id="soggetto-attuatore">soggetti attuatori</Spiega>, cioè gli enti che realizzano i progetti e ne rispondono.</p>
           <BarList
             label="Primi dieci soggetti attuatori"
             items={perSoggetto.map((s) => ({ id: s.nome, label: leggibile(s.nome), value: s.euro, display: euroMln(s.euro), sub: `${s.n} ${s.n === 1 ? "progetto" : "progetti"}`, alt: isComune(s.nome) }))}
@@ -105,7 +107,7 @@ export default function PnrrPage() {
             <thead>
               <tr>
                 <th>Progetto</th>
-                <th>Chi lo gestisce</th>
+                <th><Spiega id="soggetto-attuatore">Chi lo gestisce</Spiega></th>
                 <th className="n">A {CITTA.nome}</th>
                 <th className="n">Totale progetto</th>
                 <th>Stato</th>

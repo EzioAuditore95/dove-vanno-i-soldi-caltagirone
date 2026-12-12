@@ -4,6 +4,7 @@ import { Fonte } from "@/components/fonte";
 import { isEnteCitta, patrimonio } from "@/lib/dati";
 import { leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Immobili pubblici",
@@ -34,7 +35,7 @@ export default function PatrimonioPage() {
         <h1>Immobili pubblici in città</h1>
         <p className="lead">
           Il Comune ha dichiarato <strong>{numero(totNonUsati)} fabbricati non utilizzati o inutilizzabili</strong> a {CITTA.nome}{" "}
-          nel censimento 2023 del Ministero dell&apos;Economia, più altri in ristrutturazione. Un immobile pubblico vuoto costa
+          nel <Spiega id="censimento-immobili">censimento 2023</Spiega> del Ministero dell&apos;Economia, più altri in ristrutturazione. Un immobile pubblico vuoto costa
           manutenzione e non produce servizi né affitti: qui sotto trovi quali sono.
         </p>
       </section>

@@ -5,6 +5,7 @@ import { LineChart } from "@/components/line-chart";
 import { personale } from "@/lib/dati";
 import { euro, euroCompatto, leggibile, numero, percentualeConSegno } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Chi lavora per il Comune",
@@ -26,8 +27,8 @@ export default function PersonalePage() {
         <p className="kicker">Il Comune</p>
         <h1>Chi lavora per il Comune</h1>
         <p className="lead">
-          Nel {ultimo.anno} il Comune aveva <strong>{numero(ultimo.tempoIndeterminato)} dipendenti stabili</strong>; nel {primo.anno} erano{" "}
-          {numero(primo.tempoIndeterminato)} ({percentualeConSegno(variazione)}). A questi si aggiunge il lavoro flessibile: circa{" "}
+          Nel {ultimo.anno} il Comune aveva <strong>{numero(ultimo.tempoIndeterminato)} <Spiega id="personale-stabile">dipendenti stabili</Spiega></strong>; nel {primo.anno} erano{" "}
+          {numero(primo.tempoIndeterminato)} ({percentualeConSegno(variazione)}). A questi si aggiunge il <Spiega id="personale-stabile">lavoro flessibile</Spiega>: circa{" "}
           {numero(Math.round(ultimo.flessibili))} unità nel {ultimo.anno}.
         </p>
       </section>
@@ -71,7 +72,7 @@ export default function PersonalePage() {
         <div className="section-head">
           <h2>Quanto costa il personale (2020)</h2>
           <p>
-            La Ragioneria pubblica il dettaglio del costo del lavoro, per ora, solo per il 2020: <strong>{euroCompatto(totaleCosto)}</strong> in tutto,
+            La Ragioneria pubblica nel <Spiega id="conto-annuale">Conto annuale</Spiega> il dettaglio del costo del lavoro, per ora, solo per il 2020: <strong>{euroCompatto(totaleCosto)}</strong> in tutto,
             fra stipendi, contributi, IRAP e altre voci.
           </p>
         </div>

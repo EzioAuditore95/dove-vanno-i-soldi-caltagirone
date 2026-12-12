@@ -91,6 +91,7 @@ export default function FondiEuropeiPage() {
         </div>
         <div className="panel">
           <h2>Per ciclo di programmazione</h2>
+          <p className="note">I fondi di <Spiega id="coesione">coesione</Spiega> si programmano per periodi di sette anni.</p>
           <BarList
             label="Finanziamento per ciclo"
             items={perCiclo.map((g) => ({ id: g.nome, label: g.nome, value: g.fin, display: euroMln(g.fin), sub: `${numero(g.n)} progetti · pagati ${euroMln(g.pag)}` }))}
@@ -127,7 +128,7 @@ export default function FondiEuropeiPage() {
             <thead>
               <tr>
                 <th>Progetto</th>
-                <th>Chi lo gestisce</th>
+                <th><Spiega id="soggetto-attuatore">Chi lo gestisce</Spiega></th>
                 <th className="n">Assegnato</th>
                 <th className="n">Pagato</th>
                 <th>Stato</th>

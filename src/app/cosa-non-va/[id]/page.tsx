@@ -6,6 +6,8 @@ import { Condividi } from "@/components/condividi";
 import { RichiestaAccesso } from "@/components/richiesta-accesso";
 import { richiestaAccesso } from "@/lib/accesso-civico";
 import { CITTA, segnali } from "@/lib/dati";
+import { Spiega } from "@/components/spiega";
+import { PAROLE_PER_AREA } from "@/lib/faq";
 
 export function generateStaticParams() {
   return segnali.map((s) => ({ id: s.id }));
@@ -62,6 +64,18 @@ async function Segnale({ params }: { params: Promise<{ id: string }> }) {
           <p className="note">
             Fonte: {s.fonte} · <Link href={s.link}>Approfondisci i dati →</Link>
           </p>
+          {PAROLE_PER_AREA[s.area] && (
+            <p className="note">
+              Le parole per capirlo:{" "}
+              {PAROLE_PER_AREA[s.area].map(([id, t], i) => (
+                <span key={id}>
+                  {i > 0 && ", "}
+                  <Spiega id={id}>{t}</Spiega>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </div>
         <div className="panel">
           <p className="panel-title">Condividi questo punto</p>
