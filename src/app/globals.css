@@ -396,3 +396,17 @@ details.more > div { padding: 0 var(--space-4) var(--space-4); display: grid; ga
   .receipt { padding: var(--space-5) var(--space-3) var(--space-3); font-size: 13px; }
   .hero { padding-top: var(--space-6); }
 }
+
+/* Domande frequenti */
+.spiega { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--data); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.spiega:hover { color: var(--data); }
+.faq-indice ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.faq-indice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line-soft); border-radius: 999px; background: var(--raised); font-weight: 600; font-size: 15px; text-decoration: none; }
+.faq { display: grid; gap: var(--space-3); }
+.faq-voce { background: var(--raised); border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); display: grid; gap: var(--space-2); scroll-margin-top: 96px; }
+.faq-voce:target { border-color: var(--data); box-shadow: 0 0 0 2px var(--data); }
+.faq-voce h3 { font-size: 17px; margin: 0; }
+.faq-voce h3 a { color: inherit; text-decoration: none; }
+.faq-voce p { margin: 0; color: var(--text-2); max-width: 72ch; }
+.faq-vedi { font-size: 14px; }
+.section > h2[id] { scroll-margin-top: 96px; }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
+import { Spiega } from "@/components/spiega";
 import { CITTA, corteConti, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
 
@@ -55,7 +56,7 @@ export default function ComunePage() {
         <p className="kicker">Il Comune</p>
         <h1>Quanto entra e quanto esce dalle casse del Comune</h1>
         <p className="lead">
-          La tesoreria registra ogni euro che il Comune incassa e paga. Qui trovi i movimenti dell&apos;anno, voce per voce.
+          La tesoreria registra ogni euro che il Comune incassa e paga. Qui trovi i <Spiega id="cassa">movimenti di cassa</Spiega> dell&apos;anno, voce per voce.
           Nel {anno} il Comune ha pagato <strong>{euro(totaleProprio(pag, "pagamenti") / pop)}</strong> per ogni abitante.
         </p>
       </section>
@@ -78,19 +79,19 @@ export default function ComunePage() {
         </div>
       </div>
       <p className="note" style={{ marginTop: 8 }}>
-        &quot;Propri&quot; significa al netto delle partite di giro, dei conti per terzi e dei movimenti ancora da regolarizzare, che
+        &quot;<Spiega id="incassi-propri">Propri</Spiega>&quot; significa al netto delle <Spiega id="partite-di-giro">partite di giro</Spiega>, dei conti per terzi e dei movimenti ancora <Spiega id="da-regolarizzare">da regolarizzare</Spiega>, che
         sono soldi solo di passaggio.
       </p>
 
       <section className="section grid-2" aria-label={`Incassi e pagamenti ${anno}`}>
         <div className="panel">
           <h2>Da dove arrivano i soldi</h2>
-          <p className="note">Incassi {anno} · totale {euroCompatto(inc.totaleCentesimi / 100)}</p>
+          <p className="note">Incassi {anno} · totale {euroCompatto(inc.totaleCentesimi / 100)} · <Spiega id="titoli">cosa sono i titoli</Spiega></p>
           <Titoli ente={inc} tipo="incassi" />
         </div>
         <div className="panel">
           <h2>Come escono</h2>
-          <p className="note">Pagamenti {anno} · totale {euroCompatto(pag.totaleCentesimi / 100)}</p>
+          <p className="note">Pagamenti {anno} · totale {euroCompatto(pag.totaleCentesimi / 100)} · <Spiega id="conto-capitale">spesa corrente e in conto capitale</Spiega></p>
           <Titoli ente={pag} tipo="pagamenti" />
         </div>
       </section>
@@ -179,7 +180,7 @@ function Entrate() {
         <p>
           Gli incassi propri del Comune per abitante: i tributi pagati dai {CITTA.abitanti}, i fondi dello Stato e della Regione,
           i servizi. Nel {ult.anno} sono stati <strong>{euro(ult.citta.propriCentesimi / 100 / ult.citta.popolazione)}</strong> per
-          abitante. Accanto, la mediana dei {ult.confronto.length} Comuni di confronto. Quanto costa il servizio che la
+          abitante. Accanto, la <Spiega id="mediana">mediana</Spiega> dei {ult.confronto.length} <Spiega id="comuni-simili">Comuni di confronto</Spiega>. Quanto costa il servizio che la
           TARI paga è nella pagina <Link href="/rifiuti">Rifiuti</Link>.
         </p>
       </div>
@@ -214,7 +215,7 @@ function Entrate() {
             ))}
             <tr>
               <td>
-                di cui recupero dell&apos;evasione
+                di cui <Spiega id="recupero-evasione">recupero dell&apos;evasione</Spiega>
                 <br />
                 <small className="note">Tributi locali riscossi dopo un controllo del Comune (già compresi nelle voci sopra)</small>
               </td>
@@ -242,6 +243,7 @@ function Entrate() {
       <div className="grid-2" style={{ marginTop: 16 }}>
         <div className="panel">
           <p className="panel-title">Le dodici voci più grandi, {ult.anno}</p>
+          <p className="note">Nomi e codici del piano dei conti SIOPE: <Spiega id="titoli">come leggerli</Spiega> · <Spiega id="nac">n.a.c.</Spiega></p>
           <BarList
             label={`Voci di incasso più grandi del Comune nel ${ult.anno}`}
             items={principali.map((v) => ({
@@ -286,9 +288,9 @@ function Voci() {
       <div className="section-head">
         <h2>Per cosa paga il Comune</h2>
         <p>
-          I pagamenti propri del Comune raggruppati per voce economica, per abitante. Nel {sc.anno} il totale è{" "}
-          <strong>{euro(sc.totale)}</strong> per abitante. Accanto, la mediana dei {ultimoAnnoVoci.confronto.length} Comuni
-          di confronto: per la Sicilia non esiste il fabbisogno standard di OpenCivitas.
+          I pagamenti propri del Comune raggruppati per <Spiega id="voce-economica">voce economica</Spiega>, per abitante. Nel {sc.anno} il totale è{" "}
+          <strong>{euro(sc.totale)}</strong> per abitante. Accanto, la <Spiega id="mediana">mediana</Spiega> dei {ultimoAnnoVoci.confronto.length} Comuni
+          di confronto: per la Sicilia non esiste il <Spiega id="fabbisogno-standard">fabbisogno standard</Spiega> di OpenCivitas.
         </p>
       </div>
       <div className="table-wrap">
@@ -332,6 +334,7 @@ function Voci() {
       <div className="grid-2" style={{ marginTop: 16 }}>
         <div className="panel">
           <p className="panel-title">Le dodici voci più grandi, {ultimoAnnoVoci.anno}</p>
+          <p className="note">Nomi e codici del piano dei conti SIOPE: <Spiega id="titoli">come leggerli</Spiega> · <Spiega id="nac">n.a.c.</Spiega></p>
           <BarList
             label={`Voci di pagamento più grandi del Comune nel ${ultimoAnnoVoci.anno}`}
             items={principali.map((v) => ({
@@ -347,8 +350,8 @@ function Voci() {
         <div className="panel">
           <p className="panel-title">I debiti del dissesto</p>
           <p>
-            Il Comune di {CITTA.nome} è in dissesto finanziario dal 16 giugno 2022. I debiti accumulati fino ad allora li paga un
-            organismo straordinario di liquidazione, con un conto SIOPE separato dal bilancio ordinario: quei pagamenti non sono nei
+            Il Comune di {CITTA.nome} è in <Spiega id="dissesto">dissesto finanziario</Spiega> dal 16 giugno 2022. I debiti accumulati fino ad allora li paga un{" "}
+            <Spiega id="organismo-liquidazione">organismo straordinario di liquidazione</Spiega>, con un conto <Spiega id="siope">SIOPE</Spiega> separato dal bilancio ordinario: quei pagamenti non sono nei
             totali qui sopra.
           </p>
           <p>
@@ -378,14 +381,14 @@ function Dissesto() {
       </div>
       <div className="grid-3">
         <div className="panel figure">
-          <span className="label">Debiti accertati</span>
+          <span className="label"><Spiega id="debiti-accertati">Debiti accertati</Spiega></span>
           <span className="value">circa {euroMln(debiti)}</span>
           <span className="exact">
             al {data(cifre.debitiAccertatiAl)}, secondo il sindaco in Consiglio comunale ({data(cifre.debitiAccertatiDichiaratiIl)})
           </span>
         </div>
         <div className="panel figure">
-          <span className="label">Pagato dalla gestione commissariale</span>
+          <span className="label">Pagato dalla <Spiega id="organismo-liquidazione">gestione commissariale</Spiega></span>
           <span className="value">{euroMln(pagato)}</span>
           <span className="exact">
             dal {data(pg.dal)} ai dati SIOPE {ultimo.pubblicato ? `pubblicati il ${data(ultimo.pubblicato)}` : `del ${ultimo.anno}`}
@@ -448,10 +451,13 @@ function Dissesto() {
               </li>
             ))}
           </ol>
+          <p className="note">
+            Le parole degli atti spiegate: <Spiega id="rendiconto">rendiconto</Spiega>, <Spiega id="disavanzo">disavanzo</Spiega>, <Spiega id="bilancio-riequilibrato">bilancio stabilmente riequilibrato</Spiega>, <Spiega id="commissario-ad-acta">commissario ad acta</Spiega>, <Spiega id="cga">CGA</Spiega>.
+          </p>
         </div>
       </div>
       <p className="callout" style={{ marginTop: 16 }}>
-        Il piano di estinzione dei debiti, con l&apos;elenco dei creditori ammessi, non risulta pubblicato sul sito del Comune. Si può
+        Il <Spiega id="piano-estinzione">piano di estinzione</Spiega> dei debiti, con l&apos;elenco dei creditori ammessi, non risulta pubblicato sul sito del Comune. Si può
         chiedere con una <Link href="/cosa-non-va">richiesta di accesso civico</Link>. Sui controlli dei conti, vedi anche{" "}
         <a href="#corte-conti">cosa ha detto la Corte dei conti</a>.
       </p>

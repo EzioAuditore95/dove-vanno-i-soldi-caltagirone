@@ -22,6 +22,7 @@ import {
   voci,
 } from "@/lib/dati";
 import { euroCompatto, euro, numero, percentualeConSegno } from "@/lib/format";
+import { Spiega } from "@/components/spiega";
 
 export default function Home() {
   const s = scontrino();
@@ -99,7 +100,7 @@ export default function Home() {
           <h2 id="comune">Per ogni {CITTA.abitante} il Comune ha pagato {euro(s.totale)}</h2>
           <p>
             Sono i pagamenti {s.anno} del Comune, divisi per abitante e raggruppati per <strong>cosa paga</strong>: stipendi,
-            contratti, contributi, debiti, opere. Accanto a ogni voce trovi la <strong>mediana</strong> di {CITTA.confronto} Comuni
+            contratti, contributi, debiti, opere. Accanto a ogni voce trovi la <strong><Spiega id="mediana">mediana</Spiega></strong> di {CITTA.confronto} Comuni
             della regione di dimensione simile, il valore che sta nel mezzo.
           </p>
         </div>
@@ -121,7 +122,7 @@ export default function Home() {
               )}
             </p>
             <p className="callout">
-              Per la Sicilia non esiste il fabbisogno standard calcolato dallo Stato (OpenCivitas copre solo le Regioni a statuto
+              Per la Sicilia non esiste il <Spiega id="fabbisogno-standard">fabbisogno standard</Spiega> calcolato dallo Stato (OpenCivitas copre solo le Regioni a statuto
               ordinario): il confronto con i Comuni simili ti dice dove fare domande, non se una spesa è giusta. Dove il Comune
               paga di più, chiedi perché; dove paga di meno, controlla quali servizi mancano.
             </p>

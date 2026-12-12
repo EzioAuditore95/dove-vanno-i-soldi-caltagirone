@@ -15,6 +15,7 @@ const VOCI = [
   ["/personale", "Personale"],
   ["/patrimonio", "Patrimonio"],
   ["/confronto", "Confronto"],
+  ["/domande", "Domande"],
   ["/fonti", "Fonti"],
 ] as const;
 

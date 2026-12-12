@@ -4,6 +4,7 @@ import { Fonte } from "@/components/fonte";
 import { isComune, pnrr } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "PNRR in città",
@@ -49,7 +50,7 @@ export default function PnrrPage() {
         <p className="kicker">Soldi che arrivano da fuori</p>
         <h1>Il PNRR a {CITTA.nome}</h1>
         <p className="lead">
-          {numero(progetti.length)} progetti del Piano nazionale di ripresa e resilienza riguardano la città, per{" "}
+          {numero(progetti.length)} progetti del <Spiega id="pnrr">Piano nazionale di ripresa e resilienza</Spiega> riguardano la città, per{" "}
           <strong>{euroCompatto(totale)}</strong> attribuiti a {CITTA.nome}. Il Comune ne gestisce {delComune.length}, per{" "}
           {euroCompatto(totComune)}; gli altri sono di scuole, Regione, ASL, ministeri e imprese.
         </p>
@@ -97,7 +98,7 @@ export default function PnrrPage() {
             {CITTA.nome} gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono ministeri,
             Regione, scuole e altri enti.
           </p>
-          <p>In ordine di importo attribuito a {CITTA.nome}. Con il codice CUP ritrovi ogni progetto su OpenCUP.</p>
+          <p>In ordine di importo attribuito a {CITTA.nome}. Con il codice <Spiega id="cup">CUP</Spiega> ritrovi ogni progetto su OpenCUP.</p>
         </div>
         <div className="table-wrap">
           <table>

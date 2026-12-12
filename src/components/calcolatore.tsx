@@ -6,6 +6,7 @@ import { TARI_DISPONIBILE, stimaImposte, stimaImu, stimaTari, type TipoImmobile,
 import { euro } from "@/lib/format";
 import { ADDIZIONALE_COMUNALE, ADDIZIONALE_COMUNALE_DESCRIZIONE, ADDIZIONALE_REGIONALE_DESCRIZIONE, ANNO_FISCALE } from "@/lib/regole-fiscali";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 type Quota = { id: string; voce: string; quota: number };
 
@@ -68,7 +69,7 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
             aria-describedby={`${id}-hint`}
           />
           <span id={`${id}-hint`} className="hint">
-            È il lordo meno i contributi: lo trovi nella Certificazione Unica. Parte dal reddito medio di chi vive a {CITTA.nome}.
+            È il lordo meno i contributi: lo trovi nella Certificazione Unica (<Spiega id="reddito-imponibile">cos&apos;è</Spiega>). Parte dal reddito medio di chi vive a {CITTA.nome}.
           </span>
         </div>
         <fieldset className="field" style={{ border: 0, margin: 0, padding: 0 }}>
@@ -190,7 +191,7 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
         )}
 
         <p className="note">
-          Stima indicativa con le regole {ANNO_FISCALE}: scaglioni IRPEF, detrazioni per tipo di reddito, aliquote di Regione Siciliana e Comune
+          Stima indicativa con le regole {ANNO_FISCALE}: <Spiega id="irpef">scaglioni IRPEF, detrazioni</Spiega> per tipo di reddito, aliquote di Regione Siciliana e Comune
           {TARI_DISPONIBILE ? ", tariffe TARI" : ""} e aliquote IMU deliberate.{!TARI_DISPONIBILE && " La TARI non è ancora stimata: le tariffe del Comune non sono pubblicate sul portale delle Finanze."} Non considera familiari a carico, spese detraibili, oneri deducibili, riduzioni TARI (ISEE, compostaggio, disabilità) né
           altri immobili.
           {tipo === "dipendente" && reddito > 0 && reddito <= 20000 &&

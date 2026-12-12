@@ -3,6 +3,7 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { CITTA, importoGruppo, irpef, pagamenti, redditoMedio, siope, siopeAnno, titolo, totaleProprio, ultimoAnnoSiope, ultimoAnnoVoci, voci } from "@/lib/dati";
 import { euro, numero } from "@/lib/format";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Confronto con i Comuni simili della regione",
@@ -100,9 +101,9 @@ export default function ConfrontoPage() {
               ))}
             </tbody>
             <caption>
-              Personale e beni e servizi: pagamenti di cassa SIOPE per voce economica. Debito scaduto: fatture scadute e non pagate
-              comunicate alla Piattaforma dei crediti commerciali. Per la Sicilia non esiste il confronto OpenCivitas con il
-              fabbisogno standard.
+              Personale e beni e servizi: pagamenti di <Spiega id="cassa">cassa</Spiega> <Spiega id="siope">SIOPE</Spiega> per <Spiega id="voce-economica">voce economica</Spiega>. <Spiega id="debito-scaduto">Debito scaduto</Spiega>: fatture scadute e non pagate
+              comunicate alla Piattaforma dei crediti commerciali. Per la Sicilia non esiste il confronto OpenCivitas con il{" "}
+              <Spiega id="fabbisogno-standard">fabbisogno standard</Spiega>.
             </caption>
           </table>
         </div>
