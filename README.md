@@ -75,7 +75,7 @@ Il sito funziona per qualsiasi Comune italiano: nome, abitanti e codici stanno s
 7. **Estrai i dati**: `npm run dati:aggiorna`, che riscarica anche gli snapshot per il nuovo Comune (su Windows lancia gli script Python con `python -I scripts/<nome>.py`). I file in `src/data/comune/` vengono riscritti per il nuovo Comune.
 8. **Riscrivi i dati curati a mano.** `src/lib/regole-fiscali.ts` (aliquote, TARI e IMU dalle delibere del Comune), `dissesto.json` e `corte-conti.json` descrivono Caltagirone: vanno rifatti dagli atti del tuo Comune, con i loro test. Svuota anche il registro `src/data/comune/registro/novita.json`. I test in `tests/segnali.test.mjs` fissano i punti critici trovati nei dati di Caltagirone: con i dati del nuovo Comune alcuni falliscono, e vanno riscritti con i suoi numeri.
 9. **Rivedi i testi legati alla regione.** Le pagine spiegano che in Sicilia non c'è OpenCivitas e citano la Regione Siciliana e la sua Sezione della Corte dei conti. Per un Comune di una Regione a statuto ordinario si può aggiungere il confronto con il fabbisogno standard.
-10. **Controlla e pubblica**: `npm test`, `npm run test:py`, `npm run build`, poi un progetto su Vercel collegato al fork. Il workflow del lunedì aggiorna i dati da solo.
+10. **Controlla e pubblica**: `npm test`, `npm run test:py`, `npm run build`, poi un progetto su Vercel collegato al fork. Se hai un dominio, mettilo in `sito.dominio` nella configurazione (senza `https://`): canonical, anteprime social, sitemap, robots e feed RSS lo useranno. Senza dominio (`null`) il sito usa l'indirizzo di produzione di Vercel. Il workflow del lunedì aggiorna i dati da solo.
 
 ## Da fare
 
