@@ -5,8 +5,8 @@ import { CITTA, importoGruppo, irpef, pagamenti, redditoMedio, siope, siopeAnno,
 import { euro, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Confronto con i Comuni siciliani simili",
-  description: "Caltagirone confrontata con tredici Comuni siciliani di dimensione simile: spesa, tributi, debiti e redditi, per abitante.",
+  title: "Confronto con i Comuni simili della regione",
+  description: `Il Comune di ${CITTA.nome} confrontato con ${CITTA.confronto} Comuni della regione di dimensione simile: spesa, tributi, debiti e redditi, per abitante.`,
 };
 
 export default function ConfrontoPage() {
@@ -44,14 +44,17 @@ export default function ConfrontoPage() {
   }));
 
   const perSpesa = [...righe].sort((a, b) => b.correnteAb - a.correnteAb);
+  const popolazioni = pag.confronto.map((c) => c.popolazione);
+  const popMin = Math.floor(Math.min(...popolazioni) / 1000);
+  const popMax = Math.ceil(Math.max(...popolazioni) / 1000);
 
   return (
     <div className="wrap">
       <section className="hero">
         <p className="kicker">Confronto</p>
-        <h1>{CITTA.nome} e i Comuni siciliani simili</h1>
+        <h1>{CITTA.nome} e i Comuni simili della regione</h1>
         <p className="lead">
-          Tredici Comuni siciliani tra 20 e 70 mila abitanti, quasi tutti dell&apos;entroterra e del sud-est dell&apos;isola. Tutti i
+          {numero(CITTA.confronto)} Comuni della regione {CITTA.regione} tra {numero(popMin)} e {numero(popMax)} mila abitanti. Tutti i
           valori sono per abitante, così puoi confrontare città grandi e piccole.
         </p>
       </section>

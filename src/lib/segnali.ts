@@ -131,7 +131,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         area: "Spesa",
         titolo: `${v.voce}: il Comune paga molto più dei Comuni simili`,
         dato: `${euro(v.perAbitante)} per abitante nel ${sc.anno}`,
-        confronto: `mediana di ${annoVoci.confronto.length} Comuni siciliani di confronto ${euro(v.medianaConfronto)} (${percentualeConSegno(v.scartoPercentuale)})`,
+        confronto: `mediana di ${annoVoci.confronto.length} Comuni di confronto ${euro(v.medianaConfronto)} (${percentualeConSegno(v.scartoPercentuale)})`,
         spiegazione: `${v.spiegazione}. I Comuni organizzano i servizi in modo diverso (in proprio, in appalto, con società partecipate), quindi una voce più alta va spiegata, non è per forza uno spreco.`,
         domanda: DOMANDE_SOPRA[v.id] ?? `Perché la spesa per ${NOMI_BREVI[v.id]} è così più alta che nei Comuni simili?`,
         fonte: `SIOPE ${sc.anno}`,

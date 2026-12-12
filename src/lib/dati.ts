@@ -1,38 +1,26 @@
-// Accesso tipizzato ai dati estratti (src/data/caltagirone) e alcuni valori
+// Accesso tipizzato ai dati estratti (src/data/comune) e alcuni valori
 // derivati usati da più pagine. Tutti i calcoli restano qui, non nei componenti.
 
-import appaltiJson from "@/data/caltagirone/appalti.json";
-import irpefJson from "@/data/caltagirone/irpef.json";
-import coesioneJson from "@/data/caltagirone/opencoesione.json";
-import dissestoJson from "@/data/caltagirone/dissesto.json";
-import corteContiJson from "@/data/caltagirone/corte-conti.json";
-import entrateJson from "@/data/caltagirone/entrate.json";
-import pagamentiJson from "@/data/caltagirone/pagamenti.json";
-import patrimonioJson from "@/data/caltagirone/patrimonio.json";
-import rifiutiJson from "@/data/caltagirone/rifiuti.json";
-import personaleJson from "@/data/caltagirone/personale.json";
-import pnrrJson from "@/data/caltagirone/pnrr.json";
-import scuoleJson from "@/data/caltagirone/scuole.json";
-import siopeJson from "@/data/caltagirone/siope.json";
-import vociJson from "@/data/caltagirone/voci.json";
-import config from "../../scripts/comune.config.json";
+import appaltiJson from "@/data/comune/appalti.json";
+import irpefJson from "@/data/comune/irpef.json";
+import coesioneJson from "@/data/comune/opencoesione.json";
+import dissestoJson from "@/data/comune/dissesto.json";
+import corteContiJson from "@/data/comune/corte-conti.json";
+import entrateJson from "@/data/comune/entrate.json";
+import pagamentiJson from "@/data/comune/pagamenti.json";
+import patrimonioJson from "@/data/comune/patrimonio.json";
+import rifiutiJson from "@/data/comune/rifiuti.json";
+import personaleJson from "@/data/comune/personale.json";
+import pnrrJson from "@/data/comune/pnrr.json";
+import scuoleJson from "@/data/comune/scuole.json";
+import siopeJson from "@/data/comune/siope.json";
+import vociJson from "@/data/comune/voci.json";
 
 export type Fonte = { ente: string; url: string; licenza: string; periodo: string; fileUfficiale?: string; pubblicato?: string };
 export type Dataset = { id: string; titolo: string; fonte: Fonte; avvertenze: string[]; estratto: { repository: string; commit?: string; scaricato?: string | null } };
 
-/** Il Comune scelto in scripts/comune.config.json, lo stesso usato dagli script di estrazione. */
-export const CITTA = {
-  nome: config.citta.nome,
-  abitanti: config.citta.abitanti,
-  cap: config.citta.cap,
-  istat: config.citta.istat,
-  ipa: config.citta.ipa,
-  pec: config.citta.pec,
-  accessoCivicoUrl: config.citta.accessoCivicoUrl,
-  regione: config.citta.regione.nome,
-  provincia: config.citta.provincia.nome,
-  confronto: config.confronto.length,
-} as const;
+import { CITTA } from "./comune";
+export { CITTA, NOME_SITO } from "./comune";
 
 /** Vero se l'ente (soggetto attuatore, proprietario, ecc.) è il Comune stesso. */
 export const isEnteCitta = (ente: string) => ente.toUpperCase().startsWith(`COMUNE DI ${CITTA.nome.toUpperCase()}`);

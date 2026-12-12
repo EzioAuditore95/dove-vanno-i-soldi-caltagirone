@@ -5,6 +5,7 @@ import { BarList } from "@/components/bar-list";
 import { TARI_DISPONIBILE, stimaImposte, stimaImu, stimaTari, type TipoImmobile, type TipoReddito } from "@/lib/calcolatore";
 import { euro } from "@/lib/format";
 import { ADDIZIONALE_COMUNALE, ADDIZIONALE_COMUNALE_DESCRIZIONE, ADDIZIONALE_REGIONALE_DESCRIZIONE, ANNO_FISCALE } from "@/lib/regole-fiscali";
+import { CITTA } from "@/lib/comune";
 
 type Quota = { id: string; voce: string; quota: number };
 
@@ -67,7 +68,7 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
             aria-describedby={`${id}-hint`}
           />
           <span id={`${id}-hint`} className="hint">
-            È il lordo meno i contributi: lo trovi nella Certificazione Unica. Parte dal reddito medio di chi vive a Caltagirone.
+            È il lordo meno i contributi: lo trovi nella Certificazione Unica. Parte dal reddito medio di chi vive a {CITTA.nome}.
           </span>
         </div>
         <fieldset className="field" style={{ border: 0, margin: 0, padding: 0 }}>
@@ -137,7 +138,7 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
             { id: "regione", label: "Alla Regione Siciliana · addizionale regionale", value: s.regione, display: euro(s.regione), sub: ADDIZIONALE_REGIONALE_DESCRIZIONE },
             {
               id: "comune",
-              label: conCasa ? "Al Comune di Caltagirone · addizionale, TARI e IMU" : "Al Comune di Caltagirone · addizionale comunale",
+              label: conCasa ? `Al Comune di ${CITTA.nome} · addizionale, TARI e IMU` : `Al Comune di ${CITTA.nome} · addizionale comunale`,
               value: alComune,
               display: euro(alComune),
               alt: true,

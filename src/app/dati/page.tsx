@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TUTTI_I_DATASET } from "@/lib/dati";
 import { numero } from "@/lib/format";
 import { tabellaDataset } from "@/lib/tabelle";
+import { NOME_SITO } from "@/lib/comune";
 
 export const metadata: Metadata = {
   title: "Scarica i dati",
@@ -73,7 +74,7 @@ export default function DatiPage() {
           <h2>Come citarli</h2>
           <p>
             I dati restano degli enti che li pubblicano: cita sempre la fonte indicata nella tabella, con la sua licenza. Per
-            questo sito basta «Dove vanno i soldi dei calatini, elaborazione su dati» seguito dalla fonte. Il codice che li
+            questo sito basta «{NOME_SITO}, elaborazione su dati» seguito dalla fonte. Il codice che li
             estrae è libero (GNU AGPL v3) e si può controllare riga per riga.
           </p>
         </div>

@@ -2,7 +2,7 @@
 """Progetti delle politiche di coesione (fondi europei FESR/FSE e nazionali
 FSC/POC/PAC) localizzati nella città di scripts/comune.config.json, dal file
 open data della sua Regione pubblicato da OpenCoesione.
-Scrive src/data/caltagirone/opencoesione.json.
+Scrive src/data/comune/opencoesione.json.
 
 Uso:  python3 -I scripts/estrai-opencoesione.py
 Il file regionale (alcune decine di MB compressi) resta in .cache/opencoesione/.
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "opencoesione"
-OUT = ROOT / "src" / "data" / "caltagirone" / "opencoesione.json"
+OUT = ROOT / "src" / "data" / "comune" / "opencoesione.json"
 CITTA = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))["citta"]
 URL = f"https://opencoesione.gov.it/it/opendata/regioni/progetti_esteso_{CITTA['opencoesione']['regione']}.zip"
 COMUNE = "0" + CITTA["regione"]["codice"] + CITTA["istat"]  # regione (3 cifre) + provincia + comune ISTAT

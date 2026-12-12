@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Da dove arrivano i soldi: incassi di cassa SIOPE per voce (piano dei conti
 finanziario delle entrate), per la città e per i Comuni di confronto, con i
-totali mese per mese della città. Scrive src/data/caltagirone/entrate.json.
+totali mese per mese della città. Scrive src/data/comune/entrate.json.
 
 Uso:  python3 -I scripts/estrai-siope-entrate.py
 I file open data SIOPE delle entrate (circa 40 MB compressi per anno) restano
@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "siope"
-OUT = ROOT / "src" / "data" / "caltagirone" / "entrate.json"
+OUT = ROOT / "src" / "data" / "comune" / "entrate.json"
 CONFIG = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))
 BASE = "https://www.siope.it/documenti/siope2/open/last"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-civico)"}

@@ -58,13 +58,13 @@ export default function Home() {
   return (
     <div className="wrap">
       <section className="hero">
-        <p className="kicker">Caltagirone · sito non ufficiale su dati pubblici</p>
+        <p className="kicker">{CITTA.nome} · sito non ufficiale su dati pubblici</p>
         <h1>
           Dove vanno i soldi che <em>versi</em>?
         </h1>
         <p className="lead">
-          Una parte delle tue tasse resta in città, una parte va a Regione e Stato. Poi ci sono i soldi pubblici che arrivano a
-          Caltagirone da fuori, come il PNRR e i fondi europei. Li trovi tutti qui, ognuno con la sua fonte.
+          Una parte delle tue tasse resta in città, una parte va a Regione e Stato. Poi ci sono i soldi pubblici che arrivano a{" "}
+          {CITTA.nome} da fuori, come il PNRR e i fondi europei. Li trovi tutti qui, ognuno con la sua fonte.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#tu">
@@ -96,11 +96,11 @@ export default function Home() {
           <span className="step">
             <b>2</b> Il Comune
           </span>
-          <h2 id="comune">Per ogni calatino il Comune ha pagato {euro(s.totale)}</h2>
+          <h2 id="comune">Per ogni {CITTA.abitante} il Comune ha pagato {euro(s.totale)}</h2>
           <p>
             Sono i pagamenti {s.anno} del Comune, divisi per abitante e raggruppati per <strong>cosa paga</strong>: stipendi,
             contratti, contributi, debiti, opere. Accanto a ogni voce trovi la <strong>mediana</strong> di {CITTA.confronto} Comuni
-            siciliani di dimensione simile, il valore che sta nel mezzo.
+            della regione di dimensione simile, il valore che sta nel mezzo.
           </p>
         </div>
         <div className="grid-2">
@@ -163,7 +163,7 @@ export default function Home() {
           <span className="step">
             <b>3</b> Tutto il resto
           </span>
-          <h2 id="resto">Gli altri soldi pubblici che girano intorno a Caltagirone</h2>
+          <h2 id="resto">Gli altri soldi pubblici che girano intorno a {CITTA.nome}</h2>
         </div>
         <nav className="tiles" aria-label="Approfondimenti">
           <Link className="tile" href="/comune">
@@ -213,7 +213,7 @@ export default function Home() {
             <span className="go">Personale e costi →</span>
           </Link>
           <Link className="tile" href="/redditi">
-            <span className="q">Quanto guadagnano i calatini?</span>
+            <span className="q">Quanto guadagnano {CITTA.iAbitanti}?</span>
             <span className="a num">{euro(medio)}</span>
             <span className="s">
               reddito medio dichiarato ({irpef.annoImposta}); in Italia {euro(medioItalia)}

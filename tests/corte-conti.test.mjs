@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-const c = JSON.parse(readFileSync(new URL("../src/data/caltagirone/corte-conti.json", import.meta.url), "utf8"));
+const c = JSON.parse(readFileSync(new URL("../src/data/comune/corte-conti.json", import.meta.url), "utf8"));
 const ESITI = new Set(["rilievi", "inammissibile", "positivo"]);
 
 test("ogni pronuncia ha numero, date, sintesi ed esito validi", () => {

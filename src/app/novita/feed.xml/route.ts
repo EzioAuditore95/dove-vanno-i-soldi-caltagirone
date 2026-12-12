@@ -1,4 +1,4 @@
-import registro from "@/data/caltagirone/registro/novita.json";
+import registro from "@/data/comune/registro/novita.json";
 import { CITTA } from "@/lib/dati";
 import { SITE_URL } from "@/lib/sito";
 

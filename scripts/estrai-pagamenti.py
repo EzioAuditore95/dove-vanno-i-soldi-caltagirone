@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tempi di pagamento e debito commerciale della città e dei Comuni di
 confronto (scripts/comune.config.json), dai file della Ragioneria Generale dello Stato (Piattaforma dei
-Crediti Commerciali). Scrive src/data/caltagirone/pagamenti.json.
+Crediti Commerciali). Scrive src/data/comune/pagamenti.json.
 
 Uso:  python3 -I scripts/estrai-pagamenti.py
 Serve openpyxl (requirements.txt). I file scaricati restano in .cache/rgs/.
@@ -23,7 +23,7 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "rgs"
-OUT = ROOT / "src" / "data" / "caltagirone" / "pagamenti.json"
+OUT = ROOT / "src" / "data" / "comune" / "pagamenti.json"
 CONFIG = json.loads((ROOT / "scripts" / "comune.config.json").read_text(encoding="utf-8"))
 SITO = "https://www.rgs.mef.gov.it"
 PAGINA = f"{SITO}/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/monitoraggio/dati_per_singola_amministrazione/"
@@ -186,6 +186,10 @@ def main():
             comuni[codice]["tempi"].append({"periodo": periodo(anno, mese, "tempi"), "anno": anno, "completo": mese == 12, **v})
 
     for codice, valore in DEBITO_2023_PDF["valori"].items():
+        # I valori trascritti riguardano i Comuni configurati per Caltagirone: con
+        # un'altra configurazione si usano solo quelli dei Comuni scelti.
+        if codice not in comuni:
+            continue
         comuni[codice]["debito"].append({"periodo": "31/12/2023", "anno": 2023, "completo": True, "centesimi": round(valore * 100), "tipo": "comunicato dal Comune"})
     file_usati.append({"url": DEBITO_2023_PDF["url"], "nota": "valori trascritti dal PDF"})
     for (anno, mese), url in debito_url.items():

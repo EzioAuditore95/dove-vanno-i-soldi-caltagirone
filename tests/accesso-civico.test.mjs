@@ -51,7 +51,7 @@ test("ogni area dei punti critici ha almeno un documento da chiedere", () => {
 
 test("ogni punto critico reale produce una richiesta completa", async () => {
   const { calcolaSegnali } = await import("../src/lib/segnali.ts");
-  const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/caltagirone/${name}.json`, import.meta.url), "utf8"));
+  const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/comune/${name}.json`, import.meta.url), "utf8"));
   const segnali = calcolaSegnali({
     citta: { nome: CONFIG.citta.nome, ipa: CONFIG.citta.ipa },
     ...Object.fromEntries(["voci", "siope", "personale", "patrimonio", "pnrr", "irpef", "pagamenti", "opencoesione"].map((n) => [n, load(n)])),

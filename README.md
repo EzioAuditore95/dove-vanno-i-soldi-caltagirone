@@ -8,7 +8,7 @@ Sito civico che spiega ai cittadini di Caltagirone, con dati pubblici ufficiali,
 
 - **Niente OpenCivitas.** Spesa storica e fabbisogno standard esistono solo per i Comuni delle Regioni a statuto ordinario: la Sicilia non c'è. Al loro posto lo "scontrino" usa i **pagamenti SIOPE per voce economica** (personale, beni e servizi, trasferimenti, interessi, mutui, investimenti), confrontati con la **mediana di 13 Comuni siciliani** di dimensione simile (`scripts/estrai-siope-voci.py`).
 - **Il dissesto.** Caltagirone ha una gestione commissariale con un conto SIOPE separato: i suoi pagamenti sono mostrati a parte e diventano un punto di "Cosa non va".
-- **Il Comune si sceglie in un solo file**, `scripts/comune.config.json` (codici ISTAT, catastale, fiscale, IPA, RGS, OpenCoesione e Comuni di confronto). Tutti gli script e il sito lo leggono.
+- **Il Comune si sceglie in un solo file**, `scripts/comune.config.json` (nome e abitanti, codici ISTAT, catastale, fiscale, IPA, RGS, OpenCoesione e Comuni di confronto). Tutti gli script e il sito lo leggono: vedi [Il tuo Comune in 10 passi](#il-tuo-comune-in-10-passi).
 
 ## Cosa c'è
 
@@ -58,6 +58,24 @@ Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository
 Le aliquote del calcolatore sono in `src/lib/regole-fiscali.ts`, ognuna con il link alla fonte. Le tariffe TARI 2026 vengono dalla delibera di Consiglio n. 48 del 30/07/2026 (allegato B), pubblicata sul portale del Dipartimento delle Finanze tra gli "altri tributi comunali"; vanno aggiornate a mano ogni anno in `TARI_DOMESTICA` (con `null` il calcolatore non stima la TARI), insieme ad `ANNO_FISCALE`.
 
 Alcuni file sono curati a mano dagli atti (`dissesto.json`, `corte-conti.json`) e hanno una data `curato.prossimoControllo`. Il primo di ogni mese il workflow **Promemoria** apre una issue quando: è agosto o dopo e `ANNO_FISCALE` è dell'anno prima; un file curato ha superato la data di controllo; il catalogo OpenBDAP non è più in manutenzione. Ogni promemoria si apre una volta sola (etichetta `promemoria:<chiave>`). Per provarlo in locale: `node scripts/promemoria.mjs --data 2027-08-01`.
+
+## Il tuo Comune in 10 passi
+
+Il sito funziona per qualsiasi Comune italiano: nome, abitanti e codici stanno solo in `scripts/comune.config.json`, e un test (`tests/nomi-comune.test.mjs`) fallisce se il nome del Comune compare scritto a mano nel codice di `src/`.
+
+1. **Fai un fork** di questo repository e clonalo. Servono Node.js 22.19 o successivo e Python 3 (`pip install -r requirements.txt`).
+2. **Scarica gli snapshot** del progetto originale: `npm run dati:scarica`.
+3. **Genera la configurazione** dal codice ISTAT a 6 cifre del tuo Comune: `node scripts/nuovo-comune.mjs 085007 --scrivi` (senza `--scrivi` la stampa soltanto). Lo script ricava dagli snapshot nome, codice catastale, codice fiscale, codice IPA, provincia, regione e codice istituzione RGS, e propone 13 Comuni di confronto della stessa regione, con popolazione tra la metà e il doppio.
+4. **Completa i campi `DA_COMPLETARE`**:
+   - CAP e PEC dall'[Indice PA](https://www.indicepa.gov.it/), cercando il codice IPA;
+   - `accessoCivicoUrl`: la pagina «Accesso civico» dell'Amministrazione trasparente del Comune;
+   - `opencoesione.regione`: la sigla del file regionale di OpenCoesione (per esempio `SIC` per la Sicilia), da verificare insieme allo `slug` sulla pagina del territorio.
+5. **Scegli come chiamare gli abitanti.** Lo script mette «abitanti di …» e «di …». Puoi usare il nome degli abitanti, con il suo articolo: `abitanti` («calatini»), `abitante` («calatino»), `iAbitanti` («i calatini»), `deiAbitanti` («dei calatini», che dà il nome al sito).
+6. **Rivedi i Comuni di confronto** con chi conosce la zona: contano più la somiglianza e la vicinanza che il solo numero di abitanti.
+7. **Estrai i dati**: `npm run dati:aggiorna`, che riscarica anche gli snapshot per il nuovo Comune (su Windows lancia gli script Python con `python -I scripts/<nome>.py`). I file in `src/data/comune/` vengono riscritti per il nuovo Comune.
+8. **Riscrivi i dati curati a mano.** `src/lib/regole-fiscali.ts` (aliquote, TARI e IMU dalle delibere del Comune), `dissesto.json` e `corte-conti.json` descrivono Caltagirone: vanno rifatti dagli atti del tuo Comune, con i loro test. Svuota anche il registro `src/data/comune/registro/novita.json`. I test in `tests/segnali.test.mjs` fissano i punti critici trovati nei dati di Caltagirone: con i dati del nuovo Comune alcuni falliscono, e vanno riscritti con i suoi numeri.
+9. **Rivedi i testi legati alla regione.** Le pagine spiegano che in Sicilia non c'è OpenCivitas e citano la Regione Siciliana e la sua Sezione della Corte dei conti. Per un Comune di una Regione a statuto ordinario si può aggiungere il confronto con il fabbisogno standard.
+10. **Controlla e pubblica**: `npm test`, `npm run test:py`, `npm run build`, poi un progetto su Vercel collegato al fork. Il workflow del lunedì aggiorna i dati da solo.
 
 ## Da fare
 

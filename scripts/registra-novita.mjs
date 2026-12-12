@@ -18,7 +18,7 @@ const rif = arg("--da", "HEAD");
 const oggi = arg("--data", new Date().toISOString().slice(0, 10));
 
 const CONFIG = JSON.parse(readFileSync(new URL("./comune.config.json", import.meta.url), "utf8"));
-const DIR = "src/data/caltagirone";
+const DIR = "src/data/comune";
 const REGISTRO = `${DIR}/registro/novita.json`;
 
 const file = readdirSync(DIR).filter((f) => f.endsWith(".json"));

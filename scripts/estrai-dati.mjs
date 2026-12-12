@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Estrae dal repository DoveVannoINostriSoldi solo i dati che riguardano il
 // Comune scelto in scripts/comune.config.json (e i suoi Comuni di confronto) e
-// li scrive in src/data/caltagirone/*.json.
+// li scrive in src/data/comune/*.json.
 //
 // Uso:
 //   git clone --depth 1 https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi .cache/upstream
@@ -20,7 +20,7 @@ import { gunzipSync } from "node:zlib";
 const ROOT = resolve(import.meta.dirname, "..");
 const UPSTREAM = resolve(ROOT, process.env.UPSTREAM_DIR ?? ".cache/upstream");
 const GEN = join(UPSTREAM, "src/data/generated");
-const OUT = join(ROOT, "src/data/caltagirone");
+const OUT = join(ROOT, "src/data/comune");
 const UPSTREAM_REPO = "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi";
 
 const CONFIG = JSON.parse(readFileSync(join(ROOT, "scripts/comune.config.json"), "utf8"));

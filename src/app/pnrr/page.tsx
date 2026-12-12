@@ -3,10 +3,11 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { isComune, pnrr } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
+import { CITTA } from "@/lib/comune";
 
 export const metadata: Metadata = {
   title: "PNRR in città",
-  description: "Tutti i progetti del Piano nazionale di ripresa e resilienza localizzati a Caltagirone, con importi, soggetti e stato.",
+  description: `Tutti i progetti del Piano nazionale di ripresa e resilienza localizzati a ${CITTA.nome}, con importi, soggetti e stato.`,
 };
 
 const attribuito = (p: (typeof pnrr.progetti)[number]) => (p.finanziamentoAttribuitoCentesimi ?? 0) / 100;
@@ -46,10 +47,10 @@ export default function PnrrPage() {
     <div className="wrap">
       <section className="hero">
         <p className="kicker">Soldi che arrivano da fuori</p>
-        <h1>Il PNRR a Caltagirone</h1>
+        <h1>Il PNRR a {CITTA.nome}</h1>
         <p className="lead">
           {numero(progetti.length)} progetti del Piano nazionale di ripresa e resilienza riguardano la città, per{" "}
-          <strong>{euroCompatto(totale)}</strong> attribuiti a Caltagirone. Il Comune ne gestisce {delComune.length}, per{" "}
+          <strong>{euroCompatto(totale)}</strong> attribuiti a {CITTA.nome}. Il Comune ne gestisce {delComune.length}, per{" "}
           {euroCompatto(totComune)}; gli altri sono di scuole, Regione, ASL, ministeri e imprese.
         </p>
       </section>
@@ -92,11 +93,11 @@ export default function PnrrPage() {
         <div className="section-head">
           <h2>Tutti i progetti</h2>
           <p>
-            Le righe in rosa, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di
-            Caltagirone gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono ministeri,
+            Le righe in rosa, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di{" "}
+            {CITTA.nome} gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono ministeri,
             Regione, scuole e altri enti.
           </p>
-          <p>In ordine di importo attribuito a Caltagirone. Con il codice CUP ritrovi ogni progetto su OpenCUP.</p>
+          <p>In ordine di importo attribuito a {CITTA.nome}. Con il codice CUP ritrovi ogni progetto su OpenCUP.</p>
         </div>
         <div className="table-wrap">
           <table>
@@ -104,7 +105,7 @@ export default function PnrrPage() {
               <tr>
                 <th>Progetto</th>
                 <th>Chi lo gestisce</th>
-                <th className="n">A Caltagirone</th>
+                <th className="n">A {CITTA.nome}</th>
                 <th className="n">Totale progetto</th>
                 <th>Stato</th>
                 <th>Fine prevista</th>

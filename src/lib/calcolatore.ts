@@ -1,5 +1,5 @@
 // Stima indicativa delle imposte sul reddito 2026 per chi ha il domicilio
-// fiscale a Caltagirone. Non è un calcolo fiscale: ignora oneri
+// fiscale nel Comune. Non è un calcolo fiscale: ignora oneri
 // deducibili, detrazioni per familiari, spese e crediti d'imposta.
 //
 // Nota: questo file è importato anche dai test con Node (type stripping),

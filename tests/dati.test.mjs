@@ -1,11 +1,11 @@
-// Controlli di coerenza sui dati estratti in src/data/caltagirone.
+// Controlli di coerenza sui dati estratti in src/data/comune.
 // Se uno di questi fallisce dopo una nuova estrazione, la fonte è cambiata:
 // non pubblicare finché non è chiaro perché.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
-const dir = new URL("../src/data/caltagirone/", import.meta.url);
+const dir = new URL("../src/data/comune/", import.meta.url);
 const CONFIG = JSON.parse(readFileSync(new URL("../scripts/comune.config.json", import.meta.url), "utf8"));
 const N_CONFRONTO = CONFIG.confronto.length;
 const load = (name) => JSON.parse(readFileSync(new URL(`${name}.json`, dir), "utf8"));

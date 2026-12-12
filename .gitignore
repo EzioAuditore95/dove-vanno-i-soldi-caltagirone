@@ -48,3 +48,6 @@ next-env.d.ts
 
 # ambiente Python locale
 /.venv/
+
+# python
+__pycache__/

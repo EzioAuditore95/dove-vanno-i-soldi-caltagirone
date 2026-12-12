@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
 import { scontrino } from "@/lib/dati";
 import { euro } from "@/lib/format";
+import { CITTA, NOME_SITO } from "@/lib/comune";
 
-export const alt = "Dove vanno i soldi dei calatini";
+export const alt = NOME_SITO;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,12 +30,12 @@ export default function Image() {
               <circle cx="26" cy="26" r="1.7" />
             </g>
           </svg>
-          <div style={{ display: "flex", fontSize: 26, color: "#ffc4bf", fontWeight: 700, letterSpacing: 2 }}>SITO NON UFFICIALE · DATI PUBBLICI DI CALTAGIRONE</div>
+          <div style={{ display: "flex", fontSize: 26, color: "#ffc4bf", fontWeight: 700, letterSpacing: 2 }}>SITO NON UFFICIALE · DATI PUBBLICI DI {CITTA.nome.toUpperCase()}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>Dove vanno i soldi che versi?</div>
           <div style={{ display: "flex", fontSize: 34, color: "#f6e1e0", marginTop: 24 }}>
-            {`Il Comune spende ${euro(s.totale)} per ogni calatino. Ecco come, voce per voce.`}
+            {`Il Comune spende ${euro(s.totale)} per ogni ${CITTA.abitante}. Ecco come, voce per voce.`}
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#ffc4bf", fontWeight: 700 }}>Calcolatore · Spesa del Comune · PNRR · Appalti · Cosa non va</div>

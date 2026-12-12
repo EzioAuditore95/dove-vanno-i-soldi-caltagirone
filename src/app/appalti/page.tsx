@@ -3,10 +3,11 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { appalti } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
+import { CITTA } from "@/lib/comune";
 
 export const metadata: Metadata = {
   title: "Appalti del Comune",
-  description: "A chi il Comune di Caltagirone ha affidato lavori, servizi e forniture: aggiudicazioni ANAC con importi e operatori.",
+  description: `A chi il Comune di ${CITTA.nome} ha affidato lavori, servizi e forniture: aggiudicazioni ANAC con importi e operatori.`,
 };
 
 export default function AppaltiPage() {

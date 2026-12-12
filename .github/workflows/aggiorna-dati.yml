@@ -66,7 +66,7 @@ jobs:
         run: npm run dati:coesione
 
       # Confronta i dati appena estratti con quelli dell'ultimo commit e scrive
-      # cosa è cambiato in src/data/caltagirone/registro/novita.json (pagina /novita e feed RSS).
+      # cosa è cambiato in src/data/comune/registro/novita.json (pagina /novita e feed RSS).
       - name: Registra le novità
         run: node scripts/registra-novita.mjs
 

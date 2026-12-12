@@ -1,13 +1,15 @@
 // Lo specchietto "Cosa non va" è calcolato dai dati con regole fisse:
-// questi test fissano le regole e i numeri attesi sui dati reali.
+// questi test fissano le regole e i numeri attesi sui dati reali di Caltagirone.
+// Per un altro Comune i numeri attesi vanno riscritti (vedi README, passo 8).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { calcolaCoseCheVanno, calcolaSegnali } from "../src/lib/segnali.ts";
 
-const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/caltagirone/${name}.json`, import.meta.url), "utf8"));
+const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/comune/${name}.json`, import.meta.url), "utf8"));
+const CITTA = JSON.parse(readFileSync(new URL("../scripts/comune.config.json", import.meta.url), "utf8")).citta;
 const dati = () => ({
-  citta: { nome: "Caltagirone", ipa: "c_b428" },
+  citta: { nome: CITTA.nome, ipa: CITTA.ipa },
   voci: load("voci"),
   siope: load("siope"),
   personale: load("personale"),
@@ -126,7 +128,7 @@ test("pagamenti ai fornitori: Caltagirone paga dopo la scadenza, quindi è un pu
 
 test("se il Comune pagasse prima della scadenza, comparirebbe tra le cose che vanno", () => {
   const d = dati();
-  const cm = d.pagamenti.comuni.find((c) => c.ipa === "c_b428");
+  const cm = d.pagamenti.comuni.find((c) => c.ipa === CITTA.ipa);
   for (const t of cm.tempi) t.ritardoGiorni = -10;
   assert.equal(byId(calcolaSegnali(d), "pagamenti-in-ritardo"), undefined);
   assert.ok(calcolaCoseCheVanno(d).find((x) => x.id === "paga-in-anticipo"));
@@ -134,7 +136,7 @@ test("se il Comune pagasse prima della scadenza, comparirebbe tra le cose che va
 
 test("se il Comune pagasse in ritardo, comparirebbe tra i punti critici", () => {
   const d = dati();
-  const cm = d.pagamenti.comuni.find((c) => c.ipa === "c_b428");
+  const cm = d.pagamenti.comuni.find((c) => c.ipa === CITTA.ipa);
   for (const t of cm.tempi) t.ritardoGiorni = 25;
   const s = byId(calcolaSegnali(d), "pagamenti-in-ritardo");
   assert.ok(s);
