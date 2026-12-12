@@ -1,11 +1,16 @@
 // Indirizzo pubblico del sito, per i link assoluti (anteprime social, sitemap, robots, feed RSS).
-// Il dominio definitivo è fisso; in sviluppo locale si usa localhost e, volendo, si può
-// forzare un altro indirizzo con NEXT_PUBLIC_SITE_URL.
-export const DOMINIO = "dovevannoisoldideicalatini.it";
+// Il dominio sta in scripts/comune.config.json (sito.dominio). Senza dominio, su Vercel si usa
+// l'indirizzo di produzione del progetto. In sviluppo locale si usa localhost; NEXT_PUBLIC_SITE_URL
+// forza sempre un altro indirizzo.
+import config from "../../scripts/comune.config.json";
+
+export const DOMINIO: string | null = config.sito.dominio;
+
+const produzione = DOMINIO ?? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? null;
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.NODE_ENV === "production" ? `https://${DOMINIO}` : "http://localhost:3000")
+  (process.env.NODE_ENV === "production" && produzione ? `https://${produzione}` : "http://localhost:3000")
 ).replace(/\/$/, "");
 
 /** Pagine statiche del sito, nell'ordine in cui compaiono nella sitemap. */

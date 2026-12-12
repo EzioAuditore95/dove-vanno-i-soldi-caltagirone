@@ -1,5 +1,8 @@
 {
-  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito (nome, abitanti con il loro articolo, codici). Per un altro Comune: node scripts/nuovo-comune.mjs <codice ISTAT>. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente.",
+  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito (nome, abitanti con il loro articolo, codici). Per un altro Comune: node scripts/nuovo-comune.mjs <codice ISTAT>. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente. sito.dominio è il dominio pubblico del sito (null finché non c'è: su Vercel si usa l'indirizzo di produzione del progetto).",
+  "sito": {
+    "dominio": "dovevannoisoldideicalatini.it"
+  },
   "citta": {
     "nome": "Caltagirone",
     "abitanti": "calatini",

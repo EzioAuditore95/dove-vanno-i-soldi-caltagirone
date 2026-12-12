@@ -25,3 +25,10 @@ test("confronto: stessa regione, popolazione tra metà e doppio, i più vicini",
   assert.deepEqual(scegliConfronto(citta, tutti).map((x) => x.istat), ["2", "6", "7"]);
   assert.deepEqual(scegliConfronto(citta, tutti, 2).map((x) => x.istat), ["2", "6"]);
 });
+
+test("il dominio in configurazione è null oppure un nome di dominio senza protocollo né barre", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { sito } = JSON.parse(readFileSync(new URL("../scripts/comune.config.json", import.meta.url), "utf8"));
+  assert.ok(sito && "dominio" in sito, "manca sito.dominio in comune.config.json");
+  if (sito.dominio !== null) assert.match(sito.dominio, /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/, sito.dominio);
+});
