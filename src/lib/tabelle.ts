@@ -1,0 +1,69 @@
+// Tabelle per i CSV della pagina /dati: una per dataset, ricavata dal JSON così
+// com'è, senza ricalcoli. Funzioni pure (niente import di dati) per poterle
+// provare nei test sui file in src/data.
+import { euroCsv, type Cella, type Tabella } from "./csv.ts";
+
+/* eslint-disable @typescript-eslint/no-explicit-any -- i JSON hanno forme diverse e vengono solo letti */
+type J = any;
+
+const perTitolo = (y: J, e: J, tipoEnte: string): Cella[][] =>
+  (e.perTitolo ?? []).map((t: J) => [y.anno, y.tipo, y.completo, tipoEnte, e.nome, e.popolazione, t.codice, t.voce, euroCsv(t.centesimi)]);
+
+const perMacro = (y: J, e: J, tipoEnte: string, nomi: Record<string, string>): Cella[][] =>
+  (e.macro ?? []).map((m: J) => [y.anno, y.completo, tipoEnte, e.nome, e.popolazione ?? null, m.codice, nomi[m.codice] ?? "", euroCsv(m.centesimi)]);
+
+const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
+  siope: (d) => ({
+    colonne: ["anno", "tipo", "anno completo", "ente", "comune", "popolazione", "codice titolo", "titolo", "importo (€)"],
+    righe: d.anni.flatMap((y: J) => [...perTitolo(y, y.citta, "città"), ...y.confronto.flatMap((c: J) => perTitolo(y, c, "confronto"))]),
+  }),
+  voci: (d) => ({
+    colonne: ["anno", "anno completo", "ente", "nome", "popolazione", "codice macroaggregato", "macroaggregato", "pagamenti (€)"],
+    righe: d.anni.flatMap((y: J) => [
+      ...perMacro(y, y.citta, "città", d.macroaggregati),
+      ...y.confronto.flatMap((c: J) => perMacro(y, c, "confronto", d.macroaggregati)),
+      ...(y.gestioneCommissariale ?? []).flatMap((g: J) => perMacro(y, g, "gestione commissariale", d.macroaggregati)),
+    ]),
+  }),
+  pagamenti: (d) => ({
+    colonne: ["comune", "codice IPA", "misura", "anno", "periodo", "anno completo", "ritardo medio (giorni)", "tempo medio di pagamento (giorni)", "fatture", "dovuto (€)", "pagato (€)", "debito scaduto (€)"],
+    righe: d.comuni.flatMap((c: J) => [
+      ...c.tempi.map((t: J) => [c.nome, c.ipa, "tempi di pagamento", t.anno, t.periodo, t.completo, t.ritardoGiorni, t.pagamentoGiorni, t.fatture, euroCsv(t.dovutoCentesimi), euroCsv(t.pagatoCentesimi), null]),
+      ...c.debito.map((t: J) => [c.nome, c.ipa, `debito scaduto (${t.tipo})`, t.anno, t.periodo, t.completo, null, null, null, null, null, euroCsv(t.centesimi)]),
+    ]),
+  }),
+  irpef: (d) => {
+    const righe = (e: J, ambito: string): Cella[][] =>
+      d.misure.map((m: string) => [d.annoImposta, ambito, e.nome, e.istat ?? null, e.contribuenti, m, e.misure[m]?.frequenza ?? null, euroCsv(e.misure[m]?.centesimi)]);
+    return {
+      colonne: ["anno d'imposta", "ambito", "nome", "codice ISTAT", "contribuenti", "misura (nome MEF)", "frequenza", "importo (€)"],
+      righe: [...righe(d.citta, "città"), ...d.confronto.flatMap((c: J) => righe(c, "confronto")), ...righe(d.regione, "regione"), ...righe(d.italia, "Italia")],
+    };
+  },
+  pnrr: (d) => ({
+    colonne: ["CUP", "titolo", "missione", "componente", "misura", "amministrazione titolare", "soggetto attuatore", "codice fiscale attuatore", "finanziamento PNRR (€)", "finanziamento totale (€)", "stato"],
+    righe: d.progetti.map((p: J) => [p.cup, p.titolo, `${p.missione} ${p.missioneDescrizione}`, p.componente, p.misura, p.amministrazioneTitolare, p.soggettoAttuatore, p.codiceFiscaleAttuatore, euroCsv(p.finanziamentoPnrrCentesimi), euroCsv(p.finanziamentoTotaleCentesimi), p.stato]),
+  }),
+  opencoesione: (d) => ({
+    colonne: ["codice", "CUP", "titolo", "ciclo", "tema", "natura", "fondo", "programma", "soggetto", "del Comune", "finanziamento (€)", "di cui coesione (€)", "pagamenti (€)", "stato"],
+    righe: d.progetti.map((p: J) => [p.codice, p.cup, p.titolo, p.ciclo, p.tema, p.natura, p.fondo, p.programma, p.soggetto, p.delComune, euroCsv(p.finanziamentoCentesimi), euroCsv(p.coesioneCentesimi), euroCsv(p.pagamentiCentesimi), p.stato]),
+  }),
+  appalti: (d) => ({
+    colonne: ["CIG", "data", "importo (€)", "attribuzione", "fornitori"],
+    righe: d.aggiudicazioni.map((a: J) => [a.cig, a.data, euroCsv(a.importoCentesimi), a.attribuzione, (a.fornitori ?? []).join(" | ")]),
+  }),
+  personale: (d) => ({
+    colonne: ["anno", "donne", "uomini", "a tempo indeterminato", "flessibili"],
+    righe: d.dipendenti.map((r: J) => [r.anno, r.donne, r.uomini, r.tempoIndeterminato, r.flessibili]),
+  }),
+  patrimonio: (d) => ({
+    colonne: ["ente", "tipo di ente", "tipo di bene", "utilizzo", "dato a terzi", "titolo", "beni", "superficie (m²)"],
+    righe: d.beni.map((b: J) => [b.ente, b.tipologiaEnte, b.tipologiaBene, b.utilizzo, b.datoATerzi, b.titolo, b.beni, b.superficieMq]),
+  }),
+};
+
+/** Tabella CSV del dataset, o null se il dataset non ha una tabella da scaricare. */
+export function tabellaDataset(dataset: J): Tabella | null {
+  const f = COSTRUTTORI[dataset.id];
+  return f ? f(dataset) : null;
+}

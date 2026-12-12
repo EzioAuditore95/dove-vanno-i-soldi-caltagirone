@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CITTA, TUTTI_I_DATASET } from "@/lib/dati";
 import { ANNO_FISCALE, FONTI_FISCALI } from "@/lib/regole-fiscali-2026";
 
@@ -16,7 +17,7 @@ export default function FontiPage() {
         <h1>Da dove vengono questi numeri</h1>
         <p className="lead">
           Ogni dato viene da una fonte pubblica ufficiale. Qui trovi chi lo pubblica, il periodo, la licenza e i limiti da tenere a
-          mente prima di trarre conclusioni.
+          mente prima di trarre conclusioni. I file completi, in CSV e JSON, sono in <Link href="/dati">Scarica i dati</Link>.
         </p>
       </section>
 
