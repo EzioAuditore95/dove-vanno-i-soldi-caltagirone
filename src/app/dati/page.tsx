@@ -3,6 +3,7 @@ import { TUTTI_I_DATASET } from "@/lib/dati";
 import { numero } from "@/lib/format";
 import { tabellaDataset } from "@/lib/tabelle";
 import { NOME_SITO } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: "Scarica i dati",
@@ -29,7 +30,7 @@ export default function DatiPage() {
               <tr>
                 <th>Dati</th>
                 <th>Fonte e periodo</th>
-                <th>Licenza</th>
+                <th><Spiega id="licenze">Licenza</Spiega></th>
                 <th>Scarica</th>
               </tr>
             </thead>

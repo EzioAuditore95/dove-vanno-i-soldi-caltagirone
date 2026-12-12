@@ -59,3 +59,13 @@ test("nessun <Spiega> dentro un link: un <a> dentro un altro rompe l'HTML e l'id
     }
   }
 });
+
+test("ogni area dei punti critici ha le sue parole, e puntano a domande esistenti", async () => {
+  const { PAROLE_PER_AREA } = await import("../src/lib/faq.ts");
+  const tipo = readFileSync("src/lib/segnali.ts", "utf8").match(/export type Area = ([^;]+);/)[1];
+  const aree = [...tipo.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  for (const a of aree) {
+    assert.ok(PAROLE_PER_AREA[a]?.length > 0, `manca PAROLE_PER_AREA["${a}"]`);
+    for (const [id] of PAROLE_PER_AREA[a]) assert.ok(ids.includes(id), `${a}: ${id} non è una domanda`);
+  }
+});

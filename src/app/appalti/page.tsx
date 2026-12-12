@@ -56,14 +56,14 @@ export default function AppaltiPage() {
             label="Operatori per numero di aggiudicazioni"
             items={perCount.map((f) => ({ id: f.nome, label: leggibile(f.nome), value: f.aggiudicazioni, display: numero(f.aggiudicazioni), alt: true }))}
           />
-          <p className="callout">La classifica mostra chi ha ricevuto più appalti. Per capire un caso apri il CIG e leggi l&apos;atto.</p>
+          <p className="callout">La classifica mostra chi ha ricevuto più appalti. Per capire un caso apri il <Spiega id="aggiudicazione">CIG</Spiega> e leggi l&apos;atto.</p>
         </div>
       </section>
 
       <section className="section">
         <div className="section-head">
           <h2>Tutte le aggiudicazioni</h2>
-          <p>Dalla più recente. Il CIG è il codice identificativo della gara: cercandolo sul portale ANAC trovi oggetto e procedura.</p>
+          <p>Dalla più recente. Il <Spiega id="aggiudicazione">CIG</Spiega> è il codice identificativo della gara: cercandolo sul portale ANAC trovi oggetto e procedura.</p>
         </div>
         <div className="table-wrap">
           <table>

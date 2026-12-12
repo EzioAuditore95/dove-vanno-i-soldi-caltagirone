@@ -281,7 +281,7 @@ export const FAQ: Gruppo[] = [
         id: "pnrr",
         domanda: "Cos'è il PNRR e cos'è ReGiS?",
         risposta: [
-          "Il Piano nazionale di ripresa e resilienza: il piano con cui l'Italia usa i fondi europei di Next Generation EU, con progetti da concludere entro il 2026.",
+          "Il Piano nazionale di ripresa e resilienza: il piano con cui l'Italia usa i fondi europei di Next Generation EU, con progetti da concludere entro il 2026. È diviso in missioni, cioè grandi obiettivi (digitalizzazione, transizione ecologica, infrastrutture, istruzione, inclusione, salute), a loro volta divise in componenti e misure.",
           "ReGiS è il sistema informatico della Ragioneria Generale dello Stato in cui si registrano i progetti PNRR, con importi, scadenze e avanzamento. I dati pubblici di Italia Domani vengono da lì.",
         ],
         vedi: { href: "/pnrr", testo: "Il PNRR in città" },
@@ -306,7 +306,7 @@ export const FAQ: Gruppo[] = [
         risposta: [
           "Le politiche di coesione finanziano progetti per ridurre le differenze tra territori. I fondi principali sono:",
           "FESR, Fondo europeo di sviluppo regionale (infrastrutture, imprese, ambiente); FSE, Fondo sociale europeo (lavoro, formazione, inclusione); FSC, Fondo per lo sviluppo e la coesione, nazionale; POC, Programmi operativi complementari e PAC, Piano di azione e coesione, nazionali, nati per affiancare i programmi europei.",
-          "OpenCoesione pubblica i progetti finanziati da tutti questi fondi.",
+          "I fondi si programmano per cicli di sette anni (2007-2013, 2014-2020, 2021-2027); i pagamenti di un ciclo possono continuare per qualche anno dopo la sua fine. OpenCoesione pubblica i progetti finanziati da tutti questi fondi.",
         ],
         vedi: { href: "/fondi-europei", testo: "Fondi europei e di coesione" },
       },
@@ -347,6 +347,16 @@ export const FAQ: Gruppo[] = [
         ],
       },
       {
+        id: "redditi-dichiarati",
+        domanda: "Cosa sono «reddito complessivo», «IRPEF netta» e «contribuenti»?",
+        risposta: [
+          "Sono i dati delle dichiarazioni dei redditi pubblicati dal Dipartimento delle Finanze per ogni Comune, in base al domicilio fiscale. I contribuenti sono le persone che hanno presentato la dichiarazione o la Certificazione Unica.",
+          "Il reddito complessivo è la somma dei redditi dichiarati (lavoro, pensione, impresa, fabbricati e altri) prima delle imposte. L'IRPEF netta è l'imposta dovuta dopo le detrazioni.",
+          "Sono importi dovuti secondo le dichiarazioni, non incassati: quanto arriva davvero allo Stato, alla Regione e al Comune può essere diverso.",
+        ],
+        vedi: { href: "/redditi", testo: "Redditi e IRPEF" },
+      },
+      {
         id: "addizionali",
         domanda: "Cosa sono le addizionali regionale e comunale?",
         risposta: [
@@ -368,6 +378,61 @@ export const FAQ: Gruppo[] = [
         risposta: [
           "L'IMU è l'imposta municipale sugli immobili. Sulla prima casa non si paga, tranne che per le abitazioni di lusso (categorie A/1, A/8, A/9).",
           "Si calcola dalla rendita catastale, il valore attribuito all'immobile dal catasto: la rendita rivalutata del 5% e moltiplicata per un coefficiente (160 per le abitazioni) dà la base su cui si applica l'aliquota decisa dal Comune.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "persone-e-beni",
+    titolo: "Personale e patrimonio",
+    domande: [
+      {
+        id: "personale-stabile",
+        domanda: "Chi sono i «dipendenti stabili» e cos'è il «lavoro flessibile»?",
+        risposta: [
+          "I dipendenti stabili sono quelli a tempo indeterminato, anche part-time, contati al 31 dicembre di ogni anno.",
+          "Il lavoro flessibile comprende i contratti a tempo determinato, il lavoro interinale (somministrato da un'agenzia) e i lavoratori socialmente utili (LSU). Dal 2021 la fonte lo misura in unità annue: due persone che lavorano sei mesi ciascuna valgono un'unità, per questo il numero può avere decimali.",
+        ],
+        vedi: { href: "/personale", testo: "Chi lavora per il Comune" },
+      },
+      {
+        id: "conto-annuale",
+        domanda: "Cos'è il «Conto annuale» della Ragioneria?",
+        risposta: [
+          "La rilevazione con cui ogni amministrazione pubblica comunica ogni anno alla Ragioneria Generale dello Stato quante persone ha in servizio e quanto spende per loro: stipendi, indennità, straordinari, contributi, IRAP.",
+          "L'IRAP è l'imposta regionale sulle attività produttive: per gli enti pubblici si paga sulle retribuzioni del personale.",
+        ],
+      },
+      {
+        id: "censimento-immobili",
+        domanda: "Cos'è il censimento degli immobili pubblici?",
+        risposta: [
+          "La rilevazione con cui il Dipartimento del Tesoro del Ministero dell'Economia raccoglie ogni anno, dalle amministrazioni, l'elenco dei loro beni: fabbricati, terreni, abitazioni, uffici, con il loro uso.",
+          "Lo stato d'uso («utilizzato», «non utilizzato», «inutilizzabile», «in ristrutturazione») è quello dichiarato dall'ente proprietario. Un bene non dichiarato non compare.",
+        ],
+        vedi: { href: "/patrimonio", testo: "Il patrimonio" },
+      },
+    ],
+  },
+  {
+    id: "i-rifiuti",
+    titolo: "Rifiuti",
+    domande: [
+      {
+        id: "raccolta-differenziata",
+        domanda: "Come si calcola la percentuale di raccolta differenziata?",
+        risposta: [
+          "È la quota dei rifiuti urbani raccolti separatamente (carta, plastica, vetro, organico e altri) sul totale dei rifiuti urbani prodotti, calcolata da ISPRA con un metodo uguale per tutti i Comuni.",
+          "L'obiettivo di legge è il 65% (articolo 205 del decreto legislativo 152/2006). ISPRA pubblica i dati di un anno alla fine dell'anno successivo.",
+        ],
+        vedi: { href: "/rifiuti", testo: "Rifiuti" },
+      },
+      {
+        id: "costo-rifiuti",
+        domanda: "Da dove viene il «costo del servizio» rifiuti per abitante?",
+        risposta: [
+          "Dai costi che i Comuni dichiarano a ISPRA: raccolta e trasporto, trattamento e smaltimento, spazzamento delle strade, gestione amministrativa e altri. Diviso per gli abitanti, dà il costo per abitante.",
+          "Non è la TARI pagata da una famiglia: la TARI copre questo costo, ma si divide tra famiglie e attività secondo superficie e numero di occupanti. Non tutti i Comuni dichiarano i costi ogni anno.",
         ],
       },
     ],
@@ -418,6 +483,20 @@ export const FAQ: Gruppo[] = [
     ],
   },
 ];
+
+/** Le parole da capire per ogni area dei punti critici («Cosa non va»): [id della domanda, termine]. */
+export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
+  Spesa: [["voce-economica", "voce economica"], ["cassa", "pagamenti di cassa"], ["mediana", "mediana"], ["comuni-simili", "Comuni simili"], ["fabbisogno-standard", "fabbisogno standard"]],
+  Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"]],
+  Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"]],
+  PNRR: [["pnrr", "PNRR e ReGiS"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
+  "Fondi europei": [["coesione", "politiche di coesione"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
+  Personale: [["personale-stabile", "dipendenti stabili"], ["conto-annuale", "Conto annuale"]],
+  Patrimonio: [["censimento-immobili", "censimento degli immobili pubblici"]],
+  Contesto: [["redditi-dichiarati", "reddito e IRPEF dichiarati"], ["addizionali", "addizionali"]],
+  Pagamenti: [["tempi-pagamento", "tempo medio ponderato"], ["debito-scaduto", "debito scaduto"]],
+  Rifiuti: [["raccolta-differenziata", "raccolta differenziata"], ["costo-rifiuti", "costo del servizio"], ["tari", "TARI"], ["mediana", "mediana"]],
+};
 
 /** Tutte le domande, in ordine. */
 export const DOMANDE: Domanda[] = FAQ.flatMap((g) => g.domande);

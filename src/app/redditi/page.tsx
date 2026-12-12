@@ -4,6 +4,7 @@ import { Fonte } from "@/components/fonte";
 import { FASCE_REDDITO, FONTI_REDDITO, irpef, redditoMedio } from "@/lib/dati";
 import { euro, euroCompatto, numero, percentuale } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
+import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
   title: `Redditi ${CITTA.deiAbitanti}`,
@@ -25,7 +26,7 @@ export default function RedditiPage() {
         <p className="kicker">I cittadini</p>
         <h1>Quanto dichiarano {CITTA.iAbitanti}</h1>
         <p className="lead">
-          Nel {irpef.annoImposta} a {CITTA.nome} {numero(c.contribuenti)} contribuenti hanno dichiarato in media{" "}
+          Nel {irpef.annoImposta} a {CITTA.nome} {numero(c.contribuenti)} <Spiega id="redditi-dichiarati">contribuenti</Spiega> hanno dichiarato in media{" "}
           <strong>{euro(medio)}</strong> di reddito, contro {euro(regione)} in {CITTA.regione} e {euro(italia)} in Italia. Più di{" "}
           {percentuale(Math.floor(sotto15 * 100))} dichiara meno di 15.000 € l&apos;anno.
         </p>
@@ -33,17 +34,17 @@ export default function RedditiPage() {
 
       <div className="grid-3">
         <div className="panel figure">
-          <span className="label">IRPEF netta dichiarata (allo Stato)</span>
+          <span className="label"><Spiega id="redditi-dichiarati">IRPEF netta</Spiega> dichiarata (allo Stato)</span>
           <span className="value">{euroCompatto(m.netTaxDeclared.centesimi / 100)}</span>
           <span className="exact">da {numero(m.netTaxDeclared.frequenza)} contribuenti</span>
         </div>
         <div className="panel figure">
-          <span className="label">Addizionale regionale dovuta</span>
+          <span className="label"><Spiega id="addizionali">Addizionale regionale</Spiega> dovuta</span>
           <span className="value">{euroCompatto(m.regionalSurtaxDue.centesimi / 100)}</span>
           <span className="exact">alla Regione Siciliana</span>
         </div>
         <div className="panel figure">
-          <span className="label">Addizionale comunale dovuta</span>
+          <span className="label"><Spiega id="addizionali">Addizionale comunale</Spiega> dovuta</span>
           <span className="value">{euroCompatto(m.municipalSurtaxDue.centesimi / 100)}</span>
           <span className="exact">al Comune di {CITTA.nome}</span>
         </div>
