@@ -1,0 +1,1643 @@
+{
+  "id": "entrate",
+  "titolo": "Da dove arrivano i soldi: incassi per voce",
+  "fonte": {
+    "ente": "Banca d'Italia · Ragioneria Generale dello Stato (SIOPE, open data)",
+    "url": "https://www.siope.it/Siope/",
+    "fileUfficiale": "https://www.siope.it/documenti/siope2/open/last/",
+    "licenza": "IODL 2.0 / CC BY",
+    "periodo": "2024, 2025, 2026 (anno in corso, dati pubblicati il 10/12/2026)"
+  },
+  "avvertenze": [
+    "Sono incassi di cassa: soldi entrati nell'anno, anche per tributi o contributi di anni precedenti.",
+    "Gli incassi propri escludono i soldi di passaggio: partite di giro, conto terzi, anticipazioni di tesoreria e incassi ancora da regolarizzare. Nell'anno in corso gli incassi da regolarizzare possono essere molti e abbassano le voci.",
+    "Il recupero dell'evasione sono i tributi locali riscossi dopo un controllo del Comune: dipende anche da quanto si è evaso negli anni prima.",
+    "Un mese con incassi alti può dipendere da una scadenza (IMU a giugno e dicembre) o da un trasferimento arrivato in un'unica volta."
+  ],
+  "gruppi": [
+    {
+      "id": "imu",
+      "nome": "IMU",
+      "spiegazione": "Imposta municipale sugli immobili (e vecchia ICI)"
+    },
+    {
+      "id": "tari",
+      "nome": "TARI",
+      "spiegazione": "Tassa (o tariffa) sui rifiuti pagata da famiglie e imprese"
+    },
+    {
+      "id": "irpef",
+      "nome": "Addizionale comunale IRPEF",
+      "spiegazione": "La parte dell'IRPEF che va al Comune"
+    },
+    {
+      "id": "altriTributi",
+      "nome": "Altri tributi locali",
+      "spiegazione": "Pubblicità, occupazione del suolo pubblico, imposta di soggiorno e altri"
+    },
+    {
+      "id": "perequativi",
+      "nome": "Fondo di solidarietà comunale",
+      "spiegazione": "Fondi perequativi dallo Stato, che riequilibrano le entrate tra Comuni"
+    },
+    {
+      "id": "stato",
+      "nome": "Trasferimenti dallo Stato",
+      "spiegazione": "Contributi correnti da Ministeri e altre amministrazioni centrali"
+    },
+    {
+      "id": "regione",
+      "nome": "Trasferimenti dalla Regione",
+      "spiegazione": "Contributi correnti della Regione Siciliana"
+    },
+    {
+      "id": "altriTrasferimenti",
+      "nome": "Altri trasferimenti correnti",
+      "spiegazione": "Da Province, altri enti locali, imprese, famiglie e Unione europea"
+    },
+    {
+      "id": "extratributarie",
+      "nome": "Servizi, beni e sanzioni",
+      "spiegazione": "Rette, affitti, multe, interessi e altre entrate extratributarie"
+    },
+    {
+      "id": "capitale",
+      "nome": "Entrate per investimenti",
+      "spiegazione": "Contributi per opere pubbliche, vendita di beni, permessi di costruire"
+    },
+    {
+      "id": "debito",
+      "nome": "Prestiti e attività finanziarie",
+      "spiegazione": "Mutui accesi e riscossione di crediti"
+    }
+  ],
+  "estratto": {
+    "repository": "https://www.siope.it/documenti/siope2/open/last",
+    "scaricato": "2026-12-12",
+    "file": [
+      {
+        "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ANAGRAFICHE.zip",
+        "sha256": "a330cfef79d078bdadce0f4cb01555809f94b2ee61b9b3dba3cec44669c0fee7"
+      },
+      {
+        "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2024.zip",
+        "sha256": "df327648df5577a42758a4e691cd5013d008170483baf31d24f38130f5c7c745"
+      },
+      {
+        "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2025.zip",
+        "sha256": "5aaa8939ee971dea9f9d2ad538ca8773d3dd205cf1d41d7d6011bf46167b5501"
+      },
+      {
+        "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2026.zip",
+        "sha256": "fca701273c04142d0b27c859b48e31cdf37fc30ebe9d5b196a8dcaa2e9b4606b"
+      }
+    ]
+  },
+  "generato": "2026-12-12T14:07:55.523825+00:00",
+  "anni": [
+    {
+      "anno": 2024,
+      "ultimoMese": 12,
+      "completo": true,
+      "pubblicato": null,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "popolazione": 35610,
+        "totaleCentesimi": 4938307853,
+        "propriCentesimi": 4034097636,
+        "recuperoEvasioneCentesimi": 0,
+        "gruppi": {
+          "imu": 477187388,
+          "tari": 448766905,
+          "irpef": 277611260,
+          "altriTributi": 31475518,
+          "perequativi": 577495256,
+          "stato": 1009603349,
+          "regione": 564366503,
+          "altriTrasferimenti": 44707848,
+          "extratributarie": 241330962,
+          "capitale": 361552647,
+          "debito": 0
+        },
+        "mesiCentesimi": [
+          126099386,
+          131275389,
+          378023288,
+          266847098,
+          792657931,
+          496846616,
+          162810817,
+          152229878,
+          321746092,
+          160833735,
+          431453610,
+          613273796
+        ],
+        "voci": [
+          {
+            "codice": "2.01.01.01.001",
+            "voce": "Trasferimenti correnti da Ministeri",
+            "centesimi": 838016566
+          },
+          {
+            "codice": "1.03.01.01.001",
+            "voce": "Fondi perequativi dallo Stato",
+            "centesimi": 577495256
+          },
+          {
+            "codice": "2.01.01.02.001",
+            "voce": "Trasferimenti correnti da Regioni e province autonome",
+            "centesimi": 534366503
+          },
+          {
+            "codice": "1.01.01.06.001",
+            "voce": "Imposta municipale propria riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 477187388
+          },
+          {
+            "codice": "1.01.01.51.001",
+            "voce": "Tassa smaltimento rifiuti solidi urbani riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 448766905
+          },
+          {
+            "codice": "1.01.01.16.001",
+            "voce": "Addizionale comunale IRPEF riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 277611260
+          },
+          {
+            "codice": "4.05.04.99.999",
+            "voce": "Altre entrate in conto capitale n.a.c.",
+            "centesimi": 183847591
+          },
+          {
+            "codice": "2.01.01.01.999",
+            "voce": "Trasferimenti correnti da altre Amministrazioni Centrali n.a.c.",
+            "centesimi": 152918669
+          },
+          {
+            "codice": "4.02.01.02.001",
+            "voce": "Contributi agli investimenti da Regioni e province autonome",
+            "centesimi": 71542867
+          },
+          {
+            "codice": "3.01.03.01.001",
+            "voce": "Diritti reali di godimento",
+            "centesimi": 56426888
+          },
+          {
+            "codice": "3.01.02.01.999",
+            "voce": "Proventi da servizi n.a.c.",
+            "centesimi": 38576139
+          },
+          {
+            "codice": "4.02.01.01.999",
+            "voce": "Contributi agli investimenti da altre Amministrazioni Centrali n.a.c.",
+            "centesimi": 37175798
+          },
+          {
+            "codice": "2.01.01.04.001",
+            "voce": "Trasferimenti correnti da organismi interni e/o unita' locali della amministrazione",
+            "centesimi": 31887087
+          },
+          {
+            "codice": "3.01.02.01.033",
+            "voce": "Proventi da rilascio documenti e diritti di cancelleria",
+            "centesimi": 31263297
+          },
+          {
+            "codice": "4.02.01.01.001",
+            "voce": "Contributi agli investimenti da Ministeri",
+            "centesimi": 31217238
+          },
+          {
+            "codice": "2.01.01.02.999",
+            "voce": "Trasferimenti correnti da altre Amministrazioni Locali n.a.c.",
+            "centesimi": 30000000
+          },
+          {
+            "codice": "4.05.01.01.001",
+            "voce": "Permessi di costruire",
+            "centesimi": 25941297
+          },
+          {
+            "codice": "3.02.02.01.003",
+            "voce": "Proventi da multe e sanzioni per violazioni delle norme urbanistiche a carico delle famiglie",
+            "centesimi": 22243273
+          },
+          {
+            "codice": "1.01.01.53.001",
+            "voce": "Imposta comunale sulla pubblicita' e diritto sulle pubbliche affissioni riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 21952052
+          },
+          {
+            "codice": "2.01.01.01.002",
+            "voce": "Trasferimenti correnti da Ministero dell'Istruzione - Istituzioni Scolastiche",
+            "centesimi": 18668114
+          },
+          {
+            "codice": "3.02.02.01.999",
+            "voce": "Proventi da altre multe, ammende, sanzioni e oblazioni a carico delle famiglie",
+            "centesimi": 15903026
+          },
+          {
+            "codice": "3.05.99.99.999",
+            "voce": "Altre entrate correnti n.a.c.",
+            "centesimi": 13846803
+          },
+          {
+            "codice": "3.01.03.01.002",
+            "voce": "Canone occupazione spazi e aree pubbliche",
+            "centesimi": 13845291
+          },
+          {
+            "codice": "3.01.03.02.002",
+            "voce": "Locazioni di altri beni immobili",
+            "centesimi": 13622227
+          },
+          {
+            "codice": "2.01.04.01.001",
+            "voce": "Trasferimenti correnti da Istituzioni Sociali Private",
+            "centesimi": 12820761
+          },
+          {
+            "codice": "3.01.02.01.002",
+            "voce": "Proventi da asili nido",
+            "centesimi": 10027900
+          },
+          {
+            "codice": "4.04.01.10.001",
+            "voce": "Alienazione di diritti reali",
+            "centesimi": 9754454
+          },
+          {
+            "codice": "1.01.01.41.001",
+            "voce": "Imposta di soggiorno riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 9517100
+          },
+          {
+            "codice": "3.03.02.02.001",
+            "voce": "Interessi attivi da finanziamenti a medio lungo termine concessi a Amministrazioni Centrali",
+            "centesimi": 5834494
+          },
+          {
+            "codice": "3.01.02.01.014",
+            "voce": "Proventi da trasporti funebri, pompe funebri, illuminazione votiva",
+            "centesimi": 4797757
+          },
+          {
+            "codice": "3.01.02.01.008",
+            "voce": "Proventi da mense",
+            "centesimi": 2918610
+          },
+          {
+            "codice": "3.01.02.01.032",
+            "voce": "Proventi da diritti di segreteria e rogito",
+            "centesimi": 2821343
+          },
+          {
+            "codice": "3.01.02.01.013",
+            "voce": "Proventi da teatri, musei, spettacoli, mostre",
+            "centesimi": 2255371
+          },
+          {
+            "codice": "3.05.02.02.003",
+            "voce": "Entrate da rimborsi di imposte dirette",
+            "centesimi": 2221985
+          },
+          {
+            "codice": "4.04.01.08.001",
+            "voce": "Alienazione di Fabbricati ad uso abitativo",
+            "centesimi": 2056480
+          },
+          {
+            "codice": "3.01.02.01.029",
+            "voce": "Proventi da servizi di copia e stampa",
+            "centesimi": 1715681
+          },
+          {
+            "codice": "3.01.01.01.003",
+            "voce": "Proventi dalla vendita di flora e fauna",
+            "centesimi": 1611992
+          },
+          {
+            "codice": "3.01.03.01.003",
+            "voce": "Proventi da concessioni su beni",
+            "centesimi": 1388922
+          },
+          {
+            "codice": "4.05.03.01.001",
+            "voce": "Entrate in conto capitale dovute a rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Amministrazioni Centrali",
+            "centesimi": 16922
+          },
+          {
+            "codice": "3.03.03.99.999",
+            "voce": "Altri interessi attivi da altri soggetti",
+            "centesimi": 9963
+          }
+        ]
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "popolazione": 50505,
+          "totaleCentesimi": 9453403145,
+          "propriCentesimi": 8101931977,
+          "recuperoEvasioneCentesimi": 796668243,
+          "gruppi": {
+            "imu": 1538494573,
+            "tari": 1343595981,
+            "irpef": 463418258,
+            "altriTributi": 65047808,
+            "perequativi": 609300087,
+            "stato": 859122643,
+            "regione": 1535117659,
+            "altriTrasferimenti": 33476258,
+            "extratributarie": 507898013,
+            "capitale": 1131238104,
+            "debito": 15222593
+          }
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "popolazione": 44954,
+          "totaleCentesimi": 4487591341,
+          "propriCentesimi": 4031739783,
+          "recuperoEvasioneCentesimi": 665678688,
+          "gruppi": {
+            "imu": 931642147,
+            "tari": 624698050,
+            "irpef": 260660268,
+            "altriTributi": 131515494,
+            "perequativi": 571906617,
+            "stato": 221032104,
+            "regione": 630527925,
+            "altriTrasferimenti": 0,
+            "extratributarie": 189248077,
+            "capitale": 434150529,
+            "debito": 36358572
+          }
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "popolazione": 48878,
+          "totaleCentesimi": 5576257638,
+          "propriCentesimi": 5019178486,
+          "recuperoEvasioneCentesimi": 404351242,
+          "gruppi": {
+            "imu": 815935851,
+            "tari": 752578487,
+            "irpef": 291195328,
+            "altriTributi": 58967538,
+            "perequativi": 779539742,
+            "stato": 218694503,
+            "regione": 449026214,
+            "altriTrasferimenti": 7343240,
+            "extratributarie": 784262151,
+            "capitale": 755386776,
+            "debito": 106248656
+          }
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "popolazione": 33781,
+          "totaleCentesimi": 3283067722,
+          "propriCentesimi": 2922253105,
+          "recuperoEvasioneCentesimi": 9848885,
+          "gruppi": {
+            "imu": 452798372,
+            "tari": 320886107,
+            "irpef": 158809486,
+            "altriTributi": 28281991,
+            "perequativi": 546043544,
+            "stato": 250663291,
+            "regione": 500147808,
+            "altriTrasferimenti": 3346869,
+            "extratributarie": 175212852,
+            "capitale": 481036274,
+            "debito": 5026511
+          }
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "popolazione": 28177,
+          "totaleCentesimi": 2419501704,
+          "propriCentesimi": 2190892767,
+          "recuperoEvasioneCentesimi": 200461593,
+          "gruppi": {
+            "imu": 559171873,
+            "tari": 360437529,
+            "irpef": 126213869,
+            "altriTributi": 15174583,
+            "perequativi": 249959224,
+            "stato": 93372241,
+            "regione": 215827387,
+            "altriTrasferimenti": 0,
+            "extratributarie": 178333987,
+            "capitale": 392402074,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "popolazione": 70856,
+          "totaleCentesimi": 7712532372,
+          "propriCentesimi": 6859532875,
+          "recuperoEvasioneCentesimi": 147976144,
+          "gruppi": {
+            "imu": 1121991488,
+            "tari": 1240447508,
+            "irpef": 418586126,
+            "altriTributi": 16429230,
+            "perequativi": 596224069,
+            "stato": 553422370,
+            "regione": 1009455694,
+            "altriTrasferimenti": 40277317,
+            "extratributarie": 880629614,
+            "capitale": 881861930,
+            "debito": 100207529
+          }
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "popolazione": 58343,
+          "totaleCentesimi": 7247096508,
+          "propriCentesimi": 6610612152,
+          "recuperoEvasioneCentesimi": 424124075,
+          "gruppi": {
+            "imu": 1325326764,
+            "tari": 854926482,
+            "irpef": 598392905,
+            "altriTributi": 68133233,
+            "perequativi": 1017800370,
+            "stato": 117815099,
+            "regione": 1043752482,
+            "altriTrasferimenti": 0,
+            "extratributarie": 506311094,
+            "capitale": 1078153723,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "popolazione": 24885,
+          "totaleCentesimi": 2464611212,
+          "propriCentesimi": 1979045840,
+          "recuperoEvasioneCentesimi": 1583776,
+          "gruppi": {
+            "imu": 209209898,
+            "tari": 182998173,
+            "irpef": 134814542,
+            "altriTributi": 0,
+            "perequativi": 283527140,
+            "stato": 273050497,
+            "regione": 235373077,
+            "altriTrasferimenti": 350000,
+            "extratributarie": 121419385,
+            "capitale": 365258029,
+            "debito": 173045099
+          }
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "popolazione": 25332,
+          "totaleCentesimi": 4719678210,
+          "propriCentesimi": 3976909437,
+          "recuperoEvasioneCentesimi": 122090710,
+          "gruppi": {
+            "imu": 654170613,
+            "tari": 492151338,
+            "irpef": 224628056,
+            "altriTributi": 34137351,
+            "perequativi": 531796268,
+            "stato": 220345974,
+            "regione": 672594877,
+            "altriTrasferimenti": 0,
+            "extratributarie": 275103894,
+            "capitale": 827008119,
+            "debito": 44972947
+          }
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "popolazione": 20619,
+          "totaleCentesimi": 2718574275,
+          "propriCentesimi": 1949774821,
+          "recuperoEvasioneCentesimi": 46773535,
+          "gruppi": {
+            "imu": 372378600,
+            "tari": 192732711,
+            "irpef": 175550248,
+            "altriTributi": 8858052,
+            "perequativi": 46118239,
+            "stato": 275516570,
+            "regione": 331703810,
+            "altriTrasferimenti": 0,
+            "extratributarie": 151388844,
+            "capitale": 245882909,
+            "debito": 149644838
+          }
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "popolazione": 64649,
+          "totaleCentesimi": 6992900089,
+          "propriCentesimi": 6123612622,
+          "recuperoEvasioneCentesimi": 216884852,
+          "gruppi": {
+            "imu": 995436870,
+            "tari": 794299443,
+            "irpef": 308659539,
+            "altriTributi": 1883867,
+            "perequativi": 830635867,
+            "stato": 479323749,
+            "regione": 915656495,
+            "altriTrasferimenti": 0,
+            "extratributarie": 1166740517,
+            "capitale": 571726066,
+            "debito": 59250209
+          }
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "popolazione": 53485,
+          "totaleCentesimi": 12503311400,
+          "propriCentesimi": 5458021662,
+          "recuperoEvasioneCentesimi": 79211790,
+          "gruppi": {
+            "imu": 1064544521,
+            "tari": 1060465032,
+            "irpef": 450319877,
+            "altriTributi": 64656474,
+            "perequativi": 0,
+            "stato": 265937237,
+            "regione": 1059440169,
+            "altriTrasferimenti": 5364119,
+            "extratributarie": 499746107,
+            "capitale": 987548126,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "popolazione": 34703,
+          "totaleCentesimi": 5525044971,
+          "propriCentesimi": 5028569496,
+          "recuperoEvasioneCentesimi": 136455245,
+          "gruppi": {
+            "imu": 1153476820,
+            "tari": 807452122,
+            "irpef": 373627691,
+            "altriTributi": 393642042,
+            "perequativi": 0,
+            "stato": 311155643,
+            "regione": 522868460,
+            "altriTrasferimenti": 0,
+            "extratributarie": 691895703,
+            "capitale": 658673369,
+            "debito": 115777646
+          }
+        }
+      ]
+    },
+    {
+      "anno": 2025,
+      "ultimoMese": 12,
+      "completo": true,
+      "pubblicato": null,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "popolazione": 35610,
+        "totaleCentesimi": 5044633520,
+        "propriCentesimi": 3844775690,
+        "recuperoEvasioneCentesimi": 0,
+        "gruppi": {
+          "imu": 430709906,
+          "tari": 458788543,
+          "irpef": 287474510,
+          "altriTributi": 9223030,
+          "perequativi": 77148810,
+          "stato": 938181822,
+          "regione": 589735239,
+          "altriTrasferimenti": 25287765,
+          "extratributarie": 163461181,
+          "capitale": 864764884,
+          "debito": 0
+        },
+        "mesiCentesimi": [
+          46379208,
+          470245009,
+          148543282,
+          242852512,
+          260383741,
+          515913336,
+          399017465,
+          186263380,
+          228427523,
+          340144836,
+          192486602,
+          814118796
+        ],
+        "voci": [
+          {
+            "codice": "2.01.01.01.001",
+            "voce": "Trasferimenti correnti da Ministeri",
+            "centesimi": 741237016
+          },
+          {
+            "codice": "2.01.01.02.001",
+            "voce": "Trasferimenti correnti da Regioni e province autonome",
+            "centesimi": 548127541
+          },
+          {
+            "codice": "1.01.01.51.001",
+            "voce": "Tassa smaltimento rifiuti solidi urbani riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 458788543
+          },
+          {
+            "codice": "4.02.01.01.001",
+            "voce": "Contributi agli investimenti da Ministeri",
+            "centesimi": 458753140
+          },
+          {
+            "codice": "1.01.01.06.001",
+            "voce": "Imposta municipale propria riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 430709906
+          },
+          {
+            "codice": "1.01.01.16.001",
+            "voce": "Addizionale comunale IRPEF riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 287474510
+          },
+          {
+            "codice": "2.01.01.01.999",
+            "voce": "Trasferimenti correnti da altre Amministrazioni Centrali n.a.c.",
+            "centesimi": 179211395
+          },
+          {
+            "codice": "4.05.04.99.999",
+            "voce": "Altre entrate in conto capitale n.a.c.",
+            "centesimi": 156017626
+          },
+          {
+            "codice": "4.02.01.02.001",
+            "voce": "Contributi agli investimenti da Regioni e province autonome",
+            "centesimi": 154009886
+          },
+          {
+            "codice": "1.03.01.01.001",
+            "voce": "Fondi perequativi dallo Stato",
+            "centesimi": 77148810
+          },
+          {
+            "codice": "4.02.01.01.999",
+            "voce": "Contributi agli investimenti da altre Amministrazioni Centrali n.a.c.",
+            "centesimi": 41607880
+          },
+          {
+            "codice": "2.01.01.02.002",
+            "voce": "Trasferimenti correnti da Province",
+            "centesimi": 41316232
+          },
+          {
+            "codice": "3.01.01.01.004",
+            "voce": "Proventi da energia, acqua, gas e riscaldamento",
+            "centesimi": 37337331
+          },
+          {
+            "codice": "4.05.01.01.001",
+            "voce": "Permessi di costruire",
+            "centesimi": 22496246
+          },
+          {
+            "codice": "3.01.02.01.033",
+            "voce": "Proventi da rilascio documenti e diritti di cancelleria",
+            "centesimi": 20457847
+          },
+          {
+            "codice": "3.05.99.99.999",
+            "voce": "Altre entrate correnti n.a.c.",
+            "centesimi": 19117424
+          },
+          {
+            "codice": "2.01.01.01.002",
+            "voce": "Trasferimenti correnti da Ministero dell'Istruzione - Istituzioni Scolastiche",
+            "centesimi": 17733411
+          },
+          {
+            "codice": "3.02.02.01.003",
+            "voce": "Proventi da multe e sanzioni per violazioni delle norme urbanistiche a carico delle famiglie",
+            "centesimi": 16798351
+          },
+          {
+            "codice": "3.01.02.01.014",
+            "voce": "Proventi da trasporti funebri, pompe funebri, illuminazione votiva",
+            "centesimi": 15918525
+          },
+          {
+            "codice": "4.02.03.03.999",
+            "voce": "Contributi agli investimenti da altre Imprese",
+            "centesimi": 13973577
+          },
+          {
+            "codice": "3.01.02.01.002",
+            "voce": "Proventi da asili nido",
+            "centesimi": 12345900
+          },
+          {
+            "codice": "2.01.03.02.999",
+            "voce": "Altri trasferimenti correnti da altre imprese",
+            "centesimi": 11998800
+          },
+          {
+            "codice": "2.01.01.04.001",
+            "voce": "Trasferimenti correnti da organismi interni e/o unita' locali della amministrazione",
+            "centesimi": 10188965
+          },
+          {
+            "codice": "3.01.03.02.002",
+            "voce": "Locazioni di altri beni immobili",
+            "centesimi": 9948670
+          },
+          {
+            "codice": "4.04.01.10.001",
+            "voce": "Alienazione di diritti reali",
+            "centesimi": 9901946
+          },
+          {
+            "codice": "1.01.01.41.001",
+            "voce": "Imposta di soggiorno riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 9223030
+          },
+          {
+            "codice": "3.01.02.01.999",
+            "voce": "Proventi da servizi n.a.c.",
+            "centesimi": 8312640
+          },
+          {
+            "codice": "4.02.01.02.999",
+            "voce": "Contributi agli investimenti da altre Amministrazioni Locali n.a.c.",
+            "centesimi": 7205541
+          },
+          {
+            "codice": "3.03.02.02.001",
+            "voce": "Interessi attivi da finanziamenti a medio lungo termine concessi a Amministrazioni Centrali",
+            "centesimi": 5189503
+          },
+          {
+            "codice": "3.01.03.01.001",
+            "voce": "Diritti reali di godimento",
+            "centesimi": 5099528
+          },
+          {
+            "codice": "3.01.02.01.008",
+            "voce": "Proventi da mense",
+            "centesimi": 3397311
+          },
+          {
+            "codice": "3.01.03.01.003",
+            "voce": "Proventi da concessioni su beni",
+            "centesimi": 3159100
+          },
+          {
+            "codice": "2.01.04.01.001",
+            "voce": "Trasferimenti correnti da Istituzioni Sociali Private",
+            "centesimi": 3100000
+          },
+          {
+            "codice": "3.01.02.01.032",
+            "voce": "Proventi da diritti di segreteria e rogito",
+            "centesimi": 2008270
+          },
+          {
+            "codice": "3.01.02.01.029",
+            "voce": "Proventi da servizi di copia e stampa",
+            "centesimi": 1716708
+          },
+          {
+            "codice": "3.01.02.01.013",
+            "voce": "Proventi da teatri, musei, spettacoli, mostre",
+            "centesimi": 1416000
+          },
+          {
+            "codice": "4.04.01.08.001",
+            "voce": "Alienazione di Fabbricati ad uso abitativo",
+            "centesimi": 783585
+          },
+          {
+            "codice": "3.01.01.01.003",
+            "voce": "Proventi dalla vendita di flora e fauna",
+            "centesimi": 606844
+          },
+          {
+            "codice": "3.01.03.01.002",
+            "voce": "Canone occupazione spazi e aree pubbliche",
+            "centesimi": 604711
+          },
+          {
+            "codice": "2.01.01.02.003",
+            "voce": "Trasferimenti correnti da Comuni",
+            "centesimi": 291466
+          }
+        ]
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "popolazione": 50505,
+          "totaleCentesimi": 10552443092,
+          "propriCentesimi": 9091671495,
+          "recuperoEvasioneCentesimi": 448521175,
+          "gruppi": {
+            "imu": 1161340145,
+            "tari": 1330318097,
+            "irpef": 506404068,
+            "altriTributi": 72340054,
+            "perequativi": 610282639,
+            "stato": 997201440,
+            "regione": 1206787696,
+            "altriTrasferimenti": 82086517,
+            "extratributarie": 729642068,
+            "capitale": 1715863758,
+            "debito": 679405013
+          }
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "popolazione": 44954,
+          "totaleCentesimi": 5252549168,
+          "propriCentesimi": 4750600820,
+          "recuperoEvasioneCentesimi": 507937229,
+          "gruppi": {
+            "imu": 822000245,
+            "tari": 511661371,
+            "irpef": 281675575,
+            "altriTributi": 76063301,
+            "perequativi": 1106590831,
+            "stato": 525951332,
+            "regione": 463139275,
+            "altriTrasferimenti": 0,
+            "extratributarie": 113136090,
+            "capitale": 800995476,
+            "debito": 49387324
+          }
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "popolazione": 48878,
+          "totaleCentesimi": 5389634275,
+          "propriCentesimi": 4800962518,
+          "recuperoEvasioneCentesimi": 448758892,
+          "gruppi": {
+            "imu": 794672135,
+            "tari": 845359669,
+            "irpef": 312673529,
+            "altriTributi": 59485760,
+            "perequativi": 660313799,
+            "stato": 348070429,
+            "regione": 347827194,
+            "altriTrasferimenti": 65365079,
+            "extratributarie": 629999211,
+            "capitale": 732440564,
+            "debito": 4755149
+          }
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "popolazione": 33781,
+          "totaleCentesimi": 3814431715,
+          "propriCentesimi": 3433934444,
+          "recuperoEvasioneCentesimi": 24395015,
+          "gruppi": {
+            "imu": 431638254,
+            "tari": 236387596,
+            "irpef": 168085617,
+            "altriTributi": 28271491,
+            "perequativi": 355231994,
+            "stato": 310929726,
+            "regione": 392540700,
+            "altriTrasferimenti": 4910800,
+            "extratributarie": 267663752,
+            "capitale": 1237229766,
+            "debito": 1044748
+          }
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "popolazione": 28177,
+          "totaleCentesimi": 2848909597,
+          "propriCentesimi": 2591995159,
+          "recuperoEvasioneCentesimi": 280957540,
+          "gruppi": {
+            "imu": 670248099,
+            "tari": 485114804,
+            "irpef": 137039525,
+            "altriTributi": 26655596,
+            "perequativi": 135283175,
+            "stato": 143934431,
+            "regione": 211891614,
+            "altriTrasferimenti": 8364973,
+            "extratributarie": 180285265,
+            "capitale": 593177677,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "popolazione": 70856,
+          "totaleCentesimi": 8872278311,
+          "propriCentesimi": 7005928091,
+          "recuperoEvasioneCentesimi": 37246283,
+          "gruppi": {
+            "imu": 1088784416,
+            "tari": 926142448,
+            "irpef": 625536908,
+            "altriTributi": 21520247,
+            "perequativi": 596237117,
+            "stato": 518322756,
+            "regione": 826227924,
+            "altriTrasferimenti": 17589017,
+            "extratributarie": 846006546,
+            "capitale": 1476797212,
+            "debito": 62763500
+          }
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "popolazione": 58343,
+          "totaleCentesimi": 7687789429,
+          "propriCentesimi": 7038778419,
+          "recuperoEvasioneCentesimi": 519138612,
+          "gruppi": {
+            "imu": 1370644124,
+            "tari": 1356315417,
+            "irpef": 541396943,
+            "altriTributi": 62888314,
+            "perequativi": 906294450,
+            "stato": 429582936,
+            "regione": 1112809824,
+            "altriTrasferimenti": 0,
+            "extratributarie": 541187873,
+            "capitale": 717658538,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "popolazione": 24885,
+          "totaleCentesimi": 2932664716,
+          "propriCentesimi": 2411656803,
+          "recuperoEvasioneCentesimi": 0,
+          "gruppi": {
+            "imu": 224029523,
+            "tari": 254036694,
+            "irpef": 137276445,
+            "altriTributi": 0,
+            "perequativi": 220958184,
+            "stato": 376264377,
+            "regione": 296776654,
+            "altriTrasferimenti": 1110000,
+            "extratributarie": 149812889,
+            "capitale": 574437136,
+            "debito": 176954901
+          }
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "popolazione": 25332,
+          "totaleCentesimi": 4918769925,
+          "propriCentesimi": 4433115589,
+          "recuperoEvasioneCentesimi": 88326153,
+          "gruppi": {
+            "imu": 654190075,
+            "tari": 342586676,
+            "irpef": 239262069,
+            "altriTributi": 28149957,
+            "perequativi": 486975468,
+            "stato": 278033281,
+            "regione": 565377368,
+            "altriTrasferimenti": 31226260,
+            "extratributarie": 250289819,
+            "capitale": 1551309286,
+            "debito": 5715330
+          }
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "popolazione": 20619,
+          "totaleCentesimi": 2459917888,
+          "propriCentesimi": 1806714118,
+          "recuperoEvasioneCentesimi": 43440920,
+          "gruppi": {
+            "imu": 321154596,
+            "tari": 261281149,
+            "irpef": 180262773,
+            "altriTributi": 7944800,
+            "perequativi": 0,
+            "stato": 124921406,
+            "regione": 386936034,
+            "altriTrasferimenti": 41900748,
+            "extratributarie": 201519334,
+            "capitale": 280793278,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "popolazione": 64649,
+          "totaleCentesimi": 7741671080,
+          "propriCentesimi": 6856602743,
+          "recuperoEvasioneCentesimi": 207441614,
+          "gruppi": {
+            "imu": 1018693228,
+            "tari": 873454895,
+            "irpef": 385939650,
+            "altriTributi": 142446,
+            "perequativi": 695555873,
+            "stato": 567281146,
+            "regione": 756014669,
+            "altriTrasferimenti": 0,
+            "extratributarie": 1075615780,
+            "capitale": 1478615254,
+            "debito": 5289802
+          }
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "popolazione": 53485,
+          "totaleCentesimi": 16186225679,
+          "propriCentesimi": 8427454271,
+          "recuperoEvasioneCentesimi": 118616871,
+          "gruppi": {
+            "imu": 1116244609,
+            "tari": 1141970656,
+            "irpef": 473747510,
+            "altriTributi": 73723870,
+            "perequativi": 2267036668,
+            "stato": 1484256685,
+            "regione": 669897299,
+            "altriTrasferimenti": 16358778,
+            "extratributarie": 315674468,
+            "capitale": 868543728,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "popolazione": 34703,
+          "totaleCentesimi": 5770925096,
+          "propriCentesimi": 5185679434,
+          "recuperoEvasioneCentesimi": 187656201,
+          "gruppi": {
+            "imu": 1101393069,
+            "tari": 952346364,
+            "irpef": 393776015,
+            "altriTributi": 356839823,
+            "perequativi": 0,
+            "stato": 207982370,
+            "regione": 614529997,
+            "altriTrasferimenti": 0,
+            "extratributarie": 431684282,
+            "capitale": 1117852914,
+            "debito": 9274600
+          }
+        }
+      ]
+    },
+    {
+      "anno": 2026,
+      "ultimoMese": 12,
+      "completo": false,
+      "pubblicato": "2026-12-10",
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "popolazione": 35610,
+        "totaleCentesimi": 6353191266,
+        "propriCentesimi": 4934985152,
+        "recuperoEvasioneCentesimi": 2324431,
+        "gruppi": {
+          "imu": 388418935,
+          "tari": 499639071,
+          "irpef": 267076387,
+          "altriTributi": 9996348,
+          "perequativi": 1162970564,
+          "stato": 816561462,
+          "regione": 525348294,
+          "altriTrasferimenti": 11344013,
+          "extratributarie": 536658903,
+          "capitale": 716971175,
+          "debito": 0
+        },
+        "mesiCentesimi": [
+          81534497,
+          199319909,
+          846947935,
+          310667347,
+          1028337892,
+          718631886,
+          559094311,
+          349175661,
+          141826909,
+          208346100,
+          486243863,
+          4858842
+        ],
+        "voci": [
+          {
+            "codice": "1.03.01.01.001",
+            "voce": "Fondi perequativi dallo Stato",
+            "centesimi": 1162970564
+          },
+          {
+            "codice": "2.01.01.01.001",
+            "voce": "Trasferimenti correnti da Ministeri",
+            "centesimi": 684960123
+          },
+          {
+            "codice": "2.01.01.02.001",
+            "voce": "Trasferimenti correnti da Regioni e province autonome",
+            "centesimi": 519348294
+          },
+          {
+            "codice": "1.01.01.51.001",
+            "voce": "Tassa smaltimento rifiuti solidi urbani riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 499639071
+          },
+          {
+            "codice": "4.02.01.01.001",
+            "voce": "Contributi agli investimenti da Ministeri",
+            "centesimi": 440187590
+          },
+          {
+            "codice": "1.01.01.06.001",
+            "voce": "Imposta municipale propria riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 386094504
+          },
+          {
+            "codice": "3.02.02.01.999",
+            "voce": "Proventi da altre multe, ammende, sanzioni e oblazioni a carico delle famiglie",
+            "centesimi": 352223141
+          },
+          {
+            "codice": "1.01.01.16.001",
+            "voce": "Addizionale comunale IRPEF riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 267076387
+          },
+          {
+            "codice": "2.01.01.01.999",
+            "voce": "Trasferimenti correnti da altre Amministrazioni Centrali n.a.c.",
+            "centesimi": 131601339
+          },
+          {
+            "codice": "4.02.01.02.001",
+            "voce": "Contributi agli investimenti da Regioni e province autonome",
+            "centesimi": 84061303
+          },
+          {
+            "codice": "4.05.04.99.999",
+            "voce": "Altre entrate in conto capitale n.a.c.",
+            "centesimi": 79816459
+          },
+          {
+            "codice": "3.01.02.01.999",
+            "voce": "Proventi da servizi n.a.c.",
+            "centesimi": 51830363
+          },
+          {
+            "codice": "4.02.01.01.999",
+            "voce": "Contributi agli investimenti da altre Amministrazioni Centrali n.a.c.",
+            "centesimi": 47220320
+          },
+          {
+            "codice": "4.03.01.01.001",
+            "voce": "Trasferimenti in conto capitale per assunzione di debiti dell'amministrazione da parte di Ministeri",
+            "centesimi": 36790086
+          },
+          {
+            "codice": "3.01.01.01.004",
+            "voce": "Proventi da energia, acqua, gas e riscaldamento",
+            "centesimi": 32145312
+          },
+          {
+            "codice": "4.05.01.01.001",
+            "voce": "Permessi di costruire",
+            "centesimi": 25878086
+          },
+          {
+            "codice": "3.05.02.02.003",
+            "voce": "Entrate da rimborsi di imposte dirette",
+            "centesimi": 19960640
+          },
+          {
+            "codice": "3.02.02.01.003",
+            "voce": "Proventi da multe e sanzioni per violazioni delle norme urbanistiche a carico delle famiglie",
+            "centesimi": 13509448
+          },
+          {
+            "codice": "3.05.99.02.001",
+            "voce": "Fondi incentivanti il personale (art. 113 del d.lgs. 50/2016)",
+            "centesimi": 12777414
+          },
+          {
+            "codice": "3.01.02.01.033",
+            "voce": "Proventi da rilascio documenti e diritti di cancelleria",
+            "centesimi": 12218115
+          },
+          {
+            "codice": "3.01.02.01.002",
+            "voce": "Proventi da asili nido",
+            "centesimi": 11571580
+          },
+          {
+            "codice": "2.01.01.04.001",
+            "voce": "Trasferimenti correnti da organismi interni e/o unita' locali della amministrazione",
+            "centesimi": 11344013
+          },
+          {
+            "codice": "1.01.01.41.001",
+            "voce": "Imposta di soggiorno riscossa a seguito dell'attivita' ordinaria di gestione",
+            "centesimi": 9996348
+          },
+          {
+            "codice": "3.05.99.99.999",
+            "voce": "Altre entrate correnti n.a.c.",
+            "centesimi": 9942608
+          },
+          {
+            "codice": "3.01.03.02.002",
+            "voce": "Locazioni di altri beni immobili",
+            "centesimi": 7141921
+          },
+          {
+            "codice": "2.01.01.02.999",
+            "voce": "Trasferimenti correnti da altre Amministrazioni Locali n.a.c.",
+            "centesimi": 6000000
+          },
+          {
+            "codice": "3.01.02.01.014",
+            "voce": "Proventi da trasporti funebri, pompe funebri, illuminazione votiva",
+            "centesimi": 3693620
+          },
+          {
+            "codice": "3.01.02.01.032",
+            "voce": "Proventi da diritti di segreteria e rogito",
+            "centesimi": 2544996
+          },
+          {
+            "codice": "1.01.01.06.002",
+            "voce": "Imposte municipale propria riscosse a seguito di attivita' di verifica e controllo",
+            "centesimi": 2324431
+          },
+          {
+            "codice": "3.01.02.01.029",
+            "voce": "Proventi da servizi di copia e stampa",
+            "centesimi": 2064719
+          },
+          {
+            "codice": "4.04.01.10.001",
+            "voce": "Alienazione di diritti reali",
+            "centesimi": 1981275
+          },
+          {
+            "codice": "3.01.03.01.003",
+            "voce": "Proventi da concessioni su beni",
+            "centesimi": 1805200
+          },
+          {
+            "codice": "3.03.02.02.001",
+            "voce": "Interessi attivi da finanziamenti a medio lungo termine concessi a Amministrazioni Centrali",
+            "centesimi": 1542916
+          },
+          {
+            "codice": "3.01.02.01.013",
+            "voce": "Proventi da teatri, musei, spettacoli, mostre",
+            "centesimi": 926000
+          },
+          {
+            "codice": "3.01.01.01.003",
+            "voce": "Proventi dalla vendita di flora e fauna",
+            "centesimi": 754296
+          },
+          {
+            "codice": "4.04.01.08.001",
+            "voce": "Alienazione di Fabbricati ad uso abitativo",
+            "centesimi": 521945
+          },
+          {
+            "codice": "4.04.01.08.002",
+            "voce": "Alienazione di Fabbricati ad uso commerciale",
+            "centesimi": 514111
+          },
+          {
+            "codice": "3.03.03.99.999",
+            "voce": "Altri interessi attivi da altri soggetti",
+            "centesimi": 6614
+          }
+        ]
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "popolazione": 50505,
+          "totaleCentesimi": 8876854730,
+          "propriCentesimi": 7094648395,
+          "recuperoEvasioneCentesimi": 295450573,
+          "gruppi": {
+            "imu": 789097470,
+            "tari": 1072708269,
+            "irpef": 402202204,
+            "altriTributi": 56534772,
+            "perequativi": 610894326,
+            "stato": 1068270013,
+            "regione": 1175287587,
+            "altriTrasferimenti": 21175290,
+            "extratributarie": 641326832,
+            "capitale": 1252151632,
+            "debito": 5000000
+          }
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "popolazione": 44954,
+          "totaleCentesimi": 4642775965,
+          "propriCentesimi": 3159043476,
+          "recuperoEvasioneCentesimi": 542389442,
+          "gruppi": {
+            "imu": 382734988,
+            "tari": 515445913,
+            "irpef": 143206442,
+            "altriTributi": 34534065,
+            "perequativi": 582271568,
+            "stato": 422007688,
+            "regione": 291071891,
+            "altriTrasferimenti": 0,
+            "extratributarie": 102093237,
+            "capitale": 685677684,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "popolazione": 48878,
+          "totaleCentesimi": 5716622473,
+          "propriCentesimi": 4920579739,
+          "recuperoEvasioneCentesimi": 332976359,
+          "gruppi": {
+            "imu": 579240627,
+            "tari": 590845488,
+            "irpef": 282383385,
+            "altriTributi": 10062681,
+            "perequativi": 662592259,
+            "stato": 356494901,
+            "regione": 332721951,
+            "altriTrasferimenti": 13159550,
+            "extratributarie": 518914881,
+            "capitale": 1551140832,
+            "debito": 23023184
+          }
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "popolazione": 33781,
+          "totaleCentesimi": 3954454804,
+          "propriCentesimi": 3581433640,
+          "recuperoEvasioneCentesimi": 20649803,
+          "gruppi": {
+            "imu": 331035073,
+            "tari": 263375698,
+            "irpef": 160400914,
+            "altriTributi": 28271491,
+            "perequativi": 358924952,
+            "stato": 429804445,
+            "regione": 405700626,
+            "altriTrasferimenti": 0,
+            "extratributarie": 201773617,
+            "capitale": 1402146824,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "popolazione": 28177,
+          "totaleCentesimi": 2207732390,
+          "propriCentesimi": 1796748040,
+          "recuperoEvasioneCentesimi": 196945224,
+          "gruppi": {
+            "imu": 434937831,
+            "tari": 271370186,
+            "irpef": 112488413,
+            "altriTributi": 14855060,
+            "perequativi": 170981724,
+            "stato": 202576147,
+            "regione": 211096717,
+            "altriTrasferimenti": 0,
+            "extratributarie": 117460527,
+            "capitale": 260981435,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "popolazione": 70856,
+          "totaleCentesimi": 7619556209,
+          "propriCentesimi": 5668625531,
+          "recuperoEvasioneCentesimi": 54636153,
+          "gruppi": {
+            "imu": 753714085,
+            "tari": 637364492,
+            "irpef": 484058891,
+            "altriTributi": 59118901,
+            "perequativi": 606230365,
+            "stato": 396947741,
+            "regione": 929255619,
+            "altriTrasferimenti": 48021964,
+            "extratributarie": 763665877,
+            "capitale": 990247596,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "popolazione": 58343,
+          "totaleCentesimi": 6868815123,
+          "propriCentesimi": 5576354488,
+          "recuperoEvasioneCentesimi": 261472922,
+          "gruppi": {
+            "imu": 894885832,
+            "tari": 882540056,
+            "irpef": 492946760,
+            "altriTributi": 40407672,
+            "perequativi": 908761454,
+            "stato": 296794643,
+            "regione": 927449980,
+            "altriTrasferimenti": 0,
+            "extratributarie": 500682932,
+            "capitale": 631885159,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "popolazione": 24885,
+          "totaleCentesimi": 3337539660,
+          "propriCentesimi": 2994967616,
+          "recuperoEvasioneCentesimi": 0,
+          "gruppi": {
+            "imu": 151243455,
+            "tari": 183081301,
+            "irpef": 129831487,
+            "altriTributi": 0,
+            "perequativi": 336852723,
+            "stato": 540655220,
+            "regione": 1009510486,
+            "altriTrasferimenti": 350000,
+            "extratributarie": 163908843,
+            "capitale": 479534101,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "popolazione": 25332,
+          "totaleCentesimi": 4396758226,
+          "propriCentesimi": 3385627423,
+          "recuperoEvasioneCentesimi": 79755747,
+          "gruppi": {
+            "imu": 425928547,
+            "tari": 384230620,
+            "irpef": 173649586,
+            "altriTributi": 23142953,
+            "perequativi": 490713637,
+            "stato": 320207347,
+            "regione": 447704459,
+            "altriTrasferimenti": 6573000,
+            "extratributarie": 302292603,
+            "capitale": 810577463,
+            "debito": 607208
+          }
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "popolazione": 20619,
+          "totaleCentesimi": 2823414553,
+          "propriCentesimi": 1840257901,
+          "recuperoEvasioneCentesimi": 32580327,
+          "gruppi": {
+            "imu": 224407421,
+            "tari": 168421196,
+            "irpef": 165142637,
+            "altriTributi": 7330426,
+            "perequativi": 239332763,
+            "stato": 91370440,
+            "regione": 291359622,
+            "altriTrasferimenti": 0,
+            "extratributarie": 101134106,
+            "capitale": 551759290,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "popolazione": 64649,
+          "totaleCentesimi": 8027156552,
+          "propriCentesimi": 6953950163,
+          "recuperoEvasioneCentesimi": 199095352,
+          "gruppi": {
+            "imu": 781035178,
+            "tari": 734410581,
+            "irpef": 369642428,
+            "altriTributi": 0,
+            "perequativi": 776572374,
+            "stato": 690855970,
+            "regione": 622728872,
+            "altriTrasferimenti": 0,
+            "extratributarie": 946001615,
+            "capitale": 1896842920,
+            "debito": 135860225
+          }
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "popolazione": 53485,
+          "totaleCentesimi": 9386087856,
+          "propriCentesimi": 4738688168,
+          "recuperoEvasioneCentesimi": 2170878,
+          "gruppi": {
+            "imu": 636384367,
+            "tari": 585809706,
+            "irpef": 448206262,
+            "altriTributi": 69514800,
+            "perequativi": 742275587,
+            "stato": 461020594,
+            "regione": 714107376,
+            "altriTrasferimenti": 11108080,
+            "extratributarie": 193733455,
+            "capitale": 876527941,
+            "debito": 0
+          }
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "popolazione": 34703,
+          "totaleCentesimi": 5762925921,
+          "propriCentesimi": 4737403108,
+          "recuperoEvasioneCentesimi": 135564482,
+          "gruppi": {
+            "imu": 743539919,
+            "tari": 674995955,
+            "irpef": 363071540,
+            "altriTributi": 414712167,
+            "perequativi": 0,
+            "stato": 246645091,
+            "regione": 671175687,
+            "altriTrasferimenti": 0,
+            "extratributarie": 436784672,
+            "capitale": 1186478077,
+            "debito": 0
+          }
+        }
+      ]
+    }
+  ]
+}

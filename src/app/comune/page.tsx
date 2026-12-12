@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
+import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
-import { CITTA, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
+import { CITTA, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
 import { euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -145,10 +146,126 @@ export default function ComunePage() {
         <Fonte dataset={siope} />
       </section>
 
+      <Entrate />
+
       <Voci />
 
       <Pagamenti />
     </div>
+  );
+}
+
+/** Da dove arrivano i soldi: incassi SIOPE per voce, confronto con i Comuni simili e andamento dell'anno in corso. */
+function Entrate() {
+  const anni = entrate.anni;
+  const ult = ultimoAnnoEntrate;
+  const inCorso = anni.find((a) => !a.completo);
+  const perAb = (e: { gruppi: Record<string, number>; popolazione: number }, id: string) => (e.gruppi[id] ?? 0) / 100 / e.popolazione;
+  const recupero = (e: { recuperoEvasioneCentesimi: number; popolazione: number }) => e.recuperoEvasioneCentesimi / 100 / e.popolazione;
+  const medRecupero = mediana(ult.confronto.map(recupero));
+  const principali = ult.citta.voci.filter((v) => !/^[079]/.test(v.codice)).slice(0, 12);
+  const precedente = inCorso && anni.find((a) => a.anno === inCorso.anno - 1);
+  const intestazione = (a: (typeof anni)[number]) => `${a.anno}${a.completo ? "" : a.pubblicato ? " (in corso)" : ` (gen-${nomeMese(a.ultimoMese).slice(0, 3)})`}`;
+
+  return (
+    <section className="section" id="entrate">
+      <div className="section-head">
+        <h2>Da dove arrivano i soldi, voce per voce</h2>
+        <p>
+          Gli incassi propri del Comune per abitante: i tributi pagati dai {CITTA.abitanti}, i fondi dello Stato e della Regione,
+          i servizi. Nel {ult.anno} sono stati <strong>{euro(ult.citta.propriCentesimi / 100 / ult.citta.popolazione)}</strong> per
+          abitante. Accanto, la mediana dei {ult.confronto.length} Comuni siciliani di confronto.
+        </p>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Voce (per abitante)</th>
+              {anni.map((a) => (
+                <th key={a.anno} className="n">
+                  {intestazione(a)}
+                </th>
+              ))}
+              <th className="n">Comuni simili {ult.anno}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entrate.gruppi.map((g) => (
+              <tr key={g.id}>
+                <td>
+                  {g.nome}
+                  <br />
+                  <small className="note">{g.spiegazione}</small>
+                </td>
+                {anni.map((a) => (
+                  <td key={a.anno} className="n">
+                    {euro(perAb(a.citta, g.id))}
+                  </td>
+                ))}
+                <td className="n">{euro(mediana(ult.confronto.map((e) => perAb(e, g.id))))}</td>
+              </tr>
+            ))}
+            <tr>
+              <td>
+                di cui recupero dell&apos;evasione
+                <br />
+                <small className="note">Tributi locali riscossi dopo un controllo del Comune (già compresi nelle voci sopra)</small>
+              </td>
+              {anni.map((a) => (
+                <td key={a.anno} className="n">
+                  {euro(recupero(a.citta))}
+                </td>
+              ))}
+              <td className="n">{euro(medRecupero)}</td>
+            </tr>
+          </tbody>
+          <caption>
+            Comuni simili: mediana per abitante di {ult.confronto.map((e) => e.nome).join(", ")}. L&apos;anno in corso è parziale.
+          </caption>
+        </table>
+      </div>
+      {recupero(ult.citta) === 0 && medRecupero > 0 && (
+        <p className="callout" style={{ marginTop: 16 }}>
+          Nel {ult.anno} il Comune non ha registrato in SIOPE nessun incasso da attività di verifica e controllo, mentre a metà dei
+          Comuni simili ne arrivano almeno {euro(medRecupero)} per abitante. Può darsi che il Comune registri il recupero
+          dell&apos;evasione insieme alla riscossione ordinaria: è una domanda da fare all&apos;ufficio tributi.
+        </p>
+      )}
+
+      <div className="grid-2" style={{ marginTop: 16 }}>
+        <div className="panel">
+          <p className="panel-title">Le dodici voci più grandi, {ult.anno}</p>
+          <BarList
+            label={`Voci di incasso più grandi del Comune nel ${ult.anno}`}
+            items={principali.map((v) => ({
+              id: v.codice,
+              label: v.voce,
+              value: v.centesimi / 100,
+              display: euroMln(v.centesimi / 100),
+              sub: `${euro(v.centesimi / 100 / ult.citta.popolazione)} per abitante · codice ${v.codice}`,
+            }))}
+          />
+        </div>
+        {inCorso && precedente && (
+          <div className="panel">
+            <p className="panel-title">
+              Incassi propri mese per mese, {inCorso.anno} e {precedente.anno}
+            </p>
+            <CumulatoMesi
+              corrente={{ anno: inCorso.anno, mesiCentesimi: inCorso.citta.mesiCentesimi, pubblicato: inCorso.pubblicato }}
+              precedente={{ anno: precedente.anno, mesiCentesimi: precedente.citta.mesiCentesimi }}
+              label={`Incassi propri cumulati del Comune mese per mese, ${inCorso.anno} contro ${precedente.anno}`}
+            />
+            <p className="note">
+              Somma degli incassi da gennaio a ogni mese. Le scadenze dei tributi e i trasferimenti arrivati in un&apos;unica volta
+              fanno salire la linea a scalini.
+            </p>
+          </div>
+        )}
+      </div>
+      <Fonte dataset={entrate} />
+    </section>
   );
 }
 
