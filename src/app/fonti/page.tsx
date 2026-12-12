@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CITTA, TUTTI_I_DATASET } from "@/lib/dati";
-import { ANNO_FISCALE, FONTI_FISCALI } from "@/lib/regole-fiscali-2026";
+import { ANNO_FISCALE, FONTI_FISCALI } from "@/lib/regole-fiscali";
 
 export const metadata: Metadata = {
   title: "Fonti e metodo",

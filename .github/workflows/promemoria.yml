@@ -1,0 +1,44 @@
+# Una volta al mese controlla le cose che i dati automatici non aggiornano da
+# soli (regole fiscali dell'anno, file curati a mano, ritorno di OpenBDAP) e apre
+# una issue per ognuna. Ogni promemoria ha un'etichetta "promemoria:<chiave>":
+# se esiste già una issue con quell'etichetta, aperta o chiusa, non la ripete.
+name: Promemoria
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  promemoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Calcola i promemoria
+        run: node scripts/promemoria.mjs > promemoria.json
+      - name: Apri le issue mancanti
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(jq length promemoria.json)
+          for i in $(seq 0 $((n - 1))); do
+            chiave=$(jq -r ".[$i].chiave" promemoria.json)
+            etichetta="promemoria:$chiave"
+            esistenti=$(gh issue list --state all --label "$etichetta" --json number --jq length 2>/dev/null || echo 0)
+            if [ "$esistenti" -gt 0 ]; then
+              echo "Già aperta: $chiave"
+              continue
+            fi
+            gh label create "$etichetta" --color FBCA04 --description "Promemoria automatico" 2>/dev/null || true
+            jq -r ".[$i].corpo" promemoria.json > corpo.md
+            gh issue create --title "$(jq -r ".[$i].titolo" promemoria.json)" --body-file corpo.md --label "$etichetta"
+            echo "Aperta: $chiave" >> "$GITHUB_STEP_SUMMARY"
+          done
+          [ "$n" -eq 0 ] && echo "Nessun promemoria." >> "$GITHUB_STEP_SUMMARY" || true

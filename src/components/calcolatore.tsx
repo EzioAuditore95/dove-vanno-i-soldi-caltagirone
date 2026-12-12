@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { BarList } from "@/components/bar-list";
 import { TARI_DISPONIBILE, stimaImposte, stimaImu, stimaTari, type TipoImmobile, type TipoReddito } from "@/lib/calcolatore";
 import { euro } from "@/lib/format";
-import { ADDIZIONALE_COMUNALE, ADDIZIONALE_COMUNALE_DESCRIZIONE, ADDIZIONALE_REGIONALE_DESCRIZIONE, ANNO_FISCALE } from "@/lib/regole-fiscali-2026";
+import { ADDIZIONALE_COMUNALE, ADDIZIONALE_COMUNALE_DESCRIZIONE, ADDIZIONALE_REGIONALE_DESCRIZIONE, ANNO_FISCALE } from "@/lib/regole-fiscali";
 
 type Quota = { id: string; voce: string; quota: number };
 
