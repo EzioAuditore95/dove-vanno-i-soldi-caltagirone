@@ -14,6 +14,7 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { types: { "application/rss+xml": "/novita/feed.xml" } },
   openGraph: { locale: "it_IT", siteName: "Dove vanno i soldi dei calatini", type: "website" },
   title: {
     default: "Dove vanno i soldi dei calatini",
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <a href="https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi">DoveVannoINostriSoldi</a>, che ci fornisce
               le copie verificate di molti dati ufficiali. Il codice è libero, con licenza{" "}
               <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a>; per i dati valgono le licenze
-              dei singoli enti. <Link href="/fonti">Fonti e metodo</Link> · <Link href="/dati">Scarica i dati</Link>.
+              dei singoli enti. <Link href="/fonti">Fonti e metodo</Link> · <Link href="/dati">Scarica i dati</Link> · <Link href="/novita">Cosa è cambiato</Link>.
             </p>
           </div>
         </footer>

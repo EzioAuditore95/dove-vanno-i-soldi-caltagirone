@@ -17,6 +17,6 @@ export const PAGINE = [
   "/personale",
   "/patrimonio",
   "/confronto",
-  "/dati",
+  "/dati", "/novita",
   "/fonti",
 ] as const;
