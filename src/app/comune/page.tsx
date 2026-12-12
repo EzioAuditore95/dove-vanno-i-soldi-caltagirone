@@ -3,8 +3,8 @@ import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
-import { CITTA, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
-import { euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
+import { CITTA, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
+import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Il Comune: entrate e uscite",
@@ -151,6 +151,8 @@ export default function ComunePage() {
 
       <Voci />
 
+      <Dissesto />
+
       <Pagamenti />
     </div>
   );
@@ -277,7 +279,6 @@ function Voci() {
   const anni = voci.anni;
   const perAb = (e: { macro: { codice: string; centesimi: number }[]; popolazione: number }, id: (typeof GRUPPI)[number]["id"]) => importoGruppo(e, id) / e.popolazione;
   const principali = ultimoAnnoVoci.citta.voci.slice(0, 12);
-  const osl = anni.filter((a) => a.gestioneCommissariale.length > 0);
   return (
     <section className="section" id="voci">
       <div className="section-head">
@@ -343,45 +344,115 @@ function Voci() {
         </div>
         <div className="panel">
           <p className="panel-title">I debiti del dissesto</p>
-          {osl.length > 0 ? (
-            <>
-              <p>
-                Il Comune di {CITTA.nome} ha dichiarato il dissesto finanziario (l&apos;ultima volta con delibera del Consiglio
-                comunale n. 22 del 16 giugno 2022). I debiti accumulati fino ad allora li paga un organismo straordinario di
-                liquidazione, con un conto SIOPE separato dal bilancio ordinario: questi pagamenti non sono nei totali qui sopra.
-              </p>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Anno</th>
-                      <th className="n">Pagato dalla gestione commissariale</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {osl.map((a) => (
-                      <tr key={a.anno}>
-                        <td>
-                          {a.anno}
-                          {!a.completo && (a.ultimoMese === 12 ? " (in corso)" : ` (gen-${nomeMese(a.ultimoMese).slice(0, 3)})`)}
-                        </td>
-                        <td className="n">{euro(a.gestioneCommissariale.reduce((x, g) => x + g.totaleCentesimi, 0) / 100)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="note">
-                Data della delibera dalla sentenza del CGA per la Regione Siciliana richiamata in{" "}
-                <a href="https://www.eius.it/giurisprudenza/2024/6297671">eius.it</a>: per i dettagli servono gli atti del Comune.
-              </p>
-            </>
-          ) : (
-            <p>Nessun pagamento di una gestione commissariale negli anni considerati.</p>
-          )}
+          <p>
+            Il Comune di {CITTA.nome} è in dissesto finanziario dal 16 giugno 2022. I debiti accumulati fino ad allora li paga un
+            organismo straordinario di liquidazione, con un conto SIOPE separato dal bilancio ordinario: quei pagamenti non sono nei
+            totali qui sopra.
+          </p>
+          <p>
+            <a href="#dissesto">Le tappe, i debiti accertati e quanto è stato pagato →</a>
+          </p>
         </div>
       </div>
       <Fonte dataset={voci} />
+    </section>
+  );
+}
+
+/** Il dissesto: tappe dagli atti, debiti accertati e pagamenti della gestione commissariale da SIOPE. */
+function Dissesto() {
+  const { cifre, tappe, pagamentiGestione: pg } = dissesto;
+  const pagato = pg.anni.reduce((x, a) => x + a.centesimi, 0) / 100;
+  const debiti = cifre.debitiAccertatiCentesimi / 100;
+  const ultimo = pg.anni.at(-1)!;
+  return (
+    <section className="section" id="dissesto">
+      <div className="section-head">
+        <h2>Il dissesto: debiti e pagamenti</h2>
+        <p>
+          Dal dissesto i debiti accumulati fino al {data(cifre.debitiAccertatiAl)} non li paga il bilancio del Comune, ma un organismo
+          straordinario di liquidazione, con un conto separato. Qui trovi quanto ha pagato finora e le tappe della procedura.
+        </p>
+      </div>
+      <div className="grid-3">
+        <div className="panel figure">
+          <span className="label">Debiti accertati</span>
+          <span className="value">circa {euroMln(debiti)}</span>
+          <span className="exact">
+            al {data(cifre.debitiAccertatiAl)}, secondo il sindaco in Consiglio comunale ({data(cifre.debitiAccertatiDichiaratiIl)})
+          </span>
+        </div>
+        <div className="panel figure">
+          <span className="label">Pagato dalla gestione commissariale</span>
+          <span className="value">{euroMln(pagato)}</span>
+          <span className="exact">
+            dal {data(pg.dal)} ai dati SIOPE {ultimo.pubblicato ? `pubblicati il ${data(ultimo.pubblicato)}` : `del ${ultimo.anno}`}
+          </span>
+        </div>
+        <div className="panel figure">
+          <span className="label">Pagato sui debiti accertati</span>
+          <span className="value">circa {numero(Math.round((pagato / debiti) * 100))}%</span>
+          <span className="exact">stima: i pagamenti comprendono anche le spese della procedura</span>
+        </div>
+      </div>
+
+      <div className="grid-2" style={{ marginTop: 16 }}>
+        <div className="panel">
+          <p className="panel-title">Pagamenti della gestione commissariale</p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anno</th>
+                  <th className="n">Pagato</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pg.anni.map((a) => (
+                  <tr key={a.anno}>
+                    <td>
+                      {a.anno}
+                      {!a.completo && " (in corso)"}
+                    </td>
+                    <td className="n">{euro(a.centesimi / 100)}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td>
+                    <strong>Totale</strong>
+                  </td>
+                  <td className="n">
+                    <strong>{euro(pagato)}</strong>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="note">
+            Conto SIOPE {pg.codiceSiope}. Ogni anno i pagamenti calano: è una domanda da fare all&apos;organismo di liquidazione
+            quanto resta da pagare e con quali tempi.
+          </p>
+        </div>
+        <div className="panel">
+          <p className="panel-title">Le tappe</p>
+          <ol className="tappe">
+            {tappe.map((t) => (
+              <li key={t.data}>
+                <strong>{data(t.data)}</strong> · {t.titolo}
+                <br />
+                <small className="note">
+                  {t.descrizione} <a href={t.fonte.url}>{t.fonte.nome}</a>
+                </small>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <p className="callout" style={{ marginTop: 16 }}>
+        Il piano di estinzione dei debiti, con l&apos;elenco dei creditori ammessi, non risulta pubblicato sul sito del Comune. Si può
+        chiedere con una <Link href="/cosa-non-va">richiesta di accesso civico</Link>.
+      </p>
+      <Fonte dataset={dissesto} />
     </section>
   );
 }

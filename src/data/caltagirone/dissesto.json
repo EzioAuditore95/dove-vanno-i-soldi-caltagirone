@@ -1,0 +1,90 @@
+{
+  "id": "dissesto",
+  "titolo": "Il dissesto del Comune: tappe, debiti e pagamenti",
+  "fonte": {
+    "ente": "Comune di Caltagirone (comunicati ufficiali) · SIOPE · raccolta a mano",
+    "url": "https://www.comune.caltagirone.ct.it/it/novita/page/dissesto-si-e-insediato-l-organismo-straordinario-di-liquidazione",
+    "licenza": "atti e comunicati pubblici, citando la fonte; SIOPE IODL 2.0 / CC BY",
+    "periodo": "dichiarazione del 16/06/2022, pagamenti fino al 10/12/2026"
+  },
+  "avvertenze": [
+    "Le tappe e le cifre sono raccolte a mano dai comunicati del Comune: ogni cifra ha accanto la sua fonte. Il piano di estinzione dei debiti dell'Organismo straordinario di liquidazione non risulta pubblicato sul sito del Comune.",
+    "L'importo dei debiti accertati (circa 32 milioni) è quello dichiarato dal sindaco in Consiglio comunale a maggio 2024: può essere cambiato con l'esame delle ultime istanze dei creditori.",
+    "I pagamenti sono quelli registrati in SIOPE sul conto della gestione commissariale aperto il 9 gennaio 2023: comprendono i pagamenti ai creditori ammessi e le spese della procedura.",
+    "Il Comune era già stato in dissesto nel 2013: quella gestione aveva un conto SIOPE separato, chiuso a marzo 2023, che qui non è contato."
+  ],
+  "curato": {
+    "aggiornato": "2026-12-12",
+    "prossimoControllo": "2027-06-30"
+  },
+  "tappe": [
+    {
+      "data": "2022-02-12",
+      "titolo": "Rendiconto 2020: disavanzo di circa 63 milioni",
+      "descrizione": "Il Consiglio comunale approva il conto consuntivo 2020, che rileva un disavanzo tecnico di circa 63 milioni di euro.",
+      "fonte": { "nome": "Comunicato del Comune, 18/10/2022", "url": "https://www.comune.caltagirone.ct.it/download/fa78a95238af4ccf94b48cfe63b94c48/comunicato_dissesto_si_e_insediato_l_organismo_straordinario_di_liquidazione.pdf" }
+    },
+    {
+      "data": "2022-06-16",
+      "titolo": "Dichiarazione di dissesto",
+      "descrizione": "Il Consiglio comunale dichiara il dissesto finanziario, a maggioranza dei presenti. Il numero della delibera (n. 22) è quello citato dalla sentenza del CGA per la Regione Siciliana riportata su eius.it.",
+      "fonte": { "nome": "Comunicato del Comune, 18/10/2022", "url": "https://www.comune.caltagirone.ct.it/download/fa78a95238af4ccf94b48cfe63b94c48/comunicato_dissesto_si_e_insediato_l_organismo_straordinario_di_liquidazione.pdf" }
+    },
+    {
+      "data": "2022-10-18",
+      "titolo": "Si insedia l'Organismo straordinario di liquidazione",
+      "descrizione": "L'organismo nominato con decreto del Presidente della Repubblica per gestire i debiti pregressi (Salvatore Mallemi, Maria Di Martino, Vincenzo Salvatore Albanese) si insedia in municipio.",
+      "fonte": { "nome": "Comunicato del Comune, 18/10/2022", "url": "https://www.comune.caltagirone.ct.it/it/novita/page/dissesto-si-e-insediato-l-organismo-straordinario-di-liquidazione" }
+    },
+    {
+      "data": "2023-01-09",
+      "titolo": "Apre il conto della gestione commissariale",
+      "descrizione": "In SIOPE compare il conto di tesoreria della gestione commissariale, da cui l'organismo paga i creditori.",
+      "fonte": { "nome": "SIOPE, anagrafica degli enti", "url": "https://www.siope.it/documenti/siope2/open/last/" }
+    },
+    {
+      "data": "2024-05-08",
+      "titolo": "Il Consiglio approva l'ipotesi di bilancio stabilmente riequilibrato 2021-2025",
+      "descrizione": "Con 10 voti favorevoli e 8 astenuti, su diffida del commissario ad acta. Il sindaco indica debiti accertati al 31/12/2020 per circa 32 milioni e 6 milioni recuperati dall'evasione e trasferiti all'organismo di liquidazione.",
+      "fonte": { "nome": "Comunicato del Comune, 09/05/2024", "url": "https://www.comune.caltagirone.ct.it/it/novita/page/il-consiglio-comunale-ha-approvato-l-ipotesi-di-bilancio-stabilmente-riequilibrato" }
+    },
+    {
+      "data": "2024-09-27",
+      "titolo": "Il Ministero dell'Interno approva il bilancio riequilibrato",
+      "descrizione": "La Direzione centrale della finanza locale approva l'ipotesi di bilancio stabilmente riequilibrato 2021-2025.",
+      "fonte": { "nome": "Comunicato del Comune, 27/09/2024 (ripreso da Agenparl)", "url": "https://agenparl.eu/2024/09/27/com-approvato-dal-ministero-dellinterno-il-bilancio-stabilmente-riequilibrato-del-comune-il-sindaco-fabio-roccuzzo-e-la-svolta-per-la-citta-sabato-28-settembre/" }
+    },
+    {
+      "data": "2024-12-03",
+      "titolo": "Approvato il bilancio di previsione 2021-2025",
+      "descrizione": "Il Consiglio comunale approva il bilancio di previsione, la prima delle prescrizioni del Ministero dopo il riequilibrio.",
+      "fonte": { "nome": "Comunicato del Comune, 04/12/2024", "url": "https://www.comune.caltagirone.ct.it/it/novita/page/consiglio-comunale-approvato-il-bilancio-di-previsione-2021-2025" }
+    }
+  ],
+  "cifre": {
+    "disavanzoRendiconto2020Centesimi": 6300000000,
+    "debitiAccertatiCentesimi": 3200000000,
+    "debitiAccertatiAl": "2020-12-31",
+    "debitiAccertatiDichiaratiIl": "2024-05-08",
+    "recuperoEvasioneTrasferitoCentesimi": 600000000
+  },
+  "pagamentiGestione": {
+    "codiceSiope": "800000968",
+    "dal": "2023-01-09",
+    "anni": [
+      { "anno": 2023, "centesimi": 402015624, "completo": true },
+      { "anno": 2024, "centesimi": 262006444, "completo": true },
+      { "anno": 2025, "centesimi": 188872208, "completo": true },
+      { "anno": 2026, "centesimi": 111038713, "completo": false, "pubblicato": "2026-12-10" }
+    ]
+  },
+  "estratto": {
+    "repository": "https://www.comune.caltagirone.ct.it/",
+    "scaricato": "2026-12-12",
+    "file": [
+      { "url": "https://www.comune.caltagirone.ct.it/download/fa78a95238af4ccf94b48cfe63b94c48/comunicato_dissesto_si_e_insediato_l_organismo_straordinario_di_liquidazione.pdf", "sha256": "0def45bee3f0cecee84fd19b09d091bf8f37b5ac302d58cf2f791150450db0a0" },
+      { "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_USCITE.2023.zip", "sha256": "b0eb1573aeecd8f1ef775e066f4f783abe4b1575f4dbda0b4bc294260ad25462" }
+    ]
+  },
+  "generato": "2026-12-12T00:00:00+00:00"
+}

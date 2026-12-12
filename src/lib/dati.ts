@@ -4,6 +4,7 @@
 import appaltiJson from "@/data/caltagirone/appalti.json";
 import irpefJson from "@/data/caltagirone/irpef.json";
 import coesioneJson from "@/data/caltagirone/opencoesione.json";
+import dissestoJson from "@/data/caltagirone/dissesto.json";
 import entrateJson from "@/data/caltagirone/entrate.json";
 import pagamentiJson from "@/data/caltagirone/pagamenti.json";
 import patrimonioJson from "@/data/caltagirone/patrimonio.json";
@@ -225,10 +226,18 @@ export const rifiuti = rifiutiJson as unknown as Dataset & {
   anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[];
 };
 
+// ------------------------------------------------------------------ Dissesto (curato a mano)
+export const dissesto = dissestoJson as unknown as Dataset & {
+  curato: { aggiornato: string; prossimoControllo: string };
+  tappe: { data: string; titolo: string; descrizione: string; fonte: { nome: string; url: string } }[];
+  cifre: { disavanzoRendiconto2020Centesimi: number; debitiAccertatiCentesimi: number; debitiAccertatiAl: string; debitiAccertatiDichiaratiIl: string; recuperoEvasioneTrasferitoCentesimi: number };
+  pagamentiGestione: { codiceSiope: string; dal: string; anni: { anno: number; centesimi: number; completo: boolean; pubblicato?: string }[] };
+};
+
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
 const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti } as unknown as DatiSegnali;
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, dissesto, scuole];
