@@ -378,6 +378,8 @@ details.more > div { padding: 0 var(--space-4) var(--space-4); display: grid; ga
 .share { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .share button, .share .button { font: inherit; font-size: 15px; font-weight: 700; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; border: 2px solid var(--line); border-radius: 999px; background: var(--raised); color: var(--text); cursor: pointer; text-decoration: none; transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.15s; }
 .share button:hover, .share .button:hover { border-color: var(--data); color: var(--text); }
+.richiesta { display: grid; gap: var(--space-3); }
+.richiesta textarea { width: 100%; font: 14px/1.5 var(--font-plex-mono), monospace; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3); resize: vertical; }
 .share button:active, .share .button:active { transform: translateY(1px); }
 .share button:first-child { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 

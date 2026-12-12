@@ -23,6 +23,8 @@ export const CITTA = {
   cap: config.citta.cap,
   istat: config.citta.istat,
   ipa: config.citta.ipa,
+  pec: config.citta.pec,
+  accessoCivicoUrl: config.citta.accessoCivicoUrl,
   regione: config.citta.regione.nome,
   provincia: config.citta.provincia.nome,
   confronto: config.confronto.length,
