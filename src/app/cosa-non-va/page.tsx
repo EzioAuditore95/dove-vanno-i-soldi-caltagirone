@@ -59,6 +59,8 @@ export default function CosaNonVaPage() {
                   <Link href={s.link}>Approfondisci →</Link>
                   <br />
                   <Link href={`/cosa-non-va/${s.id}`}>Condividi →</Link>
+                  <br />
+                  <Link href={`/cosa-non-va/${s.id}#chiedi`}>Chiedi gli atti →</Link>
                 </td>
               </tr>
             ))}

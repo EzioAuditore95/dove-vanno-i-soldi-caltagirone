@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Condividi } from "@/components/condividi";
-import { segnali } from "@/lib/dati";
+import { RichiestaAccesso } from "@/components/richiesta-accesso";
+import { richiestaAccesso } from "@/lib/accesso-civico";
+import { CITTA, segnali } from "@/lib/dati";
 
 export function generateStaticParams() {
   return segnali.map((s) => ({ id: s.id }));
@@ -69,6 +71,13 @@ async function Segnale({ params }: { params: Promise<{ id: string }> }) {
           <p className="note">Chi apre il link vede questa scheda in anteprima e arriva qui, con la fonte e la domanda da fare.</p>
         </div>
       </div>
+
+      <section className="section" id="chiedi">
+        <div className="panel">
+          <h2>Chiedi gli atti al Comune</h2>
+          <RichiestaAccesso richiesta={richiestaAccesso(s, CITTA)} pec={CITTA.pec} moduloUrl={CITTA.accessoCivicoUrl} />
+        </div>
+      </section>
 
       <p className="callout warn" style={{ marginTop: 24 }}>
         Questo punto ti dice dove guardare. Per accertare sprechi, errori o illeciti servono gli atti.

@@ -1,5 +1,5 @@
 {
-  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono tutti gli script di estrazione. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA).",
+  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono tutti gli script di estrazione. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente.",
   "citta": {
     "nome": "Caltagirone",
     "abitanti": "calatini",
@@ -8,6 +8,8 @@
     "codiceFiscale": "82000230878",
     "ipa": "c_b428",
     "cap": "95041",
+    "pec": "protocollo.caltagirone@pec.it",
+    "accessoCivicoUrl": "https://caltagirone.soluzionipa.it/openweb/trasparenza/pagina.php?id=5",
     "rgsIstituzione": "1325",
     "regione": { "nome": "Sicilia", "codice": "19" },
     "provincia": { "nome": "Città metropolitana di Catania", "sigla": "CT", "codice": "087" },
