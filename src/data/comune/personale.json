@@ -14,14 +14,14 @@
   ],
   "estratto": {
     "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
-    "commit": "c1b7343fd4fae50a867883c0b0eca19ef7d123a7",
+    "commit": "d357b48b3795f64a4df4d4558af9e798ae9a7fca",
     "file": [
       {
         "percorso": "src/data/generated/integrated/rows/rgs-conto-annuale-*.jsonl.gz"
       }
     ]
   },
-  "generato": "2026-12-10T19:47:37.222Z",
+  "generato": "2026-12-14T22:16:35.253Z",
   "dipendenti": [
     {
       "anno": 2010,

@@ -14,7 +14,7 @@
   ],
   "estratto": {
     "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
-    "commit": "c1b7343fd4fae50a867883c0b0eca19ef7d123a7",
+    "commit": "d357b48b3795f64a4df4d4558af9e798ae9a7fca",
     "file": [
       {
         "percorso": "src/data/generated/siope-municipal-detail-2024.json",
@@ -42,7 +42,7 @@
       }
     ]
   },
-  "generato": "2026-12-10T19:47:11.324Z",
+  "generato": "2026-12-14T22:16:35.253Z",
   "anni": [
     {
       "anno": 2024,
