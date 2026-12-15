@@ -1,0 +1,34 @@
+# Dove vanno i soldi dei calatini
+
+Sito civico (Next.js) che mostra ai cittadini di Caltagirone dove vanno i soldi pubblici, con dati ufficiali e fonti verificabili. Deriva da "Dove vanno i soldi degli stabiesi" (remote `upstream-castellammare`). Non è un sito del Comune. Leggi anche `AGENTS.md` e `README.md`.
+
+## Lingua
+Codice, nomi, commenti, commit e testi del sito sono in italiano. Rispondi in italiano.
+
+## Regole del progetto
+- Ogni numero mostrato ha fonte, periodo e limiti (componente `src/components/fonte.tsx`, pagina `/fonti`).
+- Un dato insolito non è un'accusa: i segnali di "Cosa non va" nascono da regole e soglie fisse in `src/lib/segnali.ts`, con la domanda da fare al Comune.
+- Il Comune si sceglie solo in `scripts/comune.config.json`: mai scrivere a mano nome o codici del Comune in `src/` (lo controlla `tests/nomi-comune.test.mjs`).
+- I file in `src/data/comune/` sono generati dagli script, tranne quelli curati a mano dagli atti (`dissesto.json`, `corte-conti.json`, `registro/novita.json`). Non modificarli a mano: rilancia l'estrattore.
+- Aliquote e tariffe del calcolatore sono in `src/lib/regole-fiscali.ts`, ognuna con il link alla fonte.
+- Next.js 16.4: le API possono differire da quanto sai. Prima di scrivere codice Next leggi la guida in `node_modules/next/dist/docs/` (vedi `AGENTS.md`).
+
+## Comandi
+- `npm ci` installa le dipendenze (Node >= 22.19)
+- `npm run dev` avvia il sito su http://localhost:3000
+- `npm test` test Node (`tests/*.test.mjs`)
+- `npm run test:py` test degli estrattori Python (`tests/python`); serve `pip install -r requirements.txt` (c'è un `.venv` locale)
+- `npm run typecheck`, `npm run lint`, `npm run build`
+- `npm run dati:aggiorna` riscarica ed estrae tutti i dati (pesante: centinaia di MB). Su Windows, se `python3` non c'è: `python -I scripts/<nome>.py`.
+
+Prima di proporre una modifica fai girare ciò che fa la CI (`.github/workflows/verifica.yml`): test, test:py, typecheck, lint, build.
+
+## Struttura
+- `src/app/` pagine (comune, appalti, pnrr, fondi-europei, personale, redditi, patrimonio, rifiuti, confronto, cosa-non-va, domande, novita, fonti, dati)
+- `src/components/` componenti; `src/lib/` logica (calcolatore, segnali, dati, conti, faq, novita)
+- `scripts/` estrattori (Python e Node) e `comune.config.json`
+- `.github/workflows/` aggiorna-dati (ogni lunedì), verifica (CI), promemoria (primo del mese)
+
+## Git
+- Fine riga sempre LF (`.gitattributes`), anche su Windows.
+- Si lavora su branch e si unisce in `main` con pull request. Deploy automatico su Vercel.
