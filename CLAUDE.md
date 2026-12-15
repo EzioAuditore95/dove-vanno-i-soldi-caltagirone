@@ -1,4 +1,4 @@
-# Dove vanno i soldi dei calatini
+# Dove vanno i soldi dei caltagironesi
 
 Sito civico (Next.js) che mostra ai cittadini di Caltagirone dove vanno i soldi pubblici, con dati ufficiali e fonti verificabili. Deriva da "Dove vanno i soldi degli stabiesi" (remote `upstream-castellammare`). Non è un sito del Comune. Leggi anche `AGENTS.md` e `README.md`.
 

@@ -5,13 +5,13 @@ import config from "../../scripts/comune.config.json";
 
 export const CITTA = {
   nome: config.citta.nome,
-  /** Gli abitanti al plurale, senza articolo («calatini»). */
+  /** Gli abitanti al plurale, senza articolo («caltagironesi»). */
   abitanti: config.citta.abitanti,
-  /** Un abitante («calatino»): «per ogni calatino». */
+  /** Un abitante («caltagironese»): «per ogni caltagironese». */
   abitante: config.citta.abitante,
-  /** Con l'articolo determinativo («i calatini», «gli acesi»). */
+  /** Con l'articolo determinativo («i caltagironesi», «gli acesi»). */
   iAbitanti: config.citta.iAbitanti,
-  /** Con la preposizione articolata («dei calatini», «degli acesi»). */
+  /** Con la preposizione articolata («dei caltagironesi», «degli acesi»). */
   deiAbitanti: config.citta.deiAbitanti,
   cap: config.citta.cap,
   istat: config.citta.istat,
@@ -24,5 +24,5 @@ export const CITTA = {
   confronto: config.confronto.length,
 } as const;
 
-/** Nome del sito: «Dove vanno i soldi dei calatini». */
+/** Nome del sito: «Dove vanno i soldi dei caltagironesi». */
 export const NOME_SITO = `Dove vanno i soldi ${CITTA.deiAbitanti}`;
