@@ -138,10 +138,22 @@ strong { font-weight: 700; }
 .brand strong { white-space: nowrap; font-family: var(--font-display); font-size: 19px; font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase; }
 .brand-sub { font-family: var(--font-display); font-size: 16px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: var(--on-brand-accent); }
 
-.nav { display: flex; gap: 2px; font-size: 15px; font-weight: 600; }
-.nav a { text-decoration: none; color: var(--on-brand-2); padding: 10px 10px; border-radius: 999px; transition: background 0.2s var(--ease), color 0.2s var(--ease); min-height: 44px; display: inline-flex; align-items: center; }
-.nav a:hover { color: var(--on-brand); background: rgba(255, 255, 255, 0.08); }
+.nav { display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 600; }
+.nav a, .nav-tendina { text-decoration: none; color: var(--on-brand-2); padding: 10px 12px; border-radius: 999px; transition: background 0.2s var(--ease), color 0.2s var(--ease); min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+.nav a:hover, .nav-tendina:hover { color: var(--on-brand); background: rgba(255, 255, 255, 0.08); }
 .nav a[aria-current="page"] { color: var(--brand); background: var(--accent); }
+
+/* Gruppi a tendina (computer). */
+.nav-gruppo { position: relative; }
+.nav-tendina { font: inherit; font-weight: 600; background: none; border: 0; cursor: pointer; gap: 6px; }
+.nav-tendina.dentro { color: var(--on-brand); background: rgba(255, 255, 255, 0.08); }
+.nav-tendina[aria-expanded="true"] { color: var(--on-brand); background: rgba(255, 255, 255, 0.12); }
+.nav-freccia { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s var(--ease); }
+.nav-tendina[aria-expanded="true"] .nav-freccia { transform: translateY(1px) rotate(-135deg); }
+.nav-titolo { display: none; }
+.nav-sotto { display: none; position: absolute; top: calc(100% + 6px); right: 0; min-width: 230px; list-style: none; margin: 0; padding: 6px; background: var(--brand-2); border-radius: var(--radius-md); box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.55); flex-direction: column; gap: 2px; z-index: 30; }
+.nav-sotto.aperta { display: flex; }
+.nav-sotto a { display: flex; border-radius: 10px; }
 
 .menu-button { display: none; font: inherit; font-weight: 700; font-size: 15px; color: var(--brand); background: var(--accent); border: 0; border-radius: 999px; padding: 0 16px; min-height: 44px; cursor: pointer; align-items: center; gap: 8px; }
 .menu-button:active { transform: translateY(1px); }
@@ -154,11 +166,15 @@ strong { font-weight: 700; }
 .menu-button[aria-expanded="true"] .menu-icon i { opacity: 0; }
 .menu-button[aria-expanded="true"] .menu-icon::after { transform: translateY(-5px) rotate(-45deg); }
 
-@media (max-width: 1240px) {
+/* Telefono e tablet: un pulsante apre tutte le voci, divise per gruppo. */
+@media (max-width: 960px) {
   .menu-button { display: inline-flex; }
   .nav { display: none; }
-  .nav.open { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; background: var(--brand); padding: var(--space-2) var(--space-4) var(--space-5); gap: 4px; font-size: 18px; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.5); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .nav.open { display: flex; flex-direction: column; align-items: stretch; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 100%); overflow-y: auto; background: var(--brand); padding: var(--space-2) var(--space-4) var(--space-5); gap: 4px; font-size: 18px; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.5); border-top: 1px solid rgba(255, 255, 255, 0.08); }
   .nav.open a { padding: 12px 16px; border-radius: var(--radius-md); }
+  .nav-tendina { display: none; }
+  .nav-titolo { display: block; padding: 14px 16px 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-brand-accent); }
+  .nav-sotto, .nav-sotto.aperta { display: flex; position: static; min-width: 0; padding: 0; background: none; box-shadow: none; }
 }
 
 /* Telefoni molto stretti: il nome resta su una riga, il pulsante menu mostra solo l'icona. */
