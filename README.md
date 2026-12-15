@@ -1,4 +1,4 @@
-# Dove vanno i soldi dei calatini
+# Dove vanno i soldi dei caltagironesi
 
 Sito civico che spiega ai cittadini di Caltagirone, con dati pubblici ufficiali, **dove vanno i soldi che versano** e quali altri soldi pubblici girano intorno alla città.
 
@@ -23,7 +23,7 @@ Sito civico che spiega ai cittadini di Caltagirone, con dati pubblici ufficiali,
 | `/amministratori` | Sindaco, giunta e consiglio comunale in carica, con le liste di elezione e i documenti pubblicati in Amministrazione trasparente | Ministero dell'Interno; giunta e documenti verificati a mano sul sito del Comune |
 | `/appalti/operatori/<nome>` | Scheda di ogni operatore economico (non indicizzata dai motori di ricerca: fra gli operatori ci sono professionisti) | ANAC |
 | `/personale` | Dipendenti del Comune 2010-2024 e costo del lavoro 2020 | RGS Conto annuale |
-| `/redditi` | Redditi e IRPEF dichiarati dai calatini | MEF Dipartimento Finanze |
+| `/redditi` | Redditi e IRPEF dichiarati dai caltagironesi | MEF Dipartimento Finanze |
 | `/patrimonio` | Immobili pubblici in città | MEF censimento immobili 2023 |
 | `/confronto` | Caltagirone e 13 Comuni siciliani simili, per abitante | SIOPE, MEF |
 | `/fonti` | Fonti, licenze, limiti e regole del calcolatore | — |
@@ -79,7 +79,7 @@ Il sito funziona per qualsiasi Comune italiano: nome, abitanti e codici stanno s
    - CAP e PEC dall'[Indice PA](https://www.indicepa.gov.it/), cercando il codice IPA;
    - `accessoCivicoUrl`: la pagina «Accesso civico» dell'Amministrazione trasparente del Comune;
    - `opencoesione.regione`: la sigla del file regionale di OpenCoesione (per esempio `SIC` per la Sicilia), da verificare insieme allo `slug` sulla pagina del territorio.
-5. **Scegli come chiamare gli abitanti.** Lo script mette «abitanti di …» e «di …». Puoi usare il nome degli abitanti, con il suo articolo: `abitanti` («calatini»), `abitante` («calatino»), `iAbitanti` («i calatini»), `deiAbitanti` («dei calatini», che dà il nome al sito).
+5. **Scegli come chiamare gli abitanti.** Lo script mette «abitanti di …» e «di …». Puoi usare il nome degli abitanti, con il suo articolo: `abitanti` («caltagironesi»), `abitante` («caltagironese»), `iAbitanti` («i caltagironesi»), `deiAbitanti` («dei caltagironesi», che dà il nome al sito).
 6. **Rivedi i Comuni di confronto** con chi conosce la zona: contano più la somiglianza e la vicinanza che il solo numero di abitanti.
 7. **Estrai i dati**: `npm run dati:aggiorna`, che riscarica anche gli snapshot per il nuovo Comune (su Windows lancia gli script Python con `python -I scripts/<nome>.py`). I file in `src/data/comune/` vengono riscritti per il nuovo Comune.
 8. **Riscrivi i dati curati a mano.** `src/lib/regole-fiscali.ts` (aliquote, TARI e IMU dalle delibere del Comune), `dissesto.json` e `corte-conti.json` descrivono Caltagirone: vanno rifatti dagli atti del tuo Comune, con i loro test. Svuota anche il registro `src/data/comune/registro/novita.json` e rifai `amministratori-verifica.json` (giunta e schede di Amministrazione trasparente, dal sito del tuo Comune). I test in `tests/segnali.test.mjs` fissano i punti critici trovati nei dati di Caltagirone: con i dati del nuovo Comune alcuni falliscono, e vanno riscritti con i suoi numeri.
