@@ -22,6 +22,7 @@
     "controlla:sito": "node scripts/controlla-sito.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0"

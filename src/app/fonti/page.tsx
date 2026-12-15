@@ -31,6 +31,10 @@ export default function FontiPage() {
           <li>Teniamo separati pagamenti, importi assegnati, stime e imposte dichiarate, e non li sommiamo tra loro.</li>
           <li>Un valore insolito ti dice dove guardare. Per accertare uno spreco servono gli atti.</li>
           <li>I confronti usano solo misure compatibili, per abitante.</li>
+          <li>
+            Contiamo le visite con Vercel Web Analytics: solo numeri complessivi (pagine viste, provenienza, tipo di dispositivo), senza
+            cookie e senza riconoscere chi visita. Il calcolatore non invia a nessuno il reddito che scrivi.
+          </li>
         </ul>
       </section>
 
