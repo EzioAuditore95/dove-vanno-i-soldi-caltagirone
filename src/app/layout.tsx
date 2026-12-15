@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import Link from "next/link";
+import { Statistiche } from "@/components/statistiche";
 import { Marchio } from "@/components/marchio";
 import { Nav } from "@/components/nav";
 import { SITE_URL } from "@/lib/sito";
@@ -70,6 +71,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
           </div>
         </footer>
+        {/* Statistiche di visita senza cookie: solo nelle build di Vercel, dove lo script esiste (/_vercel/insights). */}
+        {process.env.VERCEL === "1" && <Statistiche />}
       </body>
     </html>
   );
