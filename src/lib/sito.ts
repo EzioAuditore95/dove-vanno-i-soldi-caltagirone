@@ -7,7 +7,7 @@ import config from "../../scripts/comune.config.json";
 export const DOMINIO: string | null = config.sito.dominio;
 
 /** Chi ha realizzato il sito e dove sta il codice: i credits a fondo pagina (null: non si mostrano). */
-export const AUTORE: { nome: string; github: string } | null = (config.sito as { autore?: { nome: string; github: string } | null }).autore ?? null;
+export const AUTORE: string | null = (config.sito as { autore?: string | null }).autore ?? null;
 export const REPOSITORY: string | null = (config.sito as { repository?: string | null }).repository ?? null;
 
 const produzione = DOMINIO ?? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? null;

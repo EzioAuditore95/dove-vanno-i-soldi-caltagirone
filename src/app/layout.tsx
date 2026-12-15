@@ -74,18 +74,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a>; per i dati valgono le licenze
               dei singoli enti. <Link href="/fonti">Fonti e metodo</Link> · <Link href="/domande">Domande frequenti</Link> · <Link href="/dati">Scarica i dati</Link> · <Link href="/novita">Cosa è cambiato</Link>.
             </p>
-            {(AUTORE || REPOSITORY) && (
+            {AUTORE && (
               <p className="footer-credits">
-                {AUTORE && (
-                  <>
-                    Realizzato da {AUTORE.nome} (<a href={`https://github.com/${AUTORE.github}`}>@{AUTORE.github}</a> su GitHub).{" "}
-                  </>
-                )}
+                Realizzato da {AUTORE}
                 {REPOSITORY && (
                   <>
-                    Il codice del sito è nella repository <a href={REPOSITORY}>{REPOSITORY.split("/").pop()}</a>: segnalazioni e proposte sono benvenute.
+                    {" "}
+                    (<a href={REPOSITORY}>repository su GitHub</a>)
                   </>
                 )}
+                .
               </p>
             )}
           </div>
