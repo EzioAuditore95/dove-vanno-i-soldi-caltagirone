@@ -42,12 +42,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </p>
         <header className="site-header">
           <div className="wrap">
-            <Link className="brand" href="/" aria-label={`${NOME_SITO}: pagina iniziale`}>
+            <Link className="brand" href="/">
               <Marchio className="brand-mark" />
               <span className="brand-text">
                 <strong>Dove vanno i soldi</strong>
                 <span className="brand-sub">{CITTA.deiAbitanti}</span>
               </span>
+              <span className="sr-only">: pagina iniziale</span>
             </Link>
             <Nav />
           </div>

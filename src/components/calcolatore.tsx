@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { BarList } from "@/components/bar-list";
 import { TARI_DISPONIBILE, stimaImposte, stimaImu, stimaTari, type TipoImmobile, type TipoReddito } from "@/lib/calcolatore";
+import { calcoloDaIndirizzo, indirizzoCalcolo } from "@/lib/calcolo-condiviso";
 import { euro } from "@/lib/format";
 import { ADDIZIONALE_COMUNALE, ADDIZIONALE_COMUNALE_DESCRIZIONE, ADDIZIONALE_REGIONALE_DESCRIZIONE, ANNO_FISCALE } from "@/lib/regole-fiscali";
 import { CITTA } from "@/lib/comune";
@@ -22,6 +23,8 @@ const IMMOBILI: [TipoImmobile, string][] = [
   ["principale-lusso", "Abitazione principale di lusso (A/1, A/8, A/9)"],
 ];
 
+const formatoImporto = (n: number) => new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 2 }).format(n);
+
 function leggiImporto(s: string): number {
   // Accetta "22.500", "22500", "22 500" e "22500,50".
   const pulito = s.replace(/[\s.€]/g, "").replace(",", ".");
@@ -31,12 +34,27 @@ function leggiImporto(s: string): number {
 
 export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { redditoIniziale: number; quoteComune: Quota[]; annoScontrino: number }) {
   const id = useId();
-  const [testo, setTesto] = useState(new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(redditoIniziale));
+  const [testo, setTesto] = useState(formatoImporto(redditoIniziale));
   const [tipo, setTipo] = useState<TipoReddito>("dipendente");
   const [mq, setMq] = useState("");
   const [persone, setPersone] = useState(2);
   const [rendita, setRendita] = useState("");
   const [immobile, setImmobile] = useState<TipoImmobile>("seconda-casa");
+
+  const [copiato, setCopiato] = useState(false);
+
+  // Un link condiviso (/?reddito=…&tipo=…#tu) riempie il calcolatore con i suoi valori.
+  useEffect(() => {
+    const c = calcoloDaIndirizzo(window.location.search);
+    /* eslint-disable react-hooks/set-state-in-effect -- l'indirizzo si legge solo nel browser, dopo il primo disegno */
+    if (c.reddito !== undefined) setTesto(formatoImporto(c.reddito));
+    if (c.tipo) setTipo(c.tipo);
+    if (c.mq !== undefined) setMq(formatoImporto(c.mq));
+    if (c.persone !== undefined) setPersone(c.persone);
+    if (c.rendita !== undefined) setRendita(formatoImporto(c.rendita));
+    if (c.immobile) setImmobile(c.immobile);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
 
   const reddito = leggiImporto(testo);
   const s = stimaImposte({ reddito, tipo });
@@ -53,6 +71,24 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
   const totale = totaleReddito + r(tari.tari) + r(tari.tefa) + r(tari.arera) + r(imu);
   // L'addizionale e l'IMU entrano nel bilancio generale; la TARI paga il servizio rifiuti.
   const generale = s.comune + imu;
+
+  const condividi = async () => {
+    const url = `${window.location.origin}/${indirizzoCalcolo({ reddito, tipo, mq: leggiImporto(mq), persone, rendita: leggiImporto(rendita), immobile })}`;
+    const testoCondiviso = `Con ${euro(reddito)} di reddito verso ogni anno circa ${euro(totale)}, di cui ${euro(alComune)} al Comune di ${CITTA.nome}. Fai il calcolo anche tu:`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Quanto versi, e a chi?", text: testoCondiviso, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setCopiato(true);
+      setTimeout(() => setCopiato(false), 3000);
+    } catch (e) {
+      // Chi chiude la finestra di condivisione non ha sbagliato niente.
+      if (e instanceof DOMException && e.name === "AbortError") return;
+      window.prompt("Copia il link al calcolo:", url);
+    }
+  };
 
   return (
     <div className="calc">
@@ -188,6 +224,17 @@ export function Calcolatore({ redditoIniziale, quoteComune, annoScontrino }: { r
             {ADDIZIONALE_COMUNALE.esenzioneFino > 0 ? `sei sotto la soglia di esenzione di ${euro(ADDIZIONALE_COMUNALE.esenzioneFino)} oppure ` : ""}non devi IRPEF dopo le
             detrazioni.
           </p>
+        )}
+
+        {reddito > 0 && (
+          <div className="calc-condividi">
+            <button type="button" className="tc-pulsante tc-secondario" onClick={condividi}>
+              {copiato ? "Link copiato ✓" : "Condividi questo calcolo"}
+            </button>
+            <span className="note" aria-live="polite">
+              Il link contiene i valori che hai scritto, compreso il reddito: chi lo apre vede lo stesso calcolo.
+            </span>
+          </div>
         )}
 
         <p className="note">

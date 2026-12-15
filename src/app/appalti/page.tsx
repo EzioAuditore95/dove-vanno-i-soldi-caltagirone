@@ -5,6 +5,8 @@ import { appalti, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
+import { TabellaCercabile } from "@/components/tabella-cercabile";
+import { dataOrdinabile } from "@/lib/tabella";
 
 export const metadata: Metadata = {
   title: "Appalti del Comune",
@@ -71,34 +73,42 @@ export default function AppaltiPage() {
       <section className="section">
         <div className="section-head">
           <h2>Tutte le aggiudicazioni</h2>
-          <p>Dalla più recente. Il <Spiega id="aggiudicazione">CIG</Spiega> è il codice identificativo della gara: cercandolo sul portale ANAC trovi oggetto e procedura.</p>
+          <p>Dalla più recente: tocca il titolo di una colonna per cambiare ordine. Il <Spiega id="aggiudicazione">CIG</Spiega> è il codice identificativo della gara: aprendolo trovi oggetto e procedura sul portale ANAC.</p>
         </div>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>CIG</th>
-                <th>Aggiudicatario</th>
-                <th className="n">Importo</th>
-              </tr>
-            </thead>
-            <tbody>
-              {appalti.aggiudicazioni.map((a) => (
-                <tr key={`${a.cig}-${a.data}-${a.importoCentesimi}`}>
-                  <td style={{ whiteSpace: "nowrap" }}>{data(a.data)}</td>
-                  <td>
-                    <a className="num" href={`https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=${a.cig}&standalone=2`}>
-                      {a.cig}
-                    </a>
-                  </td>
-                  <td>{a.fornitori.map((n) => leggibile(nomeOperatoreAppalti(n))).join(" · ")}</td>
-                  <td className="n">{euro((a.importoCentesimi ?? 0) / 100, true)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <TabellaCercabile
+          nomeRighe={["aggiudicazione", "aggiudicazioni"]}
+          nessuna="Nessuna aggiudicazione trovata."
+          etichettaImporto="aggiudicati"
+          segnaposto="Nome dell'operatore o CIG…"
+          ordine={{ col: 0, dir: -1 }}
+          colonne={[
+            { nome: "Data", titolo: "Data" },
+            { nome: "CIG", titolo: <Spiega id="aggiudicazione">CIG</Spiega> },
+            { nome: "Aggiudicatario", titolo: "Aggiudicatario", larghezza: 220 },
+            { nome: "Importo", titolo: "Importo", numerica: true },
+          ]}
+          filtri={[
+            { chiave: "anno", titolo: "Anno", tutti: "Tutti gli anni" },
+            { chiave: "operatori", titolo: "Operatori", tutti: "Tutte le aggiudicazioni" },
+          ]}
+          righe={appalti.aggiudicazioni.map((a, i) => {
+            const importo = (a.importoCentesimi ?? 0) / 100;
+            return {
+              id: `${a.cig}-${a.data}-${i}`,
+              importo,
+              filtri: {
+                anno: a.data?.slice(0, 4) ?? "Non indicato",
+                operatori: a.attribuzione === "single-operator" ? "Un solo operatore" : a.attribuzione === "multi-operator" ? "Più operatori" : "Non identificato",
+              },
+              celle: [
+                { t: data(a.data), v: dataOrdinabile(a.data) },
+                { t: a.cig, href: `https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=${a.cig}&standalone=2` },
+                { t: a.fornitori.map((n) => leggibile(nomeOperatoreAppalti(n))).join(" · ") },
+                { t: euro(importo, true), v: importo },
+              ],
+            };
+          })}
+        />
         <Fonte dataset={appalti} />
       </section>
     </div>

@@ -36,6 +36,7 @@ npm run dev      # http://localhost:3000
 npm test         # calcolatore, coerenza dei dati, segnali
 npm run test:py  # funzioni degli estrattori Python (serve Python 3)
 npm run build
+npm start & npm run controlla:sito   # il sito costruito in Chromium: link, console, accessibilità, telefono
 ```
 
 ## Aggiornare i dati

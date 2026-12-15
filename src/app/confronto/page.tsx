@@ -72,7 +72,7 @@ export default function ConfrontoPage() {
       </section>
 
       <section className="section">
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead>
               <tr>

@@ -43,7 +43,7 @@ export default function FontiPage() {
             Se una fonte non risponde restano i dati della settimana prima, e qui lo diciamo.
           </p>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -114,7 +114,7 @@ export default function FontiPage() {
           detrazioni, resta IRPEF da pagare. Per la casa applica le tariffe TARI 2026 (quota per metro quadro e per numero di persone, più <Spiega id="tari">TEFA e componenti ARERA</Spiega>) e le aliquote IMU 2026 alla <Spiega id="imu">rendita catastale</Spiega>. Non considera familiari a carico, spese detraibili, oneri deducibili né le riduzioni TARI: è una
           stima per capire l&apos;ordine di grandezza, non un calcolo fiscale.
         </p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead>
               <tr>

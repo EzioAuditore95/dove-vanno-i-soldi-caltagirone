@@ -94,7 +94,7 @@ export default function RifiutiPage() {
       <section className="section">
         <h2>Dove vanno i soldi del servizio</h2>
         <p className="note">Le voci del <Spiega id="costo-rifiuti">costo del servizio</Spiega> dichiarate a ISPRA.</p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead>
               <tr>

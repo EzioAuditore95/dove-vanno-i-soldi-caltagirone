@@ -45,7 +45,7 @@ export default function PatrimonioPage() {
           <h2>Fabbricati fermi</h2>
           <p>Stato d&apos;uso dichiarato dall&apos;ente proprietario.</p>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead>
               <tr>
