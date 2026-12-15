@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { opencoesione, type ProgettoCoesione } from "@/lib/dati";
-import { data, euro, euroMln, leggibile, numero, percentuale } from "@/lib/format";
+import { euro, euroMln, numero, percentuale } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
+import { TabellaCercabile } from "@/components/tabella-cercabile";
+import { anteprimaFondi } from "@/lib/righe-fondi";
 
 export const metadata: Metadata = {
   title: "Fondi europei e di coesione",
@@ -40,8 +42,8 @@ export default function FondiEuropeiPage() {
   const ritardo = qui.filter((p) => p.stato === "In corso" && p.finePrevista && p.finePrevista < opencoesione.dataDati);
   const perStato = raggruppa(qui, (p) => p.stato ?? "Non indicato");
   const perTema = raggruppa(qui, (p) => p.tema ?? "Non indicato").slice(0, 10);
+  const anteprima = anteprimaFondi();
   const perCiclo = raggruppa(qui, (p) => p.ciclo || "Non indicato").sort((a, b) => a.nome.localeCompare(b.nome));
-  const principali = [...qui].sort((a, b) => fin(b) - fin(a)).slice(0, 40);
 
   return (
     <div className="wrap">
@@ -112,49 +114,42 @@ export default function FondiEuropeiPage() {
 
       <section className="section">
         <div className="section-head">
-          <h2>I {principali.length} progetti più grandi</h2>
+          <h2>Tutti i progetti</h2>
           <p>
             Le righe in rosa, con l&apos;etichetta <span className="tag up">Comune</span>, sono i progetti che il Comune di{" "}
             {CITTA.nome} gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono Regione, ASL,
-            EAV, imprese private e altri enti.
+            scuole, imprese private e altri enti.
           </p>
           <p>
-            Trovi tutti i {numero(tutti.length)} progetti, con le schede di dettaglio, su{" "}
+            Per i {numero(altrove.length)} progetti che coinvolgono anche altri Comuni l&apos;importo è quello dell&apos;intero progetto:
+            per questo non entra nella somma qui sotto. Il titolo porta alla scheda del progetto su{" "}
             <a href={opencoesione.fonte.url}>OpenCoesione</a>.
           </p>
         </div>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Progetto</th>
-                <th><Spiega id="soggetto-attuatore">Chi lo gestisce</Spiega></th>
-                <th className="n">Assegnato</th>
-                <th className="n">Pagato</th>
-                <th>Stato</th>
-                <th>Fine prevista</th>
-              </tr>
-            </thead>
-            <tbody>
-              {principali.map((p) => (
-                <tr key={p.codice} className={p.delComune ? "me" : undefined}>
-                  <td style={{ minWidth: 260 }}>
-                    {p.link ? <a href={p.link}>{p.titolo}</a> : p.titolo}
-                    <div className="note">
-                      {p.delComune && <span className="tag up">Comune</span>}
-                      {p.tema} · {p.fondo} {p.ciclo}
-                    </div>
-                  </td>
-                  <td style={{ minWidth: 160 }}>{p.soggetto ? leggibile(p.soggetto) : "Non indicato"}</td>
-                  <td className="n">{euro(fin(p))}</td>
-                  <td className="n">{euro(pag(p))}</td>
-                  <td>{p.stato}</td>
-                  <td>{data(p.fineEffettiva ?? p.finePrevista)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <TabellaCercabile
+          nomeRighe={["progetto", "progetti"]}
+          nessuna="Nessun progetto trovato."
+          etichettaImporto="assegnati ai progetti solo in città"
+          segnaposto="Parole del titolo, ente, fondo…"
+          ordine={{ col: 2, dir: -1 }}
+          colonne={[
+            { nome: "Progetto", titolo: "Progetto", larghezza: 260 },
+            { nome: "Chi lo gestisce", titolo: <Spiega id="soggetto-attuatore">Chi lo gestisce</Spiega>, larghezza: 160 },
+            { nome: "Assegnato", titolo: "Assegnato", numerica: true },
+            { nome: "Pagato", titolo: "Pagato", numerica: true },
+            { nome: "Stato", titolo: "Stato" },
+            { nome: "Fine prevista", titolo: "Fine prevista" },
+          ]}
+          filtri={[
+            { chiave: "dove", titolo: "Dove", tutti: "Tutti i progetti" },
+            { chiave: "gestione", titolo: "Chi lo gestisce", tutti: "Tutti gli enti" },
+            { chiave: "stato", titolo: "Stato", tutti: "Tutti" },
+            { chiave: "tema", titolo: "Tema", tutti: "Tutti i temi" },
+            { chiave: "ciclo", titolo: "Ciclo", tutti: "Tutti i cicli" },
+          ]}
+          righe={anteprima.righe}
+          tutte={{ url: "/fondi-europei/progetti.json", n: anteprima.n, somma: anteprima.somma, opzioni: anteprima.opzioni }}
+        />
         <Fonte dataset={opencoesione} />
       </section>
     </div>

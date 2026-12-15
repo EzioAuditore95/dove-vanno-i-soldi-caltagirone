@@ -5,6 +5,8 @@ import { isComune, pnrr } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
+import { TabellaCercabile } from "@/components/tabella-cercabile";
+import { dataOrdinabile } from "@/lib/tabella";
 
 export const metadata: Metadata = {
   title: "PNRR in città",
@@ -41,8 +43,6 @@ export default function PnrrPage() {
   )
     .sort((a, b) => b.euro - a.euro)
     .slice(0, 10);
-
-  const ordinati = [...progetti].sort((a, b) => attribuito(b) - attribuito(a));
 
   return (
     <div className="wrap">
@@ -100,44 +100,50 @@ export default function PnrrPage() {
             {CITTA.nome} gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono ministeri,
             Regione, scuole e altri enti.
           </p>
-          <p>In ordine di importo attribuito a {CITTA.nome}. Con il codice <Spiega id="cup">CUP</Spiega> ritrovi ogni progetto su OpenCUP.</p>
+          <p>In ordine di importo attribuito a {CITTA.nome}: tocca il titolo di una colonna per cambiare ordine. Con il codice <Spiega id="cup">CUP</Spiega> ritrovi ogni progetto su OpenCUP: il titolo porta alla sua scheda.</p>
         </div>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Progetto</th>
-                <th><Spiega id="soggetto-attuatore">Chi lo gestisce</Spiega></th>
-                <th className="n">A {CITTA.nome}</th>
-                <th className="n">Totale progetto</th>
-                <th>Stato</th>
-                <th>Fine prevista</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ordinati.map((p) => (
-                <tr key={`${p.cup}-${p.titolo}-${p.soggettoAttuatore}`} className={isComune(p.soggettoAttuatore) ? "me" : undefined}>
-                  <td style={{ minWidth: 260 }}>
-                    {leggibile(p.titolo)}
-                    <div className="note">
-                      {isComune(p.soggettoAttuatore) && <span className="tag up">Comune</span>}
-                      {p.submisura} ·{" "}
-                      <a href={`https://www.opencup.gov.it/portale/web/opencup/home/progetto/-/cup/${p.cup}`}>CUP {p.cup}</a>
-                    </div>
-                  </td>
-                  <td style={{ minWidth: 180 }}>{leggibile(p.soggettoAttuatore)}</td>
-                  <td className="n">{euro(attribuito(p))}</td>
-                  <td className="n">
-                    {euro((p.finanziamentoTotaleCentesimi ?? 0) / 100)}
-                    {p.localizzazioni > 1 && <div className="note">{p.localizzazioni} Comuni</div>}
-                  </td>
-                  <td>{p.stato}</td>
-                  <td>{data(p.fineEffettiva ?? p.finePrevista)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <TabellaCercabile
+          nomeRighe={["progetto", "progetti"]}
+          nessuna="Nessun progetto trovato."
+          etichettaImporto={`attribuiti a ${CITTA.nome}`}
+          segnaposto="Parole del titolo, ente, CUP…"
+          ordine={{ col: 2, dir: -1 }}
+          colonne={[
+            { nome: "Progetto", titolo: "Progetto", larghezza: 260 },
+            { nome: "Chi lo gestisce", titolo: <Spiega id="soggetto-attuatore">Chi lo gestisce</Spiega>, larghezza: 180 },
+            { nome: `A ${CITTA.nome}`, titolo: `A ${CITTA.nome}`, numerica: true },
+            { nome: "Totale progetto", titolo: "Totale progetto", numerica: true },
+            { nome: "Stato", titolo: "Stato" },
+            { nome: "Fine prevista", titolo: "Fine prevista" },
+          ]}
+          filtri={[
+            { chiave: "gestione", titolo: "Chi lo gestisce", tutti: "Tutti gli enti" },
+            { chiave: "missione", titolo: "Obiettivo del Piano", tutti: "Tutti gli obiettivi" },
+            { chiave: "stato", titolo: "Stato", tutti: "Tutti" },
+          ]}
+          righe={progetti.map((p, i) => {
+            const delComune = isComune(p.soggettoAttuatore);
+            const fine = p.fineEffettiva ?? p.finePrevista;
+            return {
+              id: `${p.cup}-${i}`,
+              me: delComune,
+              importo: attribuito(p),
+              filtri: { gestione: delComune ? "Il Comune" : "Altri enti", missione: p.missioneDescrizione, stato: p.stato },
+              celle: [
+                { t: leggibile(p.titolo), href: `https://www.opencup.gov.it/portale/web/opencup/home/progetto/-/cup/${p.cup}`, tag: delComune ? "Comune" : undefined, nota: `${p.submisura} · CUP ${p.cup}` },
+                { t: leggibile(p.soggettoAttuatore) },
+                { t: euro(attribuito(p)), v: attribuito(p) },
+                {
+                  t: euro((p.finanziamentoTotaleCentesimi ?? 0) / 100),
+                  v: (p.finanziamentoTotaleCentesimi ?? 0) / 100,
+                  nota: p.localizzazioni > 1 ? `${p.localizzazioni} Comuni` : undefined,
+                },
+                { t: p.stato },
+                { t: data(fine), v: dataOrdinabile(fine) },
+              ],
+            };
+          })}
+        />
         <Fonte dataset={pnrr} />
       </section>
     </div>
