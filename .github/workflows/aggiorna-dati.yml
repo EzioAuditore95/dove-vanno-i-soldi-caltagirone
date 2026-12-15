@@ -96,10 +96,12 @@ jobs:
 
       # Per le fonti che possono non rispondere, registra da quando non si aggiornano
       # (pagina /fonti, home e riquadro "Fonte"). Il file cambia solo quando cambia l'esito.
+      # OpenCoesione rifiuta sempre i server di GitHub e si aggiorna dal computer:
+      # un suo rifiuto qui non vuol dire che i dati sono fermi, quindi non si registra.
       - name: Registra lo stato delle fonti
         run: >-
           node scripts/stato-fonti.mjs
-          coesione=${{ steps.coesione.outcome }}
+          coesione=${{ steps.coesione.outcome == 'failure' && 'skipped' || steps.coesione.outcome }}
           rifiuti=${{ steps.rifiuti.outcome }}
           pagamenti=${{ steps.pagamenti.outcome }}
           anac=${{ steps.anac.outcome }}

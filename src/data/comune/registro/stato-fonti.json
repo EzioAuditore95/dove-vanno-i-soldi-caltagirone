@@ -3,8 +3,8 @@
   "spiegazione": "Esito dell'aggiornamento settimanale per le fonti che possono non rispondere: cambia solo quando una fonte smette o ricomincia di aggiornarsi.",
   "fonti": {
     "coesione": {
-      "esito": "non-aggiornato",
-      "dal": "2026-12-14"
+      "esito": "ok",
+      "dal": "2026-12-15"
     },
     "rifiuti": {
       "esito": "ok",
