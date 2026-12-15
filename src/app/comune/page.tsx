@@ -4,7 +4,7 @@ import { BarList } from "@/components/bar-list";
 import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
 import { Spiega } from "@/components/spiega";
-import { CITTA, corteConti, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
+import { CITTA, titoliPerAnno, corteConti, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ export default function ComunePage() {
   const inc = siopeAnno("incassi", anno).citta;
   const pag = siopeAnno("pagamenti", anno).citta;
   const pop = pag.popolazione;
-  const anniTabella = [...new Set(siope.anni.map((a) => a.anno))].sort();
+  const anniTabella = titoliPerAnno();
 
   return (
     <div className="wrap">
@@ -103,15 +103,12 @@ export default function ComunePage() {
             <thead>
               <tr>
                 <th>Voce</th>
-                {anniTabella.map((a) => {
-                  const y = siopeAnno("pagamenti", a);
-                  return (
-                    <th key={a} className="n">
-                      {a}
-                      {!y.completo && ` (gen-${nomeMese(y.ultimoMese).slice(0, 3)})`}
-                    </th>
-                  );
-                })}
+                {anniTabella.map((y) => (
+                  <th key={y.anno} className="n">
+                    {y.anno}
+                    {!y.completo && " (in corso)"}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
@@ -131,18 +128,19 @@ export default function ComunePage() {
                     {tipo === "incassi" ? "↓ " : "↑ "}
                     {label}
                   </td>
-                  {anniTabella.map((a) => {
-                    const t = siopeAnno(tipo, a).citta.perTitolo.find((x) => x.codice === cod);
-                    return (
-                      <td key={a} className="n">
-                        {euroMln((t?.centesimi ?? 0) / 100)}
-                      </td>
-                    );
-                  })}
+                  {anniTabella.map((y) => (
+                    <td key={y.anno} className="n">
+                      {euroMln((y[tipo][cod] ?? 0) / 100)}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
-            <caption>↓ incassi · ↑ pagamenti. Il {anniTabella.at(-1)} è parziale: confrontalo con cautela con gli anni interi.</caption>
+            <caption>
+              ↓ incassi · ↑ pagamenti. Il {anniTabella.at(-1)!.anno} è parziale
+              {anniTabella.at(-1)!.pubblicato && ` (dati pubblicati il ${data(anniTabella.at(-1)!.pubblicato!)})`}: confrontalo con cautela con
+              gli anni interi.
+            </caption>
           </table>
         </div>
         <Fonte dataset={siope} />

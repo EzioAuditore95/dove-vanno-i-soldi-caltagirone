@@ -68,7 +68,7 @@ export const entrate = entrateJson as unknown as Dataset & { gruppi: { id: strin
 export const ultimoAnnoEntrate = entrate.anni.filter((a) => a.completo).at(-1)!;
 
 // ------------------------------------------------------------------ SIOPE
-import type { EnteSiope } from "./conti";
+import { calcolaTitoliPerAnno, type EnteSiope } from "./conti";
 export { titolo, totaleProprio, type EnteSiope, type Titolo } from "./conti";
 type AnnoSiope = { anno: number; ultimoMese: number; completo: boolean; tipo: "pagamenti" | "incassi"; citta: EnteSiope; confronto: EnteSiope[] };
 export const siope = siopeJson as unknown as Dataset & { anni: AnnoSiope[] };
@@ -78,6 +78,12 @@ export function siopeAnno(tipo: "pagamenti" | "incassi", anno: number) {
   if (!y) throw new Error(`SIOPE ${tipo} ${anno} non disponibile`);
   return y;
 }
+
+/** Incassi e pagamenti della città per titolo, anno per anno, dai nostri estratti SIOPE (vedi calcolaTitoliPerAnno). */
+export function titoliPerAnno() {
+  return calcolaTitoliPerAnno(voci.anni, entrate.anni);
+}
+export { type TitoliAnno } from "./conti";
 
 export const anniSiopeCompleti = [...new Set(siope.anni.filter((a) => a.completo).map((a) => a.anno))].sort();
 export const ultimoAnnoSiope = Math.max(...anniSiopeCompleti);
