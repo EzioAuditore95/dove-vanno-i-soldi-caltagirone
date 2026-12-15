@@ -20,7 +20,7 @@ Sito civico che spiega ai cittadini di Caltagirone, con dati pubblici ufficiali,
 | `/fondi-europei` | Progetti dei fondi di coesione localizzati in città | OpenCoesione |
 | `/pnrr` | Progetti PNRR localizzati in città | Italia Domani (ReGiS) |
 | `/appalti` | Aggiudicazioni del Comune con oggetto e procedura, operatori, appalti legati ai progetti PNRR e dei fondi europei (CUP) | ANAC |
-| `/amministratori` | Sindaco, giunta e consiglio comunale in carica, con le liste di elezione | Ministero dell'Interno |
+| `/amministratori` | Sindaco, giunta e consiglio comunale in carica, con le liste di elezione e i documenti pubblicati in Amministrazione trasparente | Ministero dell'Interno; giunta e documenti verificati a mano sul sito del Comune |
 | `/appalti/operatori/<nome>` | Scheda di ogni operatore economico (non indicizzata dai motori di ricerca: fra gli operatori ci sono professionisti) | ANAC |
 | `/personale` | Dipendenti del Comune 2010-2024 e costo del lavoro 2020 | RGS Conto annuale |
 | `/redditi` | Redditi e IRPEF dichiarati dai calatini | MEF Dipartimento Finanze |
@@ -66,6 +66,8 @@ Alcuni file sono curati a mano dagli atti (`dissesto.json`, `corte-conti.json`) 
 
 Quando OpenCoesione, ISPRA, la Ragioneria o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
 
+La giunta della pagina `/amministratori` e i documenti di Amministrazione trasparente vengono da `src/data/comune/registro/amministratori-verifica.json`, compilato a mano: il sito del Comune non risponde ai server di GitHub e l'Anagrafe del Ministero resta indietro dopo i rimpasti. Va ricontrollato dopo ogni cambio in giunta e almeno una volta l'anno, quando escono le nuove dichiarazioni.
+
 ## Il tuo Comune in 10 passi
 
 Il sito funziona per qualsiasi Comune italiano: nome, abitanti e codici stanno solo in `scripts/comune.config.json`, e un test (`tests/nomi-comune.test.mjs`) fallisce se il nome del Comune compare scritto a mano nel codice di `src/`.
@@ -80,7 +82,7 @@ Il sito funziona per qualsiasi Comune italiano: nome, abitanti e codici stanno s
 5. **Scegli come chiamare gli abitanti.** Lo script mette «abitanti di …» e «di …». Puoi usare il nome degli abitanti, con il suo articolo: `abitanti` («calatini»), `abitante` («calatino»), `iAbitanti` («i calatini»), `deiAbitanti` («dei calatini», che dà il nome al sito).
 6. **Rivedi i Comuni di confronto** con chi conosce la zona: contano più la somiglianza e la vicinanza che il solo numero di abitanti.
 7. **Estrai i dati**: `npm run dati:aggiorna`, che riscarica anche gli snapshot per il nuovo Comune (su Windows lancia gli script Python con `python -I scripts/<nome>.py`). I file in `src/data/comune/` vengono riscritti per il nuovo Comune.
-8. **Riscrivi i dati curati a mano.** `src/lib/regole-fiscali.ts` (aliquote, TARI e IMU dalle delibere del Comune), `dissesto.json` e `corte-conti.json` descrivono Caltagirone: vanno rifatti dagli atti del tuo Comune, con i loro test. Svuota anche il registro `src/data/comune/registro/novita.json`. I test in `tests/segnali.test.mjs` fissano i punti critici trovati nei dati di Caltagirone: con i dati del nuovo Comune alcuni falliscono, e vanno riscritti con i suoi numeri.
+8. **Riscrivi i dati curati a mano.** `src/lib/regole-fiscali.ts` (aliquote, TARI e IMU dalle delibere del Comune), `dissesto.json` e `corte-conti.json` descrivono Caltagirone: vanno rifatti dagli atti del tuo Comune, con i loro test. Svuota anche il registro `src/data/comune/registro/novita.json` e rifai `amministratori-verifica.json` (giunta e schede di Amministrazione trasparente, dal sito del tuo Comune). I test in `tests/segnali.test.mjs` fissano i punti critici trovati nei dati di Caltagirone: con i dati del nuovo Comune alcuni falliscono, e vanno riscritti con i suoi numeri.
 9. **Rivedi i testi legati alla regione.** Le pagine spiegano che in Sicilia non c'è OpenCivitas e citano la Regione Siciliana e la sua Sezione della Corte dei conti. Per un Comune di una Regione a statuto ordinario si può aggiungere il confronto con il fabbisogno standard.
 10. **Controlla e pubblica**: `npm test`, `npm run test:py`, `npm run build`, poi un progetto su Vercel collegato al fork. Se hai un dominio, mettilo in `sito.dominio` nella configurazione (senza `https://`): canonical, anteprime social, sitemap, robots e feed RSS lo useranno. Senza dominio (`null`) il sito usa l'indirizzo di produzione di Vercel. Il workflow del lunedì aggiorna i dati da solo. Per contare le visite attiva Web Analytics nella scheda Analytics del progetto Vercel: il sito carica lo script solo nelle build di Vercel, senza cookie e togliendo dall'indirizzo parametri e ancora (un link al calcolatore può contenere il reddito).
 
