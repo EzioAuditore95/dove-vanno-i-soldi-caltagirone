@@ -124,12 +124,16 @@ strong { font-weight: 700; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-4); }
 
 /* Avviso su tutte le pagine: i colori sono quelli del Comune, il sito no. */
+.avviso-corto { display: none; }
 .avviso-non-ufficiale { margin: 0; background: var(--brand-3); color: var(--on-brand); font-size: 14px; line-height: 1.4; text-align: center; padding: 6px var(--space-4); }
 .avviso-non-ufficiale a { color: var(--on-brand); text-decoration: underline; white-space: nowrap; }
 .avviso-non-ufficiale a:hover { color: var(--on-brand-accent); }
 .avviso-non-ufficiale :focus-visible { outline-color: var(--on-brand); }
 .site-header { background: var(--brand); color: var(--on-brand); position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06); }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 60px; }
+.site-header .wrap { display: flex; align-items: center; gap: var(--space-2); min-height: 60px; }
+.site-header .brand { margin-right: auto; }
+/* Sul computer la ricerca sta in fondo al menu, sul telefono prima del pulsante "Menu". */
+@media (min-width: 961px) { .cerca-link { order: 1; } }
 .site-header :focus-visible, .hero :focus-visible, .alert-band :focus-visible, .site-footer :focus-visible { outline-color: var(--accent); }
 .brand { text-decoration: none; display: flex; align-items: center; gap: 10px; color: var(--on-brand); }
 .brand:hover { color: var(--on-brand); }
@@ -350,16 +354,18 @@ details.more > div { padding: 0 var(--space-4) var(--space-4); display: grid; ga
 /* Tabelle con ricerca e filtri */
 .tabella-cercabile { display: grid; gap: var(--space-3); }
 .tc-strumenti { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); align-items: end; }
+.tc-filtri { display: contents; }
+.tc-mostra-filtri, .tc-ordine { display: none; }
 .tc-cerca { grid-column: 1 / -1; }
 @media (min-width: 900px) { .tc-cerca { grid-column: span 2; } }
 .tc-strumenti .input { font-size: 16px; min-height: 46px; padding: 8px 12px; }
 .tc-conteggio { margin: 0; font-size: 15px; color: var(--text-2); }
-.tc-azzera { font: inherit; font-size: 14px; color: var(--brand); background: none; border: 0; padding: 4px 2px; text-decoration: underline; cursor: pointer; min-height: 32px; }
-th .tc-ordina { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-transform: inherit; letter-spacing: inherit; }
+.tc-azzera { font: inherit; font-size: 15px; color: var(--brand); background: none; border: 0; padding: 4px 2px; text-decoration: underline; cursor: pointer; min-height: 44px; }
+th .tc-ordina { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-transform: inherit; letter-spacing: inherit; min-height: 40px; min-width: 28px; margin: -10px 0; }
 th .tc-ordina:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .tc-titolo { display: inline-flex; align-items: center; gap: 6px; }
 .table-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.tc-freccia { font-size: 10px; color: var(--muted); }
+.tc-freccia { font-size: 12px; color: var(--muted); }
 th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { color: var(--brand); }
 .tc-altre { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin: 0; }
 .tc-pulsante { font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--brand); color: var(--on-brand); cursor: pointer; }
@@ -393,6 +399,11 @@ th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { 
 .spec-dato { font-weight: 700; min-width: 170px; }
 .spec-domanda { font-style: italic; color: var(--text-2); min-width: 200px; }
 .specchietto tr:target td { background: var(--accent-tenue); }
+.spec-azioni { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-2); }
+.spec-azioni a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--raised); color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; transition: border-color 0.2s var(--ease); }
+.spec-azioni a:hover { border-color: var(--data); color: var(--text); }
+.spec-azioni a:first-child { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.spec-azioni a:first-child:hover { background: var(--brand-2); border-color: var(--brand-2); color: var(--on-brand); }
 
 @media (max-width: 760px) {
   .specchietto-wrap { border: 0; background: none; overflow: visible; box-shadow: none; }
@@ -401,6 +412,8 @@ th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { 
   .specchietto tr { background: var(--raised); border-radius: var(--radius-lg); box-shadow: var(--shadow); border-left: 6px solid var(--data); margin-bottom: var(--space-3); padding: var(--space-4); }
   .specchietto td { display: block; border: 0; padding: 4px 0; min-width: 0; }
   .specchietto td:first-child { min-width: 0; }
+  .spec-azioni { flex-direction: row; flex-wrap: wrap; margin-top: var(--space-3); }
+  .spec-azioni a { min-height: 44px; font-size: 15px; }
   .specchietto td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-style: normal; }
 }
 
@@ -442,8 +455,28 @@ th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { 
 }
 
 /* Domande frequenti */
-.spiega { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--data); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+/* Termini spiegati sul posto (componente Spiega): un pulsante che sembra testo e apre un riquadro. */
+.spiega { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help; text-align: inherit; text-transform: inherit; letter-spacing: inherit; text-decoration: underline dotted; text-decoration-color: var(--data); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .spiega:hover { color: var(--data); }
+.hero .spiega, .alert-band .spiega { text-decoration-color: var(--on-brand-accent); }
+.hero .spiega:hover, .alert-band .spiega:hover { color: var(--on-brand-accent); }
+.spiega-riquadro { margin: auto; inset: 0; width: min(440px, calc(100vw - 32px)); max-height: min(70vh, 520px); overflow-y: auto; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--raised); color: var(--text); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5); font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.55; text-align: left; text-transform: none; letter-spacing: 0; white-space: normal; font-style: normal; }
+/* Il riquadro può nascere dentro la fascia rossa: i suoi link e il fuoco tornano ai colori normali. */
+.spiega-riquadro a, .hero .spiega-riquadro a, .alert-band .spiega-riquadro a { color: var(--data); }
+.spiega-riquadro a:hover, .hero .spiega-riquadro a:hover { color: var(--text); }
+.spiega-riquadro :focus-visible, .hero .spiega-riquadro :focus-visible { outline-color: var(--focus); }
+.spiega-riquadro:popover-open { display: grid; gap: var(--space-3); }
+.spiega-riquadro::backdrop { background: rgba(0, 0, 0, 0.35); }
+.spiega-domanda { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.1; }
+.spiega-risposta { color: var(--text-2); }
+.spiega-azioni { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.spiega-azioni a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.spiega-chiudi { font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--line); background: var(--raised); color: var(--text); cursor: pointer; }
+.spiega-chiudi:hover { border-color: var(--data); }
+/* Sul telefono il riquadro sale dal basso, dove arriva il pollice. */
+@media (max-width: 620px) {
+  .spiega-riquadro { inset: auto 0 0 0; width: 100%; max-width: none; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); }
+}
 .faq-indice ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .faq-indice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line-soft); border-radius: 999px; background: var(--raised); font-weight: 600; font-size: 15px; text-decoration: none; }
 .faq { display: grid; gap: var(--space-3); }
@@ -454,3 +487,98 @@ th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { 
 .faq-voce p { margin: 0; color: var(--text-2); max-width: 72ch; }
 .faq-vedi { font-size: 14px; }
 .section > h2[id] { scroll-margin-top: 96px; }
+
+/* ---------------------------------------------------------------- indice della pagina e torna su */
+.indice-pagina { margin-top: var(--space-8); display: grid; gap: var(--space-2); }
+.hero + .indice-pagina { margin-top: var(--space-6); }
+.indice-titolo { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.indice-pagina ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.indice-pagina a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line-soft); border-radius: 999px; background: var(--raised); color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: var(--shadow); transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.indice-pagina a:hover { border-color: var(--data); color: var(--data); }
+/* Sul telefono l'indice scorre di lato su una riga invece di occupare mezza schermata. */
+@media (max-width: 620px) {
+  .indice-pagina ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--space-4)); padding: 2px var(--space-4) 10px; scroll-padding-inline: var(--space-4); }
+  .indice-pagina li { flex: none; }
+}
+main:focus { outline: none; }
+.torna-su { position: fixed; right: var(--space-4); bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); z-index: 15; font: inherit; font-weight: 700; font-size: 15px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--brand); color: var(--on-brand); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s; }
+.torna-su.visibile { opacity: 1; visibility: visible; transform: none; }
+.torna-su:hover { background: var(--brand-2); }
+.torna-su:focus-visible { outline-color: var(--text); }
+/* Sul telefono solo la freccia, per coprire meno testo. */
+@media (max-width: 620px) {
+  .torna-su { width: 48px; padding: 0; justify-content: center; font-size: 20px; }
+  .torna-su-testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media print { .torna-su, .indice-pagina { display: none; } }
+
+/* ---------------------------------------------------------------- tabelle sul telefono */
+/* Tabelle che scorrono di lato: un'ombra sul bordo destro dice che c'è altro (sparisce in fondo). */
+.table-wrap:not(.specchietto-wrap) {
+  background:
+    linear-gradient(to left, var(--raised) 40%, transparent) 100% 0 / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.2), transparent) 100% 0 / 14px 100% no-repeat scroll,
+    var(--raised);
+}
+.tc-tabella td { min-width: var(--larghezza, auto); }
+
+@media (max-width: 760px) {
+  th, td { padding: 9px 10px; }
+  /* Nelle tabelle a più colonne la prima (la voce) resta ferma mentre si scorrono gli anni. */
+  .table-wrap > table:not(.tc-tabella):not(.specchietto) :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--raised); box-shadow: inset -1px 0 0 var(--line-soft); min-width: 120px; max-width: 46vw; }
+  .table-wrap > table:not(.tc-tabella):not(.specchietto) th:first-child { background: var(--surface); }
+  .table-wrap > table:not(.tc-tabella):not(.specchietto) tr.me td:first-child { background: var(--accent-tenue); }
+}
+
+/* Tabelle con ricerca: sul telefono ogni riga è una scheda e i filtri stanno dietro un pulsante. */
+@media (max-width: 640px) {
+  .tc-mostra-filtri { display: flex; align-items: center; gap: var(--space-2); font: inherit; font-weight: 700; font-size: 16px; min-height: 48px; padding: 0 var(--space-4); border: 2px solid var(--line); border-radius: var(--radius-md); background: var(--raised); color: var(--text); cursor: pointer; }
+  .tc-mostra-filtri .nav-freccia { margin-left: auto; }
+  .tc-mostra-filtri[aria-expanded="true"] .nav-freccia { transform: translateY(1px) rotate(-135deg); }
+  .tc-attivi { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--brand); color: var(--on-brand); }
+  .tc-filtri { display: none; }
+  .tc-filtri.aperti { display: grid; gap: var(--space-3); }
+  .tc-ordine { display: grid; }
+
+  .tabella-cercabile .table-wrap { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .tc-tabella thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tc-tabella, .tc-tabella tbody { display: block; width: 100%; }
+  .tc-tabella tr { display: grid; gap: 6px; margin-bottom: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--raised); border: 1px solid var(--line-soft); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+  .tc-tabella tr.me { background: var(--accent-tenue); border-left: 6px solid var(--data); }
+  .tc-tabella td, .tc-tabella tr.me td, .tc-tabella tbody tr:hover td { display: grid; grid-template-columns: minmax(96px, 34%) 1fr; gap: var(--space-3); align-items: baseline; padding: 0; border: 0; min-width: 0; text-align: left; white-space: normal; background: none; font-weight: 400; }
+  .tc-tabella td::before { content: attr(data-label); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tc-tabella td.n .tc-cella { font-weight: 700; }
+  .tc-tabella td.tc-principale { order: -1; display: block; font-size: 16px; font-weight: 600; line-height: 1.4; padding-bottom: var(--space-2); margin-bottom: 2px; border-bottom: 1px solid var(--line-soft); }
+  .tc-tabella td.tc-principale::before { content: none; }
+}
+
+/* ---------------------------------------------------------------- testi più leggibili sul telefono */
+@media (max-width: 620px) {
+  .avviso-lungo { display: none; }
+  .avviso-corto { display: inline; }
+  .avviso-non-ufficiale { padding: 5px var(--space-3); }
+  .figure .exact, .bar-sub, .field .hint, caption, .source, .alert-list a span, .note { font-size: 14.5px; }
+  th { font-size: 13px; }
+  .tag { font-size: 13px; }
+  .receipt-head { font-size: 13px; }
+  .receipt-row .what small { font-size: 13.5px; }
+  .specchietto td:not(:first-child)::before { font-size: 13px; }
+}
+
+/* ---------------------------------------------------------------- ricerca nel sito */
+.ricerca { display: grid; gap: var(--space-4); margin-top: var(--space-8); }
+.ricerca-modulo { display: grid; gap: 6px; font-weight: 700; max-width: 640px; }
+.ricerca-risultati { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.ricerca-risultati a { display: grid; gap: 4px; justify-items: start; padding: var(--space-3) var(--space-4); background: var(--raised); border: 1px solid var(--line-soft); border-radius: var(--radius-md); box-shadow: var(--shadow); color: var(--text); text-decoration: none; transition: border-color 0.2s var(--ease); }
+.ricerca-risultati a:hover { border-color: var(--data); color: var(--text); }
+.ricerca-risultati .tag { margin-left: 0; }
+.ricerca-risultati strong { font-size: 17px; color: var(--data); }
+.ricerca-testo { font-size: 15px; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ricerca-elenchi ul { margin: 0; padding-left: 20px; display: grid; gap: var(--space-1); }
+.ricerca-elenchi a { display: inline-flex; min-height: 36px; align-items: center; }
+
+/* Pulsante della ricerca nella testata. */
+.cerca-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; color: var(--on-brand); text-decoration: none; font-weight: 600; font-size: 15px; }
+.cerca-link:hover, .cerca-link[aria-current="page"] { color: var(--on-brand); background: rgba(255, 255, 255, 0.12); }
+.cerca-link svg { width: 20px; height: 20px; flex: none; }
+@media (max-width: 1100px) { .cerca-testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .cerca-link { padding: 0; } }

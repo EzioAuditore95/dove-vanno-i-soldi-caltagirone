@@ -57,12 +57,11 @@ export default function CosaNonVaPage() {
                 </td>
                 <td data-label="Fonte">
                   {s.fonte}
-                  <br />
-                  <Link href={s.link}>Approfondisci →</Link>
-                  <br />
-                  <Link href={`/cosa-non-va/${s.id}`}>Condividi →</Link>
-                  <br />
-                  <Link href={`/cosa-non-va/${s.id}#chiedi`}>Chiedi gli atti →</Link>
+                  <span className="spec-azioni">
+                    <Link href={s.link}>Approfondisci</Link>
+                    <Link href={`/cosa-non-va/${s.id}`}>Condividi</Link>
+                    <Link href={`/cosa-non-va/${s.id}#chiedi`}>Chiedi gli atti</Link>
+                  </span>
                 </td>
               </tr>
             ))}

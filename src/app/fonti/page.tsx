@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CITTA, fermoDal, TUTTI_I_DATASET, ultimoAggiornamento } from "@/lib/dati";
 import { data } from "@/lib/format";
 import { ANNO_FISCALE, FONTI_FISCALI } from "@/lib/regole-fiscali";
+import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 
 export const metadata: Metadata = {
@@ -23,7 +24,17 @@ export default function FontiPage() {
         </p>
       </section>
 
-      <section className="section">
+      <IndicePagina
+        voci={[
+          ["regole", "Le regole del sito"],
+          ["stato", "Stato degli aggiornamenti"],
+          ["fonti", "Le fonti dei dati"],
+          ["calcolatore", "Regole del calcolatore"],
+          ["raccolta", "Come sono stati raccolti"],
+        ]}
+      />
+
+      <section className="section" id="regole">
         <h2>Le regole del sito</h2>
         <ul className="lead" style={{ fontSize: 15, paddingLeft: 20, margin: 0 }}>
           <li>Nessun numero senza fonte e data.</li>
@@ -85,7 +96,7 @@ export default function FontiPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="fonti">
         <h2>Le fonti dei dati</h2>
         <div className="grid-2">
           {TUTTI_I_DATASET.map((d) => (
@@ -140,7 +151,7 @@ export default function FontiPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="raccolta">
         <h2>Come sono stati raccolti</h2>
         <p style={{ maxWidth: "70ch" }}>
           Molti dati arrivano dalle copie verificate del progetto open source{" "}
