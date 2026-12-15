@@ -52,6 +52,12 @@ jobs:
         continue-on-error: true
         run: npm run dati:rifiuti
 
+      # Amministratori in carica dal Ministero dell'Interno: se non risponde restano i dati precedenti.
+      - name: Amministratori dal Ministero dell'Interno
+        id: amministratori
+        continue-on-error: true
+        run: npm run dati:amministratori
+
       # Le fonti scaricate direttamente possono non rispondere (o bloccare i server
       # di GitHub): in quel caso si tengono i dati della settimana prima, si
       # aggiornano le altre fonti e alla fine il workflow segnala l'errore.
@@ -97,6 +103,7 @@ jobs:
           rifiuti=${{ steps.rifiuti.outcome }}
           pagamenti=${{ steps.pagamenti.outcome }}
           anac=${{ steps.anac.outcome }}
+          amministratori=${{ steps.amministratori.outcome }}
 
       - name: Controlli
         run: |
@@ -123,6 +130,12 @@ jobs:
         run: |
           echo "::warning title=OpenCoesione::Fondi europei non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:coesione."
           echo "- OpenCoesione (fondi europei): non aggiornato da GitHub, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avviso se il Ministero dell'Interno non ha risposto
+        if: steps.amministratori.outcome == 'failure'
+        run: |
+          echo "::warning title=Amministratori::Amministratori non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:amministratori."
+          echo "- Ministero dell'Interno (amministratori): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Avviso se ISPRA non ha risposto
         if: steps.rifiuti.outcome == 'failure'

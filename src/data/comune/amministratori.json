@@ -1,0 +1,349 @@
+{
+  "id": "amministratori",
+  "titolo": "Amministratori del Comune in carica",
+  "fonte": {
+    "ente": "Ministero dell'Interno · Anagrafe degli amministratori locali e regionali",
+    "url": "https://dait.interno.gov.it/elezioni/open-data/amministratori-locali-e-regionali-in-carica",
+    "licenza": "Dati di tipo aperto (art. 52 del Codice dell'amministrazione digitale)",
+    "periodo": "In carica al 24/08/2026"
+  },
+  "avvertenze": [
+    "L'anagrafe è aggiornata dalle prefetture con le comunicazioni dei Comuni: dopo una nomina o una dimissione può passare qualche settimana.",
+    "Del file nazionale teniamo solo nome, carica, liste e date. Data e luogo di nascita, titolo di studio e professione non li pubblichiamo."
+  ],
+  "aggiornatoAl": "2026-08-24",
+  "elezioni": [
+    "2021-10-10"
+  ],
+  "estratto": {
+    "repository": "https://dait.interno.gov.it/elezioni/open-data/amministratori-locali-e-regionali-in-carica",
+    "scaricato": "2026-12-15",
+    "file": [
+      {
+        "url": "https://dait.interno.gov.it/documenti/ammcom.csv",
+        "sha256": "b0d4770549551477407c946087e0c897e4dce625e950ecbbf037363ed7c3625a"
+      }
+    ]
+  },
+  "generato": "2026-12-15T12:31:43.765285+00:00",
+  "persone": [
+    {
+      "nome": "Fabio Roccuzzo",
+      "carica": "Sindaco",
+      "organo": "giunta",
+      "liste": [
+        "BENE IN COMUNE",
+        "CITTADINI VOLENTEROSI",
+        "CIVES",
+        "FUTURA",
+        "MOVIMENTO 5 STELLE",
+        "PARTITO DEMOCRATICO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-23"
+    },
+    {
+      "nome": "Paolo Crispino",
+      "carica": "Vicesindaco",
+      "organo": "giunta",
+      "liste": [],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-23"
+    },
+    {
+      "nome": "Claudio Lo Monaco",
+      "carica": "Assessore",
+      "organo": "giunta",
+      "liste": [],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-11-01"
+    },
+    {
+      "nome": "Giuseppe Fiorito",
+      "carica": "Assessore",
+      "organo": "giunta",
+      "liste": [],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-23"
+    },
+    {
+      "nome": "Lara Lodato",
+      "carica": "Assessore",
+      "organo": "giunta",
+      "liste": [],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-23"
+    },
+    {
+      "nome": "Luca Giarmana",
+      "carica": "Assessore",
+      "organo": "giunta",
+      "liste": [],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-23"
+    },
+    {
+      "nome": "Patrizia Alario",
+      "carica": "Assessore",
+      "organo": "giunta",
+      "liste": [],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-23"
+    },
+    {
+      "nome": "Piergiorgio Cappello",
+      "carica": "Assessore",
+      "organo": "giunta",
+      "liste": [],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-23"
+    },
+    {
+      "nome": "Francesco Incarbone",
+      "carica": "Presidente del consiglio",
+      "organo": "consiglio",
+      "liste": [
+        "FORZA ITALIA"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Marco Failla",
+      "carica": "Vicepresidente del consiglio",
+      "organo": "consiglio",
+      "liste": [
+        "IL QUADRIFOGLIO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Sergio Gruttadauria",
+      "carica": "Consigliere candidato sindaco",
+      "organo": "consiglio",
+      "liste": [
+        "#DIVENTERA' BELLISSIMA",
+        "CALTAGIRONE AL CENTRO",
+        "CALTAGIRONE DOMANI",
+        "DC DEMOCRAZIA CRISTIANA",
+        "FORZA ITALIA",
+        "FRATELLI D'ITALIA",
+        "IL QUADRIFOGLIO",
+        "MODERATI PER GRUTTADAURIA SINDACO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Antonino Montemagno",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "FORZA ITALIA"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Claudio Panarello",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-11-06"
+    },
+    {
+      "nome": "Fabio Interlandi",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "BENE IN COMUNE"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Filippo Cillia",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "CALTAGIRONE DOMANI"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Francesco Alparone",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "CALTAGIRONE AL CENTRO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Francesco Caristia",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "CALTAGIRONE AL CENTRO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Francesco Lo Piccolo",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "BENE IN COMUNE"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Francesco Polizzi",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "CITTADINI VOLENTEROSI"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Gaetano Cardiel",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "PARTITO DEMOCRATICO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-11-06"
+    },
+    {
+      "nome": "Gesualdo Grimaldi",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "FRATELLI D'ITALIA"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Giacoma La Pera",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "CALTAGIRONE DOMANI"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Giuseppa Giardinelli",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "BENE IN COMUNE"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Giuseppe Marchese",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "MODERATI PER GRUTTADAURIA SINDACO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Giuseppe Rabbito",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "IL QUADRIFOGLIO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Greta Bonanno",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "MOVIMENTO 5 STELLE"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Luca Distefano",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "FORZA ITALIA"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Luigi D'Avola",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "CITTADINI VOLENTEROSI"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-11-06"
+    },
+    {
+      "nome": "Luigi Failla",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "PARTITO DEMOCRATICO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Selenia Tutone",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "DC DEMOCRAZIA CRISTIANA"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Valentina Messina",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "MODERATI PER GRUTTADAURIA SINDACO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    },
+    {
+      "nome": "Vincenzo Di Stefano",
+      "carica": "Consigliere",
+      "organo": "consiglio",
+      "liste": [
+        "PARTITO DEMOCRATICO"
+      ],
+      "eletto": "2021-10-10",
+      "inCaricaDal": "2021-10-26"
+    }
+  ]
+}

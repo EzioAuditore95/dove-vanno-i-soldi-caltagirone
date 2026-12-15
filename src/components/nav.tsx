@@ -23,6 +23,7 @@ const GRUPPI: readonly Gruppo[] = [
       ["/personale", "Personale"],
       ["/patrimonio", "Patrimonio"],
       ["/rifiuti", "Rifiuti"],
+      ["/amministratori", "Chi governa"],
     ],
   },
   {

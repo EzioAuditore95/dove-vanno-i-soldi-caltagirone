@@ -27,6 +27,7 @@ rifiuti = carica("estrai-rifiuti")
 coesione = carica("estrai-opencoesione")
 pagamenti = carica("estrai-pagamenti")
 anac = carica("estrai-appalti-anac")
+amm = carica("estrai-amministratori")
 
 
 class SiopeTest(unittest.TestCase):
@@ -224,6 +225,33 @@ class AnacTest(unittest.TestCase):
 
     def test_mesi_indietro(self):
         self.assertEqual(anac.mesi_indietro("2026-02", 3), ["2026-02", "2026-01", "2025-12", "2025-11"])
+
+
+class TestAmministratori(unittest.TestCase):
+    TESTO = (
+        '"Amministratori Comunali - elenco completo Italia"\n"Aggiornato al 24/08/2026"\n'
+        '"codice_regione";"codice_provincia";"codice_comune";"denominazione_comune";"sigla_provincia";"popolazione_censita_alla_data_elezione";"cognome";"nome";"sesso";"data_nascita";"luogo_nascita";"descrizione_carica";"incarico";"data_elezione";"data_entrata_in_carica";"lista_appartenenza/collegamento";"titolo_studio";"professione"\n'
+        '"19";"30";"0110";"ALFA";"CT";"1";"ROSSI";"MARIA";"F";"01/01/1970";"X";"Consigliere";"";"10/10/2021";"26/10/2021";"LISTA UNO";"Laurea";"Medico"\n'
+        '"19";"30";"0110";"ALFA";"CT";"1";"BIANCHI";"LUCA";"M";"01/01/1970";"X";"Sindaco";"";"10/10/2021";"23/10/2021";"A | B";"";""\n'
+        '"19";"30";"0110";"ALFA";"CT";"1";"VERDI";"ANNA";"F";"01/01/1970";"X";"Assessore";"Vicesindaco";"10/10/2021";"01/11/2021";"";"";""\n'
+        '"19";"30";"0110";"ALFA";"CT";"1";"BIANCHI";"LUCA";"M";"01/01/1970";"X";"Assessore";"";"10/10/2021";"23/10/2021";"";"";""\n'
+        '"19";"30";"0111";"ALFA";"PA";"1";"NERI";"PIA";"F";"01/01/1970";"X";"Sindaco";"";"10/10/2021";"23/10/2021";"";"";""\n'
+    )
+
+    def test_legge_data_e_righe(self):
+        aggiornato, righe = amm.leggi(self.TESTO)
+        self.assertEqual(aggiornato, "2026-08-24")
+        self.assertEqual(len(righe), 5)
+
+    def test_tiene_solo_il_comune_e_i_campi_pubblici(self):
+        _, righe = amm.leggi(self.TESTO)
+        p = amm.del_comune(righe, "Alfa", "CT")
+        self.assertEqual([x["nome"] for x in p], ["Luca Bianchi", "Anna Verdi", "Maria Rossi"])
+        self.assertEqual([x["carica"] for x in p], ["Sindaco", "Vicesindaco", "Consigliere"])
+        self.assertEqual([x["organo"] for x in p], ["giunta", "giunta", "consiglio"])
+        self.assertEqual(p[0]["liste"], ["A", "B"])
+        self.assertEqual(p[2]["inCaricaDal"], "2021-10-26")
+        self.assertEqual(set(p[0]), {"nome", "carica", "organo", "liste", "eletto", "inCaricaDal"})
 
 
 if __name__ == "__main__":

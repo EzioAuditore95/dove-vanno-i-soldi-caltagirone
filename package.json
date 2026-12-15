@@ -17,8 +17,9 @@
     "dati:voci": "python3 -I scripts/estrai-siope-voci.py",
     "dati:entrate": "python3 -I scripts/estrai-siope-entrate.py",
     "dati:rifiuti": "python3 -I scripts/estrai-rifiuti.py",
+    "dati:amministratori": "python3 -I scripts/estrai-amministratori.py",
     "dati:appalti": "python3 -I scripts/estrai-appalti-anac.py",
-    "dati:aggiorna": "npm run dati:scarica && npm run dati:estrai && npm run dati:voci && npm run dati:entrate && npm run dati:rifiuti && npm run dati:pagamenti && npm run dati:coesione && npm run dati:appalti",
+    "dati:aggiorna": "npm run dati:scarica && npm run dati:estrai && npm run dati:voci && npm run dati:entrate && npm run dati:rifiuti && npm run dati:amministratori && npm run dati:pagamenti && npm run dati:coesione && npm run dati:appalti",
     "controlla:sito": "node scripts/controlla-sito.mjs"
   },
   "dependencies": {

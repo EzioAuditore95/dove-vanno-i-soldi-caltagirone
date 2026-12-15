@@ -23,7 +23,7 @@ export const PAGINE = [
   "/appalti",
   "/redditi",
   "/personale",
-  "/patrimonio", "/rifiuti",
+  "/patrimonio", "/rifiuti", "/amministratori",
   "/confronto",
   "/dati", "/novita",
   "/domande",
