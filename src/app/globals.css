@@ -345,6 +345,10 @@ details.more > div { padding: 0 var(--space-4) var(--space-4); display: grid; ga
 .source { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line-soft); padding-top: var(--space-3); display: grid; gap: 4px; }
 .source ul { margin: 4px 0 0; padding-left: 18px; }
 .source li { margin-bottom: 2px; }
+.valori-grafico { margin-top: var(--space-2); font-size: 14px; }
+.valori-grafico summary { cursor: pointer; color: var(--brand); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.valori-grafico .table-wrap { margin-top: var(--space-2); }
+.valori-grafico tbody th { text-transform: none; letter-spacing: 0; font-size: inherit; font-weight: 600; color: var(--text); background: none; }
 .source-fermo { margin: 0; padding: 6px 10px; border-left: 3px solid var(--brand); background: var(--accent-tenue); color: var(--text-2); border-radius: 0 8px 8px 0; }
 .aggiornamento { margin: var(--space-3) 0 0; font-size: 14px; color: var(--on-brand-2); }
 .aggiornamento a { color: var(--on-brand); }

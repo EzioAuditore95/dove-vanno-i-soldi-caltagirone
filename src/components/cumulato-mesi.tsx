@@ -1,3 +1,4 @@
+import { ValoriGrafico } from "@/components/valori-grafico";
 import { data, euroMln, nomeMese } from "@/lib/format";
 
 type Serie = { anno: number; mesiCentesimi: number[]; pubblicato?: string | null };
@@ -48,6 +49,11 @@ export function CumulatoMesi({ corrente, precedente, label }: { corrente: Serie;
         {corrente.pubblicato ? `Dati pubblicati il ${data(corrente.pubblicato)}` : `Fino a ${nomeMese(allo)} ${corrente.anno}`}: <strong>{euroMln(a.at(-1)!)}</strong> da
         gennaio. Nel {precedente.anno}, da gennaio a {nomeMese(allo)}: {euroMln(pari)}.
       </figcaption>
+      <ValoriGrafico
+        titolo={label}
+        colonne={["Mese", `Da gennaio ${corrente.anno}`, `Da gennaio ${precedente.anno}`]}
+        righe={b.map((v, i) => [nomeMese(i + 1), a[i] === undefined ? "—" : euroMln(a[i]), euroMln(v)])}
+      />
     </figure>
   );
 }
