@@ -10,6 +10,7 @@ import {
   pagamenti as tempiPagamento,
   isComune,
   isEnteCitta,
+  numeroOperatoriAppalti,
   patrimonio,
   personale,
   pnrr,
@@ -195,7 +196,7 @@ export default function Home() {
             <span className="q">A chi affida lavori e servizi il Comune?</span>
             <span className="a num">{euroCompatto(Number(appalti.riepilogo.awardValue))}</span>
             <span className="s">
-              in {numero(appalti.riepilogo.awardCount)} aggiudicazioni a {numero(appalti.riepilogo.awardeeCount)} operatori
+              in {numero(appalti.riepilogo.awardCount)} aggiudicazioni a {numero(numeroOperatoriAppalti)} operatori
             </span>
             <span className="go">Appalti e fornitori →</span>
           </Link>

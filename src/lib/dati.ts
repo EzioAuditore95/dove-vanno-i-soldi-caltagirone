@@ -27,6 +27,7 @@ export const isEnteCitta = (ente: string) => ente.toUpperCase().startsWith(`COMU
 
 // ------------------------------------------------------------------ Voci economiche (SIOPE)
 import { calcolaScontrino, type EnteVoci } from "./conti";
+import { nomeOperatore, unisciOperatori } from "./operatori";
 export { GRUPPI, importoGruppo, mediana, type VoceScontrino, type IdGruppo } from "./conti";
 export type AnnoVoci = {
   anno: number;
@@ -162,6 +163,13 @@ export const appalti = appaltiJson as unknown as Dataset & {
   fornitori: { nome: string; aggiudicazioni: number; importoAttribuitoCentesimi: number | null; posizionePerImporto: number | null }[];
   aggiudicazioni: { cig: string; data: string | null; importoCentesimi: number | null; attribuzione: string; fornitori: string[] }[];
 };
+
+/** Operatori degli appalti con le righe dello stesso operatore unite (vedi operatori.ts). */
+export const operatoriAppalti = unisciOperatori(appalti.fornitori);
+/** Nome dell'operatore unito per un nome come compare nelle aggiudicazioni. */
+export const nomeOperatoreAppalti = nomeOperatore(operatoriAppalti);
+/** Operatori diversi che hanno ricevuto almeno un'aggiudicazione, dopo l'unione. */
+export const numeroOperatoriAppalti = operatoriAppalti.filter((o) => o.aggiudicazioni > 0).length;
 
 // ------------------------------------------------------------------ Patrimonio e scuole
 export const patrimonio = patrimonioJson as unknown as Dataset & {
