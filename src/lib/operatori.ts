@@ -69,3 +69,30 @@ export function nomeOperatore(operatori: Operatore[]): (nome: string) => string 
     return (k && perChiave.get(k)) || nome;
   };
 }
+
+/** Parte dell'indirizzo della scheda di un operatore: il nome in minuscolo, con i trattini. */
+export function slugOperatore(nome: string): string {
+  return nome
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80)
+    .replace(/-+$/, "");
+}
+
+/** Indirizzi delle schede, uno per operatore con un nome; due nomi con lo stesso indirizzo prendono -2, -3... */
+export function slugOperatori(operatori: Operatore[]): Map<string, string> {
+  const out = new Map<string, string>();
+  const usati = new Set<string>();
+  for (const o of [...operatori].sort((a, b) => b.importoAttribuitoCentesimi - a.importoAttribuitoCentesimi || a.nome.localeCompare(b.nome))) {
+    if (!chiaveOperatore(o.nome)) continue;
+    const base = slugOperatore(o.nome) || "operatore";
+    let s = base;
+    for (let i = 2; usati.has(s); i++) s = `${base}-${i}`;
+    usati.add(s);
+    out.set(o.nome, s);
+  }
+  return out;
+}

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { appalti, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti } from "@/lib/dati";
-import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
+import Link from "next/link";
+import { appalti, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, schedaOperatore, slugAppalti, type Aggiudicazione } from "@/lib/dati";
+import { data, euro, euroCompatto, euroMln, frase, leggibile, numero, percentuale } from "@/lib/format";
+import { contrattoBreve, proceduraBreve } from "@/lib/procedure";
+import { progettiPerCup } from "@/lib/collegamenti";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
@@ -22,6 +25,20 @@ export default function AppaltiPage() {
     .slice(0, 12);
   const perCount = [...operatoriAppalti].sort((a, b) => b.aggiudicazioni - a.aggiudicazioni || b.importoAttribuitoCentesimi - a.importoAttribuitoCentesimi).slice(0, 8);
   const uniti = operatoriAppalti.filter((o) => o.righe > 1).length;
+  const attribuito = operatoriAppalti.reduce((t, o) => t + o.importoAttribuitoCentesimi, 0);
+  const primiCinque = top.slice(0, 5).reduce((t, o) => t + o.importoAttribuitoCentesimi, 0);
+  const descritte = appalti.aggiudicazioni.filter((a) => a.procedura).length;
+  const perProcedura = raggruppa(appalti.aggiudicazioni, (a) => (a.procedura ? proceduraBreve(a.procedura) : null));
+  const perContratto = raggruppa(appalti.aggiudicazioni, (a) => (a.contratto ? contrattoBreve(a.contratto) : null));
+  const proc = appalti.procedure;
+  const quote = (proc?.enti ?? [])
+    .filter((e) => e.importoCentesimi > 0)
+    .map((e) => ({ ...e, quota: (e.importoDirettiCentesimi / e.importoCentesimi) * 100, citta: e.codiceFiscale === CITTA.codiceFiscale }))
+    .sort((a, b) => b.quota - a.quota);
+  const collegati = appalti.aggiudicazioni.flatMap((a) => (a.cup ?? []).flatMap((c) => {
+    const p = progettiPerCup.get(c);
+    return p ? [{ a, p }] : [];
+  }));
 
   return (
     <div className="wrap">
@@ -42,12 +59,18 @@ export default function AppaltiPage() {
             label="Operatori per importo aggiudicato"
             items={top.map((f) => ({
               id: f.nome,
-              label: leggibile(f.nome),
+              label: <LinkOperatore nome={f.nome} />,
               value: f.importoAttribuitoCentesimi / 100,
               display: euroMln(f.importoAttribuitoCentesimi / 100),
               sub: `${f.aggiudicazioni} ${f.aggiudicazioni === 1 ? "aggiudicazione" : "aggiudicazioni"}`,
             }))}
           />
+          {attribuito > 0 && (
+            <p>
+              I primi cinque operatori hanno ricevuto il <strong>{percentuale((primiCinque / attribuito) * 100)}</strong> dell&apos;importo
+              aggiudicato a un solo operatore. Un contratto grande, come quello dei rifiuti, basta a spostare questa quota.
+            </p>
+          )}
           <p className="note">
             {euroCompatto(Number(r.unattributedAwardValue))} riguardano appalti divisi fra più imprese o con imprese non identificate:
             li contiamo nel totale, ma non li attribuiamo ai singoli operatori.
@@ -64,31 +87,100 @@ export default function AppaltiPage() {
           <h2>Gli operatori con più aggiudicazioni</h2>
           <BarList
             label="Operatori per numero di aggiudicazioni"
-            items={perCount.map((f) => ({ id: f.nome, label: leggibile(f.nome), value: f.aggiudicazioni, display: numero(f.aggiudicazioni), alt: true }))}
+            items={perCount.map((f) => ({ id: f.nome, label: <LinkOperatore nome={f.nome} />, value: f.aggiudicazioni, display: numero(f.aggiudicazioni), alt: true }))}
           />
-          <p className="callout">La classifica mostra chi ha ricevuto più appalti. Per capire un caso apri il <Spiega id="aggiudicazione">CIG</Spiega> e leggi l&apos;atto.</p>
+          <p className="callout">La classifica mostra chi ha ricevuto più appalti. Tocca un nome per vedere la sua scheda, o apri il <Spiega id="aggiudicazione">CIG</Spiega> e leggi l&apos;atto.</p>
         </div>
       </section>
+
+      {descritte > 0 && (
+        <section className="section grid-2">
+          <div className="panel">
+            <h2>Come sono stati scelti gli operatori</h2>
+            <BarList
+              label="Aggiudicazioni per procedura"
+              items={perProcedura.map((g) => ({
+                id: g.nome,
+                label: g.nome,
+                value: g.importo,
+                display: euroMln(g.importo),
+                sub: `${numero(g.n)} ${g.n === 1 ? "aggiudicazione" : "aggiudicazioni"}, ${percentuale((g.importo / totale) * 100)} dell'importo`,
+              }))}
+            />
+            <p className="note">
+              L&apos;<Spiega id="affidamento-diretto">affidamento diretto</Spiega> è ammesso dalla legge sotto certe soglie: non è di per sé
+              un&apos;irregolarità. La procedura è quella che il Comune ha comunicato ad ANAC per ogni{" "}
+              <Spiega id="aggiudicazione">CIG</Spiega>
+              {descritte < appalti.aggiudicazioni.length && <>; per {numero(appalti.aggiudicazioni.length - descritte)} aggiudicazioni ANAC non la indica</>}.
+            </p>
+          </div>
+          <div className="panel">
+            <h2>Lavori, servizi e forniture</h2>
+            <BarList
+              label="Aggiudicazioni per tipo di contratto"
+              items={perContratto.map((g) => ({
+                id: g.nome,
+                label: g.nome,
+                value: g.importo,
+                display: euroMln(g.importo),
+                sub: `${numero(g.n)} ${g.n === 1 ? "aggiudicazione" : "aggiudicazioni"}`,
+                alt: true,
+              }))}
+            />
+          </div>
+        </section>
+      )}
+
+      {proc && quote.length > 1 && (
+        <section className="section" id="procedure">
+          <div className="section-head">
+            <h2>Affidamenti diretti: il confronto con i Comuni simili</h2>
+            <p>
+              Quota dell&apos;importo affidata senza gara, su tutti i <Spiega id="aggiudicazione">CIG</Spiega> pubblicati nel {proc.anno} da ogni
+              Comune (importo a base di gara, esclusi i CIG cancellati). L&apos;
+              <Spiega id="affidamento-diretto">affidamento diretto</Spiega> è legale sotto le soglie di legge: una quota alta dice dove guardare,
+              non che ci siano irregolarità.
+            </p>
+          </div>
+          <div className="panel">
+            <BarList
+              label={`Quota dell'importo con affidamento diretto, ${proc.anno}`}
+              max={100}
+              items={quote.map((e) => ({
+                id: e.codiceFiscale,
+                label: e.citta ? <strong>{e.nome}</strong> : e.nome,
+                value: e.quota,
+                display: percentuale(e.quota),
+                sub: `${numero(e.diretti)} affidamenti diretti su ${numero(e.cig)} CIG, ${euroMln(e.importoCentesimi / 100)} in tutto`,
+                alt: !e.citta,
+              }))}
+            />
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <div className="section-head">
           <h2>Tutte le aggiudicazioni</h2>
-          <p>Dalla più recente: tocca il titolo di una colonna per cambiare ordine. Il <Spiega id="aggiudicazione">CIG</Spiega> è il codice identificativo della gara: aprendolo trovi oggetto e procedura sul portale ANAC.</p>
+          <p>Dalla più recente: tocca il titolo di una colonna per cambiare ordine. Il <Spiega id="aggiudicazione">CIG</Spiega> è il codice identificativo della gara: aprendolo trovi la scheda completa sul portale ANAC. Puoi cercare anche per <Spiega id="cup">CUP</Spiega>.</p>
         </div>
         <TabellaCercabile
           nomeRighe={["aggiudicazione", "aggiudicazioni"]}
           nessuna="Nessuna aggiudicazione trovata."
           etichettaImporto="aggiudicati"
-          segnaposto="Nome dell'operatore o CIG…"
+          segnaposto="Oggetto, operatore, CIG o CUP…"
           ordine={{ col: 0, dir: -1 }}
           colonne={[
             { nome: "Data", titolo: "Data" },
+            { nome: "Oggetto", titolo: "Oggetto", larghezza: 300 },
             { nome: "CIG", titolo: <Spiega id="aggiudicazione">CIG</Spiega> },
-            { nome: "Aggiudicatario", titolo: "Aggiudicatario", larghezza: 220 },
+            { nome: "Aggiudicatario", titolo: "Aggiudicatario", larghezza: 200 },
             { nome: "Importo", titolo: "Importo", numerica: true },
           ]}
           filtri={[
             { chiave: "anno", titolo: "Anno", tutti: "Tutti gli anni" },
+            { chiave: "procedura", titolo: "Procedura", tutti: "Tutte le procedure" },
+            { chiave: "contratto", titolo: "Contratto", tutti: "Lavori, servizi e forniture" },
             { chiave: "operatori", titolo: "Operatori", tutti: "Tutte le aggiudicazioni" },
           ]}
           righe={appalti.aggiudicazioni.map((a, i) => {
@@ -98,12 +190,22 @@ export default function AppaltiPage() {
               importo,
               filtri: {
                 anno: a.data?.slice(0, 4) ?? "Non indicato",
+                procedura: proceduraBreve(a.procedura),
+                contratto: contrattoBreve(a.contratto),
                 operatori: a.attribuzione === "single-operator" ? "Un solo operatore" : a.attribuzione === "multi-operator" ? "Più operatori" : "Non identificato",
               },
               celle: [
                 { t: data(a.data), v: dataOrdinabile(a.data) },
+                {
+                  t: a.oggetto ? frase(a.oggetto) : "Oggetto non indicato",
+                  tag: a.pnrr ? "PNRR" : undefined,
+                  nota: [a.procedura && proceduraBreve(a.procedura), a.contratto && contrattoBreve(a.contratto), ...(a.cup ?? []).map((c) => `CUP ${c}`)].filter(Boolean).join(" · ") || undefined,
+                },
                 { t: a.cig, href: `https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=${a.cig}&standalone=2` },
-                { t: a.fornitori.map((n) => leggibile(nomeOperatoreAppalti(n))).join(" · ") },
+                {
+                  t: a.fornitori.map((n) => leggibile(nomeOperatoreAppalti(n))).join(" · "),
+                  href: a.fornitori.length === 1 ? schedaOperatore(a.fornitori[0]) : undefined,
+                },
                 { t: euro(importo, true), v: importo },
               ],
             };
@@ -111,6 +213,66 @@ export default function AppaltiPage() {
         />
         <Fonte dataset={appalti} />
       </section>
+
+      {collegati.length > 0 && (
+        <section className="section" id="progetti">
+          <div className="section-head">
+            <h2>Appalti legati a progetti PNRR e dei fondi europei</h2>
+            <p>
+              {numero(new Set(collegati.map((c) => c.a.cig)).size)} appalti hanno lo stesso <Spiega id="cup">CUP</Spiega> di un progetto finanziato
+              dal PNRR o dai fondi europei: sono i lavori e i servizi con cui il progetto viene realizzato. Il collegamento viene dal dataset ANAC
+              che associa CIG e CUP.
+            </p>
+          </div>
+          <div className="table-wrap" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Progetto</th>
+                  <th scope="col">Appalto</th>
+                  <th scope="col">Aggiudicatario</th>
+                  <th scope="col" className="n">Importo</th>
+                </tr>
+              </thead>
+              <tbody>
+                {collegati.map(({ a, p }) => (
+                  <tr key={`${a.cig}-${a.data}-${p.cup}`}>
+                    <td>
+                      <Link href={`${p.pagina}?q=${p.cup}`}>{leggibile(p.titolo)}</Link>
+                      <div className="note">{p.fonte} · CUP {p.cup}</div>
+                    </td>
+                    <td>
+                      {a.oggetto ? frase(a.oggetto) : a.cig}
+                      <div className="note">{data(a.data)} · CIG {a.cig}</div>
+                    </td>
+                    <td>{a.fornitori.map((n) => leggibile(nomeOperatoreAppalti(n))).join(" · ")}</td>
+                    <td className="n">{euro((a.importoCentesimi ?? 0) / 100, true)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   );
+}
+
+function LinkOperatore({ nome }: { nome: string }) {
+  const s = slugAppalti.get(nome);
+  return s ? <Link href={`/appalti/operatori/${s}`}>{leggibile(nome)}</Link> : <>{leggibile(nome)}</>;
+}
+
+/** Aggiudicazioni raggruppate per una voce, dalla più alta per importo; quelle senza voce restano fuori. */
+function raggruppa(aggiudicazioni: Aggiudicazione[], voce: (a: Aggiudicazione) => string | null) {
+  const m = new Map<string, { nome: string; n: number; importo: number }>();
+  for (const a of aggiudicazioni) {
+    const v = voce(a);
+    if (!v) continue;
+    const g = m.get(v) ?? { nome: v, n: 0, importo: 0 };
+    g.n += 1;
+    g.importo += (a.importoCentesimi ?? 0) / 100;
+    m.set(v, g);
+  }
+  return [...m.values()].sort((a, b) => b.importo - a.importo);
 }

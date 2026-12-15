@@ -63,6 +63,13 @@ export function data(d: string | null | undefined): string {
   return d;
 }
 
+/** Testo lungo MAIUSCOLO delle fonti (l'oggetto di un appalto) → "Testo con l'iniziale maiuscola". */
+export function frase(s: string): string {
+  const t = s.trim();
+  if (t !== t.toUpperCase()) return t;
+  return t.toLowerCase().replace(/^./, (c) => c.toUpperCase());
+}
+
 /** Testo MAIUSCOLO delle fonti → "Testo Leggibile", lasciando sigle brevi in maiuscolo. */
 export function leggibile(s: string): string {
   if (s !== s.toUpperCase()) return s;

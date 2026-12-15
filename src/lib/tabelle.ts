@@ -70,8 +70,19 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
     righe: d.progetti.map((p: J) => [p.codice, p.cup, p.titolo, p.ciclo, p.tema, p.natura, p.fondo, p.programma, p.soggetto, p.delComune, euroCsv(p.finanziamentoCentesimi), euroCsv(p.coesioneCentesimi), euroCsv(p.pagamentiCentesimi), p.stato]),
   }),
   appalti: (d) => ({
-    colonne: ["CIG", "data", "importo (€)", "attribuzione", "fornitori"],
-    righe: d.aggiudicazioni.map((a: J) => [a.cig, a.data, euroCsv(a.importoCentesimi), a.attribuzione, (a.fornitori ?? []).join(" | ")]),
+    colonne: ["CIG", "data", "oggetto", "procedura (ANAC)", "contratto", "PNRR", "CUP", "importo (€)", "attribuzione", "fornitori"],
+    righe: d.aggiudicazioni.map((a: J) => [
+      a.cig,
+      a.data,
+      a.oggetto ?? "",
+      a.procedura ?? "",
+      a.contratto ?? "",
+      a.pnrr ? "sì" : "",
+      (a.cup ?? []).join(" | "),
+      euroCsv(a.importoCentesimi),
+      a.attribuzione,
+      (a.fornitori ?? []).join(" | "),
+    ]),
   }),
   personale: (d) => ({
     colonne: ["anno", "donne", "uomini", "a tempo indeterminato", "flessibili"],

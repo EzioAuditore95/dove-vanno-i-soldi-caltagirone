@@ -46,3 +46,16 @@ test("sui dati reali: nessun doppione e totali invariati", () => {
   assert.equal(somma(uniti, (o) => o.importoAttribuitoCentesimi), somma(appalti.fornitori, (o) => o.importoAttribuitoCentesimi));
   assert.ok(uniti.length < appalti.fornitori.length);
 });
+
+test("indirizzo della scheda: minuscole e trattini, unico per operatore", async () => {
+  const { slugOperatore, slugOperatori } = await import("../src/lib/operatori.ts");
+  assert.equal(slugOperatore("CAFÈ & C. S.R.L."), "cafe-c-s-r-l");
+  const m = slugOperatori([
+    { nome: "ALFA SRL", aggiudicazioni: 1, importoAttribuitoCentesimi: 10, righe: 1, varianti: [] },
+    { nome: "Alfa Srl!", aggiudicazioni: 1, importoAttribuitoCentesimi: 5, righe: 1, varianti: [] },
+    { nome: "Non identificato", aggiudicazioni: 1, importoAttribuitoCentesimi: 0, righe: 1, varianti: [] },
+  ]);
+  assert.equal(m.get("ALFA SRL"), "alfa-srl");
+  assert.equal(m.get("Alfa Srl!"), "alfa-srl-2");
+  assert.equal(m.has("Non identificato"), false);
+});

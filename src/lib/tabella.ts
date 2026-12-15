@@ -3,7 +3,7 @@
 // così i test la eseguono con Node.
 
 /** Una cella: testo da mostrare, valore per ordinare (importi, date come AAAAMMGG), link e nota sotto. */
-export type Cella = { t: string; v?: number; href?: string; nota?: string; tag?: string };
+export type Cella = { t: string; v?: number; href?: string; nota?: string; tag?: string; /** Link in fondo alla nota. */ extra?: { t: string; href: string } };
 
 export type Riga = {
   id: string;

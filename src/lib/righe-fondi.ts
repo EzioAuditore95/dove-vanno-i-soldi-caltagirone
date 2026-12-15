@@ -1,7 +1,7 @@
 // Righe della tabella dei progetti di coesione: servono alla pagina (prime righe)
 // e al file /fondi-europei/progetti.json che la tabella scarica per cercare in tutti.
 import { CITTA } from "./comune";
-import { opencoesione, type ProgettoCoesione } from "./dati";
+import { linkAppalti, opencoesione, type ProgettoCoesione } from "./dati";
 import { data, euro, leggibile, numero } from "./format";
 import { dataOrdinabile, filtraRighe, opzioniFiltro, type Ordine, type Riga } from "./tabella";
 
@@ -26,7 +26,7 @@ export function righeFondiEuropei(): Riga[] {
         ciclo: p.ciclo || "Non indicato",
       },
       celle: [
-        { t: p.titolo, href: p.link ?? undefined, tag: p.delComune ? "Comune" : undefined, nota: [p.tema, `${p.fondo} ${p.ciclo}`].filter(Boolean).join(" · ") },
+        { t: p.titolo, href: p.link ?? undefined, tag: p.delComune ? "Comune" : undefined, nota: [p.tema, `${p.fondo} ${p.ciclo}`, p.cup && `CUP ${p.cup}`].filter(Boolean).join(" · "), extra: linkAppalti(p.cup) },
         { t: p.soggetto ? leggibile(p.soggetto) : "Non indicato" },
         { t: euro(fin(p)), v: fin(p), nota: p.comuni > 1 ? `intero progetto, ${numero(p.comuni)} Comuni` : undefined },
         { t: euro(pag(p)), v: pag(p) },

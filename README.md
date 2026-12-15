@@ -19,7 +19,8 @@ Sito civico che spiega ai cittadini di Caltagirone, con dati pubblici ufficiali,
 | `/comune` | Incassi e pagamenti per titolo; pagamenti per voce economica rispetto ai Comuni simili; gestione commissariale; tempi di pagamento e debito scaduto | SIOPE, MEF-RGS (PCC) |
 | `/fondi-europei` | Progetti dei fondi di coesione localizzati in città | OpenCoesione |
 | `/pnrr` | Progetti PNRR localizzati in città | Italia Domani (ReGiS) |
-| `/appalti` | Aggiudicazioni del Comune e operatori | ANAC |
+| `/appalti` | Aggiudicazioni del Comune con oggetto e procedura, operatori, appalti legati ai progetti PNRR e dei fondi europei (CUP) | ANAC |
+| `/appalti/operatori/<nome>` | Scheda di ogni operatore economico (non indicizzata dai motori di ricerca: fra gli operatori ci sono professionisti) | ANAC |
 | `/personale` | Dipendenti del Comune 2010-2024 e costo del lavoro 2020 | RGS Conto annuale |
 | `/redditi` | Redditi e IRPEF dichiarati dai calatini | MEF Dipartimento Finanze |
 | `/patrimonio` | Immobili pubblici in città | MEF censimento immobili 2023 |
@@ -52,7 +53,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 | `npm run dati:entrate` | Incassi per voce (IMU, TARI, addizionale IRPEF, trasferimenti) | SIOPE open data |
 | `npm run dati:rifiuti` | Raccolta differenziata e costi del servizio rifiuti | ISPRA, Catasto rifiuti |
 | `npm run dati:coesione` | Progetti dei fondi di coesione localizzati in città | OpenCoesione (file della Sicilia) |
-| `npm run dati:appalti` | Aggiunge agli appalti della base (copia completa ANAC di gennaio 2026) le aggiudicazioni dei file mensili ANAC; scarica solo i mesi nuovi (100-500 MB ciascuno) e salva le righe del Comune in `src/data/grezzi/anac-appalti.json` | ANAC open data (CC BY-SA 4.0) |
+| `npm run dati:appalti` | Aggiunge agli appalti della base (copia completa ANAC di gennaio 2026) le aggiudicazioni dei file mensili ANAC; scarica solo i mesi nuovi (100-500 MB ciascuno) e salva le righe del Comune in `src/data/grezzi/anac-appalti.json`. Cerca oggetto e procedura dei CIG della base nei file annuali dei CIG (`cig-AAAA`, solo finché ne manca qualcuno), i CUP nel dataset `cup` (solo quando ANAC lo ripubblica) e, una volta l'anno, conta gli affidamenti diretti del Comune e dei Comuni di confronto per lo specchietto "Cosa non va" | ANAC open data (CC BY-SA 4.0) |
 | `npm run dati:aggiorna` | Tutti i precedenti, in ordine | |
 
 Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository originale oppure impronta SHA-256 del file scaricato) e viene riscritto solo se i dati cambiano.
