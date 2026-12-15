@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
+import { IndicePagina } from "@/components/indice-pagina";
 import { chiaveNome, differenzeGiunta, documentiDi, giuntaInCarica, riepilogoDichiarazioni } from "@/lib/amministratori";
 import { amministratori, amministratoriVerifica as verifica, CITTA, type Amministratore } from "@/lib/dati";
 import { data, numero } from "@/lib/format";
@@ -53,7 +54,15 @@ export default function AmministratoriPage() {
         </p>
       </section>
 
-      <section className="section grid-2">
+      <IndicePagina
+        voci={[
+          ["giunta", "Giunta e liste"],
+          ["consiglio", "Il consiglio comunale"],
+          ["documenti", "Documenti"],
+        ]}
+      />
+
+      <section className="section grid-2" id="giunta">
         <div className="panel">
           <h2>La giunta</h2>
           <p className="note">Il sindaco e gli assessori: decidono come spendere i soldi entro il bilancio approvato dal consiglio.</p>
@@ -90,14 +99,14 @@ export default function AmministratoriPage() {
         </section>
       )}
 
-      <section className="section">
+      <section className="section" id="consiglio">
         <div className="section-head">
           <h2>Il consiglio comunale</h2>
         </div>
         <Elenco persone={consiglio} />
       </section>
 
-      <section className="section">
+      <section className="section" id="documenti">
         <div className="section-head">
           <h2>Documenti in Amministrazione trasparente</h2>
         </div>

@@ -64,7 +64,7 @@ export default function Home() {
   return (
     <div className="wrap">
       <section className="hero">
-        <p className="kicker">{CITTA.nome} · sito non ufficiale su dati pubblici</p>
+        <p className="kicker">{CITTA.nome} · progetto civico su dati pubblici</p>
         <h1>
           Dove vanno i soldi che <em>versi</em>?
         </h1>

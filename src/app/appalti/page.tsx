@@ -8,6 +8,7 @@ import { contrattoBreve, proceduraBreve } from "@/lib/procedure";
 import { progettiPerCup } from "@/lib/collegamenti";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
+import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
 import { dataOrdinabile } from "@/lib/tabella";
 
@@ -52,7 +53,17 @@ export default function AppaltiPage() {
         </p>
       </section>
 
-      <section className="section grid-2">
+      <IndicePagina
+        voci={[
+          ["operatori", "Operatori principali"],
+          descritte > 0 && ["scelta", "Come sono scelti"],
+          proc && quote.length > 1 && ["procedure", "Affidamenti diretti"],
+          ["elenco", "Tutte le aggiudicazioni"],
+          collegati.length > 0 && ["progetti", "Legati a PNRR e fondi europei"],
+        ]}
+      />
+
+      <section className="section grid-2" id="operatori">
         <div className="panel">
           <h2>Gli operatori con gli importi più alti</h2>
           <BarList
@@ -94,7 +105,7 @@ export default function AppaltiPage() {
       </section>
 
       {descritte > 0 && (
-        <section className="section grid-2">
+        <section className="section grid-2" id="scelta">
           <div className="panel">
             <h2>Come sono stati scelti gli operatori</h2>
             <BarList
@@ -159,10 +170,10 @@ export default function AppaltiPage() {
         </section>
       )}
 
-      <section className="section">
+      <section className="section" id="elenco">
         <div className="section-head">
           <h2>Tutte le aggiudicazioni</h2>
-          <p>Dalla più recente: tocca il titolo di una colonna per cambiare ordine. Il <Spiega id="aggiudicazione">CIG</Spiega> è il codice identificativo della gara: aprendolo trovi la scheda completa sul portale ANAC. Puoi cercare anche per <Spiega id="cup">CUP</Spiega>.</p>
+          <p>Dalla più recente: puoi cambiare ordine dai titoli delle colonne o, sul telefono, da «Filtri e ordine». Il <Spiega id="aggiudicazione">CIG</Spiega> è il codice identificativo della gara: aprendolo trovi la scheda completa sul portale ANAC. Puoi cercare anche per <Spiega id="cup">CUP</Spiega>.</p>
         </div>
         <TabellaCercabile
           nomeRighe={["aggiudicazione", "aggiudicazioni"]}
@@ -172,7 +183,7 @@ export default function AppaltiPage() {
           ordine={{ col: 0, dir: -1 }}
           colonne={[
             { nome: "Data", titolo: "Data" },
-            { nome: "Oggetto", titolo: "Oggetto", larghezza: 300 },
+            { nome: "Oggetto", titolo: "Oggetto", larghezza: 300, principale: true },
             { nome: "CIG", titolo: <Spiega id="aggiudicazione">CIG</Spiega> },
             { nome: "Aggiudicatario", titolo: "Aggiudicatario", larghezza: 200 },
             { nome: "Importo", titolo: "Importo", numerica: true },

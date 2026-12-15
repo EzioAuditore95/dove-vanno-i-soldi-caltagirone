@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { euro, numero } from "@/lib/format";
 import { filtraRighe, indirizzoDaStato, opzioniFiltro, statoDaIndirizzo, testoRiga, type Ordine, type Riga, type StatoTabella } from "@/lib/tabella";
 
-export type Colonna = { titolo: ReactNode; /** Testo del titolo per i lettori di schermo e i pulsanti di ordinamento. */ nome: string; numerica?: boolean; larghezza?: number };
+export type Colonna = { titolo: ReactNode; /** Testo del titolo per i lettori di schermo e i pulsanti di ordinamento. */ nome: string; numerica?: boolean; larghezza?: number; /** Sul telefono è il titolo della scheda (senza: la prima colonna). */ principale?: boolean };
 export type Filtro = { chiave: string; titolo: string; tutti: string };
 /** Per le tabelle molto lunghe: la pagina passa solo le prime righe, il resto si scarica da `url` dopo l'apertura. */
 export type Tutte = { url: string; n: number; somma: number; opzioni: Record<string, { valore: string; n: number }[]> };
@@ -15,6 +15,8 @@ const PASSO = 25;
  * Tabella con ricerca, filtri a tendina, ordinamento per colonna e righe a pagine
  * di 25. Le righe arrivano già formattate dalla pagina (vedi lib/tabella.ts).
  * Ricerca, filtri e ordine finiscono nell'indirizzo, così si possono condividere.
+ * Sul telefono le righe diventano schede (ogni cella con il nome della sua colonna),
+ * i filtri stanno dietro il pulsante "Filtri e ordine" e l'ordine si sceglie da un menu.
  * Con `tutte` la pagina contiene solo le prime righe: le altre si scaricano subito
  * dopo l'apertura, così la pagina resta leggera.
  */
@@ -49,6 +51,7 @@ export function TabellaCercabile({
   const letto = useRef(false);
   const [scaricate, setScaricate] = useState<Riga[] | null>(null);
   const [errore, setErrore] = useState(false);
+  const [filtriAperti, setFiltriAperti] = useState(false);
 
   // Tabelle lunghe: scarica tutte le righe appena la pagina è aperta.
   useEffect(() => {
@@ -98,6 +101,9 @@ export function TabellaCercabile({
     aggiorna({ ordine: { col, dir } });
   };
   const filtrato = stato.q.trim() !== "" || Object.values(stato.filtri).some(Boolean);
+  const filtriAttivi = Object.values(stato.filtri).filter(Boolean).length;
+  const principale = Math.max(0, colonne.findIndex((c) => c.principale));
+  const valoreOrdine = stato.ordine ? `${stato.ordine.col}-${stato.ordine.dir === 1 ? "asc" : "desc"}` : "";
   // Finché mancano righe, una ricerca sulle sole prime righe sarebbe fuorviante: non si mostra niente.
   const visibili = complete || !filtrato ? trovate.slice(0, mostrate) : [];
   const [uno, tanti] = nomeRighe;
@@ -117,6 +123,18 @@ export function TabellaCercabile({
             autoComplete="off"
           />
         </div>
+        <button
+          type="button"
+          className="tc-mostra-filtri"
+          aria-expanded={filtriAperti}
+          aria-controls={`${id}-filtri`}
+          onClick={() => setFiltriAperti((v) => !v)}
+        >
+          Filtri e ordine
+          {filtriAttivi > 0 && <span className="tc-attivi">{filtriAttivi} attivi</span>}
+          <span className="nav-freccia" aria-hidden="true" />
+        </button>
+        <div id={`${id}-filtri`} className={`tc-filtri${filtriAperti ? " aperti" : ""}`}>
         {filtri.map((f) => (
           <div key={f.chiave} className="field">
             <label htmlFor={`${id}-${f.chiave}`}>{f.titolo}</label>
@@ -135,6 +153,36 @@ export function TabellaCercabile({
             </select>
           </div>
         ))}
+        {/* Sul telefono i titoli delle colonne non si vedono: l'ordine si sceglie da qui. */}
+        <div className="field tc-ordine">
+          <label htmlFor={`${id}-ordine`}>Ordina per</label>
+          <select
+            id={`${id}-ordine`}
+            className="input"
+            value={valoreOrdine}
+            onChange={(e) => {
+              const m = /^(\d+)-(asc|desc)$/.exec(e.target.value);
+              aggiorna({ ordine: m ? { col: Number(m[1]), dir: m[2] === "asc" ? 1 : -1 } : null });
+            }}
+          >
+            {!ordinePredefinito && <option value="">Come arrivano dalla fonte</option>}
+            {colonne.flatMap((c, i) => {
+              // Le date hanno un valore numerico per ordinare ma non sono colonne numeriche.
+              const data = !c.numerica && righe.some((r) => typeof r.celle[i]?.v === "number");
+              const [giu, su] = c.numerica ? ["dal più alto", "dal più basso"] : data ? ["dal più recente", "dal più vecchio"] : ["dalla Z alla A", "dalla A alla Z"];
+              const voci = [
+                <option key={`${i}-desc`} value={`${i}-desc`}>
+                  {c.nome}: {giu}
+                </option>,
+                <option key={`${i}-asc`} value={`${i}-asc`}>
+                  {c.nome}: {su}
+                </option>,
+              ];
+              return c.numerica || data ? voci : voci.reverse();
+            })}
+          </select>
+        </div>
+        </div>
       </div>
 
       <p className="tc-conteggio" aria-live="polite">
@@ -166,7 +214,7 @@ export function TabellaCercabile({
       </p>
 
       <div className="table-wrap" tabIndex={0}>
-        <table>
+        <table className="tc-tabella">
           <thead>
             <tr>
               {colonne.map((c, i) => {
@@ -201,20 +249,27 @@ export function TabellaCercabile({
             {visibili.map((r) => (
               <tr key={r.id} className={r.me ? "me" : undefined}>
                 {r.celle.map((c, i) => (
-                  <td key={i} className={colonne[i].numerica ? "n" : undefined} style={colonne[i].larghezza ? { minWidth: colonne[i].larghezza } : undefined}>
-                    {c.href ? <a href={c.href}>{c.t}</a> : c.t}
-                    {(c.nota || c.tag || c.extra) && (
-                      <div className="note">
-                        {c.tag && <span className="tag up">{c.tag}</span>}
-                        {c.nota}
-                        {c.extra && (
-                          <>
-                            {c.nota ? " · " : ""}
-                            <a href={c.extra.href}>{c.extra.t}</a>
-                          </>
-                        )}
-                      </div>
-                    )}
+                  <td
+                    key={i}
+                    className={[colonne[i].numerica && "n", i === principale && "tc-principale"].filter(Boolean).join(" ") || undefined}
+                    data-label={colonne[i].nome}
+                    style={colonne[i].larghezza ? ({ "--larghezza": `${colonne[i].larghezza}px` } as CSSProperties) : undefined}
+                  >
+                    <div className="tc-cella">
+                      {c.href ? <a href={c.href}>{c.t}</a> : c.t}
+                      {(c.nota || c.tag || c.extra) && (
+                        <div className="note">
+                          {c.tag && <span className="tag up">{c.tag}</span>}
+                          {c.nota}
+                          {c.extra && (
+                            <>
+                              {c.nota ? " · " : ""}
+                              <a href={c.extra.href}>{c.extra.t}</a>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </td>
                 ))}
               </tr>

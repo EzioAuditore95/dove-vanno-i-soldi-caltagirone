@@ -54,6 +54,7 @@ const GRUPPI: readonly Gruppo[] = [
 /**
  * Menu. Sul computer: due voci in linea e quattro gruppi a tendina (pulsanti con
  * aria-expanded). Sul telefono: pulsante "Menu" che apre tutte le voci, divise per gruppo.
+ * Accanto, sempre in vista, il link alla ricerca nel sito.
  */
 export function Nav() {
   const path = usePathname();
@@ -94,6 +95,13 @@ export function Nav() {
 
   return (
     <>
+      <Link className="cerca-link" href="/cerca" aria-current={attivo("/cerca") ? "page" : undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 21 21" />
+        </svg>
+        <span className="cerca-testo">Cerca</span>
+      </Link>
       <button type="button" className="menu-button" aria-expanded={aperto} aria-controls={id} onClick={() => setAperto((v) => !v)}>
         <span className="menu-icon" aria-hidden="true">
           <i />

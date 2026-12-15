@@ -5,6 +5,7 @@ import { isComune, linkAppalti, pnrr } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
+import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
 import { dataOrdinabile } from "@/lib/tabella";
 
@@ -76,7 +77,14 @@ export default function PnrrPage() {
         </div>
       </div>
 
-      <section className="section grid-2">
+      <IndicePagina
+        voci={[
+          ["riepilogo", "Per obiettivo e gestore"],
+          ["elenco", "Tutti i progetti"],
+        ]}
+      />
+
+      <section className="section grid-2" id="riepilogo">
         <div className="panel">
           <h2>Per obiettivo del Piano</h2>
           <p className="note">Le <Spiega id="pnrr">missioni</Spiega> del PNRR.</p>
@@ -92,7 +100,7 @@ export default function PnrrPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="elenco">
         <div className="section-head">
           <h2>Tutti i progetti</h2>
           <p>
@@ -100,7 +108,7 @@ export default function PnrrPage() {
             {CITTA.nome} gestisce direttamente: ne risponde l&apos;amministrazione comunale. Gli altri li gestiscono ministeri,
             Regione, scuole e altri enti.
           </p>
-          <p>In ordine di importo attribuito a {CITTA.nome}: tocca il titolo di una colonna per cambiare ordine. Con il codice <Spiega id="cup">CUP</Spiega> ritrovi ogni progetto su OpenCUP: il titolo porta alla sua scheda.</p>
+          <p>In ordine di importo attribuito a {CITTA.nome}: puoi cambiare ordine dai titoli delle colonne o, sul telefono, da «Filtri e ordine». Con il codice <Spiega id="cup">CUP</Spiega> ritrovi ogni progetto su OpenCUP: il titolo porta alla sua scheda.</p>
         </div>
         <TabellaCercabile
           nomeRighe={["progetto", "progetti"]}

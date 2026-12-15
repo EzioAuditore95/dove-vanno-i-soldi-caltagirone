@@ -5,6 +5,7 @@ import { opencoesione, type ProgettoCoesione } from "@/lib/dati";
 import { euro, euroMln, numero, percentuale } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
+import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
 import { anteprimaFondi } from "@/lib/righe-fondi";
 
@@ -77,7 +78,15 @@ export default function FondiEuropeiPage() {
         </div>
       </div>
 
-      <section className="section grid-2">
+      <IndicePagina
+        voci={[
+          ["riepilogo", "Per stato e ciclo"],
+          ["temi", "Per tema"],
+          ["elenco", "Tutti i progetti"],
+        ]}
+      />
+
+      <section className="section grid-2" id="riepilogo">
         <div className="panel">
           <h2>Assegnato e pagato, per stato</h2>
           <BarList
@@ -102,7 +111,7 @@ export default function FondiEuropeiPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="temi">
         <div className="panel">
           <h2>Per tema</h2>
           <BarList
@@ -112,7 +121,7 @@ export default function FondiEuropeiPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="elenco">
         <div className="section-head">
           <h2>Tutti i progetti</h2>
           <p>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
+import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 import { CITTA, titoliPerAnno, corteConti, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
@@ -83,7 +84,19 @@ export default function ComunePage() {
         sono soldi solo di passaggio.
       </p>
 
-      <section className="section grid-2" aria-label={`Incassi e pagamenti ${anno}`}>
+      <IndicePagina
+        voci={[
+          ["sintesi", "Entrate e uscite"],
+          ["anni", "Anno per anno"],
+          ["entrate", "Entrate voce per voce"],
+          ["voci", "Spese voce per voce"],
+          ["dissesto", "Il dissesto"],
+          ["corte-conti", "Corte dei conti"],
+          ["pagamenti", "Pagamenti ai fornitori"],
+        ]}
+      />
+
+      <section className="section grid-2" id="sintesi" aria-label={`Incassi e pagamenti ${anno}`}>
         <div className="panel">
           <h2>Da dove arrivano i soldi</h2>
           <p className="note">Incassi {anno} · totale {euroCompatto(inc.totaleCentesimi / 100)} · <Spiega id="titoli">cosa sono i titoli</Spiega></p>
@@ -96,7 +109,7 @@ export default function ComunePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="anni">
         <h2>Anno per anno</h2>
         <div className="table-wrap" tabIndex={0}>
           <table>

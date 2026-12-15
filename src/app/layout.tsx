@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Statistiche } from "@/components/statistiche";
 import { Marchio } from "@/components/marchio";
 import { Nav } from "@/components/nav";
+import { TornaSu } from "@/components/torna-su";
 import { SITE_URL } from "@/lib/sito";
 import "./globals.css";
 import { CITTA, NOME_SITO } from "@/lib/comune";
@@ -38,8 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Vai al contenuto
         </a>
         <p className="avviso-non-ufficiale">
-          <strong>Sito non ufficiale:</strong> non è il sito del Comune di {CITTA.nome}. Progetto civico indipendente su
-          dati pubblici. <Link href="/fonti">Fonti e metodo</Link>
+          <strong>Sito non ufficiale</strong>
+          <span className="avviso-lungo">: non è il sito del Comune di {CITTA.nome}. Progetto civico indipendente su dati pubblici.</span>
+          <span className="avviso-corto">, non del Comune ·</span> <Link href="/fonti">Fonti e metodo</Link>
         </p>
         <header className="site-header">
           <div className="wrap">
@@ -54,7 +56,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Nav />
           </div>
         </header>
-        <main id="contenuto">{children}</main>
+        <main id="contenuto" tabIndex={-1}>
+          {children}
+        </main>
+        <TornaSu />
         <footer className="site-footer">
           <div className="wrap">
             <p className="footer-brand">{NOME_SITO}</p>
