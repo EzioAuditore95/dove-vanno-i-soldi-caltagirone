@@ -17,6 +17,8 @@ import scuoleJson from "@/data/comune/scuole.json";
 import siopeJson from "@/data/comune/siope.json";
 import vociJson from "@/data/comune/voci.json";
 import statoFontiJson from "@/data/comune/registro/stato-fonti.json";
+import amministratoriVerificaJson from "@/data/comune/registro/amministratori-verifica.json";
+import type { Verifica } from "./amministratori";
 
 export type Fonte = { ente: string; url: string; licenza: string; periodo: string; fileUfficiale?: string; pubblicato?: string };
 export type Dataset = { id: string; titolo: string; fonte: Fonte; avvertenze: string[]; estratto: { repository: string; commit?: string; scaricato?: string | null }; generato?: string };
@@ -304,6 +306,8 @@ export const corteConti = corteContiJson as unknown as Dataset & {
 // ------------------------------------------------------------------ Amministratori in carica
 export type Amministratore = { nome: string; carica: string; organo: "giunta" | "consiglio"; liste: string[]; eletto: string | null; inCaricaDal: string | null };
 export const amministratori = amministratoriJson as unknown as Dataset & { aggiornatoAl: string | null; elezioni: string[]; persone: Amministratore[] };
+/** Giunta e documenti di Amministrazione trasparente, verificati a mano sul sito del Comune. */
+export const amministratoriVerifica = amministratoriVerificaJson as unknown as Verifica;
 
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";

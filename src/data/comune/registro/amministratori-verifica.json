@@ -1,0 +1,57 @@
+{
+  "nota": "Verifica fatta a mano sul sito del Comune, che non risponde ai server di GitHub. La giunta qui sostituisce quella dell'Anagrafe del Ministero dell'Interno, rimasta indietro. Da ricontrollare dopo ogni rimpasto.",
+  "verificatoIl": "2026-12-15",
+  "fonti": {
+    "giunta": { "url": "https://www.comune.caltagirone.ct.it/it/struttura/giunta-comunale", "aggiornataIl": "2026-07-22" },
+    "consiglio": { "url": "https://www.comune.caltagirone.ct.it/it/struttura/consiglio-comunale", "aggiornataIl": "2026-11-05" },
+    "trasparenza": { "url": "https://caltagirone.soluzionipa.it/openweb/trasparenza/pagina.php?id=11", "aggiornataIl": "2024-03-10" }
+  },
+  "schedaUrl": "https://caltagirone.soluzionipa.it/openweb/benefici/persona.php?tipo=P&id=",
+  "giunta": [
+    { "nome": "Fabio Roccuzzo", "carica": "Sindaco", "deleghe": null, "dal": null },
+    { "nome": "Paolo Crispino", "carica": "Vicesindaco", "deleghe": "Lavori pubblici, rigenerazione urbana e manutenzioni", "dal": "2021-10-23" },
+    { "nome": "Marilena Samperi", "carica": "Assessore", "deleghe": "Welfare e politiche attive del lavoro", "dal": "2026-03-03" },
+    { "nome": "Piergiorgio Cappello", "carica": "Assessore", "deleghe": "Sviluppo delle risorse territoriali", "dal": "2021-10-23" },
+    { "nome": "Giuseppe Fiorito", "carica": "Assessore", "deleghe": "Legalità e sicurezza", "dal": "2021-10-23" },
+    { "nome": "Micol Liardo", "carica": "Assessore", "deleghe": "Digitalizzazione, innovazione, sport, politiche giovanili", "dal": "2023-11-02" },
+    { "nome": "Claudio Lo Monaco", "carica": "Assessore", "deleghe": "Attività ceramiche e culturali, beni culturali, patrimonio Unesco", "dal": "2021-11-01" },
+    { "nome": "Lara Lodato", "carica": "Assessore", "deleghe": "Transizione ecologica e politiche scolastiche", "dal": "2021-10-23" }
+  ],
+  "cessati": [
+    { "nome": "Luca Giarmanà", "carica": "Assessore", "dal": "2021-10-23", "al": "2023-09-03" },
+    { "nome": "Patrizia Alario", "carica": "Assessore", "dal": "2021-10-23", "al": "2026-03-02" }
+  ],
+  "trasparenza": {
+    "Fabio Roccuzzo": { "scheda": 6, "curriculum": true, "dichiarazioni": "2021", "attoNomina": true },
+    "Paolo Crispino": { "scheda": 18, "curriculum": true, "dichiarazioni": "2025", "attoNomina": false },
+    "Marilena Samperi": { "scheda": 111, "curriculum": true, "dichiarazioni": "2025", "attoNomina": true },
+    "Piergiorgio Cappello": { "scheda": 21, "curriculum": true, "dichiarazioni": "2025", "attoNomina": false },
+    "Giuseppe Fiorito": { "scheda": 24, "curriculum": true, "dichiarazioni": "2025", "attoNomina": false },
+    "Micol Liardo": { "scheda": 3, "curriculum": true, "dichiarazioni": "senza anno", "attoNomina": false },
+    "Claudio Lo Monaco": { "scheda": 9, "curriculum": true, "dichiarazioni": "senza anno", "attoNomina": false },
+    "Lara Lodato": { "scheda": 15, "curriculum": true, "dichiarazioni": "senza anno", "attoNomina": false },
+    "Francesco Incarbone": { "scheda": 78, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Marco Failla": { "scheda": 66, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Sergio Gruttadauria": { "scheda": 45, "curriculum": false, "dichiarazioni": "2023", "attoNomina": false },
+    "Antonino Montemagno": { "scheda": 33, "curriculum": false, "dichiarazioni": null, "attoNomina": false },
+    "Claudio Panarello": { "scheda": 54, "curriculum": true, "dichiarazioni": "senza anno", "attoNomina": false },
+    "Fabio Interlandi": { "scheda": 93, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Filippo Cillia": { "scheda": 39, "curriculum": false, "dichiarazioni": "2023", "attoNomina": false },
+    "Francesco Alparone": { "scheda": 48, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Francesco Caristia": { "scheda": 75, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Francesco Lo Piccolo": { "scheda": 60, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Gaetano Cardiel": { "scheda": 57, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Gesualdo Grimaldi": { "scheda": 63, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Giacoma La Pera": { "scheda": 72, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Giuseppa Giardinelli": { "scheda": 84, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Giuseppe Marchese": { "scheda": 36, "curriculum": false, "dichiarazioni": "2023", "attoNomina": false },
+    "Giuseppe Rabbito": { "scheda": 90, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Greta Bonanno": { "scheda": 51, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Luca Distefano": { "scheda": 30, "curriculum": false, "dichiarazioni": "senza anno", "attoNomina": false },
+    "Luigi D'Avola": { "scheda": 87, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Luigi Failla": { "scheda": 81, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Selenia Tutone": { "scheda": 96, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Valentina Messina": { "scheda": 69, "curriculum": true, "dichiarazioni": "2023", "attoNomina": false },
+    "Vincenzo Di Stefano": { "scheda": 27, "curriculum": false, "dichiarazioni": "2023", "attoNomina": false }
+  }
+}
