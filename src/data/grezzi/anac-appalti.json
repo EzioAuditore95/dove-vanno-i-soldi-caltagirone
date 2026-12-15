@@ -1,0 +1,4369 @@
+{
+ "_nota": "Righe del Comune estratte dai file mensili ANAC da scripts/estrai-appalti-anac.py: non modificare a mano.",
+ "codiceFiscale": "82000230878",
+ "copiaCompleta": "2026-01-23",
+ "mesi": [
+  {
+   "mese": "20260401",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260401-cig_csv.zip",
+     "sha256": "e28d7e1baf014cce351277e8556a4b3f3d0acaada65eef5c8544198e8f697ac1",
+     "ultimaModifica": "2026-04-02T11:35:18.699"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
+     "sha256": "5e242c7b1d9962782dcdb3632edda362567ded9c8f801b0f365f201539c7f786",
+     "ultimaModifica": "2026-04-02T11:22:55.508"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20260401-aggiudicatari_csv.zip",
+     "sha256": "ee807e1ba4d9199b255b394b567af7d2302a0c0b57577af24f044d23546d1d06",
+     "ultimaModifica": "2026-04-02T11:21:51.085"
+    }
+   ],
+   "cig": {
+    "BA7648CBFA": {
+     "oggetto": "MANUTENZIONE E RIPARAZIONI VEICOLI IN CAPO ALL'AUTOPARCO COMUNALE",
+     "importoLottoCentesimi": 2390000,
+     "pubblicazione": "2026-02-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B9F34DE322": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 1236495,
+     "pubblicazione": "2026-01-14",
+     "esito": null
+    },
+    "BA723F4E09": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 59800,
+     "pubblicazione": "2026-02-17",
+     "esito": null
+    },
+    "87225636B1": {
+     "oggetto": "PON LEGALITÀ 2014-2020. ASSE 3 AZIONE 3.1.1: AVVISO PUBBLICO CON PROCEDURA VALUTATIVA A SPORTELLO PER L",
+     "importoLottoCentesimi": 98000000,
+     "pubblicazione": "2020-08-10",
+     "esito": "AGGIUDICATA"
+    },
+    "BA4F3241FD": {
+     "oggetto": "AFFIDAMENTO DIRETTO RINNOVO CANONE ANNUALE ECOH MEDIA",
+     "importoLottoCentesimi": 640000,
+     "pubblicazione": "2026-02-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BA9999FC5C": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 415371,
+     "pubblicazione": "2026-02-26",
+     "esito": null
+    },
+    "BA7D125A17": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 152849,
+     "pubblicazione": "2026-02-19",
+     "esito": null
+    },
+    "BA2E8A43BE": {
+     "oggetto": "SERVIZIO CONFERIMENTO CER 200138",
+     "importoLottoCentesimi": 1500000,
+     "pubblicazione": "2026-01-30",
+     "esito": "AGGIUDICATA"
+    },
+    "8515751C06": {
+     "oggetto": "LAVORI DI ADEGUAMENTO E MESSA IN SICUREZZA DELL'ICS ARCOLEO-FELTRE PLESSO VITTORINO DA FELTRE",
+     "importoLottoCentesimi": 6500000,
+     "pubblicazione": "2020-11-02",
+     "esito": "AGGIUDICATA"
+    },
+    "B9F38F9671": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 482825,
+     "pubblicazione": "2026-01-14",
+     "esito": null
+    },
+    "8515734DFE": {
+     "oggetto": "LAVORI DI ADEGUAMENTO E MESSA IN SICUREZZA DELL'ICS MONTESSORI PLESSO ELEMENTARE MONTESSORI",
+     "importoLottoCentesimi": 4000000,
+     "pubblicazione": "2020-11-09",
+     "esito": "AGGIUDICATA"
+    },
+    "B9F327779D": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 1343000,
+     "pubblicazione": "2026-01-14",
+     "esito": null
+    },
+    "B9DC023CDF": {
+     "oggetto": "FORNITURA ARREDI COMANDO",
+     "importoLottoCentesimi": 1053000,
+     "pubblicazione": "2026-01-02",
+     "esito": "AGGIUDICATA"
+    },
+    "BAC7D840ED": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 843359,
+     "pubblicazione": "2026-03-10",
+     "esito": null
+    },
+    "BA17A05824": {
+     "oggetto": "AFFIDAMENTO SERVIZIO ASSISTENZA SOFTWARE GESTIONE PRESENZE 2026",
+     "importoLottoCentesimi": 587300,
+     "pubblicazione": "2026-01-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BB0BFE60E4": {
+     "oggetto": "FORNITURA SOFTWARE E ASSISTENZA TECNICA CONCORSO FUNZIONARI AMMINISTRATIVO-CONTABILI",
+     "importoLottoCentesimi": 600000,
+     "pubblicazione": "2026-03-31",
+     "esito": null
+    },
+    "85157001F3": {
+     "oggetto": "LAVORI DI ADEGUAMENTO E MESSA IN SICUREZZA DELL'ICS ARCOLEO-FELTRE PLESSO ELEMENTARE FISICARA",
+     "importoLottoCentesimi": 2500000,
+     "pubblicazione": "2020-11-09",
+     "esito": "AGGIUDICATA"
+    },
+    "9005296D56": {
+     "oggetto": "LAVORI PER L'EFFICENTAMENTO ENERGETICO DI PALAZZO MUNICIPALE DI PIAZZA MUNICIPIO CON LA INSTALLAZIONE DI UN IMPIANTO DI CLIMATIZZAZIONE CENTRALIZZATO A SERVIZIO DEL 2^ PIANO",
+     "importoLottoCentesimi": 3900000,
+     "pubblicazione": "2021-10-08",
+     "esito": "AGGIUDICATA"
+    },
+    "B6798664E1": {
+     "oggetto": "LAVORI DI MESSA IN SICUREZZA DEI LOCALI E DELLE AULE DEL PLESSO SCOLASTICO PIERO GOBETTI SITO IN VIA PIERSANTI MATTARELLA",
+     "importoLottoCentesimi": 6000000,
+     "pubblicazione": "2025-04-14",
+     "esito": "AGGIUDICATA"
+    },
+    "BA13359627": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 320555,
+     "pubblicazione": "2026-01-22",
+     "esito": null
+    },
+    "BAF8E4498A": {
+     "oggetto": "ACQUISTO",
+     "importoLottoCentesimi": 1000000,
+     "pubblicazione": "2026-03-24",
+     "esito": "AGGIUDICATA"
+    },
+    "BA780678AB": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 1745921,
+     "pubblicazione": "2026-02-18",
+     "esito": null
+    },
+    "BAE488E08C": {
+     "oggetto": "LAVORI DI MESSA IN SICUREZZA E CONSOLIDAMENTO DELLA SCARPATA IN LOCALITÀ POGGIO SAN FRANCESCO ( CIRC. PONENTE ) PER PREVENZIONE DA RISCHIO IDROGEOLOGICO. (ART. 2, COMMA 2. LETT. A DECRETO DI FINANZA LOCALE 02/08/2019). MODALITA' DI SCELTA DEL CONTRAENTE - CUP: B23H19000920001 - AFFIDAMENTO LAVORI",
+     "importoLottoCentesimi": 9100000,
+     "pubblicazione": "2026-03-19",
+     "esito": "AGGIUDICATA"
+    },
+    "BA8D660D15": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 643807,
+     "pubblicazione": "2026-02-24",
+     "esito": null
+    },
+    "BAC7C610C9": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 200000,
+     "pubblicazione": "2026-03-10",
+     "esito": null
+    },
+    "BAE0B06993": {
+     "oggetto": "AFFIDAMENTO INCARICO DI REDAZIONE PIANO SICUREZZA E COORDINATORE PER LA SICUREZZA ED IMPEGNO SOMME PER IL PROGETTO DI RIGENERAZIONE E RIQUALIFICAZIONE DEL QUARTIERE MATRICE SANT AGOSTINO_ AREA UNESCO DEL CENTRO URBANO DEL COMUNE DI CALTAGIRONE _PROGETTI DI VALORE INVESTIMENTI PER LA CRESCITA SOSTENIBILE DEI COMUNI SICILIANI DDG N 2937 DEL 18_12_2025",
+     "importoLottoCentesimi": 884000,
+     "pubblicazione": "2026-03-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BB0023DDAC": {
+     "oggetto": "RINNOVO DEL SERVIZIO POSTE EASY 30026049-029 A PAGAMENTO ANTICIPATO",
+     "importoLottoCentesimi": 800000,
+     "pubblicazione": "2026-03-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BA9742D5C0": {
+     "oggetto": "AFFIDAMENTO DEI SERVIZI RELATIVI AL PROGETTO DEL COMUNE DI CALTAGIRONE INNOVAZIONE DIGITALE E TRASPARENZA AMMINISTRATIVA.",
+     "importoLottoCentesimi": 5873257,
+     "pubblicazione": "2026-02-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BAC06761AF": {
+     "oggetto": "AFFIDAMENTO PER LAVORI DI ILLUMINAZIONE PER IL PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETO-LEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2",
+     "importoLottoCentesimi": 2100000,
+     "pubblicazione": "2026-03-10",
+     "esito": "AGGIUDICATA"
+    },
+    "BADB9F7550": {
+     "oggetto": "AICA 43A CODICE CARONTE: SI 1 28269 PER EFFICIENTEMENTE ENERGETICO DI TORRE SAN GREGORIO CUP B29J21004780002 AFFIDAMENTO CSE",
+     "importoLottoCentesimi": 1523300,
+     "pubblicazione": "2026-03-17",
+     "esito": "AGGIUDICATA"
+    },
+    "BB0EB79648": {
+     "oggetto": "ACQUISTO",
+     "importoLottoCentesimi": 1000000,
+     "pubblicazione": "2026-03-30",
+     "esito": "AGGIUDICATA"
+    },
+    "BA27A351C7": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 288236,
+     "pubblicazione": "2026-01-28",
+     "esito": null
+    },
+    "B9DC2E2105": {
+     "oggetto": "FORNITURA SEGNALETICA STRADALE",
+     "importoLottoCentesimi": 998000,
+     "pubblicazione": "2026-01-05",
+     "esito": "AGGIUDICATA"
+    },
+    "BA72E6F421": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 303784,
+     "pubblicazione": "2026-02-17",
+     "esito": null
+    },
+    "BA78640C07": {
+     "oggetto": "INTERVENTI DI MANUTENZIONE S TRAORDINARIA PER LA MES S A IN S ICUREZZA DEL P ALAZZETTO DELLO S PORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE.",
+     "importoLottoCentesimi": 4589700,
+     "pubblicazione": "2026-02-19",
+     "esito": "AGGIUDICATA"
+    },
+    "BAA80F4316": {
+     "oggetto": "INTERVENTI DI MANUTENZIONE STRAORDINARIA PER LA MESSA IN SICUREZZA DEL PALAZZETTO DELLO SPORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE.",
+     "importoLottoCentesimi": 6310300,
+     "pubblicazione": "2026-03-04",
+     "esito": "AGGIUDICATA"
+    },
+    "B9DD06142C": {
+     "oggetto": "CONCESSIONE COATTIVO 2016-2017",
+     "importoLottoCentesimi": 8750000,
+     "pubblicazione": "2026-01-05",
+     "esito": "AGGIUDICATA"
+    },
+    "BABD782277": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 125042,
+     "pubblicazione": "2026-03-09",
+     "esito": null
+    },
+    "BAE4B798FB": {
+     "oggetto": "SERVIZIO CANILE",
+     "importoLottoCentesimi": 13999900,
+     "pubblicazione": "2026-03-24",
+     "esito": "AGGIUDICATA"
+    },
+    "BA956F15C2": {
+     "oggetto": "OPERE DI URBANIZZAZIONE DELLA VIA GIACOMO MATTEOTTI MEDIANTE LA STABILIZZAZIONE DEL VERSANTE VERSO VALLE DI DETTA VIA NEL TERRITORIO DI CALTAGIRONE PER LA MESSA IN SICUREZZA DEL TERRITORIO COMUNALE E DELLA VIABILITÀ DELLE VIE GIACOMO MATTEOTTI E VIA DEL RE",
+     "importoLottoCentesimi": 20700009,
+     "pubblicazione": "2026-02-26",
+     "esito": null
+    },
+    "B5DF1CE878": {
+     "oggetto": "AFFIDAMENTO DELLA FORNITURA DI RIVESTIMENTI CERAMICI RIFERITI AL PROGETTO DI RIQUALIFICAZIONE URBANA DELLA SCALINATA DI VIA GURGONE NEL QUARTIERE ACQUANUOVA NEL CENTRO STORICO",
+     "importoLottoCentesimi": 740000,
+     "pubblicazione": "2025-03-04",
+     "esito": "AGGIUDICATA"
+    },
+    "A00CC3552A": {
+     "oggetto": "ASSEGNAZIONE AI COMUNI DI CONTRIBUTI PER L'ANNO 2020, AI SENSI DELL'ART. 1, COMMI 29-37, DELLA LEGGE 27 DICEMBRE 2019, N. 160, DEI CONTRIBUTI PER INVESTIMENTI DESTINATI AD OPERE PUBBLICHE IN MATERIA DI EFFICIENTEMENTE ENERGETICO E DI SVILUPPO SOSTENIBILE SULLA BASE DELLA POPOLAZIONE RESIDENTE NEL 2018.MESSA IN SICUREZZA DEL PATRIMONIO COMUNALE E ABBATTIMENTO DELLE BARRIERE ARCHITETTONICHE.",
+     "importoLottoCentesimi": 10500000,
+     "pubblicazione": "2023-09-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BA1E309187": {
+     "oggetto": "AFFIDAMENTO SERVIZIO CONFERIMENTO R.D. 200307",
+     "importoLottoCentesimi": 8940000,
+     "pubblicazione": "2026-01-27",
+     "esito": "AGGIUDICATA"
+    },
+    "B9DD8CD75B": {
+     "oggetto": "SPETTACOLI PIROTECNICI",
+     "importoLottoCentesimi": 820000,
+     "pubblicazione": "2026-01-07",
+     "esito": "AGGIUDICATA"
+    },
+    "BADB61B5FD": {
+     "oggetto": "AICA 43A - CODICE CARONTE: SI_1_28269 PER EFFICIENTEMENTE ENERGETICO DI TORRE SAN GREGORIO CUP: B29J21004780002 - AFFIDAMENTO DIREZIONE DEI LAVORI E CRE",
+     "importoLottoCentesimi": 2070000,
+     "pubblicazione": "2026-03-17",
+     "esito": "AGGIUDICATA"
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "BAE488E08C",
+     "id": "20336212",
+     "data": "2026-03-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 9100000
+    },
+    {
+     "cig": "8515751C06",
+     "id": "1841877",
+     "data": "2020-11-13",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 5452000
+    },
+    {
+     "cig": "BA9742D5C0",
+     "id": "20038873",
+     "data": "2026-02-25",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 5873257
+    },
+    {
+     "cig": "BA4F3241FD",
+     "id": "19765308",
+     "data": "2026-02-06",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 640000
+    },
+    {
+     "cig": "BA7648CBFA",
+     "id": "19914401",
+     "data": "2026-02-17",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2390000
+    },
+    {
+     "cig": "BADB61B5FD",
+     "id": "20301109",
+     "data": "2026-03-16",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2070000
+    },
+    {
+     "cig": "BA1E309187",
+     "id": "19580341",
+     "data": "2026-01-26",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 8940000
+    },
+    {
+     "cig": "BB0EB79648",
+     "id": "-1",
+     "data": "2026-03-30",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1000000
+    },
+    {
+     "cig": "BA17A05824",
+     "id": "19555455",
+     "data": "2026-01-23",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 587300
+    },
+    {
+     "cig": "BADB9F7550",
+     "id": "20302092",
+     "data": "2026-03-16",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1523300
+    },
+    {
+     "cig": "BAE4B798FB",
+     "id": "20336958",
+     "data": "2026-03-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 13999900
+    },
+    {
+     "cig": "BAF8E4498A",
+     "id": "-1",
+     "data": "2026-03-24",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1000000
+    },
+    {
+     "cig": "BAA80F4316",
+     "id": "20103310",
+     "data": "2026-03-03",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 6310300
+    },
+    {
+     "cig": "8515734DFE",
+     "id": "1841855",
+     "data": "2020-11-14",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 3570000
+    },
+    {
+     "cig": "9005296D56",
+     "id": "2055990",
+     "data": "2021-09-20",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 3825120
+    },
+    {
+     "cig": "BAC06761AF",
+     "id": "20196689",
+     "data": "2026-03-09",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2100000
+    },
+    {
+     "cig": "BA78640C07",
+     "id": "19922502",
+     "data": "2026-02-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 4589700
+    },
+    {
+     "cig": "85157001F3",
+     "id": "1841876",
+     "data": "2020-11-14",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2200000
+    },
+    {
+     "cig": "A00CC3552A",
+     "id": "2599932",
+     "data": "2023-09-14",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 9870290
+    },
+    {
+     "cig": "BB0023DDAC",
+     "id": "-1",
+     "data": "2026-03-25",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 800000
+    },
+    {
+     "cig": "BAE0B06993",
+     "id": "20321344",
+     "data": "2026-03-13",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 884000
+    },
+    {
+     "cig": "87225636B1",
+     "id": "1915872",
+     "data": "2020-12-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 87515200
+    },
+    {
+     "cig": "BA2E8A43BE",
+     "id": "19642018",
+     "data": "2026-01-30",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1500000
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "B9BE8B6478",
+     "id": "19218702",
+     "codiceFiscale": "LAENNN79T09B428V",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9C08AF6F1",
+     "id": "19226332",
+     "codiceFiscale": "MRNMGC72P69B428I",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BA17A05824",
+     "id": "19555455",
+     "codiceFiscale": "CNTLMR56R27C342M",
+     "denominazione": "CONTINO LUCIO MARIA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B980B65B92",
+     "id": "18981732",
+     "codiceFiscale": "BROCRL72P18B428S",
+     "denominazione": "CARLO BOERO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B98709C204",
+     "id": "19006073",
+     "codiceFiscale": "04538900871",
+     "denominazione": "A. FABIO CARS S.R.L. CON SOCIO UNICO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9BDDFB991",
+     "id": "19216197",
+     "codiceFiscale": "NTLMCL95D09B428A",
+     "denominazione": "INTELISANO MAICOL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9AC089AFE",
+     "id": "19148600",
+     "codiceFiscale": "06000260874",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BAE0B06993",
+     "id": "20321344",
+     "codiceFiscale": "CPZSVT68S12B428G",
+     "denominazione": "CAPEZZI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9AC5C7E71",
+     "id": "19149869",
+     "codiceFiscale": "03067810840",
+     "denominazione": "VAL DI KAM SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9C53D5AA3",
+     "id": "19244073",
+     "codiceFiscale": "02948740879",
+     "denominazione": "M.T. COSTRUZIONI S.N.C. DI MANDUCA ANGELO & C.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B887B112DB",
+     "id": "18018037",
+     "codiceFiscale": "BROCRL72P18B428S",
+     "denominazione": "CARLO BOERO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B95FE67ED4",
+     "id": "18854879",
+     "codiceFiscale": "04493670873",
+     "denominazione": "IDEE S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B897580CEA",
+     "id": "18079729",
+     "codiceFiscale": "03188950103",
+     "denominazione": "DEDA NEXT S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9BE1B2A5B",
+     "id": "19217080",
+     "codiceFiscale": "SPDGPP76H01C351I",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BAE488E08C",
+     "id": "20336212",
+     "codiceFiscale": "02971400847",
+     "denominazione": "MDM S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BA7648CBFA",
+     "id": "19914401",
+     "codiceFiscale": "04170060877",
+     "denominazione": "CRISTINA S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B8F3056594",
+     "id": "18433504",
+     "codiceFiscale": "03483920173",
+     "denominazione": "PROJECT AUTOMATION S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9DC2E2105",
+     "id": "19332150",
+     "codiceFiscale": "05398300870",
+     "denominazione": "MC SERVICE S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "87225636B1",
+     "id": "1915872",
+     "codiceFiscale": "05450940878",
+     "denominazione": "CONSORZIO JONICO SOCIETA' CONSORTILE A RESPONSABILITA' LIMITATA",
+     "ruolo": ""
+    },
+    {
+     "cig": "BA78640C07",
+     "id": "19922502",
+     "codiceFiscale": "06206740877",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9DC293FCF",
+     "id": "19332082",
+     "codiceFiscale": "11403240960",
+     "denominazione": "ENILIVE S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9873912B6",
+     "id": "19006834",
+     "codiceFiscale": "11403240960",
+     "denominazione": "ENILIVE S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9022407D4",
+     "id": "18491805",
+     "codiceFiscale": "NTLMCL95D09B428A",
+     "denominazione": "INTELISANO MAICOL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B97A3539E6",
+     "id": "18956478",
+     "codiceFiscale": "01245100886",
+     "denominazione": "IM.EL. ASCENSORI S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BAA80F4316",
+     "id": "20103310",
+     "codiceFiscale": "06206740877",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB0EB79648",
+     "id": "-1",
+     "codiceFiscale": "11403240960",
+     "denominazione": "ENILIVE S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "8515751C06",
+     "id": "1841877",
+     "codiceFiscale": "01837060852",
+     "denominazione": "COSTRUZIONI IMPIANTI TECNOLOGICI S.R.L.",
+     "ruolo": ""
+    },
+    {
+     "cig": "BAF8E4498A",
+     "id": "-1",
+     "codiceFiscale": "11403240960",
+     "denominazione": "ENILIVE S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B888D95A6B",
+     "id": "18022474",
+     "codiceFiscale": "05398300870",
+     "denominazione": "MC SERVICE S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BADB9F7550",
+     "id": "20302092",
+     "codiceFiscale": "05843920876",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9B0234BDE",
+     "id": "19164446",
+     "codiceFiscale": "04768080873",
+     "denominazione": "ARIA SOC. COOP. SOCIALE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "A00CC3552A",
+     "id": "2599932",
+     "codiceFiscale": "00619560873",
+     "denominazione": "GUCCIONE PRO BUILD S.R.L.",
+     "ruolo": ""
+    },
+    {
+     "cig": "B9B07C1087",
+     "id": "19165886",
+     "codiceFiscale": "MRGNGL71T13B428E",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BAE4B798FB",
+     "id": "20336958",
+     "codiceFiscale": "02005420852",
+     "denominazione": "DOG VILLAGE S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9AC3D7524",
+     "id": "19149357",
+     "codiceFiscale": "01500920556",
+     "denominazione": "LET'S TRAVEL S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B907AD83F6",
+     "id": "18513173",
+     "codiceFiscale": "SMBVCN93H07B428W",
+     "denominazione": "SAIMBENE VINCENZO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BA9742D5C0",
+     "id": "20038873",
+     "codiceFiscale": "02760750584",
+     "denominazione": "SPEHA FRESIA SOCIETA' COOPERATIVA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BA4F3241FD",
+     "id": "19765308",
+     "codiceFiscale": "01448300689",
+     "denominazione": "ECOH MEDIA S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B87A65EC75",
+     "id": "17966623",
+     "codiceFiscale": "04447840820",
+     "denominazione": "INTERGREEN S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B96B467FC3",
+     "id": "18898757",
+     "codiceFiscale": "CRSGPP75P03B428R",
+     "denominazione": "CARUSO GIUSEPPE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B89CCDC448",
+     "id": "18100996",
+     "codiceFiscale": "05892970152",
+     "denominazione": "PLUXEE ITALIA SRL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9C9BF1C4F",
+     "id": "19261269",
+     "codiceFiscale": "GLNSVT81C14B428D",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B94635A91E",
+     "id": "18755664",
+     "codiceFiscale": "CNTSVT60A26B428N",
+     "denominazione": "CONTRAFATTO SALVATORE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BA2E8A43BE",
+     "id": "19642018",
+     "codiceFiscale": "00135500866",
+     "denominazione": "MORGAN'S S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9ACAC3B6F",
+     "id": "19151036",
+     "codiceFiscale": "03105990547",
+     "denominazione": "INT.GEO.MOD. S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9BE5B8C56",
+     "id": "19217979",
+     "codiceFiscale": "VNOGNN89M06B428J",
+     "denominazione": "VONA COSTRUZIONI DI VONA GIOVANNI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B99DE5E73B",
+     "id": "19094206",
+     "codiceFiscale": "05267730876",
+     "denominazione": "GECO S.R.L.S. SOCIETA' UNIPERSONALE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BAC06761AF",
+     "id": "20196689",
+     "codiceFiscale": "04351780871",
+     "denominazione": "AZ.LU.CE. S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB0023DDAC",
+     "id": "-1",
+     "codiceFiscale": "97103880585",
+     "denominazione": "POSTE ITALIANE SPA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9C4D55D75",
+     "id": "19242510",
+     "codiceFiscale": "05185280871",
+     "denominazione": "EFFELLE ENGINEERING S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "9005296D56",
+     "id": "2055990",
+     "codiceFiscale": "04693700876",
+     "denominazione": "S.D.F. ELETTROMECCANICA S.R.L.",
+     "ruolo": ""
+    },
+    {
+     "cig": "B95FFFAB66",
+     "id": "18855290",
+     "codiceFiscale": "MTASMN80B07B428Y",
+     "denominazione": "AMATO SIMONE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "85157001F3",
+     "id": "1841876",
+     "codiceFiscale": "04693700876",
+     "denominazione": "S.D.F. ELETTROMECCANICA S.R.L.",
+     "ruolo": ""
+    },
+    {
+     "cig": "BA1E309187",
+     "id": "19580341",
+     "codiceFiscale": "02053360851",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B902368C17",
+     "id": "18492037",
+     "codiceFiscale": "02033340874",
+     "denominazione": "AUTOLINEE REGIONALI S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B8F5415539",
+     "id": "18442292",
+     "codiceFiscale": "04351780871",
+     "denominazione": "AZ.LU.CE. S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "8515734DFE",
+     "id": "1841855",
+     "codiceFiscale": "04687210874",
+     "denominazione": "GIAMMELLO NUNZIO",
+     "ruolo": ""
+    },
+    {
+     "cig": "B9BD7352A2",
+     "id": "19214574",
+     "codiceFiscale": "PPEFLV74P14B428S",
+     "denominazione": "MADRE TERRA DI FULVIO PEPI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9D8D2AC7F",
+     "id": "19319310",
+     "codiceFiscale": "05481360872",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B930D2EA9C",
+     "id": "18672612",
+     "codiceFiscale": "05891620873",
+     "denominazione": "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9BECF7723",
+     "id": "19219786",
+     "codiceFiscale": "RMNLNT65S42D960G",
+     "denominazione": "ROMANO LUCIA ANTONIETTA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B8E7044536",
+     "id": "18387161",
+     "codiceFiscale": "PPEFLV74P14B428S",
+     "denominazione": "MADRE TERRA DI FULVIO PEPI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9AC8C5693",
+     "id": "19150574",
+     "codiceFiscale": "09642040969",
+     "denominazione": "DESTINATION ITALIA S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9DD8CD75B",
+     "id": "19337288",
+     "codiceFiscale": "05148900870",
+     "denominazione": "EREDI FORMAGGIO GIUSEPPE DI GIOVANNI FORMAGGIO & C. S.N.C.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9DC023CDF",
+     "id": "19331540",
+     "codiceFiscale": "CNNLGU64B48F892I",
+     "denominazione": "F.A.M.U. DI CANNIZZO LUIGIA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "87225636B1",
+     "id": "1915872",
+     "codiceFiscale": "01389540855",
+     "denominazione": "ATI GEOM. CASSISI IGNAZIO FABRIZIO",
+     "ruolo": ""
+    },
+    {
+     "cig": "B9DD06142C",
+     "id": "19335285",
+     "codiceFiscale": "03033940788",
+     "denominazione": "LABCONSULENZE S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BADB61B5FD",
+     "id": "20301109",
+     "codiceFiscale": "05332240877",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9601A8E3E",
+     "id": "18855763",
+     "codiceFiscale": "LFRNLS72L58B428A",
+     "denominazione": "LO FARO ANNALISA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B9CAA9D7DD",
+     "id": "19264850",
+     "codiceFiscale": "FRFMSM85H29C710I",
+     "denominazione": "",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    }
+   ]
+  },
+  {
+   "mese": "20260501",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260501-cig_csv.zip",
+     "sha256": "8dc8134d225e7c5e3320b31290fa422a1fabb5a1e1668351d44a3662b06667bf",
+     "ultimaModifica": "2026-05-22T14:50:43.593"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260501-aggiudicazioni_csv.zip",
+     "sha256": "c99f8088811c7a981920f18f62da727c102cbd478d7b8c341eaba14d208e080b",
+     "ultimaModifica": "2026-05-22T14:51:56.125"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20260501-aggiudicatari_csv.zip",
+     "sha256": "5fd7882ba113389524d45ea7438d45d513c86a547bc24b668fd83adea1ae47a2",
+     "ultimaModifica": "2026-05-22T14:51:39.096"
+    }
+   ],
+   "cig": {
+    "B8162B1750": {
+     "oggetto": "OPERE DI URBANIZZAZIONE DELLA GIACOMO MATTEOTTI MEDIANTE LA STABILIZZAZIONE DEL VERSANTE VERSO VALLE DI DETTA VIA. IN TERRTITORIO DI CALTAGIRONE. PER MESSA IN SICUREZZA DEL TERRITORIO COMUNALE E DELLA VIABILITÀ. DELLE VIE GIACOMO MATTEOTTI E VIA RE. CUP B25F25000140002 - SERVIZIO DI INGEGNERIA - DL - CSE",
+     "importoLottoCentesimi": 2100000,
+     "pubblicazione": "2025-09-02",
+     "esito": "AGGIUDICATA"
+    },
+    "B81610AA3D": {
+     "oggetto": "OPERE DI URBANIZZAZIONE DELLA GIACOMO MATTEOTTI MEDIANTE LA STABILIZZAZIONE DEL VERSANTE VERSO VALLE DI DETTA VIA. IN TERRTITORIO DI CALTAGIRONE. PER MESSA IN SICUREZZA DEL TERRITORIO COMUNALE E DELLA VIABILITÀ. DELLE VIE GIACOMO MATTEOTTI E VIA RE. CUP B25F25000140002 - GEOLOGO E INDAGINI",
+     "importoLottoCentesimi": 891000,
+     "pubblicazione": "2025-09-02",
+     "esito": "AGGIUDICATA"
+    },
+    "B604A6DE67": {
+     "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+     "importoLottoCentesimi": 5535000,
+     "pubblicazione": "2025-03-13",
+     "esito": "AGGIUDICATA"
+    },
+    "B4FBDBA24F": {
+     "oggetto": "PICCOLI INTERVENTI DI MANUTENZIONE ORDINARIA SCUOLA VIA AMOROSO ADEGUAMENTO STANDARD",
+     "importoLottoCentesimi": 8100000,
+     "pubblicazione": "2024-12-24",
+     "esito": "AGGIUDICATA"
+    },
+    "B57CA4B135": {
+     "oggetto": "SERVIZIO DI CONSULENZA GESTIONE RETRIBUZIONE",
+     "importoLottoCentesimi": 1000000,
+     "pubblicazione": "2025-02-05",
+     "esito": "AGGIUDICATA"
+    },
+    "B5070AAC41": {
+     "oggetto": "MANUTENZIONE ORDINARIA NIDI D'INFANZIA",
+     "importoLottoCentesimi": 900000,
+     "pubblicazione": "2024-12-31",
+     "esito": "AGGIUDICATA"
+    },
+    "B7B8149A5F": {
+     "oggetto": "FORNITURA DI APPARECCHI PER L'ACCERTAMENTO 186 E 187 CDS",
+     "importoLottoCentesimi": 200000,
+     "pubblicazione": "2025-07-22",
+     "esito": "AGGIUDICATA"
+    },
+    "B7A606EB60": {
+     "oggetto": "CONCESSIONE RISCOSSIONE COATTIVA TRIBUTI COMUNALI",
+     "importoLottoCentesimi": 14000000,
+     "pubblicazione": "2025-07-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B839979054": {
+     "oggetto": "CANILE RIFUGIO",
+     "importoLottoCentesimi": 11512300,
+     "pubblicazione": "2025-09-15",
+     "esito": "AGGIUDICATA"
+    },
+    "B587F0CAE2": {
+     "oggetto": "BUONI PASTO CARTACEI",
+     "importoLottoCentesimi": 3822000,
+     "pubblicazione": "2025-02-07",
+     "esito": "AGGIUDICATA"
+    },
+    "B7AC7A4781": {
+     "oggetto": "SERVIZI PROMOZIONE PROGETTO ACOPE",
+     "importoLottoCentesimi": 590000,
+     "pubblicazione": "2025-07-18",
+     "esito": "AGGIUDICATA"
+    },
+    "A0123069CF": {
+     "oggetto": "LAVORI DI RIGENERAZIONE URBANA DELLA SCALINATA DI VIA GURGONE NELQUARTIERE ACQUANUOVA NEL CENTRO STORICO' FINANZIATO NELL'AMBITO DELPIANO NAZIONALE DI RIPRESA E RESILIENZA - PIANO URBANO INTEGRATO -LEGGE N. 160 DEL 27/12/2019 COMMA 42 - INTERVENTI IN PROGETTI DIRIGENERAZIONE URBANA VOLTI A RIDURRE SITUAZIONI DI EMARGINAZIONE EDEGRADO SOCIALE - MISSIONE 5 - COMPONENTE 2 -INVESTIMENTO/SUBINVESTIMENTO 2.1 - CUP B29J21002720001",
+     "importoLottoCentesimi": 33227812,
+     "pubblicazione": "2023-09-21",
+     "esito": "AGGIUDICATA"
+    },
+    "B60DAF214F": {
+     "oggetto": "ONSULENZA TECNICO-SCIENTIFICA SPECIALISTICA A SUPPORTO DELLA DIREZIONE ARTISTICA RELATIVA AL PROGETTO DI MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO-SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO INSERITO NEL PIANO URBANO INTEGRATO RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINOONSULENZA TECNICO-SCIENTIFICA SPECIALISTICA A SUPPORTO DELLA DIREZIONE ARTISTICA RELATIVA AL PROGETTO DI MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO-SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO INSERITO NEL PIANO URBANO INTEGRATO RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO",
+     "importoLottoCentesimi": 1721311,
+     "pubblicazione": "2025-03-17",
+     "esito": "AGGIUDICATA"
+    },
+    "B615887380": {
+     "oggetto": "RISCOSSIONE COATTIVA RUOLI 2020 E 2021 E CDS",
+     "importoLottoCentesimi": 10871000,
+     "pubblicazione": "2025-03-18",
+     "esito": "AGGIUDICATA"
+    },
+    "B4FBD59243": {
+     "oggetto": "FORNITURA PRODOTTI PARAFARMACEUTICI",
+     "importoLottoCentesimi": 909100,
+     "pubblicazione": "2024-12-24",
+     "esito": "AGGIUDICATA"
+    },
+    "B57C1F71D3": {
+     "oggetto": "RINNOVO ASSISTENZA SOFTWARE 2025",
+     "importoLottoCentesimi": 2000000,
+     "pubblicazione": "2025-02-05",
+     "esito": "AGGIUDICATA"
+    },
+    "B82C8A4AE7": {
+     "oggetto": "STRATEGIA NAZIONALE DELLE AREE INTERNE (SNAI) - PO FESR 2014/2020 - AREA INTERNA CALATINO - D.L. N. 120/21 CONVERTITO IN LEGGE N. 155/21, ART. 4 C. 2 - INTERVENTI DI PREVENZIONE INCENDI COMUNE DI CALTAGIRONE - DELIBERAZIONE GIUNTA REGIONALE DELLA REGIONE SICILIANA N. 143 DEL 30 MARZO 2023 - PREVENZIONE INCENDI BOSCHIVI - ACQUISTO MEZZI ANTINCENDIO NELL'AREA SIC-ITA070005-BOSCO DI SANTO PIETRO, IN TERRITORIO DEL COMUNE DI CALTAGIRONE (CT).",
+     "importoLottoCentesimi": 8120000,
+     "pubblicazione": "2025-09-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B815D296CB": {
+     "oggetto": "AFFIDAMENTO DEL SERVIZIO DI VERIFICA MESSA A TERRA DEGLI EDIFICI E CABINE COMUNALI",
+     "importoLottoCentesimi": 717250,
+     "pubblicazione": "2025-09-02",
+     "esito": "AGGIUDICATA"
+    },
+    "BB390469C7": {
+     "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEI PLESSI SCOLASTICI DELLE SCUOLE PRIMARIE E SECONDARIE DI PRIMO GRADO DI PROPRIETÀ COMUNALE (ART.59 DEL D.LGS. N.36/2023)",
+     "importoLottoCentesimi": 10000000,
+     "pubblicazione": "2026-04-14",
+     "esito": "AGGIUDICATA"
+    },
+    "B7AF8E5CC6": {
+     "oggetto": "FORNITURA ALLESTIMENTO GRAFICHE E MONTAGGIO LAMPEGGIANTI E KIT AUDIO",
+     "importoLottoCentesimi": 520000,
+     "pubblicazione": "2025-07-18",
+     "esito": "AGGIUDICATA"
+    },
+    "B6320C21C9": {
+     "oggetto": "REALIZZAZIONE DI UNA MENSA PRESSO LA SCUOLA DI INFANZIA MONTESSORI",
+     "importoLottoCentesimi": 6100000,
+     "pubblicazione": "2025-03-26",
+     "esito": "AGGIUDICATA"
+    },
+    "A012369B81": {
+     "oggetto": "LAVORI DI RIGENERAZIONE URBANA DELLA SCALINATA DI VIA LO NOBILE NEL QUARTIERE ACQUANUOVA NEL CENTRO STORICO' FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - PIANO URBANO INTEGRATO - LEGGE N. 160 DEL 27/12/2019 COMMA 42 - INTERVENTI IN PROGETTI DI RIGENERAZIONE URBANA VOLTI A RIDURRE SITUAZIONI DI EMARGINAZIONE E DEGRADO SOCIALE - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.1",
+     "importoLottoCentesimi": 33069775,
+     "pubblicazione": "2023-09-21",
+     "esito": "AGGIUDICATA"
+    },
+    "B7C191B39E": {
+     "oggetto": "ALLESTIMENTO SCALA ILLUMINATA",
+     "importoLottoCentesimi": 6000000,
+     "pubblicazione": "2025-07-25",
+     "esito": "AGGIUDICATA"
+    },
+    "BB41C66C49": {
+     "oggetto": "COPIA DI PNRR -MISSIONE 5 PROGETTO 1 3 1 HOUSING FIRST INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE CUP B94H22000240006",
+     "importoLottoCentesimi": 1500000,
+     "pubblicazione": "2026-04-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B6798664E1": {
+     "oggetto": "LAVORI DI MESSA IN SICUREZZA DEI LOCALI E DELLE AULE DEL PLESSO SCOLASTICO PIERO GOBETTI SITO IN VIA PIERSANTI MATTARELLA",
+     "importoLottoCentesimi": 6000000,
+     "pubblicazione": "2025-04-14",
+     "esito": "AGGIUDICATA"
+    },
+    "B7BB39F43E": {
+     "oggetto": "SPETTACOLI PIROTECNICI",
+     "importoLottoCentesimi": 3000000,
+     "pubblicazione": "2025-07-23",
+     "esito": "AGGIUDICATA"
+    },
+    "B5070ADEBA": {
+     "oggetto": "MANUTENZIONE ORDINARIA NIDI D'INFANZIA",
+     "importoLottoCentesimi": 672000,
+     "pubblicazione": "2024-12-31",
+     "esito": "AGGIUDICATA"
+    },
+    "B5960DA1EA": {
+     "oggetto": "MANUTENZIONE IMPIANTI TERMICI E POMPE DI CALORE",
+     "importoLottoCentesimi": 3495666,
+     "pubblicazione": "2025-02-12",
+     "esito": "AGGIUDICATA"
+    },
+    "B7BF015916": {
+     "oggetto": "IMPIANTI DI ILLUMINAZIONE",
+     "importoLottoCentesimi": 983606,
+     "pubblicazione": "2025-07-24",
+     "esito": "AGGIUDICATA"
+    },
+    "B0EA980E19": {
+     "oggetto": "SERVIZIO DI STAMPA , IMBUSTAMENTO E POSTALIZZAZIONE TARI 2024",
+     "importoLottoCentesimi": 2986400,
+     "pubblicazione": "2024-03-21",
+     "esito": "AGGIUDICATA"
+    },
+    "B9758ED4A6": {
+     "oggetto": "RESTAURO POSTE CALTAGIRONE",
+     "importoLottoCentesimi": 30000000,
+     "pubblicazione": "2025-12-05",
+     "esito": null
+    },
+    "B358FE1827": {
+     "oggetto": "SERVICE AUDIO E VIDEO",
+     "importoLottoCentesimi": 2265000,
+     "pubblicazione": "2024-10-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B527F16708": {
+     "oggetto": "PREDISPOSIZIONE PROGETTO ESECUTIVO LAVORI MENSA SCOLASTICA SCUOLA VERGA",
+     "importoLottoCentesimi": 609800,
+     "pubblicazione": "2025-01-14",
+     "esito": "AGGIUDICATA"
+    },
+    "B520D70DE5": {
+     "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+     "importoLottoCentesimi": 12383840,
+     "pubblicazione": "2025-01-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B6352C0307": {
+     "oggetto": "SERVIZIO PROFESSIONALE DI COORDINAMENTO DELLA SICUREZZA IN FASE ESECUTIVA PER I LAVORI DI AMMODERNAMENTO DELLO STADIO AGESILAO GRECO DI CALTAGIRONE",
+     "importoLottoCentesimi": 2400000,
+     "pubblicazione": "2025-03-26",
+     "esito": "AGGIUDICATA"
+    },
+    "B83BF89952": {
+     "oggetto": "SERVIZI DI INGEGNERIA",
+     "importoLottoCentesimi": 9959900,
+     "pubblicazione": "2025-09-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B53854C928": {
+     "oggetto": "CONSULENZA PER LAVORI DI RESTAURO",
+     "importoLottoCentesimi": 1900000,
+     "pubblicazione": "2025-01-17",
+     "esito": "AGGIUDICATA"
+    },
+    "B373AA1276": {
+     "oggetto": "LAVORI MESSA IN SICUREZZA",
+     "importoLottoCentesimi": 13739100,
+     "pubblicazione": "2024-10-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B531CFB380": {
+     "oggetto": "LAVORI DI MANUTENZIONE STRADALE SEGNALETICA ORIZZONTALE E INTERVENTI DI SCERBATURA IN TUTTA LA VIABILITA DEL TERRITORIO COMUNALE DI CALTAGIRONE ANNI 2024 2025",
+     "importoLottoCentesimi": 3300000,
+     "pubblicazione": "2025-01-16",
+     "esito": "AGGIUDICATA"
+    },
+    "BB50E88CC0": {
+     "oggetto": "AICA 43B - AREE INTERNE PER EFFICIENTAMENTO ENERGETICO EX CONVENTO PADRI CARMELITANI CUP B29J21004770002 - DIREZIONE DEI LAVORI MISURA E CONTABILITA'",
+     "importoLottoCentesimi": 5300000,
+     "pubblicazione": "2026-04-21",
+     "esito": "AGGIUDICATA"
+    },
+    "B60FED0A86": {
+     "oggetto": "ORGANIZZAZIONE FIERE",
+     "importoLottoCentesimi": 1639300,
+     "pubblicazione": "2025-04-14",
+     "esito": "AGGIUDICATA"
+    },
+    "B815ECC092": {
+     "oggetto": "INTERVENTI DI MANUTENZIONE STRAORDINARIA PER LA MESSA IN SICUREZZA DEL PALAZZETTO DELLO SPORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE - DIREZIONE LAVORI E CSE",
+     "importoLottoCentesimi": 1037791,
+     "pubblicazione": "2025-09-02",
+     "esito": "AGGIUDICATA"
+    },
+    "B53D6B57B2": {
+     "oggetto": "INCARICO VALUTATORE ESTERNO PER IL PROGETTO POLITEIA",
+     "importoLottoCentesimi": 1639300,
+     "pubblicazione": "2025-01-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B52820FB06": {
+     "oggetto": "PROGETTO DI RIPRISTINO E MESSA IN SICUREZZA DELL'AREA DI INGRESSO AL CAMPETTO CAPPUCCINI IN VIA CAPPUCCINI CALTAGIRONE",
+     "importoLottoCentesimi": 5818910,
+     "pubblicazione": "2025-01-14",
+     "esito": "AGGIUDICATA"
+    },
+    "B533715DA6": {
+     "oggetto": "CONFERIMENTO RIFIUTI INDIFFERENZIATI",
+     "importoLottoCentesimi": 75000000,
+     "pubblicazione": "2025-01-16",
+     "esito": "AGGIUDICATA"
+    },
+    "BB665B3DB0": {
+     "oggetto": "RIGENERAZIONE URBANA ATTRAVERSO IL RECUPERO LA RISTRUTTURAZIONE E LA RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELLE STRUTTURE EDILIZIE E DELLE AREE PUBBLICHE _SISTEMAZIONE PIAZZA RINASCITA_SCELTA E MODALITA DI AFFIDAMENTO PER LA INDIVIDUAZIONE DEL CONTRAENTE PER LA FORNITURA DI UNA PENSILINA",
+     "importoLottoCentesimi": 710000,
+     "pubblicazione": "2026-04-27",
+     "esito": "AGGIUDICATA"
+    },
+    "B853FEF088": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001-PROGETTAZIONE E DL ARCHITETTONICA",
+     "importoLottoCentesimi": 3862435,
+     "pubblicazione": "2025-09-23",
+     "esito": "AGGIUDICATA"
+    },
+    "B5567DF4C5": {
+     "oggetto": "FORNITURA NUMERO DIECI DEFIBRILLATORI SEMI AUTOMATICI",
+     "importoLottoCentesimi": 650000,
+     "pubblicazione": "2025-01-27",
+     "esito": "AGGIUDICATA"
+    },
+    "B53970CEFA": {
+     "oggetto": "FORNITURA POLIZZE ASSICURATIVE",
+     "importoLottoCentesimi": 2565000,
+     "pubblicazione": "2025-01-17",
+     "esito": "AGGIUDICATA"
+    },
+    "BB67C21027": {
+     "oggetto": "CALTAGIRONE - SERVIZI SAI MSNA - PROG. 701",
+     "importoLottoCentesimi": 735221431,
+     "pubblicazione": "2026-04-27",
+     "esito": null
+    },
+    "B525B053B9": {
+     "oggetto": "PROGETTAZIONE DELLA RIGENERAZIONE URBANA DI PIAZZA INNOCENZO MARCINNO E DELLA SCALINATA DI VIA DISCESA VERDUMAI",
+     "importoLottoCentesimi": 4039547,
+     "pubblicazione": "2025-01-13",
+     "esito": "AGGIUDICATA"
+    },
+    "B74B9384AA": {
+     "oggetto": "LAVORI DI MANUTENZIONE E SCERBATURE NELLE STRADE COMUNALI EXTRAURBANE",
+     "importoLottoCentesimi": 1445100,
+     "pubblicazione": "2025-06-18",
+     "esito": "AGGIUDICATA"
+    },
+    "B7570EABBD": {
+     "oggetto": "ACQUISTO SOFTWARE AP-4-ANSC-2024",
+     "importoLottoCentesimi": 808500,
+     "pubblicazione": "2025-06-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B5A7498E9C": {
+     "oggetto": "SOFTWARE DI GESTIONE",
+     "importoLottoCentesimi": 640000,
+     "pubblicazione": "2025-02-17",
+     "esito": "AGGIUDICATA"
+    },
+    "B52D36AE01": {
+     "oggetto": "PROGETTAZIONE ESECUTIVA MANUTENZIONE STRAORDINARIA VIA CRISTOFORO COLOMBO",
+     "importoLottoCentesimi": 5027543,
+     "pubblicazione": "2025-01-15",
+     "esito": "AGGIUDICATA"
+    },
+    "B997C63C14": {
+     "oggetto": "MANUTENZIONE UNITÀ EDILIZIA DI SANTO PIETRO",
+     "importoLottoCentesimi": 17686941,
+     "pubblicazione": "2025-12-15",
+     "esito": null
+    },
+    "BB79FF4251": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 529469,
+     "pubblicazione": "2026-04-30",
+     "esito": null
+    },
+    "B54CF7E586": {
+     "oggetto": "FORNITURA DI UN MEZZO D'OPERA, DI TIPO FULL ELETTICO",
+     "importoLottoCentesimi": 9819600,
+     "pubblicazione": "2025-01-23",
+     "esito": "AGGIUDICATA"
+    },
+    "BB7925DB58": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 418600,
+     "pubblicazione": "2026-04-30",
+     "esito": null
+    },
+    "B857D5074D": {
+     "oggetto": "DIGITALIZZAZIONE DELLE PROCEDURE (SUAP & SUE) M1C1-2.2.3 PNRR",
+     "importoLottoCentesimi": 695766,
+     "pubblicazione": "2025-09-24",
+     "esito": "AGGIUDICATA"
+    },
+    "B630B650A0": {
+     "oggetto": "INCARICO DI PROGETTAZIONE , DIREZIONE LAVORI , MISURA E CONTABILITÀ E CRE PER I LAVORI DI MESSA IN SICUREZZA DEI LOCALI E DELLE AULE DEL PLESSO SCOLASTICO PIERO GOBETTI",
+     "importoLottoCentesimi": 1850000,
+     "pubblicazione": "2025-03-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BB50A2E575": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 455556,
+     "pubblicazione": "2026-04-20",
+     "esito": null
+    },
+    "B77039DD1F": {
+     "oggetto": "FORNITURA VETTURE POLIZIA LOCALE",
+     "importoLottoCentesimi": 3350000,
+     "pubblicazione": "2025-06-27",
+     "esito": "AGGIUDICATA"
+    },
+    "B52175CDF8": {
+     "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+     "importoLottoCentesimi": 12383840,
+     "pubblicazione": "2025-01-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B8470FC8DE": {
+     "oggetto": "LAVORI DI ADEGUAMENTO AGLI STANDARD SPORTIVI DEL PATTINODROMO COMUNALE TRA LE VIE BALATAZZE - FILIPPO PALADINI - FRANCESCO NIGRO - FRA UMILE DA PETRALIA SITO IN CALTAGIRONE - AFFIDAMENTO PER ATTIVITA DI SCERBATURA",
+     "importoLottoCentesimi": 1500000,
+     "pubblicazione": "2025-09-18",
+     "esito": "AGGIUDICATA"
+    },
+    "B7F09D9257": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001- PROGETTAZIONE E DL STRUTTURALE",
+     "importoLottoCentesimi": 2054957,
+     "pubblicazione": "2025-08-11",
+     "esito": "AGGIUDICATA"
+    },
+    "B97C4F8D91": {
+     "oggetto": "LAVORI MANUTENZIONE STRAORDINARIA EDIFICIO VIA SANT'AGATA",
+     "importoLottoCentesimi": 20200000,
+     "pubblicazione": "2025-12-09",
+     "esito": null
+    },
+    "B65B765503": {
+     "oggetto": "POSTALIZZAZIONE E RITIRO CORRISPONDENZA",
+     "importoLottoCentesimi": 700000,
+     "pubblicazione": "2025-04-07",
+     "esito": "AGGIUDICATA"
+    },
+    "B51B11CCDA": {
+     "oggetto": "FORNITURA DIVISE PROTEZIONE CIVILE",
+     "importoLottoCentesimi": 179400,
+     "pubblicazione": "2025-01-09",
+     "esito": "AGGIUDICATA"
+    },
+    "B760184FF4": {
+     "oggetto": "ACQUISTO 12 ASUS VIVOBOOK",
+     "importoLottoCentesimi": 1524000,
+     "pubblicazione": "2025-06-24",
+     "esito": "AGGIUDICATA"
+    },
+    "BB67838618": {
+     "oggetto": "CALTAGIRONE - SERVIZI SAI ORD - PROG. N. 700",
+     "importoLottoCentesimi": 690399376,
+     "pubblicazione": "2026-04-27",
+     "esito": null
+    },
+    "9632266D59": {
+     "oggetto": "INDAGINE DI MERCATO PER AFFIDAMENTO RELAZIONE GEOLOGICA E INDAGINI PROGETTO RIFUNZIONALIZZAZIONE QUARTIERE MATRICE E SANT'AGOSTINO",
+     "importoLottoCentesimi": 6072330,
+     "pubblicazione": "2023-03-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B93DAB236A": {
+     "oggetto": "ICS MONTESSORI-CALTAGIRONE",
+     "importoLottoCentesimi": 71000000,
+     "pubblicazione": "2025-11-25",
+     "esito": null
+    },
+    "BB511D12C7": {
+     "oggetto": "AICA 43B - AREE INTERNE PER EFFICIENTAMENTO ENERGETICO EX CONVENTO PADRI CARMELITANI CUP B29J21004770002 - COORDINAMENTO DELLA SICUREZZA",
+     "importoLottoCentesimi": 3786480,
+     "pubblicazione": "2026-05-06",
+     "esito": "AGGIUDICATA"
+    },
+    "B3EA8AE1AF": {
+     "oggetto": "POSTALIZZAZIONE SERVIZIO",
+     "importoLottoCentesimi": 4700000,
+     "pubblicazione": "2024-10-23",
+     "esito": "AGGIUDICATA"
+    },
+    "B60264CDE3": {
+     "oggetto": "MANUTENZIONE VERDE PUBBLICO",
+     "importoLottoCentesimi": 4105300,
+     "pubblicazione": "2025-03-13",
+     "esito": "AGGIUDICATA"
+    },
+    "B7F0CCAFB8": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001-PROGETTAZIONE E DL ARCHITETTONICA",
+     "importoLottoCentesimi": 3862435,
+     "pubblicazione": "2025-08-11",
+     "esito": "AGGIUDICATA"
+    },
+    "B52651D81A": {
+     "oggetto": "MANUTENZIONE, REALIZZAZIONE SEGNALETICA ORIZZONTALE E INTERVENTI DI SCERBATURA NELLA ZONA INDUSTRIALE DI CALTAGIRONE",
+     "importoLottoCentesimi": 4115000,
+     "pubblicazione": "2025-01-13",
+     "esito": "AGGIUDICATA"
+    },
+    "B635197DEC": {
+     "oggetto": "SERVIZIO PROFESSIONALE DI SUPPORTO TECNICO AL RUP IN FASE ESECUTIVA PER I LAVORI DI AMMODERNAMENTO DELLO STADIO AGESILAO GRECO DI CALTAGIRONE",
+     "importoLottoCentesimi": 676000,
+     "pubblicazione": "2025-03-26",
+     "esito": "AGGIUDICATA"
+    },
+    "B76E67A1C6": {
+     "oggetto": "SERVIZI SUPPORTO E CONSULENZA IN AMBITO ICT - CONCORSI",
+     "importoLottoCentesimi": 500000,
+     "pubblicazione": "2025-06-27",
+     "esito": "AGGIUDICATA"
+    },
+    "B976815686": {
+     "oggetto": "FISICARA CALTAGIRONE",
+     "importoLottoCentesimi": 52000000,
+     "pubblicazione": "2025-12-05",
+     "esito": null
+    },
+    "B99E1DFB74": {
+     "oggetto": "PALAZZO COMUNALE CALTAGIRONE",
+     "importoLottoCentesimi": 56820367,
+     "pubblicazione": "2025-12-16",
+     "esito": null
+    },
+    "B83921EE69": {
+     "oggetto": "ATTIVITÀ DI SUPPORTO UFFICIO URBANISTICA ALLA PROGETTAZIONE PER I PROCEDIMENTI DI RICLASSIFICAZIONE DELLE COSIDDETTE AREE BIANCHE - UFFICIO PIANO",
+     "importoLottoCentesimi": 1596670,
+     "pubblicazione": "2025-09-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B6AA0DF8D8": {
+     "oggetto": "RECUPERO ARCHIVISTICO",
+     "importoLottoCentesimi": 661700,
+     "pubblicazione": "2025-04-30",
+     "esito": "AGGIUDICATA"
+    },
+    "B5DEE2D9D5": {
+     "oggetto": "AFFIDAMENTO DELLA FORNITURA DI RIVESTIMENTI CERAMICI RIFERITI AL PROGETTO DI RIQUALIFICAZIONE URBANA DELLA SCALINATA DI VIA LO NOBILE NEL QUARTIERE",
+     "importoLottoCentesimi": 1390000,
+     "pubblicazione": "2025-03-04",
+     "esito": "AGGIUDICATA"
+    },
+    "B7731CEB6C": {
+     "oggetto": "ADEGUAMENTO FUNZIONALE SALA IMMERSIVA SNAI CALATINO - AICA 48 SISTEMA SMART DI VALORIZZAZIONE CULTURALE E AMBIENTALE",
+     "importoLottoCentesimi": 674810,
+     "pubblicazione": "2025-06-30",
+     "esito": "AGGIUDICATA"
+    },
+    "B72F339E66": {
+     "oggetto": "FORNITURA DI DIVISE E ACCESSORI PER LA POLIZIA LOCALE",
+     "importoLottoCentesimi": 1638000,
+     "pubblicazione": "2025-06-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B3150E5623": {
+     "oggetto": "IMPIANTI DI ILLUMINAZIONE",
+     "importoLottoCentesimi": 8009600,
+     "pubblicazione": "2024-09-26",
+     "esito": "AGGIUDICATA"
+    },
+    "B75E187A2F": {
+     "oggetto": "FORNITURA KIT MATERIALE PER ALLESTIMENTO AUTOVETTURE",
+     "importoLottoCentesimi": 354200,
+     "pubblicazione": "2025-06-24",
+     "esito": "AGGIUDICATA"
+    },
+    "B69133E69B": {
+     "oggetto": "AICA 5 SCUOLA SICURA COMUNE DI CALTAGIRONE INTERVENTO DI MESSA IN SICUREZZA E RIDISEGNO FUNZIONALE DELL I S C ARCOLEO PLESSO FISICARA",
+     "importoLottoCentesimi": 5246000,
+     "pubblicazione": "2025-04-22",
+     "esito": "AGGIUDICATA"
+    },
+    "BB7BF66562": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 - SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI - CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001- AFFIDAMENTO DEI LAVORI",
+     "importoLottoCentesimi": 34200000,
+     "pubblicazione": "2026-04-30",
+     "esito": null
+    },
+    "B4F07F1EBF": {
+     "oggetto": "PIATTAFORMA STREAMING CIVICAM ED IMPIANTO STREAMING SALA CONSIGLIO",
+     "importoLottoCentesimi": 4550000,
+     "pubblicazione": "2024-12-23",
+     "esito": "AGGIUDICATA"
+    },
+    "B7120AFE58": {
+     "oggetto": "LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO - PROGETTAZIONE DIREZIONE LAVORI CONTABILITA CRE E COORDINAMENTO ALLA SICUREZZA",
+     "importoLottoCentesimi": 3900000,
+     "pubblicazione": "2025-05-30",
+     "esito": "AGGIUDICATA"
+    },
+    "B8542C9AEF": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001- PROGETTAZIONE E DL STRUTTURALE",
+     "importoLottoCentesimi": 2054957,
+     "pubblicazione": "2025-09-23",
+     "esito": "AGGIUDICATA"
+    },
+    "9968698DD1": {
+     "oggetto": "STIPULA CONTRATTO MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELL'AREA UNESCO -QUARTIERE MATRICE E SANT'AGOSTINO",
+     "importoLottoCentesimi": 439922600,
+     "pubblicazione": "2022-09-09",
+     "esito": "AGGIUDICATA"
+    },
+    "B9896A6610": {
+     "oggetto": "RIFUNZIONALIZZAZIONE EX CONVENTO PADRI CARMELITANI",
+     "importoLottoCentesimi": 91935350,
+     "pubblicazione": "2025-12-11",
+     "esito": null
+    },
+    "B5DF1CE878": {
+     "oggetto": "AFFIDAMENTO DELLA FORNITURA DI RIVESTIMENTI CERAMICI RIFERITI AL PROGETTO DI RIQUALIFICAZIONE URBANA DELLA SCALINATA DI VIA GURGONE NEL QUARTIERE ACQUANUOVA NEL CENTRO STORICO",
+     "importoLottoCentesimi": 740000,
+     "pubblicazione": "2025-03-04",
+     "esito": "AGGIUDICATA"
+    },
+    "B6914C0525": {
+     "oggetto": "AICA 7 SCUOLA SICURA COMUNE DI CALTAGIRONE INTERVENTO DI MESSA IN SICUREZZA E RIDISEGNO FUNZIONALE DELL I S C GIORGIO ARCOLEO SEDE CENTRALE VIA MADONNA DELLA VIA",
+     "importoLottoCentesimi": 1220000,
+     "pubblicazione": "2025-04-22",
+     "esito": "AGGIUDICATA"
+    },
+    "B7548B9100": {
+     "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEGLI EDIFICI E PLESSI SCOLASTICI DI PROPRIETÀ COMUNALE, ANNI 202/2026",
+     "importoLottoCentesimi": 12281300,
+     "pubblicazione": "2025-06-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B7F99144E7": {
+     "oggetto": "RIFACIMENTO COPERTURA CHIESA DEL CARMINE",
+     "importoLottoCentesimi": 36440188,
+     "pubblicazione": "2025-08-13",
+     "esito": null
+    },
+    "B5B6BF0BEE": {
+     "oggetto": "PROGETTO AGGIORNAMENTO INVENTARIO",
+     "importoLottoCentesimi": 600000,
+     "pubblicazione": "2025-02-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B7E81AB14F": {
+     "oggetto": "SERVIZIO UNICO POSTALIZZAZIONE DEI PREAVVISI DI ACCERTAMENTO TARI 2020 2021",
+     "importoLottoCentesimi": 8035000,
+     "pubblicazione": "2025-08-07",
+     "esito": "AGGIUDICATA"
+    },
+    "B75E182610": {
+     "oggetto": "FORNITURA DI UN VEICOLO PER LA POLIZIA LOCALE",
+     "importoLottoCentesimi": 2041000,
+     "pubblicazione": "2025-06-24",
+     "esito": "AGGIUDICATA"
+    },
+    "B78CF44E4D": {
+     "oggetto": "PROGETTO PER LA REALIZZAZIONE DEI LAVORI DI SISTEMAZIONE ESTERNA D'INGRESSO ALL'IMPIANTO SPORTIVO DI QUARTIERE CAMPETTO CAPPUCCINI IN VIA CAPPUCCINI CALTAGIRONE - SISTEMAZIONE DELL'AREA A VERDE NEL PENDIO SOTTOSTANTE L'INGRESSO - INCARICO DI GEOLOGO",
+     "importoLottoCentesimi": 146000,
+     "pubblicazione": "2025-07-08",
+     "esito": "AGGIUDICATA"
+    },
+    "B4EA2EB0C4": {
+     "oggetto": "FORNITURA SOFTWARE GESTIONE VERBALI",
+     "importoLottoCentesimi": 720000,
+     "pubblicazione": "2025-01-02",
+     "esito": "AGGIUDICATA"
+    },
+    "B308D904B5": {
+     "oggetto": "ASSEGNAZIONE AI COMUNI DI CONTRIBUTI PER L'ANNO 2020, AI SENSI DELL'ART. 1, COMMI 29-37, DELLA LEGGE 27 DICEMBRE 2019, N. 160. MESSA IN SICUREZZA DEL PATRIMONIO COMUNALE E ABBATTIMENTO DELLE BARRIERE ARCHITETTONICHE DEL COMUNE DI CALTAGIRONE ANNO 2024",
+     "importoLottoCentesimi": 7625800,
+     "pubblicazione": "2024-09-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B681E9503A": {
+     "oggetto": "SERVIZIO DI STAMPA , IMBUSTAMENTO E POSTALIZZAZIONE TARI 2024",
+     "importoLottoCentesimi": 2954000,
+     "pubblicazione": "2025-04-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B4D0624E48": {
+     "oggetto": "INTERVENTO DI RESTAURO VILLA COMUNALE",
+     "importoLottoCentesimi": 1890000,
+     "pubblicazione": "2024-12-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B20E0C7037": {
+     "oggetto": "ACQUISTO COMPUTER E MONITOR",
+     "importoLottoCentesimi": 582148,
+     "pubblicazione": "2024-06-26",
+     "esito": "AGGIUDICATA"
+    },
+    "B725F914DD": {
+     "oggetto": "MANUTENZIONE , MODIFICA E AMMODERNAMENTO DEL CPI DI CALTAGIRONE",
+     "importoLottoCentesimi": 3635000,
+     "pubblicazione": "2025-06-06",
+     "esito": "AGGIUDICATA"
+    },
+    "B7122DA85A": {
+     "oggetto": "INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE COORDINAMENTO SICUREZZA",
+     "importoLottoCentesimi": 1970000,
+     "pubblicazione": "2025-06-03",
+     "esito": "AGGIUDICATA"
+    },
+    "B68CDB00A3": {
+     "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+     "importoLottoCentesimi": 1252728,
+     "pubblicazione": "2025-04-18",
+     "esito": "AGGIUDICATA"
+    },
+    "B57233C4C2": {
+     "oggetto": "COLLAUDO AMMINISTRATIVO LAVORI DI RESTAURO DEL GIARDINO PUBBLICO VITTORIO EMANUELE",
+     "importoLottoCentesimi": 1721127,
+     "pubblicazione": "2025-02-03",
+     "esito": "AGGIUDICATA"
+    },
+    "B779B6D4B8": {
+     "oggetto": "FONRITURA ALLESTIMENTO MATERIALI PER POLIZIA LOCALE",
+     "importoLottoCentesimi": 294700,
+     "pubblicazione": "2025-07-01",
+     "esito": "AGGIUDICATA"
+    },
+    "B6F9408A6A": {
+     "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+     "importoLottoCentesimi": 6000000,
+     "pubblicazione": "2025-05-23",
+     "esito": "AGGIUDICATA"
+    },
+    "B42FA10284": {
+     "oggetto": "LAVORI DI MESSA IN SICUREZZA E RIPRISTINO STRUTTURE E INFRASTRUTTURE A RISCHIO IDROGEOLOGICO RELATIVI AL GIRDINO PUBBLICO COMUNALE PER SOTTOSERVIZI",
+     "importoLottoCentesimi": 1638600,
+     "pubblicazione": "2024-11-11",
+     "esito": "AGGIUDICATA"
+    },
+    "B5AE6C89A0": {
+     "oggetto": "ASSISTENZA E MANUTENZIONE SOFTWARE PRESENZE",
+     "importoLottoCentesimi": 587300,
+     "pubblicazione": "2025-02-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B6C3B335E6": {
+     "oggetto": "FONDO DI PROGETTAZIONE PER LA BONIFICA DEI SITI INQUINATI - AFFIDAMENTO INCARICO A PROFESSIONISTA PER SITO PORTELLA GIOIA",
+     "importoLottoCentesimi": 490000,
+     "pubblicazione": "2025-05-09",
+     "esito": "AGGIUDICATA"
+    },
+    "B5E3FD4B88": {
+     "oggetto": "RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETO-LEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2 - CUP B23D22000190001 - LOTTO GEOGRAFICO 6 MESSINA- CATANIA-PALERMO - SUBLOTTO PRESTAZIONALE 3 LAVORI - CLUSTER Q1 MESSINA- CATANIAPALERMO - AFFIDAMENTO INCARICO REDAZIONE VARIANTE AL PROGETTO",
+     "importoLottoCentesimi": 3489500,
+     "pubblicazione": "2025-03-12",
+     "esito": "AGGIUDICATA"
+    },
+    "B84DD3ABE1": {
+     "oggetto": "RIPRISTINO IMPIANTO SEMAFORICO - CENTRALINA ELETTRONICA E LAMPADE",
+     "importoLottoCentesimi": 1552000,
+     "pubblicazione": "2025-09-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B44EC5303C": {
+     "oggetto": "FORNITURA DI ARREDI SPORTIVI",
+     "importoLottoCentesimi": 2235100,
+     "pubblicazione": "2024-11-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B690FC2681": {
+     "oggetto": "AICA 47 - RIFUNZIONALIZZAZIONE DI TORRE SAN GREGORIO - AFFIDAMENTO DIREZIONE LAVORI - MISURA E CONTABILITÀ E CRE",
+     "importoLottoCentesimi": 4148000,
+     "pubblicazione": "2025-04-22",
+     "esito": "AGGIUDICATA"
+    },
+    "B571FC47F4": {
+     "oggetto": "PROGETTO PER SEGNALETICA ILLUSTRATIVA E PUBBLICAZIONE TURISTICO ITINERANTE CULTURALE DEL GIARDINO PUBBLICO VITTORIO EMANUELE",
+     "importoLottoCentesimi": 3000000,
+     "pubblicazione": "2025-02-03",
+     "esito": "AGGIUDICATA"
+    },
+    "B7F6E30FE8": {
+     "oggetto": "FORNITURA MATERIALE SCOLASTICO",
+     "importoLottoCentesimi": 1050000,
+     "pubblicazione": "2025-08-13",
+     "esito": "AGGIUDICATA"
+    },
+    "B72BB6A069": {
+     "oggetto": "IMPIANTI DI ILLUMINAZIONE",
+     "importoLottoCentesimi": 2950000,
+     "pubblicazione": "2025-06-09",
+     "esito": "AGGIUDICATA"
+    },
+    "B4E9FB8CE4": {
+     "oggetto": "FORNITURA DISPOSITIVO PER LA VELOCITA'",
+     "importoLottoCentesimi": 720000,
+     "pubblicazione": "2024-12-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B717658EBA": {
+     "oggetto": "INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - PROGETTAZIONE DIREZIONE LAVORI, MISURA E CONTABILITÀ E CRE",
+     "importoLottoCentesimi": 5800000,
+     "pubblicazione": "2025-06-03",
+     "esito": "AGGIUDICATA"
+    },
+    "B77A83E848": {
+     "oggetto": "FORNITURA E MESSA A DIMORA DI PRATO A ROTOLI E RIPRISTINO IMPIANTO DI IRRIGAZIONE - DEL GIARDINO PUBBLICO VITTORIO EMANUELE",
+     "importoLottoCentesimi": 1473150,
+     "pubblicazione": "2025-07-02",
+     "esito": "AGGIUDICATA"
+    },
+    "B6F812EBDF": {
+     "oggetto": "SERVIZIO DI SUPPORTO PER LA GESTIONE DEL CUP",
+     "importoLottoCentesimi": 3990000,
+     "pubblicazione": "2025-05-23",
+     "esito": "AGGIUDICATA"
+    },
+    "B466B8CF06": {
+     "oggetto": "ABBONAMENTO TRIENNALE PORTALE PAWEB",
+     "importoLottoCentesimi": 1020000,
+     "pubblicazione": "2024-11-25",
+     "esito": "AGGIUDICATA"
+    },
+    "B4193D42AE": {
+     "oggetto": "INDAGINI GEOFISICHE",
+     "importoLottoCentesimi": 2013000,
+     "pubblicazione": "2024-11-05",
+     "esito": "AGGIUDICATA"
+    },
+    "B4CEA09CC8": {
+     "oggetto": "SISTEMA AUTOMATICO PER L'INIBIZIONE DELL'ACCESSO",
+     "importoLottoCentesimi": 2740000,
+     "pubblicazione": "2024-12-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B690DFCFD7": {
+     "oggetto": "AICA 47 - RIFUNZIONALIZZAZIONE DI TORRE SAN GREGORIO AFFIDAMENTO INCARICO COORDINATORE ALLA SICUREZZA",
+     "importoLottoCentesimi": 3014620,
+     "pubblicazione": "2025-04-22",
+     "esito": "AGGIUDICATA"
+    },
+    "B6F07CAF24": {
+     "oggetto": "REALIZZAZIONE LA LUMINARIA",
+     "importoLottoCentesimi": 800000,
+     "pubblicazione": "2025-05-21",
+     "esito": "AGGIUDICATA"
+    },
+    "B720FC397D": {
+     "oggetto": "RECUPERO ARCHIVISTICO",
+     "importoLottoCentesimi": 807270,
+     "pubblicazione": "2025-06-05",
+     "esito": "AGGIUDICATA"
+    },
+    "B690C9FFD6": {
+     "oggetto": "AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PADRI CARMELITANI AFFIDAMENTO COORDINATORE ALLA SICUREZZA",
+     "importoLottoCentesimi": 5507690,
+     "pubblicazione": "2025-04-22",
+     "esito": "AGGIUDICATA"
+    },
+    "B481737B42": {
+     "oggetto": "FORNITURA DIVISE",
+     "importoLottoCentesimi": 1593279,
+     "pubblicazione": "2024-11-29",
+     "esito": "AGGIUDICATA"
+    },
+    "B690A0AE5D": {
+     "oggetto": "AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PADRI CARMELITANI AFFIDAMENTO DIREZIONE LAVORI MISURA E CONTABILITA",
+     "importoLottoCentesimi": 7564000,
+     "pubblicazione": "2025-04-22",
+     "esito": "AGGIUDICATA"
+    },
+    "B6E596441C": {
+     "oggetto": "ACQISTO N.100 HARD DISK KIT FDS",
+     "importoLottoCentesimi": 9500000,
+     "pubblicazione": "2025-05-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B44E665B87": {
+     "oggetto": "FORNITURA DI PROCEDURE E APPLICATIVI SOFTWARE",
+     "importoLottoCentesimi": 4100000,
+     "pubblicazione": "2024-11-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B54D5C0F86": {
+     "oggetto": "CONTRATTO PER LA GESTIONE E LA MANUTENZIONE DEGLI APPLICATIVI KIBERNETES CONTABILE/PERSONALE ANNO 2024",
+     "importoLottoCentesimi": 2569500,
+     "pubblicazione": "2025-01-23",
+     "esito": "AGGIUDICATA"
+    },
+    "B41F6D01E9": {
+     "oggetto": "REDAZIONE DELLA PRATICA PREVENZIONE INCENDI DELL'EDIFICIO COMUNALE",
+     "importoLottoCentesimi": 771900,
+     "pubblicazione": "2024-11-06",
+     "esito": "AGGIUDICATA"
+    },
+    "B8691D3695": {
+     "oggetto": "SERVIZI DI TELEFONIA FISSA, DATI E ICT",
+     "importoLottoCentesimi": 854244,
+     "pubblicazione": "2025-09-29",
+     "esito": "AGGIUDICATA"
+    },
+    "B5BFF4D797": {
+     "oggetto": "LAVORI DI COMPLETAMENTO PER LA REALIZZAZIONE DI UN PARCHEGGIO DI INTERSCAMBIO IN PIAZZA RISORGIMENTO - CALTAGIRONE - CUP: B12B20000000002 (FONDI DI CUI ALLA L.R. 3/2016, ART. 47, E SS.MM.II., REG.TO DALLA RAGIONERIA CENTRALE PRESSO L'ASSESSORATO REGIONALE DELLE INFRASTRUTTURE E DELLA MOBILITÀ CAPITOLO 672484, IMPEGNO N.3/2020)",
+     "importoLottoCentesimi": 8953084,
+     "pubblicazione": "2025-02-24",
+     "esito": "AGGIUDICATA"
+    },
+    "B6ECDB400C": {
+     "oggetto": "DIGITALIZZAZIONE DELLE PROCEDURE (SUAP & SUE) M1C1-2.2.3 PNRR",
+     "importoLottoCentesimi": 1687400,
+     "pubblicazione": "2025-05-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B6E7DAB3FC": {
+     "oggetto": "LAVORI DI AMMODERNAMENTO C.P.I. IN VIA SCILLAMÀ",
+     "importoLottoCentesimi": 49112125,
+     "pubblicazione": "2025-05-21",
+     "esito": null
+    },
+    "B78CDDE6E1": {
+     "oggetto": "PROGETTO PER LA REALIZZAZIONE DEI LAVORI DI SISTEMAZIONE ESTERNA D'INGRESSO ALL'IMPIANTO SPORTIVO DI QUARTIERE CAMPETTO CAPPUCCINI IN VIA CAPPUCCINI CALTAGIRONE - SISTEMAZIONE DELL'AREA A VERDE NEL PENDIO SOTTOSTANTE L'INGRESSO - INCARICO DI COLLAUDATORE TECNICO",
+     "importoLottoCentesimi": 105080,
+     "pubblicazione": "2025-07-08",
+     "esito": "AGGIUDICATA"
+    },
+    "B43E12CA2F": {
+     "oggetto": "COLLAUDO TECNICO AMMINISTRATIVO",
+     "importoLottoCentesimi": 1721100,
+     "pubblicazione": "2024-11-13",
+     "esito": "AGGIUDICATA"
+    },
+    "B4D328E51D": {
+     "oggetto": "SERVIZIO SMA",
+     "importoLottoCentesimi": 2600000,
+     "pubblicazione": "2024-12-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B576C697B7": {
+     "oggetto": "SERVIZI SUPPORTO E CONSULENZA CUP",
+     "importoLottoCentesimi": 1995000,
+     "pubblicazione": "2025-02-04",
+     "esito": "AGGIUDICATA"
+    },
+    "B47C5D2009": {
+     "oggetto": "SUPPORTO MONITORAGGIO E RENDICONTAZIONE",
+     "importoLottoCentesimi": 500000,
+     "pubblicazione": "2024-12-02",
+     "esito": "AGGIUDICATA"
+    },
+    "B711F0C496": {
+     "oggetto": "LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - PROGETTAZIONE DIREZIONE LAVORI CONTABILITA CRE E COORDINAMENTO ALLA SICUREZZA",
+     "importoLottoCentesimi": 4300000,
+     "pubblicazione": "2025-05-30",
+     "esito": "AGGIUDICATA"
+    },
+    "B4B3C7B1FB": {
+     "oggetto": "FORNITURA BENI ALIMENTARI NIDI D'INFANZIA",
+     "importoLottoCentesimi": 2727272,
+     "pubblicazione": "2024-12-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B7256512BB": {
+     "oggetto": "AFFIDAMENTO INCARICO ISPETTORE DI CANTIERE",
+     "importoLottoCentesimi": 2500000,
+     "pubblicazione": "2025-06-06",
+     "esito": "AGGIUDICATA"
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "BB41C66C49",
+     "id": "-1",
+     "data": "2026-04-15",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1500000
+    },
+    {
+     "cig": "A012369B81",
+     "id": "2609212",
+     "data": "2023-09-25",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 32480437
+    },
+    {
+     "cig": "BB50E88CC0",
+     "id": "-1",
+     "data": "2026-04-20",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 5300000
+    },
+    {
+     "cig": "A0123069CF",
+     "id": "2609185",
+     "data": "2023-09-25",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 31714308
+    },
+    {
+     "cig": "BB390469C7",
+     "id": "-1",
+     "data": "2026-04-13",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 10000000
+    },
+    {
+     "cig": "9968698DD1",
+     "id": "2872796",
+     "data": "2022-09-09",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 439922600
+    },
+    {
+     "cig": "BB511D12C7",
+     "id": "-1",
+     "data": "2026-04-20",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 3786480
+    },
+    {
+     "cig": "9632266D59",
+     "id": "2953609",
+     "data": "2023-05-11",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2692004
+    },
+    {
+     "cig": "BB665B3DB0",
+     "id": "-1",
+     "data": "2026-04-24",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": null
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "B6798664E1",
+     "id": "-1",
+     "codiceFiscale": "SMNGNN72R07B428C",
+     "denominazione": "SEMINARA GIOVANNI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB511D12C7",
+     "id": "-1",
+     "codiceFiscale": "CFCSVT81P26B428D",
+     "denominazione": "CAFICI SALVATORE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB50E88CC0",
+     "id": "-1",
+     "codiceFiscale": "CSTNGL73D13E573M",
+     "denominazione": "CASTELLINO ANGELO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "9632266D59",
+     "id": "2953609",
+     "codiceFiscale": "03725200871",
+     "denominazione": "INGEO IESSE DEL DOTT. GEOLOGO SCARAVILLI IVAN",
+     "ruolo": ""
+    },
+    {
+     "cig": "9968698DD1",
+     "id": "2872796",
+     "codiceFiscale": "14783531008",
+     "denominazione": "I.F.M. - ITALIANA FACILITY MANAGEMENT S.P.A.",
+     "ruolo": ""
+    },
+    {
+     "cig": "BB41C66C49",
+     "id": "-1",
+     "codiceFiscale": "07172010824",
+     "denominazione": "RUSSO EDIL CRISE SOCIETA' A RESPONSABILITA' LIMITATA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB390469C7",
+     "id": "-1",
+     "codiceFiscale": "05723520879",
+     "denominazione": "VI.RO SRL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB665B3DB0",
+     "id": "-1",
+     "codiceFiscale": "03033260872",
+     "denominazione": "SALVATRICE GAMBINO E SORTINO GIACOMO SAS",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "A0123069CF",
+     "id": "2609185",
+     "codiceFiscale": "06374490016",
+     "denominazione": "NICO S.R.L.",
+     "ruolo": ""
+    },
+    {
+     "cig": "A012369B81",
+     "id": "2609212",
+     "codiceFiscale": "02342300841",
+     "denominazione": "TECNO EDIL S.R.L.",
+     "ruolo": ""
+    }
+   ]
+  },
+  {
+   "mese": "20260601",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260601-cig_csv.zip",
+     "sha256": "cc0fd616ff3b47d8737e7bbc5953e587749a063dc86b92a2e3974e3b1ce93483",
+     "ultimaModifica": "2026-06-11T13:06:40.824"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
+     "sha256": "ae540c940b19c72dbcebd0cb8597d19d86b2fa065e8315b1f542a67c243e71f4",
+     "ultimaModifica": "2026-06-11T13:08:32.460"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20260601-aggiudicatari_csv.zip",
+     "sha256": "50cf0bbb96a2a529f15e4d34e4fc468f47ca0ce5c8196d61dc0444b846aab1e0",
+     "ultimaModifica": "2026-06-11T13:07:59.319"
+    }
+   ],
+   "cig": {
+    "BBD9CF5579": {
+     "oggetto": "AFFIDAMENTO, IN CONCESSIONE, DEL SERVIZIO DI GESTIONE DEGLI IMPIANTI PUBBLICITARI DEL COMUNE DI CALTAGIRONE E FRAZIONI ANNI 2026/2027, PROCEDURA APERTA AI SENSI DELL'ART. 71 DEL D.LGS. 36/2023.-",
+     "importoLottoCentesimi": 12476985,
+     "pubblicazione": "2026-05-29",
+     "esito": null
+    },
+    "BB665B3DB0": {
+     "oggetto": "RIGENERAZIONE URBANA ATTRAVERSO IL RECUPERO LA RISTRUTTURAZIONE E LA RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELLE STRUTTURE EDILIZIE E DELLE AREE PUBBLICHE _SISTEMAZIONE PIAZZA RINASCITA_SCELTA E MODALITA DI AFFIDAMENTO PER LA INDIVIDUAZIONE DEL CONTRAENTE PER LA FORNITURA DI UNA PENSILINA",
+     "importoLottoCentesimi": 710000,
+     "pubblicazione": "2026-04-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BBCDD56402": {
+     "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - AFFIDAMENTO SERVIZIO PROFESSIONALE ARREDI",
+     "importoLottoCentesimi": 500000,
+     "pubblicazione": "2026-05-27",
+     "esito": "AGGIUDICATA"
+    },
+    "9968698DD1": {
+     "oggetto": "STIPULA CONTRATTO MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELL'AREA UNESCO -QUARTIERE MATRICE E SANT'AGOSTINO",
+     "importoLottoCentesimi": 439922600,
+     "pubblicazione": "2022-09-09",
+     "esito": "AGGIUDICATA"
+    },
+    "B2AA8A2F67": {
+     "oggetto": "SERVIZIO TRASPORTO STUDENTI",
+     "importoLottoCentesimi": 0,
+     "pubblicazione": "2024-08-01",
+     "esito": "AGGIUDICATA"
+    },
+    "BB67C21027": {
+     "oggetto": "CALTAGIRONE - SERVIZI SAI MSNA - PROG. 701",
+     "importoLottoCentesimi": 735221431,
+     "pubblicazione": "2026-04-27",
+     "esito": null
+    },
+    "BBCE3E5D8D": {
+     "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - FORNITURA ARREDI",
+     "importoLottoCentesimi": 1639300,
+     "pubblicazione": "2026-05-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BB97E152D1": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 144118,
+     "pubblicazione": "2026-05-11",
+     "esito": null
+    },
+    "BBDD075541": {
+     "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+     "importoLottoCentesimi": 195700,
+     "pubblicazione": "2026-06-01",
+     "esito": "AGGIUDICATA"
+    },
+    "BBDCF02319": {
+     "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+     "importoLottoCentesimi": 41970,
+     "pubblicazione": "2026-06-01",
+     "esito": "AGGIUDICATA"
+    },
+    "BBAE206E3B": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2 4 - LINEA DI AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO TORRI CAMPANILI -- CHIESA DELLA ANNUNZIATA DEL CARMINE- CALTAGIRONE - CUP B29C25000000001 - 1 STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI",
+     "importoLottoCentesimi": 1611918,
+     "pubblicazione": "2026-05-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BBCD9BECCA": {
+     "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO SERVIZIO PROFESSIONALE PER ARREDI",
+     "importoLottoCentesimi": 500000,
+     "pubblicazione": "2026-05-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BB67838618": {
+     "oggetto": "CALTAGIRONE - SERVIZI SAI ORD - PROG. N. 700",
+     "importoLottoCentesimi": 690399376,
+     "pubblicazione": "2026-04-27",
+     "esito": null
+    },
+    "BBB0C741DA": {
+     "oggetto": "AFFIDAMENTO DIRETTO DEL SERVIZIO INTEGRATO DI ORGANIZZAZIONE GIORNATE DI LANCIO, N. 2 COMITATI DI PILOTAGGIO E ATTIVITÀ DI COMUNICAZIONE E PROMOZIONE PER LA DURATA DEL PROGETTO",
+     "importoLottoCentesimi": 2327869,
+     "pubblicazione": "2026-05-19",
+     "esito": "AGGIUDICATA"
+    },
+    "B6798664E1": {
+     "oggetto": "LAVORI DI MESSA IN SICUREZZA DEI LOCALI E DELLE AULE DEL PLESSO SCOLASTICO PIERO GOBETTI SITO IN VIA PIERSANTI MATTARELLA",
+     "importoLottoCentesimi": 6000000,
+     "pubblicazione": "2025-04-14",
+     "esito": "AGGIUDICATA"
+    },
+    "BB9316E168": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 322322,
+     "pubblicazione": "2026-05-08",
+     "esito": null
+    },
+    "BBC13A74C2": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 843419,
+     "pubblicazione": "2026-05-21",
+     "esito": null
+    },
+    "BBAD9956ED": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2 4 - LINEA DI AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO TORRI CAMPANILI -- CHIESA DELLA ANNUNZIATA DEL CARMINE- CALTAGIRONE - CUP B29C25000000001 - 1 STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI",
+     "importoLottoCentesimi": 620000,
+     "pubblicazione": "2026-05-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BBAF991BDF": {
+     "oggetto": "ACCORDO QUADRO - CALTAGIRONE",
+     "importoLottoCentesimi": 415644720,
+     "pubblicazione": "2026-05-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BBD8FC31DD": {
+     "oggetto": "SERVIZIO DI GESTIONE IMPOSTA DI SOGGIORNO",
+     "importoLottoCentesimi": 545000,
+     "pubblicazione": "2026-05-29",
+     "esito": "AGGIUDICATA"
+    },
+    "BBD7D9A562": {
+     "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 FORNITURA SERVOSCALA",
+     "importoLottoCentesimi": 1615384,
+     "pubblicazione": "2026-05-29",
+     "esito": "AGGIUDICATA"
+    },
+    "BBCDBA6F7F": {
+     "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO PER ARREDI",
+     "importoLottoCentesimi": 1540980,
+     "pubblicazione": "2026-05-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BB511D12C7": {
+     "oggetto": "AICA 43B - AREE INTERNE PER EFFICIENTAMENTO ENERGETICO EX CONVENTO PADRI CARMELITANI CUP B29J21004770002 - COORDINAMENTO DELLA SICUREZZA",
+     "importoLottoCentesimi": 3786480,
+     "pubblicazione": "2026-05-06",
+     "esito": "AGGIUDICATA"
+    },
+    "BBD815E0E8": {
+     "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 - FORNITURA ARREDI",
+     "importoLottoCentesimi": 408100,
+     "pubblicazione": "2026-05-29",
+     "esito": "AGGIUDICATA"
+    },
+    "BBDD11BE3B": {
+     "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+     "importoLottoCentesimi": 49340,
+     "pubblicazione": "2026-06-01",
+     "esito": "AGGIUDICATA"
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "BBD8FC31DD",
+     "id": "-21245711",
+     "data": "2026-05-22",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 545000
+    },
+    {
+     "cig": "BBCDD56402",
+     "id": "-21189801",
+     "data": "2026-05-26",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 500000
+    },
+    {
+     "cig": "BBAE206E3B",
+     "id": "-20908583",
+     "data": "2026-05-15",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1611918
+    },
+    {
+     "cig": "BBAF991BDF",
+     "id": "-20916515",
+     "data": "2026-05-17",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 415644720
+    },
+    {
+     "cig": "BBDCF02319",
+     "id": "-21265670",
+     "data": "2026-05-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 41970
+    },
+    {
+     "cig": "BBCD9BECCA",
+     "id": "-21188883",
+     "data": "2026-05-26",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 500000
+    },
+    {
+     "cig": "BBD7D9A562",
+     "id": "-21240159",
+     "data": "2026-05-28",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1615384
+    },
+    {
+     "cig": "B6798664E1",
+     "id": "21200173",
+     "data": "2025-04-11",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 6000000
+    },
+    {
+     "cig": "B2AA8A2F67",
+     "id": "-20973352",
+     "data": "2024-08-14",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 0
+    },
+    {
+     "cig": "BBCE3E5D8D",
+     "id": "-21192022",
+     "data": "2026-05-26",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1639300
+    },
+    {
+     "cig": "9968698DD1",
+     "id": "2872796",
+     "data": "2022-09-09",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 439922600
+    },
+    {
+     "cig": "BBDD075541",
+     "id": "-21265896",
+     "data": "2026-05-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 195700
+    },
+    {
+     "cig": "BBD815E0E8",
+     "id": "-21241409",
+     "data": "2026-05-28",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 408100
+    },
+    {
+     "cig": "BBAD9956ED",
+     "id": "-20906547",
+     "data": "2026-05-15",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 620000
+    },
+    {
+     "cig": "BBDD11BE3B",
+     "id": "-21265986",
+     "data": "2026-05-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 49340
+    },
+    {
+     "cig": "BBCDBA6F7F",
+     "id": "-21189672",
+     "data": "2026-05-26",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1540980
+    },
+    {
+     "cig": "BBB0C741DA",
+     "id": "-20922251",
+     "data": "2026-05-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2327869
+    },
+    {
+     "cig": "BB665B3DB0",
+     "id": "-21100204",
+     "data": "2026-04-24",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 710000
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "BBB0C741DA",
+     "id": "-1",
+     "codiceFiscale": "05989940878",
+     "denominazione": "TRIMETA S.R.L. SEMPLIFICATA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBCDBA6F7F",
+     "id": "-1",
+     "codiceFiscale": "GRSGTN52A07E133U",
+     "denominazione": "SPAZIO DI GAETANO GROSSO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBDD11BE3B",
+     "id": "-1",
+     "codiceFiscale": "03939270876",
+     "denominazione": "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBCDD56402",
+     "id": "-1",
+     "codiceFiscale": "GRZMTN91P63B428H",
+     "denominazione": "MARTINA MARIA GRAZIOSO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBAF991BDF",
+     "id": "-1",
+     "codiceFiscale": "02431340757",
+     "denominazione": "GIAL S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB665B3DB0",
+     "id": "-1",
+     "codiceFiscale": "03033260872",
+     "denominazione": "SALVATRICE GAMBINO E SORTINO GIACOMO SAS",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBD7D9A562",
+     "id": "-1",
+     "codiceFiscale": "00449190503",
+     "denominazione": "TK HOME SOLUTIONS S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBD8FC31DD",
+     "id": "-1",
+     "codiceFiscale": "03188950103",
+     "denominazione": "DEDA NEXT S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBCE3E5D8D",
+     "id": "-1",
+     "codiceFiscale": "GRSGTN52A07E133U",
+     "denominazione": "SPAZIO DI GAETANO GROSSO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBD815E0E8",
+     "id": "-1",
+     "codiceFiscale": "GRSGTN52A07E133U",
+     "denominazione": "SPAZIO DI GAETANO GROSSO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B2AA8A2F67",
+     "id": "-1",
+     "codiceFiscale": "02033340874",
+     "denominazione": "AUTOLINEE REGIONALI S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBAD9956ED",
+     "id": "-1",
+     "codiceFiscale": "MRSDNC52T08B428V",
+     "denominazione": "AMOROSO DOMENICO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B6798664E1",
+     "id": "21200173",
+     "codiceFiscale": "SMNGNN72R07B428C",
+     "denominazione": "SEMINARA GIOVANNI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBCD9BECCA",
+     "id": "-1",
+     "codiceFiscale": "RRGMHL90B52B428M",
+     "denominazione": "ARROGANTE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "9968698DD1",
+     "id": "2872796",
+     "codiceFiscale": "14783531008",
+     "denominazione": "I.F.M. - ITALIANA FACILITY MANAGEMENT S.P.A.",
+     "ruolo": ""
+    },
+    {
+     "cig": "BBDCF02319",
+     "id": "-1",
+     "codiceFiscale": "03939270876",
+     "denominazione": "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBDD075541",
+     "id": "-1",
+     "codiceFiscale": "03939270876",
+     "denominazione": "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBAE206E3B",
+     "id": "-1",
+     "codiceFiscale": "NCSMNL58C06Z326L",
+     "denominazione": "NICASTRO EMANUELE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    }
+   ]
+  },
+  {
+   "mese": "20260701",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260701-cig_csv.zip",
+     "sha256": "925d561d26a5af5ba1ed9563ee67725566890f3de13d1419b5c43da98808991d",
+     "ultimaModifica": "2026-07-08T15:52:42.124"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
+     "sha256": "45a938254ab7bdcfa257bc7ddf9c5b2a43e4b2d26f5a1f907938515dfcd72f73",
+     "ultimaModifica": "2026-07-08T16:05:54.601"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20260701-aggiudicatari_csv.zip",
+     "sha256": "8512b7f134d5deac9d49e457c1020edeea4ee877846b5b852b6e366127eec08c",
+     "ultimaModifica": "2026-07-08T16:04:25.528"
+    }
+   ],
+   "cig": {
+    "BBDCF02319": {
+     "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+     "importoLottoCentesimi": 41970,
+     "pubblicazione": "2026-06-01",
+     "esito": "AGGIUDICATA"
+    },
+    "BC0705EF8F": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 303784,
+     "pubblicazione": "2026-06-15",
+     "esito": null
+    },
+    "BBF06C5936": {
+     "oggetto": "FORNITURA SERVIZI PROFESSIONALI A CONSUMO CIVILIA NEXT AREA TRIBUTI E CONTABILITA",
+     "importoLottoCentesimi": 900000,
+     "pubblicazione": "2026-06-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BBE3A9482B": {
+     "oggetto": "RESIDUI PULIZIA STADALE CER 20.03.03",
+     "importoLottoCentesimi": 12000000,
+     "pubblicazione": "2026-06-04",
+     "esito": "AGGIUDICATA"
+    },
+    "BC3462C389": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI. AFFIDAMENTO INCARICO INDAGINI STRUTTURALI",
+     "importoLottoCentesimi": 526800,
+     "pubblicazione": "2026-06-30",
+     "esito": "AGGIUDICATA"
+    },
+    "BC346ACD27": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI - AFFIDAMENTO INCARICO CONSULENZA STRUTTURE MONUMENTALI",
+     "importoLottoCentesimi": 99900,
+     "pubblicazione": "2026-06-30",
+     "esito": "AGGIUDICATA"
+    },
+    "BBFBAADFD1": {
+     "oggetto": "LAVORI DI ADEGUAMENTO ABITATIVO DELL'IMMOBILE SITO A CALTAGIRONE IN VIA G. VERGA",
+     "importoLottoCentesimi": 1490000,
+     "pubblicazione": "2026-06-11",
+     "esito": "AGGIUDICATA"
+    },
+    "BC154C5B5C": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 643807,
+     "pubblicazione": "2026-06-18",
+     "esito": null
+    },
+    "BBDD075541": {
+     "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+     "importoLottoCentesimi": 195700,
+     "pubblicazione": "2026-06-01",
+     "esito": "AGGIUDICATA"
+    },
+    "BBE22A03E3": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 248768,
+     "pubblicazione": "2026-06-03",
+     "esito": null
+    },
+    "BBF365CEEF": {
+     "oggetto": "ACQUISTO SOFTWARE PER CENTRALE OPERATIVA",
+     "importoLottoCentesimi": 4680000,
+     "pubblicazione": "2026-06-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BBE3464D01": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 353777,
+     "pubblicazione": "2026-06-03",
+     "esito": null
+    },
+    "BBDD11BE3B": {
+     "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+     "importoLottoCentesimi": 49340,
+     "pubblicazione": "2026-06-01",
+     "esito": "AGGIUDICATA"
+    },
+    "BC347142FD": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI. - AFFIDAMENTO ASSISTENZA AL RUP",
+     "importoLottoCentesimi": 500000,
+     "pubblicazione": "2026-06-30",
+     "esito": "AGGIUDICATA"
+    },
+    "BC2D505336": {
+     "oggetto": "PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO - REALIZZAZIONE COMPOSIZIONE ARTISTICA CON BASSORILIEVO IN CERAMICA",
+     "importoLottoCentesimi": 2295082,
+     "pubblicazione": "2026-06-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BC116D8110": {
+     "oggetto": "AFFIDAMENTO DIRETTO REALIZZAZIONE SERVIZI TURISTICI, RICETTIVI E ORGANIZZAZIONE VIAGGI PREVISTI DAL PROGETTO SICILIACHEPIACE2026 - SICILY HANDS IN LANDS",
+     "importoLottoCentesimi": 975000,
+     "pubblicazione": "2026-06-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BC174B88E3": {
+     "oggetto": "ACCERTAMENTI IMU E TARI 2020",
+     "importoLottoCentesimi": 4900000,
+     "pubblicazione": "2026-06-19",
+     "esito": "AGGIUDICATA"
+    },
+    "BC117741CC": {
+     "oggetto": "CONFERIMENTO RIFIUTI INDIFFERENZIATI CER 200301",
+     "importoLottoCentesimi": 6000000,
+     "pubblicazione": "2026-06-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BC1118E3B4": {
+     "oggetto": "SERVIZI SPECIALISTICI DI ORGANIZZAZIONE EVENTO, NOLEGGIO SPAZI E ALLESTIMENTI ESPOSITIVI, SEGRETERIA ORGANIZZATIVA, UFFICIO STAMPA, LOGISTICA, COPERTURE ASSICURATIVE E SERVIZI GRAFICI NELL'AMBITO DEL PROGETTO SICILY LANDS IN HANDS FINANZIATO A VALERE SULL'AVVISO SICILIA CHE PIACE 2026 ENTI LOCALI",
+     "importoLottoCentesimi": 975000,
+     "pubblicazione": "2026-06-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BBE24659B5": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 353777,
+     "pubblicazione": "2026-06-03",
+     "esito": null
+    },
+    "BC175AF4B9": {
+     "oggetto": "ACCONTO E SALDO TARI 2026",
+     "importoLottoCentesimi": 2590500,
+     "pubblicazione": "2026-06-19",
+     "esito": "AGGIUDICATA"
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "BC174B88E3",
+     "id": "-21562265",
+     "data": "2026-06-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 4900000
+    },
+    {
+     "cig": "BC116D8110",
+     "id": "-21533083",
+     "data": "2026-06-17",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 975000
+    },
+    {
+     "cig": "BC3462C389",
+     "id": "-21739280",
+     "data": "2026-06-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 526800
+    },
+    {
+     "cig": "BC175AF4B9",
+     "id": "-21562474",
+     "data": "2026-06-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2590500
+    },
+    {
+     "cig": "BBF06C5936",
+     "id": "-21362758",
+     "data": "2026-06-08",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 900000
+    },
+    {
+     "cig": "BBF365CEEF",
+     "id": "-21377129",
+     "data": "2026-05-30",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 4680000
+    },
+    {
+     "cig": "BC347142FD",
+     "id": "-21739519",
+     "data": "2026-06-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 500000
+    },
+    {
+     "cig": "BC346ACD27",
+     "id": "-21739252",
+     "data": "2026-06-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 99900
+    },
+    {
+     "cig": "BC117741CC",
+     "id": "-21534270",
+     "data": "2026-06-17",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 6000000
+    },
+    {
+     "cig": "BC2D505336",
+     "id": "-21705001",
+     "data": "2026-06-25",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2295082
+    },
+    {
+     "cig": "BBFBAADFD1",
+     "id": "-21418393",
+     "data": "2026-06-10",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1490000
+    },
+    {
+     "cig": "BC1118E3B4",
+     "id": "-21531330",
+     "data": "2026-06-17",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 975000
+    },
+    {
+     "cig": "BBE3A9482B",
+     "id": "-21299794",
+     "data": "2026-06-04",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 12000000
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "BC1118E3B4",
+     "id": "-1",
+     "codiceFiscale": "06049510826",
+     "denominazione": "MIGI PRESS DI MICHELE FERRARO E GIORGIO VAIANA S.N.C.",
+     "ruolo": "IMPRESA AUSILIARIA"
+    },
+    {
+     "cig": "BBE3A9482B",
+     "id": "-1",
+     "codiceFiscale": "01927290856",
+     "denominazione": "MARCOPOLO S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBFBAADFD1",
+     "id": "-1",
+     "codiceFiscale": "VNOGNN89M06B428J",
+     "denominazione": "VONA COSTRUZIONI DI VONA GIOVANNI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC116D8110",
+     "id": "-1",
+     "codiceFiscale": "07266270821",
+     "denominazione": "CASAMENTO TRAVEL S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC3462C389",
+     "id": "-1",
+     "codiceFiscale": "04534491008",
+     "denominazione": "DISMAT SRL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC174B88E3",
+     "id": "-1",
+     "codiceFiscale": "PLZSNL89L44C351P",
+     "denominazione": "POLIZZI SIMONA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC175AF4B9",
+     "id": "-1",
+     "codiceFiscale": "02679610846",
+     "denominazione": "HYA SRL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBF06C5936",
+     "id": "-1",
+     "codiceFiscale": "03188950103",
+     "denominazione": "DEDA NEXT S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC346ACD27",
+     "id": "-1",
+     "codiceFiscale": "GTAGPP46M07G273E",
+     "denominazione": "GAETA GIUSEPPE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC347142FD",
+     "id": "-1",
+     "codiceFiscale": "MRNMGC72P69B428I",
+     "denominazione": "MARINO MARIA GIACOMA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC2D505336",
+     "id": "-1",
+     "codiceFiscale": "04620190878",
+     "denominazione": "LBC SOCIETA' COOPERATIVA ARTIGIANA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC117741CC",
+     "id": "-1",
+     "codiceFiscale": "00805460870",
+     "denominazione": "SICULA TRASPORTI S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BBF365CEEF",
+     "id": "-1",
+     "codiceFiscale": "11889490154",
+     "denominazione": "VERBATEL S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    }
+   ]
+  },
+  {
+   "mese": "20260801",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260801-cig_csv.zip",
+     "sha256": "b0358e9338e44295ce5240cf629ef22d5a87870dca026c27a241e2d99345c5cb",
+     "ultimaModifica": "2026-08-06T10:09:42.274"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260801-aggiudicazioni_csv.zip",
+     "sha256": "33b08876cef9458cd4a6578dfbc186e4e5cc9ee0c41020356451904838140c8a",
+     "ultimaModifica": "2026-08-06T10:11:13.085"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20260801-aggiudicatari_csv.zip",
+     "sha256": "68d274b98d13e6a26c0076c0c3a0ff0a2b5a7bf0546c4e53c3f2070b2daa8178",
+     "ultimaModifica": "2026-08-06T10:10:53.913"
+    }
+   ],
+   "cig": {
+    "BBC13A74C2": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 843419,
+     "pubblicazione": "2026-05-21",
+     "esito": null
+    },
+    "B8BEF54A1B": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 209539,
+     "pubblicazione": "2025-10-22",
+     "esito": null
+    },
+    "BA723F4E09": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 59800,
+     "pubblicazione": "2026-02-17",
+     "esito": null
+    },
+    "B8BE52EA2B": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 415371,
+     "pubblicazione": "2025-10-22",
+     "esito": null
+    },
+    "B7B20BBC6E": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 800000,
+     "pubblicazione": "2025-07-18",
+     "esito": null
+    },
+    "BA8D660D15": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 643807,
+     "pubblicazione": "2026-02-24",
+     "esito": null
+    },
+    "B872E115FA": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 529469,
+     "pubblicazione": "2025-10-01",
+     "esito": null
+    },
+    "BC0705EF8F": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 303784,
+     "pubblicazione": "2026-06-15",
+     "esito": null
+    },
+    "B9F327779D": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 1343000,
+     "pubblicazione": "2026-01-14",
+     "esito": null
+    },
+    "BBE22A03E3": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 248768,
+     "pubblicazione": "2026-06-03",
+     "esito": null
+    },
+    "BA780678AB": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 1745921,
+     "pubblicazione": "2026-02-18",
+     "esito": null
+    },
+    "BAC7D840ED": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 843359,
+     "pubblicazione": "2026-03-10",
+     "esito": null
+    },
+    "BC458BE8AC": {
+     "oggetto": "PROCEDURA APERTA AI SENSI DELL'ART. 71 DEL DLGS N. 36/2023. AFFIDAMENTO DEL SERVIZIO DI AUDIO LUCI",
+     "importoLottoCentesimi": 3000000,
+     "pubblicazione": "2026-07-03",
+     "esito": null
+    },
+    "B6B9D89A1E": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 543929,
+     "pubblicazione": "2025-05-06",
+     "esito": null
+    },
+    "BC5E760EFD": {
+     "oggetto": "AFFIDAMENTO IN CONCESSIONE IMPIANTI PUBBLICITARI COMUNE DI CALTAGIRONE",
+     "importoLottoCentesimi": 12477000,
+     "pubblicazione": "2026-07-14",
+     "esito": null
+    },
+    "BA27A351C7": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 288236,
+     "pubblicazione": "2026-01-28",
+     "esito": null
+    },
+    "B2A8C7F74F": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 482825,
+     "pubblicazione": "2024-07-31",
+     "esito": null
+    },
+    "B95CF0767F": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 529469,
+     "pubblicazione": "2025-12-02",
+     "esito": null
+    },
+    "B798C9F127": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 676577,
+     "pubblicazione": "2025-07-10",
+     "esito": null
+    },
+    "BA72E6F421": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 303784,
+     "pubblicazione": "2026-02-17",
+     "esito": null
+    },
+    "B7D452D3D6": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 482825,
+     "pubblicazione": "2025-07-30",
+     "esito": null
+    },
+    "BB0BFE60E4": {
+     "oggetto": "FORNITURA SOFTWARE E ASSISTENZA TECNICA CONCORSO FUNZIONARI AMMINISTRATIVO-CONTABILI",
+     "importoLottoCentesimi": 600000,
+     "pubblicazione": "2026-03-31",
+     "esito": null
+    },
+    "BABD782277": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 125042,
+     "pubblicazione": "2026-03-09",
+     "esito": null
+    },
+    "BC7210420F": {
+     "oggetto": "ACQUSITO BUONI CARBURANTI",
+     "importoLottoCentesimi": 800000,
+     "pubblicazione": "2026-07-17",
+     "esito": null
+    },
+    "BB97E152D1": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 144118,
+     "pubblicazione": "2026-05-11",
+     "esito": null
+    },
+    "BC431838ED": {
+     "oggetto": "PROCEDURA APERTA AI SENSI DELL'ART. 71 DEL DLGS N. 36/2023. AFFIDAMENTO DEL SERVIZIO DI FUOCHI PIROTECNICI",
+     "importoLottoCentesimi": 4000000,
+     "pubblicazione": "2026-07-02",
+     "esito": null
+    },
+    "BC7580FE4E": {
+     "oggetto": "FORNITURA BUONI",
+     "importoLottoCentesimi": 800000,
+     "pubblicazione": "2026-07-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B8BEAF3D06": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 674735,
+     "pubblicazione": "2025-10-22",
+     "esito": null
+    },
+    "BA956F15C2": {
+     "oggetto": "OPERE DI URBANIZZAZIONE DELLA VIA GIACOMO MATTEOTTI MEDIANTE LA STABILIZZAZIONE DEL VERSANTE VERSO VALLE DI DETTA VIA NEL TERRITORIO DI CALTAGIRONE PER LA MESSA IN SICUREZZA DEL TERRITORIO COMUNALE E DELLA VIABILITÀ DELLE VIE GIACOMO MATTEOTTI E VIA DEL RE",
+     "importoLottoCentesimi": 20700009,
+     "pubblicazione": "2026-02-26",
+     "esito": null
+    },
+    "BB50A2E575": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 455556,
+     "pubblicazione": "2026-04-20",
+     "esito": null
+    },
+    "BC45C3EC12": {
+     "oggetto": "PROCEDURA APERTA AI SENSI DELL'ART. 71 DEL DLGS N. 36/2023. AFFIDAMENTO DEL SERVIZIO DI FORNITURA ED ALLESTIMENTO PALCO",
+     "importoLottoCentesimi": 2000000,
+     "pubblicazione": "2026-07-03",
+     "esito": null
+    },
+    "BBE24659B5": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 353777,
+     "pubblicazione": "2026-06-03",
+     "esito": null
+    },
+    "B9F38F9671": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 482825,
+     "pubblicazione": "2026-01-14",
+     "esito": null
+    },
+    "BB665B3DB0": {
+     "oggetto": "RIGENERAZIONE URBANA ATTRAVERSO IL RECUPERO LA RISTRUTTURAZIONE E LA RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELLE STRUTTURE EDILIZIE E DELLE AREE PUBBLICHE _SISTEMAZIONE PIAZZA RINASCITA_SCELTA E MODALITA DI AFFIDAMENTO PER LA INDIVIDUAZIONE DEL CONTRAENTE PER LA FORNITURA DI UNA PENSILINA",
+     "importoLottoCentesimi": 710000,
+     "pubblicazione": "2026-04-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BAC7C610C9": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 200000,
+     "pubblicazione": "2026-03-10",
+     "esito": null
+    },
+    "B5A1BE5C34": {
+     "oggetto": "AFFIDAMENTO INCARICO DI CONSULENTE TECNICO DI PARTE IN CONTROVERSIA LEGALE",
+     "importoLottoCentesimi": 491100,
+     "pubblicazione": "2025-02-13",
+     "esito": null
+    },
+    "B6CDCDF05D": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 482825,
+     "pubblicazione": "2025-05-12",
+     "esito": null
+    },
+    "BC154C5B5C": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 643807,
+     "pubblicazione": "2026-06-18",
+     "esito": null
+    },
+    "BC42421DB2": {
+     "oggetto": "PROCEDURA APERTA AI SENSI DELL'ART. 71 DEL DLGS N. 36/2023. AFFIDAMENTO DEL SERVIZIO DI ILLUMINAZIONE ARTISTICA",
+     "importoLottoCentesimi": 1100000,
+     "pubblicazione": "2026-07-02",
+     "esito": null
+    },
+    "BC2D505336": {
+     "oggetto": "PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO - REALIZZAZIONE COMPOSIZIONE ARTISTICA CON BASSORILIEVO IN CERAMICA",
+     "importoLottoCentesimi": 2295082,
+     "pubblicazione": "2026-06-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BB7925DB58": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 418600,
+     "pubblicazione": "2026-04-30",
+     "esito": null
+    },
+    "B982699E71": {
+     "oggetto": "AICA 47 RIFUNZIONALIZZAZIONE DI TORRE SAN GREGORIO",
+     "importoLottoCentesimi": 38174954,
+     "pubblicazione": "2025-12-10",
+     "esito": null
+    },
+    "B756A9B701": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 500000,
+     "pubblicazione": "2025-06-19",
+     "esito": null
+    },
+    "BA7D125A17": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 152849,
+     "pubblicazione": "2026-02-19",
+     "esito": null
+    },
+    "B9F34DE322": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 1236495,
+     "pubblicazione": "2026-01-14",
+     "esito": null
+    },
+    "BC6F156957": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 643807,
+     "pubblicazione": "2026-07-17",
+     "esito": null
+    },
+    "BC6E414886": {
+     "oggetto": "AFFIDAMENTO SERVIZIO CANILE RIFUGIO DAL 1/7 AL 30/09/2026 MESI TRE.",
+     "importoLottoCentesimi": 10000000,
+     "pubblicazione": "2026-07-17",
+     "esito": "AGGIUDICATA"
+    },
+    "BA9999FC5C": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 415371,
+     "pubblicazione": "2026-02-26",
+     "esito": null
+    },
+    "BA13359627": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 320555,
+     "pubblicazione": "2026-01-22",
+     "esito": null
+    },
+    "B997B79AFA": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 2325746,
+     "pubblicazione": "2025-12-15",
+     "esito": null
+    },
+    "BAC06761AF": {
+     "oggetto": "AFFIDAMENTO PER LAVORI DI ILLUMINAZIONE PER IL PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETO-LEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2",
+     "importoLottoCentesimi": 2100000,
+     "pubblicazione": "2026-03-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B70CBB3CBA": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 595847,
+     "pubblicazione": "2025-05-28",
+     "esito": null
+    },
+    "BBE3464D01": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 353777,
+     "pubblicazione": "2026-06-03",
+     "esito": null
+    },
+    "B8745D744E": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 320555,
+     "pubblicazione": "2025-10-01",
+     "esito": null
+    },
+    "B914B19F3A": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 643628,
+     "pubblicazione": "2025-11-13",
+     "esito": null
+    },
+    "B7DBFECEE7": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 183956,
+     "pubblicazione": "2025-08-01",
+     "esito": null
+    },
+    "BB79FF4251": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 529469,
+     "pubblicazione": "2026-04-30",
+     "esito": null
+    },
+    "BB9316E168": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 322322,
+     "pubblicazione": "2026-05-08",
+     "esito": null
+    },
+    "B7DC36C252": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 204396,
+     "pubblicazione": "2025-08-01",
+     "esito": null
+    },
+    "B646F4B2F9": {
+     "oggetto": "AFFIDAMENTO INCARICO DI PATROCINIO LEGALE",
+     "importoLottoCentesimi": 597500,
+     "pubblicazione": "2025-03-31",
+     "esito": null
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "BC6E414886",
+     "id": "-22035038",
+     "data": "2026-07-16",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 10000000
+    },
+    {
+     "cig": "BC7210420F",
+     "id": "-22053888",
+     "data": "2026-07-17",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 800000
+    },
+    {
+     "cig": "BC7580FE4E",
+     "id": "-22070765",
+     "data": "2026-07-20",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 800000
+    },
+    {
+     "cig": "BAC06761AF",
+     "id": "21814591",
+     "data": "2026-03-09",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2100000
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "BAC06761AF",
+     "id": "21814591",
+     "codiceFiscale": "04351780871",
+     "denominazione": "AZ.LU.CE. S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC6E414886",
+     "id": "-1",
+     "codiceFiscale": "02005420852",
+     "denominazione": "DOG VILLAGE S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC7210420F",
+     "id": "-1",
+     "codiceFiscale": "11403240960",
+     "denominazione": "ENILIVE S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC7580FE4E",
+     "id": "-1",
+     "codiceFiscale": "11403240960",
+     "denominazione": "ENILIVE S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    }
+   ]
+  },
+  {
+   "mese": "20260901",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260901-cig_csv.zip",
+     "sha256": "ec7f96dbb6a5d21731fb1ab58fcbbd20616a2957363d2a05918adfbf3e8c435a",
+     "ultimaModifica": "2026-09-02T13:04:35.915"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
+     "sha256": "7e4775a0ca1b42a43857d9fd51d0e211f4df3d10c375847a87411c6350939dfb",
+     "ultimaModifica": "2026-09-02T13:06:05.892"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20260901-aggiudicatari_csv.zip",
+     "sha256": "707f31a389a20c77b8e8de070ecb9944f24c514277dacf37e1ed81f83161a19f",
+     "ultimaModifica": "2026-09-02T13:05:59.180"
+    }
+   ],
+   "cig": {
+    "BCD06C44A5": {
+     "oggetto": "SERVIZI LEGALI",
+     "importoLottoCentesimi": 9000000,
+     "pubblicazione": "2026-09-01",
+     "esito": "AGGIUDICATA"
+    },
+    "BCAACAFA10": {
+     "oggetto": "RINNOVO CANONE SAAS DEI MODULI SOFTWARE IN USO, COMPRESI SERVIZI DI ASSISTENZA E MANUTENZIONE ORDINARIA",
+     "importoLottoCentesimi": 7000000,
+     "pubblicazione": "2026-08-07",
+     "esito": null
+    },
+    "BC9F11CF86": {
+     "oggetto": "FORNITURA SERVIZI INFORMATICI",
+     "importoLottoCentesimi": 750000,
+     "pubblicazione": "2026-08-05",
+     "esito": "AGGIUDICATA"
+    },
+    "BC9F5DDBD4": {
+     "oggetto": "RICHIESTA OFFERTA PER SPETTACOLO MUSICALE LELLO ANALFINO & T ORKESTAR",
+     "importoLottoCentesimi": 1500000,
+     "pubblicazione": "2026-08-05",
+     "esito": "AGGIUDICATA"
+    },
+    "B4EA2EB0C4": {
+     "oggetto": "FORNITURA SOFTWARE GESTIONE VERBALI",
+     "importoLottoCentesimi": 720000,
+     "pubblicazione": "2025-01-02",
+     "esito": "AGGIUDICATA"
+    },
+    "BC2D505336": {
+     "oggetto": "PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO - REALIZZAZIONE COMPOSIZIONE ARTISTICA CON BASSORILIEVO IN CERAMICA",
+     "importoLottoCentesimi": 2295082,
+     "pubblicazione": "2026-06-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BAC06761AF": {
+     "oggetto": "AFFIDAMENTO PER LAVORI DI ILLUMINAZIONE PER IL PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETO-LEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2",
+     "importoLottoCentesimi": 2100000,
+     "pubblicazione": "2026-03-10",
+     "esito": "AGGIUDICATA"
+    },
+    "BB665B3DB0": {
+     "oggetto": "RIGENERAZIONE URBANA ATTRAVERSO IL RECUPERO LA RISTRUTTURAZIONE E LA RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELLE STRUTTURE EDILIZIE E DELLE AREE PUBBLICHE _SISTEMAZIONE PIAZZA RINASCITA_SCELTA E MODALITA DI AFFIDAMENTO PER LA INDIVIDUAZIONE DEL CONTRAENTE PER LA FORNITURA DI UNA PENSILINA",
+     "importoLottoCentesimi": 710000,
+     "pubblicazione": "2026-04-27",
+     "esito": "AGGIUDICATA"
+    },
+    "B887B112DB": {
+     "oggetto": "MANUTENZIONE MODIFICA E AMMODERNAMENTO DEL CPI DI CALTAGIRONE",
+     "importoLottoCentesimi": 3750000,
+     "pubblicazione": "2025-10-08",
+     "esito": "AGGIUDICATA"
+    },
+    "B97C4F8D91": {
+     "oggetto": "LAVORI MANUTENZIONE STRAORDINARIA EDIFICIO VIA SANT'AGATA",
+     "importoLottoCentesimi": 20200000,
+     "pubblicazione": "2025-12-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BCC74EFC78": {
+     "oggetto": "ADESIONE CONVENZIONE CONSIP ENERGIA",
+     "importoLottoCentesimi": 98800000,
+     "pubblicazione": "2026-08-26",
+     "esito": "AGGIUDICATA"
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "B97C4F8D91",
+     "id": "-22507486",
+     "data": "2025-12-31",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 18601275
+    },
+    {
+     "cig": "BC9F5DDBD4",
+     "id": "-22282974",
+     "data": "2026-08-04",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1500000
+    },
+    {
+     "cig": "BC9F11CF86",
+     "id": "-22281420",
+     "data": "2026-08-04",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 750000
+    },
+    {
+     "cig": "B4EA2EB0C4",
+     "id": "22514141",
+     "data": "2024-12-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 720000
+    },
+    {
+     "cig": "B887B112DB",
+     "id": "22581151",
+     "data": "2025-10-07",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 3750000
+    },
+    {
+     "cig": "BCC74EFC78",
+     "id": "-22526156",
+     "data": "2026-08-03",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 98800000
+    },
+    {
+     "cig": "BCD06C44A5",
+     "id": "-22577108",
+     "data": "2026-08-31",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 9000000
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "BC9F5DDBD4",
+     "id": "-1",
+     "codiceFiscale": "02786510848",
+     "denominazione": "M.C.N. EDIZIONI S.A.S. DI AZZURRA GUGLIELMINO & C. S.A.S.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCD06C44A5",
+     "id": "-1",
+     "codiceFiscale": "SPTLRT70M11C351Z",
+     "denominazione": "AVV. ALBERTO SPITALERI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B887B112DB",
+     "id": "22581151",
+     "codiceFiscale": "BROCRL72P18B428S",
+     "denominazione": "CARLO BOERO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B4EA2EB0C4",
+     "id": "22514141",
+     "codiceFiscale": "01920270616",
+     "denominazione": "RINNOVAPA S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC9F11CF86",
+     "id": "-1",
+     "codiceFiscale": "01201690888",
+     "denominazione": "SIKUEL S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCC74EFC78",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B97C4F8D91",
+     "id": "-1",
+     "codiceFiscale": "LBNGTN74P18H163S",
+     "denominazione": "ALBANI GAETANO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    }
+   ]
+  },
+  {
+   "mese": "20261001",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261001-cig_csv.zip",
+     "sha256": "204f820f5222f6c975c45998b2bd8f69bec0ca90a4cbeea55e7a25ec09c0924a",
+     "ultimaModifica": "2026-10-05T11:12:14.699"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
+     "sha256": "7ff7d51134a6ac99fc7b2f1942f4cc93d3885a4e9549aee4f9d9bdf07475fe16",
+     "ultimaModifica": "2026-10-05T13:16:23.773"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20261001-aggiudicatari_csv.zip",
+     "sha256": "7af4a6b7cb83eeb735ebbaed185f4d4aac006328d90ed8cc2b014b098777bd9d",
+     "ultimaModifica": "2026-10-05T11:13:52.951"
+    }
+   ],
+   "cig": {
+    "BCEE49966D": {
+     "oggetto": "ADESIONE CONVENZIONE",
+     "importoLottoCentesimi": 5000000,
+     "pubblicazione": "2026-09-10",
+     "esito": "AGGIUDICATA"
+    },
+    "B984B82404": {
+     "oggetto": "EFFICIENTAMENTO ENERGETICO TORRE SAN GREGORIO",
+     "importoLottoCentesimi": 30339558,
+     "pubblicazione": "2025-12-10",
+     "esito": null
+    },
+    "BCD40B011A": {
+     "oggetto": "AFFIDAMENTO SERVIZIO CONFERIMENTO RIFIUTI INDIFFERENZIATI.",
+     "importoLottoCentesimi": 6000000,
+     "pubblicazione": "2026-09-02",
+     "esito": "AGGIUDICATA"
+    },
+    "BCEA9F73C9": {
+     "oggetto": "FORNITURA GAS PER STRUTTURE SCOLASTICHE E UFFICI COMUNALI",
+     "importoLottoCentesimi": 29700000,
+     "pubblicazione": "2026-09-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BCDAA7F200": {
+     "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMULALI E LA PUBBLICA ILLUMINAZIONE",
+     "importoLottoCentesimi": 130000000,
+     "pubblicazione": "2026-09-03",
+     "esito": "AGGIUDICATA"
+    },
+    "BCECCE56F4": {
+     "oggetto": "SVILUPPO E RIGENERAZIONE DEL VERDE URBANO ED EXTRAURBANO INTERVENTO DI RIQUALIFICAZIONE PRESSO IL GIARDINO PUBBLICO VITTORIO EMANUELE DI CALTAGIRONE",
+     "importoLottoCentesimi": 3118000,
+     "pubblicazione": "2026-09-10",
+     "esito": null
+    },
+    "B335B26066": {
+     "oggetto": "AVVISO PUBBLICO 1/2022 PNRR - NEXT GENERATION EU - PROPOSTE DI INTERVENTO PER L'INCLUSIONE SOCIALE DI SOGGETTI FRAGILI E VULNERABILI - M5C2 –LINEE DI INVESTIMENTO 1.3.1 AFFIDAMENTO INCARICO PROGETTAZIONE CONTABILITA' E DIREZIONE LAVORI, AI SENSI DELL'ART. 50 DLGS 36/2023",
+     "importoLottoCentesimi": 5796816,
+     "pubblicazione": "2024-09-27",
+     "esito": null
+    },
+    "BC2D505336": {
+     "oggetto": "PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO - REALIZZAZIONE COMPOSIZIONE ARTISTICA CON BASSORILIEVO IN CERAMICA",
+     "importoLottoCentesimi": 2295082,
+     "pubblicazione": "2026-06-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BCF414C5DE": {
+     "oggetto": "EFFICIENTAMENTO CARMELITANI CALTAGIRINE",
+     "importoLottoCentesimi": 106490782,
+     "pubblicazione": "2026-09-13",
+     "esito": null
+    },
+    "BB7BF66562": {
+     "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 - SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI - CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001- AFFIDAMENTO DEI LAVORI",
+     "importoLottoCentesimi": 34200000,
+     "pubblicazione": "2026-04-30",
+     "esito": null
+    },
+    "B887B112DB": {
+     "oggetto": "MANUTENZIONE MODIFICA E AMMODERNAMENTO DEL CPI DI CALTAGIRONE",
+     "importoLottoCentesimi": 3750000,
+     "pubblicazione": "2025-10-08",
+     "esito": "AGGIUDICATA"
+    },
+    "BCEE075BAE": {
+     "oggetto": "ADESIONE A CONVENZIONE",
+     "importoLottoCentesimi": 29700000,
+     "pubblicazione": "2026-09-10",
+     "esito": "AGGIUDICATA"
+    },
+    "BC7210420F": {
+     "oggetto": "ACQUSITO BUONI CARBURANTI",
+     "importoLottoCentesimi": 800000,
+     "pubblicazione": "2026-07-17",
+     "esito": "AGGIUDICATA"
+    },
+    "BCDB30BF94": {
+     "oggetto": "NUOVA FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMUNALI",
+     "importoLottoCentesimi": 10000000,
+     "pubblicazione": "2026-09-03",
+     "esito": "AGGIUDICATA"
+    },
+    "BCDE172A72": {
+     "oggetto": "FORNITURA ENERGIA ELETTRICA NUOVE CONCESSIONI",
+     "importoLottoCentesimi": 5000000,
+     "pubblicazione": "2026-09-04",
+     "esito": "AGGIUDICATA"
+    },
+    "BCD724B0A6": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 150000,
+     "pubblicazione": "2026-09-02",
+     "esito": null
+    },
+    "B4E9FB8CE4": {
+     "oggetto": "FORNITURA DISPOSITIVO PER LA VELOCITA'",
+     "importoLottoCentesimi": 720000,
+     "pubblicazione": "2024-12-20",
+     "esito": "AGGIUDICATA"
+    },
+    "B576C697B7": {
+     "oggetto": "SERVIZI SUPPORTO E CONSULENZA CUP",
+     "importoLottoCentesimi": 1995000,
+     "pubblicazione": "2025-02-04",
+     "esito": "AGGIUDICATA"
+    },
+    "BCFC4B35A6": {
+     "oggetto": "AFFIDAMENTO DIRETTO LAVORI MANUTENZIONE ORDINARIA NIDI D'INFANZIA",
+     "importoLottoCentesimi": 719500,
+     "pubblicazione": "2026-09-16",
+     "esito": "AGGIUDICATA"
+    },
+    "BCD06C44A5": {
+     "oggetto": "SERVIZI LEGALI",
+     "importoLottoCentesimi": 9000000,
+     "pubblicazione": "2026-09-01",
+     "esito": "AGGIUDICATA"
+    },
+    "B99E1DFB74": {
+     "oggetto": "PALAZZO COMUNALE CALTAGIRONE",
+     "importoLottoCentesimi": 56820367,
+     "pubblicazione": "2025-12-16",
+     "esito": "AGGIUDICATA"
+    },
+    "B9B5F11DF7": {
+     "oggetto": "PROCEDURA APERTA AI SENSI DELL'ART. 71 DEL D.LGS. 36/2023, PER L'AFFIDAMENTO, IN CONCESSIONE, DEL SERVIZIO DI GESTIONE DEGLI IMPIANTI PUBBLICITARI DEL COMUNE DI CALTAGIRONE E FRAZIONI, APPROVAZIONE DEL BANDO E DISCIPLINARE DI GARA (ART. 17 COMMA 1.-",
+     "importoLottoCentesimi": 13950000,
+     "pubblicazione": "2025-12-19",
+     "esito": null
+    },
+    "BD07816E7F": {
+     "oggetto": "SVILUPPO E RIGENERAZIONE DEL VERDE URBANO ED EXTRAURBANO INTERVENTO DI RIQUALIFICAZIONE PRESSO IL GIARDINO PUBBLICO VITTORIO EMANUELE DI CALTAGIRONE",
+     "importoLottoCentesimi": 730100,
+     "pubblicazione": "2026-09-21",
+     "esito": "AGGIUDICATA"
+    },
+    "BCF38AC7C4": {
+     "oggetto": "FORNITURA ALIMENTARE NIDI D'INFANZIA",
+     "importoLottoCentesimi": 2678600,
+     "pubblicazione": "2026-09-14",
+     "esito": "AGGIUDICATA"
+    },
+    "B6E7DAB3FC": {
+     "oggetto": "LAVORI DI AMMODERNAMENTO C.P.I. IN VIA SCILLAMÀ",
+     "importoLottoCentesimi": 49112125,
+     "pubblicazione": "2025-05-21",
+     "esito": "AGGIUDICATA"
+    },
+    "BCF27C9850": {
+     "oggetto": "ADESIONE A CONVENZIONE GAS",
+     "importoLottoCentesimi": 29700000,
+     "pubblicazione": "2026-09-11",
+     "esito": "AGGIUDICATA"
+    },
+    "BB665B3DB0": {
+     "oggetto": "RIGENERAZIONE URBANA ATTRAVERSO IL RECUPERO LA RISTRUTTURAZIONE E LA RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELLE STRUTTURE EDILIZIE E DELLE AREE PUBBLICHE _SISTEMAZIONE PIAZZA RINASCITA_SCELTA E MODALITA DI AFFIDAMENTO PER LA INDIVIDUAZIONE DEL CONTRAENTE PER LA FORNITURA DI UNA PENSILINA",
+     "importoLottoCentesimi": 710000,
+     "pubblicazione": "2026-04-27",
+     "esito": "AGGIUDICATA"
+    },
+    "B982699E71": {
+     "oggetto": "AICA 47 RIFUNZIONALIZZAZIONE DI TORRE SAN GREGORIO",
+     "importoLottoCentesimi": 38174954,
+     "pubblicazione": "2025-12-10",
+     "esito": null
+    },
+    "BD293BB2AC": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 455556,
+     "pubblicazione": "2026-09-29",
+     "esito": null
+    },
+    "9968698DD1": {
+     "oggetto": "STIPULA CONTRATTO MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELL'AREA UNESCO -QUARTIERE MATRICE E SANT'AGOSTINO",
+     "importoLottoCentesimi": 439922600,
+     "pubblicazione": "2022-09-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BD0B61687E": {
+     "oggetto": "ADESIONE A CONVENZIONE",
+     "importoLottoCentesimi": 500000,
+     "pubblicazione": "2026-09-21",
+     "esito": "AGGIUDICATA"
+    },
+    "BCF39477AD": {
+     "oggetto": "FORNITURA PRODOTTI PARAFARMACEUTICI NIDI D'INFANZIA",
+     "importoLottoCentesimi": 1517800,
+     "pubblicazione": "2026-09-14",
+     "esito": "AGGIUDICATA"
+    },
+    "BCEDBDC067": {
+     "oggetto": "SISTEMAZIONE E SOSTITUZIONE DEGLI IMPIANTI DI PROTEZIONE CIVILE SITI SUL COMANDO DI POLIZIA LOCALE DI CALTAGIRONE",
+     "importoLottoCentesimi": 2379000,
+     "pubblicazione": "2026-09-11",
+     "esito": "AGGIUDICATA"
+    },
+    "BCDDE64520": {
+     "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMULALI E LA PUBBLICA ILLUMINAZIONE",
+     "importoLottoCentesimi": 90000000,
+     "pubblicazione": "2026-09-04",
+     "esito": "AGGIUDICATA"
+    },
+    "B6DC68A48F": {
+     "oggetto": "LAVORI DI AMMODERNAMENTO AGLI STANDARD SPORTIVI E DI MESSA IN SICUREZZA DEL PATTINODROMO COMUNALE TRA LE VIE: BALATAZZE - FILIPPO PALADINI - FRANCESCO NIGRO - FRA' UMILE DA PETRALIA . INTERVENTI DI MANUTENZIONE STRAORDINARIA.",
+     "importoLottoCentesimi": 10970022,
+     "pubblicazione": "2025-05-14",
+     "esito": null
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "BCF39477AD",
+     "id": "-24842172",
+     "data": "2026-09-11",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1517800
+    },
+    {
+     "cig": "BB665B3DB0",
+     "id": "21985076",
+     "data": "2026-04-24",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 710000
+    },
+    {
+     "cig": "BCF38AC7C4",
+     "id": "-24841921",
+     "data": "2026-09-11",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2678600
+    },
+    {
+     "cig": "BCDB30BF94",
+     "id": "-22645052",
+     "data": "2026-09-03",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 10000000
+    },
+    {
+     "cig": "BCEDBDC067",
+     "id": "-24787385",
+     "data": "2026-09-10",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2379000
+    },
+    {
+     "cig": "B6E7DAB3FC",
+     "id": "-24671538",
+     "data": "2025-09-21",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 37931788
+    },
+    {
+     "cig": "9968698DD1",
+     "id": "2872796",
+     "data": "2022-09-09",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 439922600
+    },
+    {
+     "cig": "BCEE49966D",
+     "id": "-24790350",
+     "data": "2026-09-10",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 5000000
+    },
+    {
+     "cig": "BCEA9F73C9",
+     "id": "-24731384",
+     "data": "2026-09-09",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 29700000
+    },
+    {
+     "cig": "BCFC4B35A6",
+     "id": "-25036476",
+     "data": "2026-09-15",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 719500
+    },
+    {
+     "cig": "BCDE172A72",
+     "id": "-22676212",
+     "data": "2026-09-04",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 5000000
+    },
+    {
+     "cig": "BD0B61687E",
+     "id": "-25112762",
+     "data": "2026-09-21",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 500000
+    },
+    {
+     "cig": "BCEE075BAE",
+     "id": "-24788930",
+     "data": "2026-09-10",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 29700000
+    },
+    {
+     "cig": "B4E9FB8CE4",
+     "id": "25027616",
+     "data": "2024-12-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 720000
+    },
+    {
+     "cig": "BD07816E7F",
+     "id": "-25093683",
+     "data": "2026-09-18",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 730100
+    },
+    {
+     "cig": "BCDDE64520",
+     "id": "-22667114",
+     "data": "2026-09-04",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 90000000
+    },
+    {
+     "cig": "BCDAA7F200",
+     "id": "-22642206",
+     "data": "2026-09-03",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 130000000
+    },
+    {
+     "cig": "BCF27C9850",
+     "id": "-24831681",
+     "data": "2026-09-11",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 29700000
+    },
+    {
+     "cig": "B99E1DFB74",
+     "id": "-22730618",
+     "data": "2025-12-30",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 41931288
+    },
+    {
+     "cig": "BCD40B011A",
+     "id": "-22596585",
+     "data": "2026-09-01",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 6000000
+    },
+    {
+     "cig": "BC2D505336",
+     "id": "22024197",
+     "data": "2026-06-25",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 2295082
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "BCDE172A72",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B4E9FB8CE4",
+     "id": "25027616",
+     "codiceFiscale": "01920270616",
+     "denominazione": "RINNOVAPA S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCEE49966D",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "9968698DD1",
+     "id": "2872796",
+     "codiceFiscale": "17265471007",
+     "denominazione": "CODEX - SOCIETA' CONSORTILE A RESPONSABILITA' LIMITATA, IN BREVE CODEX S.C.R.L.",
+     "ruolo": ""
+    },
+    {
+     "cig": "BCDDE64520",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BC2D505336",
+     "id": "22024197",
+     "codiceFiscale": "04620190878",
+     "denominazione": "LBC SOCIETA' COOPERATIVA ARTIGIANA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCD40B011A",
+     "id": "-1",
+     "codiceFiscale": "00805460870",
+     "denominazione": "SICULA TRASPORTI S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCF39477AD",
+     "id": "-1",
+     "codiceFiscale": "05891620873",
+     "denominazione": "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCDAA7F200",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCEE075BAE",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCEA9F73C9",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCDB30BF94",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCF27C9850",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BD0B61687E",
+     "id": "-1",
+     "codiceFiscale": "02221101203",
+     "denominazione": "HERA COMM S.P.A.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B6E7DAB3FC",
+     "id": "-1",
+     "codiceFiscale": "05092730752",
+     "denominazione": "BAIDEK S.R.L.",
+     "ruolo": "MANDANTE"
+    },
+    {
+     "cig": "B6E7DAB3FC",
+     "id": "-1",
+     "codiceFiscale": "07032940822",
+     "denominazione": "SAITE S.R.L.",
+     "ruolo": "MANDATARIA"
+    },
+    {
+     "cig": "BD07816E7F",
+     "id": "-1",
+     "codiceFiscale": "GLNSVT81C14B428D",
+     "denominazione": "IMPRESA EDILE GIULIANO SALVATORE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCEDBDC067",
+     "id": "-1",
+     "codiceFiscale": "05515230877",
+     "denominazione": "SICURTEL ITALIA S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B99E1DFB74",
+     "id": "-1",
+     "codiceFiscale": "04558170876",
+     "denominazione": "COMITEL S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCFC4B35A6",
+     "id": "-1",
+     "codiceFiscale": "NTLMCL95D09B428A",
+     "denominazione": "INTELISANO MAICOL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB665B3DB0",
+     "id": "21985076",
+     "codiceFiscale": "03033260872",
+     "denominazione": "SALVATRICE GAMBINO E SORTINO GIACOMO SAS",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BCF38AC7C4",
+     "id": "-1",
+     "codiceFiscale": "00097560866",
+     "denominazione": "FRATELLI ARENA SRL",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    }
+   ]
+  },
+  {
+   "mese": "20261101",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
+     "sha256": "b17010ee3e11f0e3dcb7c48c4c699617025fbbe136c6f458ab2f173b39d9d1ef",
+     "ultimaModifica": "2026-11-03T14:34:50.954"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261101-aggiudicazioni_csv.zip",
+     "sha256": "9090dbd7e5e64e0f2710a7aed44abe26810469f61605eb0ad89a9f90ea1000ae",
+     "ultimaModifica": "2026-11-03T14:37:30.735"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20261101-aggiudicatari_csv.zip",
+     "sha256": "3d98518bfe937324b59cc7539f6330c2aec931ab63becbd43de915a358af51af",
+     "ultimaModifica": "2026-11-03T14:37:12.080"
+    }
+   ],
+   "cig": {
+    "8999152F25": {
+     "oggetto": "LAVORI DI MESSA IN SICUREZZA DEL TERRITORIO DA RISCHIO IDROGEOLOGICO SUL PENDIO SEMINI/BARDELLA",
+     "importoLottoCentesimi": 70350000,
+     "pubblicazione": "2021-11-29",
+     "esito": "AGGIUDICATA"
+    },
+    "BD43CF17D4": {
+     "oggetto": "FORNITURA SOFTWARE E ASSISTENZA TECNICA CONCORSO DIRIGENTE COMANDANTE POLIZIA MUNICIPALE",
+     "importoLottoCentesimi": 640000,
+     "pubblicazione": "2026-10-07",
+     "esito": null
+    },
+    "BD58CDEECA": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 437736,
+     "pubblicazione": "2026-10-13",
+     "esito": null
+    },
+    "BD2C1FCE29": {
+     "oggetto": "SERVIZIO DI CANILE",
+     "importoLottoCentesimi": 153286500,
+     "pubblicazione": "2026-10-02",
+     "esito": null
+    },
+    "8999156276": {
+     "oggetto": "INTERVENTI PER LA MESSA IN SICUREZZA E CONSOLIDAMENTO DELLA SCARPATA POGGIO FANALES DA RISCHIO IDROGEOLOGICO A TUTELA DELLE AREE ABITATE",
+     "importoLottoCentesimi": 66500000,
+     "pubblicazione": "2021-11-29",
+     "esito": "AGGIUDICATA"
+    },
+    "BD42E1CA71": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 119600,
+     "pubblicazione": "2026-10-07",
+     "esito": null
+    },
+    "BD684436D8": {
+     "oggetto": "SERVIZIO DI NOLEGGIO DI UN DIPOSITIVO OMOLOGATO,PER LA RILEVAZIONE DELLA VELOCITA' ISTANTANEA, GESTIONE DI TUTTE LE INFRAZIONI AL CODICE DELLA STRADA DI COMPETENZA DEL COMANDO DI POLIZIA LOCALE, INCLUSA L'ATTIVITÀ DI RISCOSSIONE",
+     "importoLottoCentesimi": 423100000,
+     "pubblicazione": "2026-10-20",
+     "esito": null
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "8999152F25",
+     "id": "2965992",
+     "data": "2022-04-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 47409486
+    },
+    {
+     "cig": "8999156276",
+     "id": "2819532",
+     "data": "2022-04-29",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 61172020
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "8999152F25",
+     "id": "2965992",
+     "codiceFiscale": "02465090849",
+     "denominazione": "S.M. S.R.L.",
+     "ruolo": ""
+    },
+    {
+     "cig": "8999156276",
+     "id": "2819532",
+     "codiceFiscale": "STTNNN54R09E854S",
+     "denominazione": "SAITTA ANTONINO",
+     "ruolo": ""
+    }
+   ]
+  },
+  {
+   "mese": "20261201",
+   "file": [
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
+     "sha256": "e0ba2bd715ef132c0998767057e335b9d5b0a6256cd6ff498628b35614e24fea",
+     "ultimaModifica": "2026-12-03T09:35:51.078"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
+     "sha256": "7938228dfd918ae4ef1391e00df0d013f4bf6c9324b3e012939e31a23812d451",
+     "ultimaModifica": "2026-12-03T09:38:40.840"
+    },
+    {
+     "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem/20261201-aggiudicatari_csv.zip",
+     "sha256": "c6a26579f01dd6bb988a4b8ddbf076e06c62f07ceb60ab787c6ffd54f1f4b738",
+     "ultimaModifica": "2026-12-03T09:37:17.448"
+    }
+   ],
+   "cig": {
+    "BD986A86C3": {
+     "oggetto": "AFFIDAMENTO SERVIZIO PUBBLICHE AFFISSIONI FINO AL 31 DICEMBRE 2026",
+     "importoLottoCentesimi": 2745000,
+     "pubblicazione": "2026-11-02",
+     "esito": "AGGIUDICATA"
+    },
+    "BB67838618": {
+     "oggetto": "CALTAGIRONE - SERVIZI SAI ORD - PROG. N. 700",
+     "importoLottoCentesimi": 690399376,
+     "pubblicazione": "2026-04-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BD9B91A7BB": {
+     "oggetto": "RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO _ MIGLIORAMENTO DELLA QUALITA DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO, FINANZIATO NELL AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA _ AFFIDAMENTO INCARICO REALIZZAZIONE ARREDI PER FIORIERE IN LAMIERA CORTEN",
+     "importoLottoCentesimi": 1078000,
+     "pubblicazione": "2026-11-03",
+     "esito": "AGGIUDICATA"
+    },
+    "BDF8C060BD": {
+     "oggetto": "STRATEGIA NAZIONALE AREE INTERNE SNAI AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PADRI CARMELITANI CUP B29G19000440006 STRATEGIA NAZIONALE AREE INTERNE MODALITA DI SCELTA DEL CONTRAENTE PER INDIVIDUAZIONE COLLAUDATORE STATICO",
+     "importoLottoCentesimi": 940000,
+     "pubblicazione": "2026-11-26",
+     "esito": "AGGIUDICATA"
+    },
+    "BDB0E05D55": {
+     "oggetto": "LAVORI DI MANUTENZIONE DI STRADE URBANE CON INTERVENTI DI RIPRISTINO (SMONTAGGIO E RIMONTAGGIO) DI COPERTURE LAVICHE E BASOLATO, PAVIMENTAZIONE STRADALE CON MATTONELLE IN CEMENTO FORNITURA E COLLOCAZIONE DI RINGHIERE IN FERRO PIENO",
+     "importoLottoCentesimi": 960000,
+     "pubblicazione": "2026-11-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BDE0AC3329": {
+     "oggetto": "STAMPA IMBUSTAMENTO E NOTIFICA AVVISI DI ACCERTAMENTO IMU E TARI 2021",
+     "importoLottoCentesimi": 7645000,
+     "pubblicazione": "2026-11-20",
+     "esito": "AGGIUDICATA"
+    },
+    "BDAB81FA9D": {
+     "oggetto": "AFFIDAMENTO PER IL SERVIZIO DI MANUTENZIONE ORDINARIA DEGLI IMPIANTI TERMICI E POMPE DI CALORE INSTALLATI NEGLI EDIFICI E SCUOLE DI COMPETENZA COMUNALE PER IL PERIODO CHE VA DA OTTOBRE 2026 A OTTOBRE 2027",
+     "importoLottoCentesimi": 5756804,
+     "pubblicazione": "2026-11-05",
+     "esito": null
+    },
+    "B27F22C910": {
+     "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEGLI EDIFICI E PLESSI SCOLASTICI DI PROPRIETA' COMUNALE, ANNI 2024/2026 (ART.59 DEL D.LGS. N.36/2023)",
+     "importoLottoCentesimi": 7620000,
+     "pubblicazione": "2024-07-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BDCBEE33F3": {
+     "oggetto": "AICA 7 SCUOLA SICURA COMUNE DI CALTAGIRONE INTERVENTO DI MESSA IN SICUREZZA E RIDISEGNO FUNZIONALE GIORGIO ARCOLEO VIA MADONNA DELLA VIA - FORNITURA ATTREZZATURE TECNOLOGICHE E INSTALLAZIONE",
+     "importoLottoCentesimi": 497900,
+     "pubblicazione": "2026-11-16",
+     "esito": "AGGIUDICATA"
+    },
+    "BB67C21027": {
+     "oggetto": "CALTAGIRONE - SERVIZI SAI MSNA - PROG. 701",
+     "importoLottoCentesimi": 735221431,
+     "pubblicazione": "2026-04-27",
+     "esito": "AGGIUDICATA"
+    },
+    "BDD9498F3B": {
+     "oggetto": "MISURA 2.2.3 DIGITALIZZAZIONE DELLE PROCEDURE (SUAP E SUE) - SUAP - COMUNI - APPROVED02",
+     "importoLottoCentesimi": 599200,
+     "pubblicazione": "2026-11-18",
+     "esito": "AGGIUDICATA"
+    },
+    "BDE6BE5B39": {
+     "oggetto": "AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PDRI CAMELITANI CUP B29G19000440006 MODALITA DI SCELTA DEL CONTRAENTE PER INDIVIDUAZIONE COLLAUDATORE TECNICO AMMINISTRATIVO",
+     "importoLottoCentesimi": 1287000,
+     "pubblicazione": "2026-11-23",
+     "esito": "AGGIUDICATA"
+    },
+    "BDB08ED93E": {
+     "oggetto": "PROGETTO DI MANUTENZIONE STRAORDINARIA PER LA COPERTURA DELLA SCUOLA MATERNA LAGO BALLONE",
+     "importoLottoCentesimi": 1235600,
+     "pubblicazione": "2026-11-09",
+     "esito": "AGGIUDICATA"
+    },
+    "BDC78CDDBB": {
+     "oggetto": "CALTAGIRONE - FORNITURA DI N. 4 MEZZI DA 30 POSTI",
+     "importoLottoCentesimi": 37704918,
+     "pubblicazione": "2026-11-13",
+     "esito": null
+    },
+    "BDF544B33C": {
+     "oggetto": "AFFIDAMENTO PATROCINIO LEGALE",
+     "importoLottoCentesimi": 245838,
+     "pubblicazione": "2026-11-24",
+     "esito": null
+    }
+   },
+   "aggiudicazioni": [
+    {
+     "cig": "BD9B91A7BB",
+     "id": "-25822406",
+     "data": "2026-11-02",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1078000
+    },
+    {
+     "cig": "BB67C21027",
+     "id": "-25939674",
+     "data": "2026-06-30",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 735221431
+    },
+    {
+     "cig": "BDB08ED93E",
+     "id": "-25923786",
+     "data": "2026-11-06",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1235600
+    },
+    {
+     "cig": "BDB0E05D55",
+     "id": "-25925083",
+     "data": "2026-11-06",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 960000
+    },
+    {
+     "cig": "BB67838618",
+     "id": "-25830598",
+     "data": "2026-06-30",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 690399376
+    },
+    {
+     "cig": "B27F22C910",
+     "id": "25991788",
+     "data": "2024-08-30",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 7620000
+    },
+    {
+     "cig": "BDE6BE5B39",
+     "id": "-26182122",
+     "data": "2026-11-20",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 1287000
+    },
+    {
+     "cig": "BDE0AC3329",
+     "id": "-26153333",
+     "data": "2026-11-19",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 7645000
+    },
+    {
+     "cig": "BDF8C060BD",
+     "id": "-26267814",
+     "data": "2026-11-25",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 940000
+    },
+    {
+     "cig": "BDD9498F3B",
+     "id": "-26117818",
+     "data": "2026-11-17",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 599200
+    },
+    {
+     "cig": "BDCBEE33F3",
+     "id": "-26054749",
+     "data": "2026-11-13",
+     "esito": "AGGIUDICATA",
+     "importoCentesimi": 497900
+    }
+   ],
+   "aggiudicatari": [
+    {
+     "cig": "BDB08ED93E",
+     "id": "-1",
+     "codiceFiscale": "05939990874",
+     "denominazione": "EDIL GIULIANO S.R.L. SEMPLIFICATA",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "B27F22C910",
+     "id": "25991788",
+     "codiceFiscale": "06046890874",
+     "denominazione": "DELTA G & I S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BDB0E05D55",
+     "id": "-1",
+     "codiceFiscale": "04493610879",
+     "denominazione": "CO.RA. S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BDCBEE33F3",
+     "id": "-1",
+     "codiceFiscale": "05267730876",
+     "denominazione": "GECO S.R.L.S. SOCIETA' UNIPERSONALE",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB67838618",
+     "id": "-1",
+     "codiceFiscale": "05403810871",
+     "denominazione": "OPERA PROSSIMA SOCIETA' COOPERATIVA SOCIALE",
+     "ruolo": "MANDANTE"
+    },
+    {
+     "cig": "BDE6BE5B39",
+     "id": "-1",
+     "codiceFiscale": "DNTBDT90S13C351M",
+     "denominazione": "D'ANTONI BENEDETTO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BD986A86C3",
+     "id": "-1",
+     "codiceFiscale": "TRMNGL83P22B428V",
+     "denominazione": "AB SERVICE DI ANGELO TROMBINO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB67C21027",
+     "id": "-1",
+     "codiceFiscale": "02501390583",
+     "denominazione": "ISTITUTO DELLE SUORE DI GESU' REDENTORE",
+     "ruolo": "MANDATARIA"
+    },
+    {
+     "cig": "BB67C21027",
+     "id": "-1",
+     "codiceFiscale": "04229280872",
+     "denominazione": "IRIDE SOCIETA' COOPERATIVA SOCIALE",
+     "ruolo": "MANDANTE"
+    },
+    {
+     "cig": "BD9B91A7BB",
+     "id": "-1",
+     "codiceFiscale": "05009320879",
+     "denominazione": "GANDOLFO S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB67838618",
+     "id": "-1",
+     "codiceFiscale": "04681550879",
+     "denominazione": "SOCIETA' COOPERATIVA SOCIALE IL GERANIO A RESPONSABILITA' LIMITATA ONLUS",
+     "ruolo": "MANDANTE"
+    },
+    {
+     "cig": "BDD9498F3B",
+     "id": "-1",
+     "codiceFiscale": "03188950103",
+     "denominazione": "DEDA NEXT S.R.L.",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BDF8C060BD",
+     "id": "-1",
+     "codiceFiscale": "VSPMRA79M07B428N",
+     "denominazione": "VESPO MARIO",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    },
+    {
+     "cig": "BB67838618",
+     "id": "-1",
+     "codiceFiscale": "04229280872",
+     "denominazione": "IRIDE SOCIETA' COOPERATIVA SOCIALE",
+     "ruolo": "MANDATARIA"
+    },
+    {
+     "cig": "BB67C21027",
+     "id": "-1",
+     "codiceFiscale": "91022000870",
+     "denominazione": "LA PINETA",
+     "ruolo": "MANDANTE"
+    },
+    {
+     "cig": "BDE0AC3329",
+     "id": "-1",
+     "codiceFiscale": "01413270669",
+     "denominazione": "MERCURIO SERVICE - SOCIETA' PER AZIONI",
+     "ruolo": "OPERATORE ECONOMICO MONOSOGGETTIVO"
+    }
+   ]
+  }
+ ]
+}

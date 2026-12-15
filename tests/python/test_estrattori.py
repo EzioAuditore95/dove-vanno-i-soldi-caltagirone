@@ -26,6 +26,7 @@ entrate = carica("estrai-siope-entrate")
 rifiuti = carica("estrai-rifiuti")
 coesione = carica("estrai-opencoesione")
 pagamenti = carica("estrai-pagamenti")
+anac = carica("estrai-appalti-anac")
 
 
 class SiopeTest(unittest.TestCase):
@@ -110,6 +111,79 @@ class PagamentiTest(unittest.TestCase):
         citta = pagamenti.CITTA_IPA
         rows = [("Ente", "Codice", "Debito", "Nota"), ("Comune", citta, 1234.5, "Valore calcolato"), ("Altro", "C_XXXX", 1, "")]
         self.assertEqual(pagamenti.estrai_debito(rows), {citta: {"centesimi": 123450, "tipo": "calcolato dalla piattaforma"}})
+
+
+LOG = """identifier;nome_dataset;nome_risorsa;numero_righe;formato;data;ultimaModifica
+X;X;X_csv.csv;10;csv;28-10-2022;2026-01-15T12:19:43.106
+X;X;X_json.json;10;json;28-10-2022;2026-01-15T12:20:00.000
+X;X;20251201-X_csv.csv;5;csv;28-10-2022;2025-12-03T09:00:00.000
+X;X;20260401-X_csv.csv;5;csv;28-10-2022;2026-04-02T10:13:01.152
+X;X;20260401-X_csv.csv;5;csv;28-10-2022;2026-04-02T11:22:55.508
+X;X;20260501-X_csv.csv;5;csv;28-10-2022;2026-05-22T14:51:56.125
+"""
+
+
+class AnacTest(unittest.TestCase):
+    def test_pubblicazioni(self):
+        completo, mesi = anac.pubblicazioni("agg", LOG.replace("X", "agg"))
+        self.assertEqual(completo, "2026-01-15")
+        self.assertEqual(mesi, {"20251201": "2025-12-03T09:00:00.000", "20260401": "2026-04-02T11:22:55.508", "20260501": "2026-05-22T14:51:56.125"})
+
+    def test_mesi_dopo_la_copia_completa_e_comuni_ai_tre_dataset(self):
+        logs = {d: LOG.replace("X", d) for d in anac.DATASET}
+        logs["aggiudicatari"] = logs["aggiudicatari"].replace("20260501-aggiudicatari", "20260502-aggiudicatari")
+        mesi, completo = anac.mesi_da_estrarre(logs)
+        self.assertEqual(completo, "2026-01-15")
+        self.assertEqual([m for m, _ in mesi], ["20260401"])  # 20251201 è prima della copia completa, 20260501 manca in un dataset
+
+    def base(self):
+        return {
+            "fonte": {"ente": "ANAC", "url": "https://x", "licenza": "CC BY 4.0", "periodo": "p"},
+            "avvertenze": ["a"],
+            "estratto": {"commit": "c" * 40, "file": [{"percorso": "x", "sha256": "0" * 64}]},
+            "riepilogo": {"awardCount": 1, "awardeeCount": 1, "awardValue": "100.00", "procedureCount": 2},
+            "fornitori": [{"nome": "ALFA SRL", "aggiudicazioni": 1, "importoAttribuitoCentesimi": 10000, "posizionePerImporto": 1}],
+            "aggiudicazioni": [{"cig": "A1", "data": "2025-01-10", "importoCentesimi": 10000, "attribuzione": "single-operator", "fornitori": ["ALFA SRL"]}],
+        }
+
+    def mesi(self):
+        return {"mesi": [{
+            "mese": "20260401",
+            "file": [{"url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260401-cig_csv.zip", "sha256": "1" * 64, "ultimaModifica": "t"}],
+            "cig": {"B2": {}},
+            "aggiudicazioni": [
+                {"cig": "B2", "id": "9", "data": "2026-03-01", "esito": "AGGIUDICATA", "importoCentesimi": 50000},
+                {"cig": "A1", "id": "1", "data": "2025-01-10", "esito": "AGGIUDICATA", "importoCentesimi": 10000},  # già nella base
+                {"cig": "B3", "id": "8", "data": "2026-03-02", "esito": "NON AGGIUDICATA", "importoCentesimi": 0},
+                {"cig": "B4", "id": "7", "data": "2020-01-01", "esito": "AGGIUDICATA", "importoCentesimi": 700},  # prima del periodo della base
+                {"cig": "B5", "id": "6", "data": "2026-03-03", "esito": "AGGIUDICATA", "importoCentesimi": 3000},
+            ],
+            "aggiudicatari": [
+                {"cig": "B2", "id": "9", "codiceFiscale": "1", "denominazione": "ALFA SRL", "ruolo": "x"},
+                {"cig": "B5", "id": "6", "codiceFiscale": "2", "denominazione": "BETA SPA", "ruolo": "MANDATARIA"},
+                {"cig": "B5", "id": "6", "codiceFiscale": "3", "denominazione": "GAMMA SRL", "ruolo": "MANDANTE"},
+            ],
+        }]}
+
+    def test_unisci(self):
+        out, n = anac.unisci(self.base(), self.mesi())
+        self.assertEqual(n, 2)
+        self.assertEqual([a["cig"] for a in out["aggiudicazioni"]], ["B5", "B2", "A1"])
+        self.assertEqual(out["aggiudicazioni"][0]["attribuzione"], "multi-operator")
+        r = out["riepilogo"]
+        self.assertEqual((r["awardCount"], r["awardValue"], r["attributedAwardValue"], r["unattributedAwardValue"]), (3, "630.00", "600.00", "30.00"))
+        self.assertEqual(r["awardeeCount"], 3)  # ALFA dalla base, BETA e GAMMA nuovi
+        alfa = next(f for f in out["fornitori"] if f["nome"] == "ALFA SRL")
+        self.assertEqual((alfa["aggiudicazioni"], alfa["importoAttribuitoCentesimi"], alfa["posizionePerImporto"]), (2, 60000, 1))
+        self.assertEqual(out["fonte"]["licenza"], "CC BY-SA 4.0")
+        self.assertEqual(out["fonte"]["periodo"], "Aggiudicazioni dal 2025-01-10 al 2026-03-03")
+        self.assertTrue(any(f.get("url", "").endswith("20260401-cig_csv.zip") for f in out["estratto"]["file"]))
+
+    def test_unisci_due_volte_non_somma_due_volte(self):
+        una, _ = anac.unisci(self.base(), self.mesi())
+        due, _ = anac.unisci(una, self.mesi())
+        for k in ("riepilogo", "fornitori", "aggiudicazioni", "avvertenze", "estratto", "fonte"):
+            self.assertEqual(una[k], due[k], k)
 
 
 if __name__ == "__main__":

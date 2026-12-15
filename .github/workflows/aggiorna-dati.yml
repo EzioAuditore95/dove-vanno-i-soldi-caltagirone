@@ -65,6 +65,24 @@ jobs:
         continue-on-error: true
         run: npm run dati:coesione
 
+      # Appalti: alla base del progetto originale (copia completa ANAC di gennaio 2026)
+      # si aggiungono i file mensili ANAC. Si scarica solo un mese nuovo (ANAC pubblica
+      # all'inizio del mese): le altre settimane il passo legge solo l'elenco, pochi KB.
+      # Va dopo dati:estrai, che riscrive la base in appalti.json.
+      - name: Appalti dai file mensili ANAC
+        id: anac
+        continue-on-error: true
+        run: npm run dati:appalti
+
+      # Se lo script si è fermato prima di unire i mesi, appalti.json sarebbe solo la
+      # base: si rimettono i file dell'ultimo commit.
+      - name: Ripristina gli appalti se ANAC è andato in errore
+        if: steps.anac.outcome == 'failure'
+        run: |
+          git checkout -- src/data/comune/appalti.json src/data/grezzi/anac-appalti.json
+          echo "::warning title=ANAC::Appalti non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:appalti."
+          echo "- ANAC (appalti): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
       # Confronta i dati appena estratti con quelli dell'ultimo commit e scrive
       # cosa è cambiato in src/data/comune/registro/novita.json (pagina /novita e feed RSS).
       - name: Registra le novità

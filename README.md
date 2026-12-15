@@ -51,6 +51,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 | `npm run dati:entrate` | Incassi per voce (IMU, TARI, addizionale IRPEF, trasferimenti) | SIOPE open data |
 | `npm run dati:rifiuti` | Raccolta differenziata e costi del servizio rifiuti | ISPRA, Catasto rifiuti |
 | `npm run dati:coesione` | Progetti dei fondi di coesione localizzati in città | OpenCoesione (file della Sicilia) |
+| `npm run dati:appalti` | Aggiunge agli appalti della base (copia completa ANAC di gennaio 2026) le aggiudicazioni dei file mensili ANAC; scarica solo i mesi nuovi (100-500 MB ciascuno) e salva le righe del Comune in `src/data/grezzi/anac-appalti.json` | ANAC open data (CC BY-SA 4.0) |
 | `npm run dati:aggiorna` | Tutti i precedenti, in ordine | |
 
 Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository originale oppure impronta SHA-256 del file scaricato) e viene riscritto solo se i dati cambiano.
