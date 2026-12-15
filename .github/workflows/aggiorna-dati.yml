@@ -88,6 +88,16 @@ jobs:
       - name: Registra le novità
         run: node scripts/registra-novita.mjs
 
+      # Per le fonti che possono non rispondere, registra da quando non si aggiornano
+      # (pagina /fonti, home e riquadro "Fonte"). Il file cambia solo quando cambia l'esito.
+      - name: Registra lo stato delle fonti
+        run: >-
+          node scripts/stato-fonti.mjs
+          coesione=${{ steps.coesione.outcome }}
+          rifiuti=${{ steps.rifiuti.outcome }}
+          pagamenti=${{ steps.pagamenti.outcome }}
+          anac=${{ steps.anac.outcome }}
+
       - name: Controlli
         run: |
           npm test

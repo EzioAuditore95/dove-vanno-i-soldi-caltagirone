@@ -345,6 +345,9 @@ details.more > div { padding: 0 var(--space-4) var(--space-4); display: grid; ga
 .source { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line-soft); padding-top: var(--space-3); display: grid; gap: 4px; }
 .source ul { margin: 4px 0 0; padding-left: 18px; }
 .source li { margin-bottom: 2px; }
+.source-fermo { margin: 0; padding: 6px 10px; border-left: 3px solid var(--brand); background: var(--accent-tenue); color: var(--text-2); border-radius: 0 8px 8px 0; }
+.aggiornamento { margin: var(--space-3) 0 0; font-size: 14px; color: var(--on-brand-2); }
+.aggiornamento a { color: var(--on-brand); }
 
 /* ---------------------------------------------------------------- grafico a linee */
 .chart { width: 100%; max-width: 760px; height: auto; display: block; overflow: visible; }

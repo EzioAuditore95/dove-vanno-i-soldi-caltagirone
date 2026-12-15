@@ -15,9 +15,10 @@ import pnrrJson from "@/data/comune/pnrr.json";
 import scuoleJson from "@/data/comune/scuole.json";
 import siopeJson from "@/data/comune/siope.json";
 import vociJson from "@/data/comune/voci.json";
+import statoFontiJson from "@/data/comune/registro/stato-fonti.json";
 
 export type Fonte = { ente: string; url: string; licenza: string; periodo: string; fileUfficiale?: string; pubblicato?: string };
-export type Dataset = { id: string; titolo: string; fonte: Fonte; avvertenze: string[]; estratto: { repository: string; commit?: string; scaricato?: string | null } };
+export type Dataset = { id: string; titolo: string; fonte: Fonte; avvertenze: string[]; estratto: { repository: string; commit?: string; scaricato?: string | null }; generato?: string };
 
 import { CITTA } from "./comune";
 export { CITTA, NOME_SITO } from "./comune";
@@ -28,6 +29,7 @@ export const isEnteCitta = (ente: string) => ente.toUpperCase().startsWith(`COMU
 // ------------------------------------------------------------------ Voci economiche (SIOPE)
 import { calcolaScontrino, type EnteVoci } from "./conti";
 import { nomeOperatore, unisciOperatori } from "./operatori";
+import { fontiFerme, type RegistroStato } from "./stato-fonti";
 export { GRUPPI, importoGruppo, mediana, type VoceScontrino, type IdGruppo } from "./conti";
 export type AnnoVoci = {
   anno: number;
@@ -250,3 +252,17 @@ export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
 export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, dissesto, corteConti, scuole];
+
+// ------------------------------------------------------------------ Freschezza dei dati
+/** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */
+export const ultimoAggiornamento: string | null =
+  TUTTI_I_DATASET.map((d) => d.generato)
+    .filter((g): g is string => !!g)
+    .sort()
+    .at(-1) ?? null;
+
+/** Fonti che l'aggiornamento settimanale non riesce a scaricare (restano i dati precedenti). */
+export const statoFonti = statoFontiJson.fonti as RegistroStato;
+export const fontiNonAggiornate = fontiFerme(statoFonti);
+/** Se il dataset viene da una fonte che oggi non si aggiorna, da quando. */
+export const fermoDal = (dataset: Dataset): string | null => fontiNonAggiornate.find((f) => f.dataset === dataset.id)?.dal ?? null;

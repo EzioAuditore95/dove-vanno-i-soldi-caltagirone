@@ -10,6 +10,8 @@ import {
   pagamenti as tempiPagamento,
   isComune,
   isEnteCitta,
+  fontiNonAggiornate,
+  ultimoAggiornamento,
   numeroOperatoriAppalti,
   patrimonio,
   personale,
@@ -23,7 +25,7 @@ import {
   ultimoAnnoSiope,
   voci,
 } from "@/lib/dati";
-import { euroCompatto, euro, numero, percentuale, percentualeConSegno } from "@/lib/format";
+import { data, euroCompatto, euro, numero, percentuale, percentualeConSegno } from "@/lib/format";
 import { Spiega } from "@/components/spiega";
 
 export default function Home() {
@@ -78,6 +80,18 @@ export default function Home() {
             Cosa non va ({segnali.length})
           </a>
         </div>
+        <p className="aggiornamento">
+          {ultimoAggiornamento && <>Dati aggiornati al {data(ultimoAggiornamento)}. </>}
+          Controlliamo le fonti ogni lunedì
+          {fontiNonAggiornate.length > 0 ? (
+            <>
+              . Per ora {fontiNonAggiornate.map((f) => f.nome).join(", ")} non {fontiNonAggiornate.length === 1 ? "risponde" : "rispondono"}:
+              restano i dati precedenti (<Link href="/fonti#stato">stato delle fonti</Link>).
+            </>
+          ) : (
+            "."
+          )}
+        </p>
       </section>
 
       {/* 1 · TU */}

@@ -1,0 +1,18 @@
+{
+  "id": "stato-fonti",
+  "spiegazione": "Esito dell'aggiornamento settimanale per le fonti che possono non rispondere: cambia solo quando una fonte smette o ricomincia di aggiornarsi.",
+  "fonti": {
+    "coesione": {
+      "esito": "non-aggiornato",
+      "dal": "2026-12-14"
+    },
+    "rifiuti": {
+      "esito": "ok",
+      "dal": "2026-12-14"
+    },
+    "pagamenti": {
+      "esito": "ok",
+      "dal": "2026-12-14"
+    }
+  }
+}
