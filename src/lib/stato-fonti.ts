@@ -17,6 +17,7 @@ export const FONTI_SEGUITE = {
   rifiuti: { dataset: "rifiuti", nome: "ISPRA (rifiuti)" },
   pagamenti: { dataset: "pagamenti", nome: "Ragioneria dello Stato (tempi di pagamento)" },
   anac: { dataset: "appalti", nome: "ANAC (appalti, file mensili)" },
+  amministratori: { dataset: "amministratori", nome: "Ministero dell'Interno (amministratori)" },
 } as const;
 export type ChiaveFonte = keyof typeof FONTI_SEGUITE;
 

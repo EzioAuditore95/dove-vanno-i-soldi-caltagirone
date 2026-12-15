@@ -84,6 +84,10 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       (a.fornitori ?? []).join(" | "),
     ]),
   }),
+  amministratori: (d) => ({
+    colonne: ["nome", "carica", "organo", "liste", "eletto il", "in carica dal"],
+    righe: d.persone.map((p: J) => [p.nome, p.carica, p.organo, (p.liste ?? []).join(" | "), p.eletto, p.inCaricaDal]),
+  }),
   personale: (d) => ({
     colonne: ["anno", "donne", "uomini", "a tempo indeterminato", "flessibili"],
     righe: d.dipendenti.map((r: J) => [r.anno, r.donne, r.uomini, r.tempoIndeterminato, r.flessibili]),

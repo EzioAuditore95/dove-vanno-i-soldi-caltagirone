@@ -10,6 +10,7 @@ import entrateJson from "@/data/comune/entrate.json";
 import pagamentiJson from "@/data/comune/pagamenti.json";
 import patrimonioJson from "@/data/comune/patrimonio.json";
 import rifiutiJson from "@/data/comune/rifiuti.json";
+import amministratoriJson from "@/data/comune/amministratori.json";
 import personaleJson from "@/data/comune/personale.json";
 import pnrrJson from "@/data/comune/pnrr.json";
 import scuoleJson from "@/data/comune/scuole.json";
@@ -300,6 +301,10 @@ export const corteConti = corteContiJson as unknown as Dataset & {
   pronunce: { numero: string; deciso: string; depositato: string; tipo: string; oggetto: string; sintesi: string; esito: string; temi: string[]; url: string; pdf: string }[];
 };
 
+// ------------------------------------------------------------------ Amministratori in carica
+export type Amministratore = { nome: string; carica: string; organo: "giunta" | "consiglio"; liste: string[]; eletto: string | null; inCaricaDal: string | null };
+export const amministratori = amministratoriJson as unknown as Dataset & { aggiornatoAl: string | null; elezioni: string[]; persone: Amministratore[] };
+
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
 const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti,
@@ -307,7 +312,7 @@ const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, 
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */
