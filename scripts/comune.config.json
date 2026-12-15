@@ -1,7 +1,9 @@
 {
-  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito (nome, abitanti con il loro articolo, codici). Per un altro Comune: node scripts/nuovo-comune.mjs <codice ISTAT>. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente. sito.dominio è il dominio pubblico del sito (null finché non c'è: su Vercel si usa l'indirizzo di produzione del progetto).",
+  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito (nome, abitanti con il loro articolo, codici). Per un altro Comune: node scripts/nuovo-comune.mjs <codice ISTAT>. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente. sito.dominio è il dominio pubblico del sito (null finché non c'è: su Vercel si usa l'indirizzo di produzione del progetto); sito.autore (nome) e sito.repository (link al codice) danno i credits a fondo pagina (autore null: niente credits).",
   "sito": {
-    "dominio": "dovevannoisoldideicalatini.it"
+    "dominio": "dovevannoisoldideicalatini.it",
+    "autore": "Francesco Branciforti",
+    "repository": "https://github.com/EzioAuditore95/dove-vanno-i-soldi-caltagirone"
   },
   "citta": {
     "nome": "Caltagirone",

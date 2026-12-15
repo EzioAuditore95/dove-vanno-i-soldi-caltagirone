@@ -195,6 +195,7 @@ main { padding-bottom: var(--space-12); }
 .site-footer .wrap { padding-top: var(--space-8); padding-bottom: var(--space-12); display: grid; gap: var(--space-3); max-width: var(--max); }
 .site-footer a { color: var(--on-brand-accent); }
 .site-footer a:hover { color: var(--on-footer); }
+.footer-credits { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: var(--space-3); }
 .footer-brand { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--on-footer); text-transform: uppercase; letter-spacing: 0.01em; }
 
 /* ---------------------------------------------------------------- fascia d'apertura rossa */

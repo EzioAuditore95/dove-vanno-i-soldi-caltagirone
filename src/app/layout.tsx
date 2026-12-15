@@ -5,7 +5,7 @@ import { Statistiche } from "@/components/statistiche";
 import { Marchio } from "@/components/marchio";
 import { Nav } from "@/components/nav";
 import { TornaSu } from "@/components/torna-su";
-import { SITE_URL } from "@/lib/sito";
+import { AUTORE, REPOSITORY, SITE_URL } from "@/lib/sito";
 import "./globals.css";
 import { CITTA, NOME_SITO } from "@/lib/comune";
 
@@ -74,6 +74,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a>; per i dati valgono le licenze
               dei singoli enti. <Link href="/fonti">Fonti e metodo</Link> · <Link href="/domande">Domande frequenti</Link> · <Link href="/dati">Scarica i dati</Link> · <Link href="/novita">Cosa è cambiato</Link>.
             </p>
+            {AUTORE && (
+              <p className="footer-credits">
+                Realizzato da {AUTORE}
+                {REPOSITORY && (
+                  <>
+                    {" "}
+                    (<a href={REPOSITORY}>repository su GitHub</a>)
+                  </>
+                )}
+                .
+              </p>
+            )}
           </div>
         </footer>
         {/* Statistiche di visita senza cookie: solo nelle build di Vercel, dove lo script esiste (/_vercel/insights). */}

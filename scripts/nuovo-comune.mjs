@@ -82,7 +82,8 @@ const config = {
   _nota:
     "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito. Generata da scripts/nuovo-comune.mjs: i campi DA_COMPLETARE vanno riempiti a mano, i Comuni di confronto vanno rivisti (vedi README, «Il tuo Comune in 10 passi»).",
   // Il dominio del sito si mette quando c'è: fino ad allora su Vercel si usa l'indirizzo del progetto.
-  sito: { dominio: null },
+  // Credits a fondo pagina (chi ha fatto il sito e dove sta il codice): null finché non si compilano.
+  sito: { dominio: null, autore: null, repository: null },
   citta: {
     nome: citta.nome,
     abitanti: `abitanti di ${citta.nome}`,
