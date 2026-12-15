@@ -69,3 +69,32 @@ export function calcolaScontrino(anno: { anno: number; citta: EnteVoci; confront
   const voci: VoceScontrino[] = righe.map((r) => ({ ...r, quota: r.perAbitante / totale })).sort((a, b) => b.perAbitante - a.perAbitante);
   return { anno: anno.anno, totale, voci };
 }
+
+/**
+ * Incassi e pagamenti della città per titolo, anno per anno, dai nostri estratti SIOPE
+ * (entrate.json e voci.json). Arrivano all'ultimo mese pubblicato, mentre siope.json viene
+ * dalla copia del progetto originale e può fermarsi prima. Negli anni interi i totali
+ * coincidono con siope.json (tests/anno-per-anno.test.mjs).
+ */
+const TITOLI_ENTRATE: Record<string, string[]> = {
+  "1": ["imu", "tari", "irpef", "altriTributi", "perequativi"],
+  "2": ["stato", "regione", "altriTrasferimenti"],
+  "3": ["extratributarie"],
+  "4": ["capitale"],
+};
+export type TitoliAnno = { anno: number; completo: boolean; pubblicato: string | null; incassi: Record<string, number>; pagamenti: Record<string, number> };
+type AnnoUscite = { anno: number; completo: boolean; pubblicato?: string | null; citta: { macro: { codice: string; centesimi: number }[] } };
+type AnnoIncassi = { anno: number; completo: boolean; pubblicato: string | null; citta: { gruppi: Record<string, number> } };
+export function calcolaTitoliPerAnno(uscite: AnnoUscite[], entrate: AnnoIncassi[]): TitoliAnno[] {
+  return uscite.map((v) => {
+    const e = entrate.find((x) => x.anno === v.anno);
+    if (!e) throw new Error(`Entrate SIOPE ${v.anno} non disponibili`);
+    const pagamenti: Record<string, number> = {};
+    for (const m of v.citta.macro) {
+      const t = m.codice.split(".")[0];
+      if (t !== "0") pagamenti[t] = (pagamenti[t] ?? 0) + m.centesimi;
+    }
+    const incassi = Object.fromEntries(Object.entries(TITOLI_ENTRATE).map(([t, g]) => [t, g.reduce((a, id) => a + (e.citta.gruppi[id] ?? 0), 0)]));
+    return { anno: v.anno, completo: v.completo && e.completo, pubblicato: v.pubblicato ?? e.pubblicato, incassi, pagamenti };
+  });
+}
