@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { appalti } from "@/lib/dati";
+import { appalti, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
@@ -14,11 +14,12 @@ export const metadata: Metadata = {
 export default function AppaltiPage() {
   const r = appalti.riepilogo;
   const totale = Number(r.awardValue);
-  const top = appalti.fornitori
-    .filter((f) => (f.importoAttribuitoCentesimi ?? 0) > 0)
-    .sort((a, b) => (b.importoAttribuitoCentesimi ?? 0) - (a.importoAttribuitoCentesimi ?? 0))
+  const top = operatoriAppalti
+    .filter((f) => f.importoAttribuitoCentesimi > 0)
+    .sort((a, b) => b.importoAttribuitoCentesimi - a.importoAttribuitoCentesimi)
     .slice(0, 12);
-  const perCount = [...appalti.fornitori].sort((a, b) => b.aggiudicazioni - a.aggiudicazioni).slice(0, 8);
+  const perCount = [...operatoriAppalti].sort((a, b) => b.aggiudicazioni - a.aggiudicazioni || b.importoAttribuitoCentesimi - a.importoAttribuitoCentesimi).slice(0, 8);
+  const uniti = operatoriAppalti.filter((o) => o.righe > 1).length;
 
   return (
     <div className="wrap">
@@ -26,7 +27,7 @@ export default function AppaltiPage() {
         <p className="kicker">Appalti</p>
         <h1>A chi affida lavori e servizi il Comune</h1>
         <p className="lead">
-          {numero(r.awardCount)} <Spiega id="aggiudicazione">aggiudicazioni</Spiega> per <strong>{euroCompatto(totale)}</strong> a {numero(r.awardeeCount)} operatori diversi,
+          {numero(r.awardCount)} <Spiega id="aggiudicazione">aggiudicazioni</Spiega> per <strong>{euroCompatto(totale)}</strong> a {numero(numeroOperatoriAppalti)} operatori diversi,
           secondo la banca dati nazionale dei contratti pubblici. L&apos;importo è quello con cui il Comune ha assegnato
           l&apos;appalto; quanto ha già pagato può essere diverso.
         </p>
@@ -40,8 +41,8 @@ export default function AppaltiPage() {
             items={top.map((f) => ({
               id: f.nome,
               label: leggibile(f.nome),
-              value: (f.importoAttribuitoCentesimi ?? 0) / 100,
-              display: euroMln((f.importoAttribuitoCentesimi ?? 0) / 100),
+              value: f.importoAttribuitoCentesimi / 100,
+              display: euroMln(f.importoAttribuitoCentesimi / 100),
               sub: `${f.aggiudicazioni} ${f.aggiudicazioni === 1 ? "aggiudicazione" : "aggiudicazioni"}`,
             }))}
           />
@@ -49,6 +50,13 @@ export default function AppaltiPage() {
             {euroCompatto(Number(r.unattributedAwardValue))} riguardano appalti divisi fra più imprese o con imprese non identificate:
             li contiamo nel totale, ma non li attribuiamo ai singoli operatori.
           </p>
+          {uniti > 0 && (
+            <p className="note">
+              Nella fonte {numero(uniti)} {uniti === 1 ? "operatore compare" : "operatori compaiono"} su più righe, con codici diversi o con
+              il nome scritto in modo diverso (per esempio con o senza la forma societaria): qui le righe con lo stesso nome sono unite.
+              Per le persone con lo stesso nome e cognome potrebbe trattarsi di omonimi: per esserne certi serve il codice fiscale nell&apos;atto.
+            </p>
+          )}
         </div>
         <div className="panel">
           <h2>Gli operatori con più aggiudicazioni</h2>
@@ -84,7 +92,7 @@ export default function AppaltiPage() {
                       {a.cig}
                     </a>
                   </td>
-                  <td>{a.fornitori.map(leggibile).join(" · ")}</td>
+                  <td>{a.fornitori.map((n) => leggibile(nomeOperatoreAppalti(n))).join(" · ")}</td>
                   <td className="n">{euro((a.importoCentesimi ?? 0) / 100, true)}</td>
                 </tr>
               ))}

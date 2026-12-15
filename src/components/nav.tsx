@@ -2,43 +2,92 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
-const VOCI = [
+type Voce = readonly [href: string, label: string];
+type Gruppo = { titolo: string; voci: readonly Voce[] };
+
+/** Voci sempre in vista. */
+const PRINCIPALI: readonly Voce[] = [
   ["/", "Inizio"],
-  ["/comune", "Il Comune"],
   ["/cosa-non-va", "Cosa non va"],
-  ["/pnrr", "PNRR"],
-  ["/fondi-europei", "Fondi UE"],
-  ["/appalti", "Appalti"],
-  ["/redditi", "Redditi"],
-  ["/personale", "Personale"],
-  ["/patrimonio", "Patrimonio"],
-  ["/confronto", "Confronto"],
-  ["/domande", "Domande"],
-  ["/fonti", "Fonti"],
-] as const;
+];
 
-/** Menu: in linea sul computer, a tendina sul telefono (pulsante "Menu" con aria-expanded). */
+/** Voci raccolte in gruppi: a tendina sul computer, con il titolo del gruppo sul telefono. */
+const GRUPPI: readonly Gruppo[] = [
+  {
+    titolo: "Il Comune",
+    voci: [
+      ["/comune", "Conti del Comune"],
+      ["/appalti", "Appalti"],
+      ["/personale", "Personale"],
+      ["/patrimonio", "Patrimonio"],
+      ["/rifiuti", "Rifiuti"],
+    ],
+  },
+  {
+    titolo: "Soldi da fuori",
+    voci: [
+      ["/pnrr", "PNRR"],
+      ["/fondi-europei", "Fondi europei"],
+    ],
+  },
+  {
+    titolo: "La città",
+    voci: [
+      ["/redditi", "Redditi"],
+      ["/confronto", "Confronto con Comuni simili"],
+    ],
+  },
+  {
+    titolo: "Info",
+    voci: [
+      ["/domande", "Domande frequenti"],
+      ["/novita", "Cosa è cambiato"],
+      ["/fonti", "Fonti e metodo"],
+      ["/dati", "Scarica i dati"],
+    ],
+  },
+];
+
+/**
+ * Menu. Sul computer: due voci in linea e quattro gruppi a tendina (pulsanti con
+ * aria-expanded). Sul telefono: pulsante "Menu" che apre tutte le voci, divise per gruppo.
+ */
 export function Nav() {
   const path = usePathname();
   const id = useId();
+  const nav = useRef<HTMLElement>(null);
   const [aperto, setAperto] = useState(false);
+  const [tendina, setTendina] = useState<string | null>(null);
 
-  // Si chiude da solo quando si cambia pagina o si preme Esc.
+  // Si chiude da solo quando si cambia pagina.
   const [pathPrecedente, setPathPrecedente] = useState(path);
   if (path !== pathPrecedente) {
     setPathPrecedente(path);
     setAperto(false);
+    setTendina(null);
   }
+
+  // Esc chiude tutto; un clic fuori dal menu chiude la tendina.
   useEffect(() => {
-    if (!aperto) return;
+    if (!aperto && !tendina) return;
     const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setAperto(false);
+      if (e.key === "Escape") {
+        setAperto(false);
+        setTendina(null);
+      }
+    };
+    const fuori = (e: PointerEvent) => {
+      if (nav.current && !nav.current.contains(e.target as Node)) setTendina(null);
     };
     window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
-  }, [aperto]);
+    window.addEventListener("pointerdown", fuori);
+    return () => {
+      window.removeEventListener("keydown", esc);
+      window.removeEventListener("pointerdown", fuori);
+    };
+  }, [aperto, tendina]);
 
   const attivo = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 
@@ -50,12 +99,43 @@ export function Nav() {
         </span>
         <span className="menu-label">Menu</span>
       </button>
-      <nav id={id} className={`nav${aperto ? " open" : ""}`} aria-label="Sezioni">
-        {VOCI.map(([href, label]) => (
+      <nav ref={nav} id={id} className={`nav${aperto ? " open" : ""}`} aria-label="Sezioni">
+        {PRINCIPALI.map(([href, label]) => (
           <Link key={href} href={href} aria-current={attivo(href) ? "page" : undefined}>
             {label}
           </Link>
         ))}
+        {GRUPPI.map((g) => {
+          const idGruppo = `${id}-${g.titolo.replace(/\W+/g, "-")}`;
+          const dentro = g.voci.some(([href]) => attivo(href));
+          const espanso = tendina === g.titolo;
+          return (
+            <div key={g.titolo} className="nav-gruppo">
+              <button
+                type="button"
+                className={`nav-tendina${dentro ? " dentro" : ""}`}
+                aria-expanded={espanso}
+                aria-controls={idGruppo}
+                onClick={() => setTendina(espanso ? null : g.titolo)}
+              >
+                {g.titolo}
+                <span className="nav-freccia" aria-hidden="true" />
+              </button>
+              <span className="nav-titolo" aria-hidden="true">
+                {g.titolo}
+              </span>
+              <ul id={idGruppo} className={`nav-sotto${espanso ? " aperta" : ""}`} aria-label={g.titolo}>
+                {g.voci.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} aria-current={attivo(href) ? "page" : undefined}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
     </>
   );

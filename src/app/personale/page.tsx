@@ -40,6 +40,7 @@ export default function PersonalePage() {
             label={`Dipendenti stabili del Comune dal ${primo.anno} al ${ultimo.anno}`}
             punti={d.map((r) => ({ x: r.anno, y: r.tempoIndeterminato, display: `${numero(r.tempoIndeterminato)} dipendenti` }))}
             unita="numero"
+            valori={false}
           />
         </div>
         <div className="table-wrap">

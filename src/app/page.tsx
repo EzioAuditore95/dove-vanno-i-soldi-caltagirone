@@ -10,10 +10,14 @@ import {
   pagamenti as tempiPagamento,
   isComune,
   isEnteCitta,
+  fontiNonAggiornate,
+  ultimoAggiornamento,
+  numeroOperatoriAppalti,
   patrimonio,
   personale,
   pnrr,
   redditoMedio,
+  rifiuti,
   scontrino,
   segnali,
   siopeAnno,
@@ -21,7 +25,7 @@ import {
   ultimoAnnoSiope,
   voci,
 } from "@/lib/dati";
-import { euroCompatto, euro, numero, percentualeConSegno } from "@/lib/format";
+import { data, euroCompatto, euro, numero, percentuale, percentualeConSegno } from "@/lib/format";
 import { Spiega } from "@/components/spiega";
 
 export default function Home() {
@@ -35,6 +39,7 @@ export default function Home() {
   const dip = personale.dipendenti;
   const primo = dip[0];
   const ultimo = dip.at(-1)!;
+  const rifiutiUltimo = rifiuti.anni.at(-1);
   const fermiComune = patrimonio.fabbricatiFermi
     .filter((f) => isEnteCitta(f.ente) && f.utilizzo !== "In ristrutturazione/manutenzione")
     .reduce((a, f) => a + (f.fabbricati ?? 0), 0);
@@ -75,6 +80,18 @@ export default function Home() {
             Cosa non va ({segnali.length})
           </a>
         </div>
+        <p className="aggiornamento">
+          {ultimoAggiornamento && <>Dati aggiornati al {data(ultimoAggiornamento)}. </>}
+          Controlliamo le fonti ogni lunedì
+          {fontiNonAggiornate.length > 0 ? (
+            <>
+              . Per ora {fontiNonAggiornate.map((f) => f.nome).join(", ")} non {fontiNonAggiornate.length === 1 ? "risponde" : "rispondono"}:
+              restano i dati precedenti (<Link href="/fonti#stato">stato delle fonti</Link>).
+            </>
+          ) : (
+            "."
+          )}
+        </p>
       </section>
 
       {/* 1 · TU */}
@@ -195,7 +212,7 @@ export default function Home() {
             <span className="q">A chi affida lavori e servizi il Comune?</span>
             <span className="a num">{euroCompatto(Number(appalti.riepilogo.awardValue))}</span>
             <span className="s">
-              in {numero(appalti.riepilogo.awardCount)} aggiudicazioni a {numero(appalti.riepilogo.awardeeCount)} operatori
+              in {numero(appalti.riepilogo.awardCount)} aggiudicazioni a {numero(numeroOperatoriAppalti)} operatori
             </span>
             <span className="go">Appalti e fornitori →</span>
           </Link>
@@ -227,6 +244,16 @@ export default function Home() {
             <span className="s">fabbricati del Comune dichiarati non utilizzati o inutilizzabili (2023)</span>
             <span className="go">Il patrimonio →</span>
           </Link>
+          {rifiutiUltimo && rifiutiUltimo.citta.differenziataPercentuale !== null && (
+            <Link className="tile" href="/rifiuti">
+              <span className="q">Quanti rifiuti differenziamo?</span>
+              <span className="a num">{percentuale(rifiutiUltimo.citta.differenziataPercentuale)}</span>
+              <span className="s">
+                raccolta differenziata nel {rifiutiUltimo.anno}; l&apos;obiettivo di legge è il {percentuale(rifiuti.obiettivoDifferenziata)}
+              </span>
+              <span className="go">Rifiuti e costi →</span>
+            </Link>
+          )}
         </nav>
       </section>
     </div>

@@ -60,6 +60,8 @@ Le aliquote del calcolatore sono in `src/lib/regole-fiscali.ts`, ognuna con il l
 
 Alcuni file sono curati a mano dagli atti (`dissesto.json`, `corte-conti.json`) e hanno una data `curato.prossimoControllo`. Il primo di ogni mese il workflow **Promemoria** apre una issue quando: è agosto o dopo e `ANNO_FISCALE` è dell'anno prima; un file curato ha superato la data di controllo; il catalogo OpenBDAP non è più in manutenzione. Ogni promemoria si apre una volta sola (etichetta `promemoria:<chiave>`). Per provarlo in locale: `node scripts/promemoria.mjs --data 2027-08-01`.
 
+Quando OpenCoesione, ISPRA, la Ragioneria o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
+
 ## Il tuo Comune in 10 passi
 
 Il sito funziona per qualsiasi Comune italiano: nome, abitanti e codici stanno solo in `scripts/comune.config.json`, e un test (`tests/nomi-comune.test.mjs`) fallisce se il nome del Comune compare scritto a mano nel codice di `src/`.

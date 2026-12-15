@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CITTA, TUTTI_I_DATASET } from "@/lib/dati";
+import { CITTA, fermoDal, TUTTI_I_DATASET, ultimoAggiornamento } from "@/lib/dati";
+import { data } from "@/lib/format";
 import { ANNO_FISCALE, FONTI_FISCALI } from "@/lib/regole-fiscali";
 import { Spiega } from "@/components/spiega";
 
@@ -31,6 +32,53 @@ export default function FontiPage() {
           <li>Un valore insolito ti dice dove guardare. Per accertare uno spreco servono gli atti.</li>
           <li>I confronti usano solo misure compatibili, per abitante.</li>
         </ul>
+      </section>
+
+      <section className="section" id="stato">
+        <div className="section-head">
+          <h2>Stato degli aggiornamenti</h2>
+          <p>
+            Ogni lunedì un controllo automatico riscarica le fonti.{" "}
+            {ultimoAggiornamento && <>L&apos;ultima volta che i dati sono cambiati è il {data(ultimoAggiornamento)}. </>}
+            Se una fonte non risponde restano i dati della settimana prima, e qui lo diciamo.
+          </p>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dati</th>
+                <th>Periodo coperto</th>
+                <th>Ultimo cambiamento</th>
+                <th>Stato</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TUTTI_I_DATASET.map((d) => {
+                const fermo = fermoDal(d);
+                const curato = "curato" in d;
+                return (
+                  <tr key={d.id}>
+                    <td>
+                      <a href={`#${d.id}`}>{d.titolo}</a>
+                    </td>
+                    <td>{d.fonte.periodo}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>{d.generato ? data(d.generato) : "—"}</td>
+                    <td>
+                      {fermo ? (
+                        <strong>Non risponde dal {data(fermo)}: restano i dati precedenti</strong>
+                      ) : curato ? (
+                        "Curato a mano dagli atti"
+                      ) : (
+                        "Controllato ogni lunedì"
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="section">
@@ -94,10 +142,10 @@ export default function FontiPage() {
           Molti dati arrivano dalle copie verificate del progetto open source{" "}
           <a href="https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi">DoveVannoINostriSoldi</a> (versione{" "}
           <code>{commit.slice(0, 12)}</code>), che scarica le fonti ufficiali e ne conserva provenienza e impronte di controllo. Da lì
-          prendiamo solo le righe di {CITTA.nome} e dei Comuni di confronto. Quattro fonti le scarichiamo direttamente: i
-          pagamenti per <Spiega id="voce-economica">voce economica</Spiega> dagli open data <Spiega id="siope">SIOPE</Spiega>, i tempi di pagamento e i debiti verso i fornitori dalla
-          Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, e aliquote e tariffe del
-          calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì un controllo automatico riscarica tutto, rifà i
+          prendiamo solo le righe di {CITTA.nome} e dei Comuni di confronto. Altre fonti le scarichiamo direttamente: i
+          pagamenti e gli incassi per <Spiega id="voce-economica">voce economica</Spiega> dagli open data <Spiega id="siope">SIOPE</Spiega>, i tempi di pagamento e i debiti verso i fornitori dalla
+          Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, i rifiuti da ISPRA, gli appalti più
+          recenti dai file mensili ANAC, e aliquote e tariffe del calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì un controllo automatico riscarica tutto, rifà i
           test e aggiorna il sito solo se i dati sono cambiati e coerenti.
         </p>
         <p style={{ maxWidth: "70ch" }}>

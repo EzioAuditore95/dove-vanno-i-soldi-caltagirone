@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { ValoriGrafico } from "@/components/valori-grafico";
 import { numero } from "@/lib/format";
 
 type Punto = { x: number; y: number; display: string };
 
 /** Serie singola nel tempo: linea da 2px, area leggera, etichetta sull'ultimo punto, tooltip al passaggio. */
-export function LineChart({ punti, label, unita = "numero" }: { punti: Punto[]; label: string; unita?: "euro" | "numero" }) {
+/** Con `valori` (vero se non detto) sotto il grafico c'è la tabella dei valori: falso se la pagina ne ha già una. */
+export function LineChart({ punti, label, unita = "numero", valori = true }: { punti: Punto[]; label: string; unita?: "euro" | "numero"; valori?: boolean }) {
   const formatTick = (n: number) => (unita === "euro" ? `${numero(Math.round(n))} €` : numero(Math.round(n)));
   const [attivo, setAttivo] = useState<number | null>(null);
   const W = 640;
@@ -77,6 +79,7 @@ export function LineChart({ punti, label, unita = "numero" }: { punti: Punto[]; 
           "Passa sul grafico (o toccalo) per vedere ogni anno."
         )}
       </figcaption>
+      {valori && <ValoriGrafico titolo={label} colonne={["Anno", "Valore"]} righe={punti.map((p) => [p.x, p.display])} />}
     </figure>
   );
 }
