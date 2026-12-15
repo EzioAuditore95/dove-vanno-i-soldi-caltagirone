@@ -165,7 +165,7 @@ export function TabellaCercabile({
         )}
       </p>
 
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -174,12 +174,24 @@ export function TabellaCercabile({
                 const dir = attiva ? (stato.ordine!.dir === 1 ? "ascending" : "descending") : undefined;
                 return (
                   <th key={c.nome} className={c.numerica ? "n" : undefined} aria-sort={dir ?? "none"} scope="col">
-                    <button type="button" className="tc-ordina" onClick={() => ordina(i)} aria-label={`${c.nome}: ordina`}>
-                      {c.titolo}
-                      <span className="tc-freccia" aria-hidden="true">
-                        {attiva ? (stato.ordine!.dir === 1 ? "▲" : "▼") : "↕"}
+                    {/* Un titolo con dentro una spiegazione (un pulsante) non può stare dentro il pulsante che ordina. */}
+                    {typeof c.titolo === "string" ? (
+                      <button type="button" className="tc-ordina" onClick={() => ordina(i)} aria-label={`${c.nome}: ordina`}>
+                        {c.titolo}
+                        <span className="tc-freccia" aria-hidden="true">
+                          {attiva ? (stato.ordine!.dir === 1 ? "▲" : "▼") : "↕"}
+                        </span>
+                      </button>
+                    ) : (
+                      <span className="tc-titolo">
+                        {c.titolo}
+                        <button type="button" className="tc-ordina" onClick={() => ordina(i)} aria-label={`${c.nome}: ordina`}>
+                          <span className="tc-freccia" aria-hidden="true">
+                            {attiva ? (stato.ordine!.dir === 1 ? "▲" : "▼") : "↕"}
+                          </span>
+                        </button>
                       </span>
-                    </button>
+                    )}
                   </th>
                 );
               })}

@@ -98,7 +98,7 @@ export default function ComunePage() {
 
       <section className="section">
         <h2>Anno per anno</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -182,7 +182,7 @@ function Entrate() {
           TARI paga è nella pagina <Link href="/rifiuti">Rifiuti</Link>.
         </p>
       </div>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -291,7 +291,7 @@ function Voci() {
           di confronto: per la Sicilia non esiste il <Spiega id="fabbisogno-standard">fabbisogno standard</Spiega> di OpenCivitas.
         </p>
       </div>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -402,7 +402,7 @@ function Dissesto() {
       <div className="grid-2" style={{ marginTop: 16 }}>
         <div className="panel">
           <p className="panel-title">Pagamenti della gestione commissariale</p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table>
               <thead>
                 <tr>
@@ -552,7 +552,7 @@ function Pagamenti() {
         </div>
         <div className="panel">
           <p className="panel-title">{CITTA.nome} nel tempo</p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table>
               <thead>
                 <tr>
@@ -574,7 +574,7 @@ function Pagamenti() {
               </tbody>
             </table>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table>
               <thead>
                 <tr>

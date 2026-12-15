@@ -43,7 +43,7 @@ export default function PersonalePage() {
             valori={false}
           />
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -84,7 +84,7 @@ export default function PersonalePage() {
           />
           <details className="more">
             <summary>Tutte le {costo.length} voci</summary>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table>
                 <tbody>
                   {costo.map((c) => (

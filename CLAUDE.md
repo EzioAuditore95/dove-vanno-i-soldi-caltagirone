@@ -19,9 +19,10 @@ Codice, nomi, commenti, commit e testi del sito sono in italiano. Rispondi in it
 - `npm test` test Node (`tests/*.test.mjs`)
 - `npm run test:py` test degli estrattori Python (`tests/python`); serve `pip install -r requirements.txt` (c'è un `.venv` locale)
 - `npm run typecheck`, `npm run lint`, `npm run build`
+- `npm run controlla:sito` con il sito avviato (`npm start`): pagine e link interni, errori in console, accessibilità (axe) e larghezza sul telefono, in Chromium
 - `npm run dati:aggiorna` riscarica ed estrae tutti i dati (pesante: centinaia di MB). Su Windows, se `python3` non c'è: `python -I scripts/<nome>.py`.
 
-Prima di proporre una modifica fai girare ciò che fa la CI (`.github/workflows/verifica.yml`): test, test:py, typecheck, lint, build.
+Prima di proporre una modifica fai girare ciò che fa la CI (`.github/workflows/verifica.yml`): test, test:py, typecheck, lint, build, controlla:sito.
 
 ## Struttura
 - `src/app/` pagine (comune, appalti, pnrr, fondi-europei, personale, redditi, patrimonio, rifiuti, confronto, cosa-non-va, domande, novita, fonti, dati)

@@ -357,6 +357,8 @@ details.more > div { padding: 0 var(--space-4) var(--space-4); display: grid; ga
 .tc-azzera { font: inherit; font-size: 14px; color: var(--brand); background: none; border: 0; padding: 4px 2px; text-decoration: underline; cursor: pointer; min-height: 32px; }
 th .tc-ordina { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-transform: inherit; letter-spacing: inherit; }
 th .tc-ordina:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.tc-titolo { display: inline-flex; align-items: center; gap: 6px; }
+.table-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tc-freccia { font-size: 10px; color: var(--muted); }
 th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { color: var(--brand); }
 .tc-altre { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin: 0; }

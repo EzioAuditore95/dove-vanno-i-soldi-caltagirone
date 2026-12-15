@@ -6,7 +6,7 @@ export function ValoriGrafico({ titolo, colonne, righe }: { titolo: string; colo
   return (
     <details className="valori-grafico">
       <summary>Vedi i valori</summary>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table>
           <caption className="sr-only">{titolo}</caption>
           <thead>
