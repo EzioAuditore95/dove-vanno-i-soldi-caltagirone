@@ -381,13 +381,15 @@ th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { 
 .aggiornamento a { color: var(--on-brand); }
 
 /* ---------------------------------------------------------------- grafico a linee */
-.chart { width: 100%; max-width: 760px; height: auto; display: block; overflow: visible; }
-.chart text { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 13px; font-family: var(--font); }
 .chart .grid { stroke: var(--line-soft); stroke-width: 1; }
 .chart .line { fill: none; stroke: var(--data); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .chart .area { fill: var(--data); opacity: 0.12; }
 .chart .dot { fill: var(--data); stroke: var(--raised); stroke-width: 2; }
-.chart .label { fill: var(--text); font-weight: 700; font-size: 13px; }
+.chart .label { fill: var(--text); font-weight: 700; font-size: 14px; }
+/* Un alone del colore di fondo stacca le scritte dalla linea quando ci passano sopra. */
+.chart text { paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
 .chart-tip { font-size: 14px; min-height: 20px; color: var(--text-2); }
 
 /* ---------------------------------------------------------------- specchietto "Cosa non va" */
