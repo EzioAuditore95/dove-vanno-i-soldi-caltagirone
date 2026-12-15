@@ -1,16 +1,20 @@
+"use client";
+
+import { useLarghezza } from "@/components/usa-larghezza";
 import { ValoriGrafico } from "@/components/valori-grafico";
 import { data, euroMln, nomeMese } from "@/lib/format";
 
 type Serie = { anno: number; mesiCentesimi: number[]; pubblicato?: string | null };
 
-/** Incassi cumulati mese per mese: anno in corso contro l'anno prima, due linee. */
+/** Incassi cumulati mese per mese: anno in corso contro l'anno prima, due linee. Disegnato alla larghezza reale (useLarghezza). */
 export function CumulatoMesi({ corrente, precedente, label }: { corrente: Serie; precedente: Serie; label: string }) {
   const cum = (s: Serie) => s.mesiCentesimi.reduce<number[]>((acc, v) => [...acc, (acc.at(-1) ?? 0) + v / 100], []);
   const a = cum(corrente);
   const b = cum(precedente);
-  const W = 640;
-  const H = 240;
-  const m = { t: 16, r: 92, b: 28, l: 56 };
+  const [ref, W] = useLarghezza<HTMLElement>(640);
+  const stretto = W < 480;
+  const H = stretto ? 220 : 240;
+  const m = { t: 16, r: stretto ? 48 : 92, b: 30, l: 80 };
   const maxY = niceMax(Math.max(...a, ...b));
   const sx = (mese: number) => m.l + ((mese - 1) / 11) * (W - m.l - m.r);
   const sy = (y: number) => H - m.b - (y / maxY) * (H - m.t - m.b);
@@ -20,7 +24,7 @@ export function CumulatoMesi({ corrente, precedente, label }: { corrente: Serie;
   const pari = b[allo - 1];
 
   return (
-    <figure style={{ margin: 0 }}>
+    <figure ref={ref} style={{ margin: 0 }}>
       <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
         {ticks.map((t) => (
           <g key={t}>
@@ -30,7 +34,7 @@ export function CumulatoMesi({ corrente, precedente, label }: { corrente: Serie;
             </text>
           </g>
         ))}
-        {[1, 3, 6, 9, 12].map((mese) => (
+        {(stretto ? [1, 4, 8, 12] : [1, 3, 6, 9, 12]).map((mese) => (
           <text key={mese} x={sx(mese)} y={H - 8} textAnchor="middle">
             {nomeMese(mese).slice(0, 3)}
           </text>
