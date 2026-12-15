@@ -203,10 +203,16 @@ export function TabellaCercabile({
                 {r.celle.map((c, i) => (
                   <td key={i} className={colonne[i].numerica ? "n" : undefined} style={colonne[i].larghezza ? { minWidth: colonne[i].larghezza } : undefined}>
                     {c.href ? <a href={c.href}>{c.t}</a> : c.t}
-                    {(c.nota || c.tag) && (
+                    {(c.nota || c.tag || c.extra) && (
                       <div className="note">
                         {c.tag && <span className="tag up">{c.tag}</span>}
                         {c.nota}
+                        {c.extra && (
+                          <>
+                            {c.nota ? " · " : ""}
+                            <a href={c.extra.href}>{c.extra.t}</a>
+                          </>
+                        )}
                       </div>
                     )}
                   </td>

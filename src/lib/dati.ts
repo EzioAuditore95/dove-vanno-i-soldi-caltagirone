@@ -28,7 +28,7 @@ export const isEnteCitta = (ente: string) => ente.toUpperCase().startsWith(`COMU
 
 // ------------------------------------------------------------------ Voci economiche (SIOPE)
 import { calcolaScontrino, type EnteVoci } from "./conti";
-import { nomeOperatore, unisciOperatori } from "./operatori";
+import { nomeOperatore, slugOperatori, unisciOperatori } from "./operatori";
 import { fontiFerme, type RegistroStato } from "./stato-fonti";
 export { GRUPPI, importoGruppo, mediana, type VoceScontrino, type IdGruppo } from "./conti";
 export type AnnoVoci = {
@@ -163,7 +163,34 @@ export const personale = personaleJson as unknown as Dataset & {
 export const appalti = appaltiJson as unknown as Dataset & {
   riepilogo: { awardCount: number; awardValue: string; awardeeCount: number; attributedAwardValue: string; unattributedAwardValue: string; multipartOrAmbiguousAwards: number };
   fornitori: { nome: string; aggiudicazioni: number; importoAttribuitoCentesimi: number | null; posizionePerImporto: number | null }[];
-  aggiudicazioni: { cig: string; data: string | null; importoCentesimi: number | null; attribuzione: string; fornitori: string[] }[];
+  aggiudicazioni: Aggiudicazione[];
+  /** CIG pubblicati nell'ultimo anno completo dal Comune e dai Comuni di confronto (file annuali ANAC). */
+  procedure?: { anno: string; enti: EnteProcedure[] };
+};
+
+export type Aggiudicazione = {
+  cig: string;
+  data: string | null;
+  importoCentesimi: number | null;
+  attribuzione: string;
+  fornitori: string[];
+  oggetto?: string;
+  /** Procedura di scelta del contraente come la scrive ANAC. */
+  procedura?: string;
+  /** LAVORI, SERVIZI o FORNITURE. */
+  contratto?: string;
+  pnrr?: boolean;
+  cup?: string[];
+};
+
+export type EnteProcedure = {
+  nome: string;
+  codiceFiscale: string;
+  popolazione: number | null;
+  cig: number;
+  diretti: number;
+  importoCentesimi: number;
+  importoDirettiCentesimi: number;
 };
 
 /** Operatori degli appalti con le righe dello stesso operatore unite (vedi operatori.ts). */
@@ -172,6 +199,34 @@ export const operatoriAppalti = unisciOperatori(appalti.fornitori);
 export const nomeOperatoreAppalti = nomeOperatore(operatoriAppalti);
 /** Operatori diversi che hanno ricevuto almeno un'aggiudicazione, dopo l'unione. */
 export const numeroOperatoriAppalti = operatoriAppalti.filter((o) => o.aggiudicazioni > 0).length;
+/** Indirizzo della scheda di ogni operatore (per nome unito). */
+export const slugAppalti = slugOperatori(operatoriAppalti.filter((o) => o.aggiudicazioni > 0));
+/** Indirizzo della scheda per un nome come compare nelle aggiudicazioni, se l'operatore ha una scheda. */
+export function schedaOperatore(nome: string): string | undefined {
+  const s = slugAppalti.get(nomeOperatoreAppalti(nome));
+  return s ? `/appalti/operatori/${s}` : undefined;
+}
+/** Le aggiudicazioni di un operatore (nome unito). */
+export function aggiudicazioniOperatore(nome: string): Aggiudicazione[] {
+  return appalti.aggiudicazioni.filter((a) => a.fornitori.some((f) => nomeOperatoreAppalti(f) === nome));
+}
+/** Procedure con il Comune per primo (come le vuole segnali.ts). */
+function ordinaProcedure(p: { anno: string; enti: EnteProcedure[] } | undefined) {
+  if (!p) return undefined;
+  const citta = p.enti.find((e) => e.codiceFiscale === CITTA.codiceFiscale);
+  return citta ? { anno: p.anno, enti: [citta, ...p.enti.filter((e) => e !== citta)] } : undefined;
+}
+/** Link alle aggiudicazioni di un CUP, per le tabelle dei progetti. */
+export function linkAppalti(cup: string | null | undefined): { t: string; href: string } | undefined {
+  const n = cup ? new Set((appaltiPerCup.get(cup) ?? []).map((a) => a.cig)).size : 0;
+  return n ? { t: n === 1 ? "1 appalto" : `${n} appalti`, href: `/appalti?q=${cup}` } : undefined;
+}
+/** Aggiudicazioni per CUP, per collegare i progetti PNRR e dei fondi europei agli appalti. */
+export const appaltiPerCup = (() => {
+  const m = new Map<string, Aggiudicazione[]>();
+  for (const a of appalti.aggiudicazioni) for (const c of a.cup ?? []) m.set(c, [...(m.get(c) ?? []), a]);
+  return m;
+})();
 
 // ------------------------------------------------------------------ Patrimonio e scuole
 export const patrimonio = patrimonioJson as unknown as Dataset & {
@@ -247,7 +302,8 @@ export const corteConti = corteContiJson as unknown as Dataset & {
 
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti } as unknown as DatiSegnali;
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti,
+  appalti: { procedure: ordinaProcedure(appalti.procedure) } } as unknown as DatiSegnali;
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 

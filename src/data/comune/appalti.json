@@ -138,12 +138,12 @@
       }
     ]
   },
-  "generato": "2026-12-15T10:06:39.961Z",
+  "generato": "2026-12-15T12:12:47.240Z",
   "riepilogo": {
     "attributedAwardValue": "21091014.83",
     "awardCount": 237,
     "awardValue": "35756591.60",
-    "awardeeCount": 175,
+    "awardeeCount": 179,
     "awardsWithStableAwardees": 151,
     "awardsWithoutStableAwardees": 0,
     "multipartOrAmbiguousAwards": 5,
@@ -202,165 +202,165 @@
       "posizionePerImporto": 8
     },
     {
-      "nome": "",
-      "aggiudicazioni": 5,
-      "importoAttribuitoCentesimi": 23433300,
-      "posizionePerImporto": 9
-    },
-    {
       "nome": "ALBANI GAETANO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 18601275,
-      "posizionePerImporto": 10
+      "posizionePerImporto": 9
     },
     {
       "nome": "MARCOPOLO S.R.L.",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 18000000,
-      "posizionePerImporto": 11
+      "posizionePerImporto": 10
     },
     {
       "nome": "INTELISANO MAICOL",
       "aggiudicazioni": 3,
       "importoAttribuitoCentesimi": 16869500,
-      "posizionePerImporto": 12
+      "posizionePerImporto": 11
     },
     {
       "nome": "AREA S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 14000000,
-      "posizionePerImporto": 13
+      "posizionePerImporto": 12
     },
     {
       "nome": "ARIA SOC. COOP. SOCIALE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 13939344,
-      "posizionePerImporto": 14
+      "posizionePerImporto": 13
     },
     {
       "nome": "INT.GEO.MOD. S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 13681967,
-      "posizionePerImporto": 15
+      "posizionePerImporto": 14
     },
     {
       "nome": "GECO S.R.L.S. SOCIETA' UNIPERSONALE",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 13567900,
-      "posizionePerImporto": 16
+      "posizionePerImporto": 15
     },
     {
       "nome": "EDIL GIULIANO S.R.L. SEMPLIFICATA",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 13516900,
-      "posizionePerImporto": 17
+      "posizionePerImporto": 16
     },
     {
       "nome": "VI.RO SRL",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 13300000,
-      "posizionePerImporto": 18
+      "posizionePerImporto": 17
     },
     {
       "nome": "POLIZZI SIMONA",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 12935000,
-      "posizionePerImporto": 19
+      "posizionePerImporto": 18
     },
     {
       "nome": "CASTELLINO ANGELO",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 12864000,
-      "posizionePerImporto": 20
+      "posizionePerImporto": 19
     },
     {
       "nome": "VAL DI KAM SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 12704918,
-      "posizionePerImporto": 21
+      "posizionePerImporto": 20
     },
     {
       "nome": "SICULA TRASPORTI S.P.A.",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 12000000,
-      "posizionePerImporto": 22
+      "posizionePerImporto": 21
     },
     {
       "nome": "MC SERVICE S.R.L.",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 11695100,
-      "posizionePerImporto": 23
+      "posizionePerImporto": 22
     },
     {
       "nome": "MADRE TERRA DI FULVIO PEPI",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 11142431,
-      "posizionePerImporto": 24
+      "posizionePerImporto": 23
     },
     {
       "nome": "Denominazione non disponibile nei dati ANAC",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 11000000,
-      "posizionePerImporto": 25
+      "posizionePerImporto": 24
     },
     {
       "nome": "LABCONSULENZE S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 10871000,
-      "posizionePerImporto": 26
+      "posizionePerImporto": 25
     },
     {
       "nome": "Denominazione non disponibile nei dati ANAC",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 10780000,
-      "posizionePerImporto": 27
+      "posizionePerImporto": 26
     },
     {
       "nome": "LET'S TRAVEL S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 10400000,
-      "posizionePerImporto": 28
+      "posizionePerImporto": 27
     },
     {
       "nome": "REGALBUTO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 9959900,
-      "posizionePerImporto": 29
+      "posizionePerImporto": 28
     },
     {
       "nome": "VOLATILE BERNARDO S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 9819600,
-      "posizionePerImporto": 30
+      "posizionePerImporto": 29
     },
     {
       "nome": "PERSEC S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 9500000,
-      "posizionePerImporto": 31
+      "posizionePerImporto": 30
     },
     {
       "nome": "CAFICI SALVATORE",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 9294170,
-      "posizionePerImporto": 32
+      "posizionePerImporto": 31
     },
     {
       "nome": "MDM S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 9100000,
-      "posizionePerImporto": 33
+      "posizionePerImporto": 32
     },
     {
       "nome": "AVV. ALBERTO SPITALERI",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 9000000,
-      "posizionePerImporto": 34
+      "posizionePerImporto": 33
     },
     {
       "nome": "LAROCCA MULTISERVIZI S.R.L. UNIPERSONALE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 8953084,
+      "posizionePerImporto": 34
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 8940000,
       "posizionePerImporto": 35
     },
     {
@@ -430,778 +430,802 @@
       "posizionePerImporto": 46
     },
     {
-      "nome": "MARIO RUSSO",
+      "nome": "Denominazione non disponibile nei dati ANAC",
       "aggiudicazioni": 1,
-      "importoAttribuitoCentesimi": 6000000,
+      "importoAttribuitoCentesimi": 6310300,
       "posizionePerImporto": 47
     },
     {
-      "nome": "SEMINARA GIOVANNI",
+      "nome": "MARIO RUSSO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 6000000,
       "posizionePerImporto": 48
     },
     {
+      "nome": "SEMINARA GIOVANNI",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 6000000,
+      "posizionePerImporto": 49
+    },
+    {
       "nome": "AB SERVICE DI ANGELO TROMBINO",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 5985000,
-      "posizionePerImporto": 49
+      "posizionePerImporto": 50
     },
     {
       "nome": "SPEHA FRESIA SOCIETA' COOPERATIVA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 5873257,
-      "posizionePerImporto": 50
+      "posizionePerImporto": 51
     },
     {
       "nome": "EMMEDI DI MONTELEONE GIACOMO S.A.S.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 5818910,
-      "posizionePerImporto": 51
+      "posizionePerImporto": 52
     },
     {
       "nome": "ALU' SALVATORE MARIA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 5800000,
-      "posizionePerImporto": 52
+      "posizionePerImporto": 53
     },
     {
       "nome": "DEDA NEXT S.R.L.",
       "aggiudicazioni": 6,
       "importoAttribuitoCentesimi": 5698466,
-      "posizionePerImporto": 53
+      "posizionePerImporto": 54
     },
     {
       "nome": "AUDIOTECH DI LIBERTO SOCIETÀ COOPERATIVA",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 5590000,
-      "posizionePerImporto": 54
+      "posizionePerImporto": 55
     },
     {
       "nome": "MAMMANA CARMELO",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 5588150,
-      "posizionePerImporto": 55
+      "posizionePerImporto": 56
     },
     {
       "nome": "VONA COSTRUZIONI DI VONA GIOVANNI",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 5422753,
-      "posizionePerImporto": 56
+      "posizionePerImporto": 57
     },
     {
       "nome": "CARFI' GIUSEPPE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 5246000,
-      "posizionePerImporto": 57
+      "posizionePerImporto": 58
     },
     {
       "nome": "ENILIVE S.P.A.",
       "aggiudicazioni": 6,
       "importoAttribuitoCentesimi": 5100000,
-      "posizionePerImporto": 58
+      "posizionePerImporto": 59
     },
     {
       "nome": "LAURIA ROBERTO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 5027543,
-      "posizionePerImporto": 59
+      "posizionePerImporto": 60
     },
     {
       "nome": "A. FABIO CARS S.R.L. CON SOCIO UNICO",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 4848000,
-      "posizionePerImporto": 60
+      "posizionePerImporto": 61
     },
     {
       "nome": "VERBATEL S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 4680000,
-      "posizionePerImporto": 61
+      "posizionePerImporto": 62
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 4589700,
+      "posizionePerImporto": 63
     },
     {
       "nome": "CARLO BOERO",
       "aggiudicazioni": 3,
       "importoAttribuitoCentesimi": 4437800,
-      "posizionePerImporto": 62
+      "posizionePerImporto": 64
     },
     {
       "nome": "FRANCESCO GRASSI",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 4300000,
-      "posizionePerImporto": 63
+      "posizionePerImporto": 65
     },
     {
       "nome": "SCOLLO GIULIANA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 4148000,
-      "posizionePerImporto": 64
+      "posizionePerImporto": 66
     },
     {
       "nome": "PAMPALLONA SALVATORE",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 4109914,
-      "posizionePerImporto": 65
+      "posizionePerImporto": 67
     },
     {
       "nome": "GESTIONI E SERVIZI SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA (S.R.L.S.)",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 4105300,
-      "posizionePerImporto": 66
+      "posizionePerImporto": 68
     },
     {
       "nome": "SAGONE FRANCESCO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 4039547,
-      "posizionePerImporto": 67
+      "posizionePerImporto": 69
     },
     {
       "nome": "CONTRAFATTO FRANCESCA ROMANA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3900000,
-      "posizionePerImporto": 68
+      "posizionePerImporto": 70
     },
     {
       "nome": "E.P. - SOCIETA' PER AZIONI",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3822000,
-      "posizionePerImporto": 69
+      "posizionePerImporto": 71
     },
     {
       "nome": "Denominazione non disponibile nei dati ANAC",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3688525,
-      "posizionePerImporto": 70
+      "posizionePerImporto": 72
     },
     {
       "nome": "CARLO BOERO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3635000,
-      "posizionePerImporto": 71
+      "posizionePerImporto": 73
     },
     {
       "nome": "SPAZIO DI GAETANO GROSSO",
       "aggiudicazioni": 3,
       "importoAttribuitoCentesimi": 3588380,
-      "posizionePerImporto": 72
+      "posizionePerImporto": 74
     },
     {
       "nome": "SAVATORE MATTIA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3495666,
-      "posizionePerImporto": 73
+      "posizionePerImporto": 75
     },
     {
       "nome": "RTP MAROTTA CAPOGRUPPO MIRIZZI ARCH. ASSOCIATI ING. CIFARELLI ING. CATANIA MANDANTI",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3489500,
-      "posizionePerImporto": 74
+      "posizionePerImporto": 76
     },
     {
       "nome": "INTERGREEN S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3194019,
-      "posizionePerImporto": 75
+      "posizionePerImporto": 77
     },
     {
       "nome": "KIBERNETES S.R.L.",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 3169500,
-      "posizionePerImporto": 76
+      "posizionePerImporto": 78
     },
     {
       "nome": "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 3017800,
-      "posizionePerImporto": 77
+      "posizionePerImporto": 79
     },
     {
       "nome": "CAROBENE SALVATORE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3014620,
-      "posizionePerImporto": 78
+      "posizionePerImporto": 80
     },
     {
       "nome": "BELVEDERE LUIGI",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3000000,
-      "posizionePerImporto": 79
+      "posizionePerImporto": 81
     },
     {
       "nome": "PIROTECNICA D'AMPLO S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 3000000,
-      "posizionePerImporto": 80
+      "posizionePerImporto": 82
     },
     {
       "nome": "DAT S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2954000,
-      "posizionePerImporto": 81
+      "posizionePerImporto": 83
     },
     {
       "nome": "EFFELLE ENGINEERING S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2950000,
-      "posizionePerImporto": 82
+      "posizionePerImporto": 84
     },
     {
       "nome": "SIKUEL S.R.L.",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 2750000,
-      "posizionePerImporto": 83
+      "posizionePerImporto": 85
     },
     {
       "nome": "FRATELLI ARENA SRL",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2678600,
-      "posizionePerImporto": 84
+      "posizionePerImporto": 86
     },
     {
       "nome": "HYA SRL",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2590500,
-      "posizionePerImporto": 85
+      "posizionePerImporto": 87
     },
     {
       "nome": "MEDIA BROKER SRL",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2565000,
-      "posizionePerImporto": 86
+      "posizionePerImporto": 88
     },
     {
       "nome": "ING. DI STEFANO GIUSEPPE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2500000,
-      "posizionePerImporto": 87
+      "posizionePerImporto": 89
     },
     {
       "nome": "AMATO SIMONE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2490000,
-      "posizionePerImporto": 88
+      "posizionePerImporto": 90
     },
     {
       "nome": "SAIMBENE VINCENZO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2459016,
-      "posizionePerImporto": 89
+      "posizionePerImporto": 91
     },
     {
       "nome": "SAVATTERI MICHELE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2400000,
-      "posizionePerImporto": 90
+      "posizionePerImporto": 92
     },
     {
       "nome": "CRISTINA S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2390000,
-      "posizionePerImporto": 91
+      "posizionePerImporto": 93
     },
     {
       "nome": "SICURTEL ITALIA S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2379000,
-      "posizionePerImporto": 92
+      "posizionePerImporto": 94
     },
     {
       "nome": "TRIMETA S.R.L. SEMPLIFICATA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2327869,
-      "posizionePerImporto": 93
+      "posizionePerImporto": 95
     },
     {
       "nome": "ROMANO LUCIA ANTONIETTA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2200000,
-      "posizionePerImporto": 94
+      "posizionePerImporto": 96
     },
     {
       "nome": "MATAFU' PAOLA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2100000,
-      "posizionePerImporto": 95
+      "posizionePerImporto": 97
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 2070000,
+      "posizionePerImporto": 98
     },
     {
       "nome": "MULTICAR S.P.A. GRUPPO AMARU'",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2041000,
-      "posizionePerImporto": 96
+      "posizionePerImporto": 99
     },
     {
       "nome": "AUTOLINEE REGIONALI S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 2016600,
-      "posizionePerImporto": 97
+      "posizionePerImporto": 100
     },
     {
       "nome": "PACE MICHELANGELO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1970000,
-      "posizionePerImporto": 98
+      "posizionePerImporto": 101
     },
     {
       "nome": "DOMENICO AMOROSO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1900000,
-      "posizionePerImporto": 99
+      "posizionePerImporto": 102
     },
     {
       "nome": "PLUXEE ITALIA SRL",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1887000,
-      "posizionePerImporto": 100
+      "posizionePerImporto": 103
     },
     {
       "nome": "IM.EL. ASCENSORI S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1862770,
-      "posizionePerImporto": 101
+      "posizionePerImporto": 104
     },
     {
       "nome": "VINCENZO MORGANTI",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1850000,
-      "posizionePerImporto": 102
+      "posizionePerImporto": 105
     },
     {
       "nome": "KIBERNETES S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1800000,
-      "posizionePerImporto": 103
+      "posizionePerImporto": 106
     },
     {
       "nome": "Denominazione non disponibile nei dati ANAC",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1786940,
-      "posizionePerImporto": 104
+      "posizionePerImporto": 107
     },
     {
       "nome": "UNIVERSITA' DEGLI STUDI DI CATANIA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1721311,
-      "posizionePerImporto": 105
+      "posizionePerImporto": 108
     },
     {
       "nome": "PAPPALARDO FORTUNATO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1721127,
-      "posizionePerImporto": 106
+      "posizionePerImporto": 109
     },
     {
       "nome": "SINERGIS S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1687400,
-      "posizionePerImporto": 107
+      "posizionePerImporto": 110
     },
     {
       "nome": "ISTITUTO PER LA RICERCA SOCIALE SOCIETA' COOPERATIVA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1639300,
-      "posizionePerImporto": 108
+      "posizionePerImporto": 111
     },
     {
       "nome": "VILLA SERENA DI ISABELLE SEYNS",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1639300,
-      "posizionePerImporto": 109
+      "posizionePerImporto": 112
     },
     {
       "nome": "FURFARO CESARE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1638000,
-      "posizionePerImporto": 110
+      "posizionePerImporto": 113
     },
     {
       "nome": "TK HOME SOLUTIONS S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1615384,
-      "posizionePerImporto": 111
+      "posizionePerImporto": 114
     },
     {
       "nome": "NICASTRO EMANUELE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1611918,
-      "posizionePerImporto": 112
+      "posizionePerImporto": 115
     },
     {
       "nome": "ANTONIO ALESIO MAZZOTTA INGEGNERE CIVILE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1596670,
-      "posizionePerImporto": 113
+      "posizionePerImporto": 116
     },
     {
       "nome": "Denominazione non disponibile nei dati ANAC",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1580000,
-      "posizionePerImporto": 114
+      "posizionePerImporto": 117
     },
     {
       "nome": "A.G.S. INFORMATICA E UFFICIO SOCIETA' COOPERATIVA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1524000,
-      "posizionePerImporto": 115
+      "posizionePerImporto": 118
+    },
+    {
+      "nome": "Denominazione non disponibile nei dati ANAC",
+      "aggiudicazioni": 1,
+      "importoAttribuitoCentesimi": 1523300,
+      "posizionePerImporto": 119
     },
     {
       "nome": "M.C.N. EDIZIONI S.A.S. DI AZZURRA GUGLIELMINO & C. S.A.S.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1500000,
-      "posizionePerImporto": 116
+      "posizionePerImporto": 120
     },
     {
       "nome": "MAMMANA CARMELO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1500000,
-      "posizionePerImporto": 117
+      "posizionePerImporto": 121
     },
     {
       "nome": "MORGAN'S S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1500000,
-      "posizionePerImporto": 118
+      "posizionePerImporto": 122
     },
     {
       "nome": "RUSSO EDIL CRISE SOCIETA' A RESPONSABILITA' LIMITATA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1500000,
-      "posizionePerImporto": 119
+      "posizionePerImporto": 123
     },
     {
       "nome": "RINNOVAPA S.R.L.",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 1440000,
-      "posizionePerImporto": 120
+      "posizionePerImporto": 124
     },
     {
       "nome": "LBC SOCIETA' COOPERATIVA ARTIGIANA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1390000,
-      "posizionePerImporto": 121
+      "posizionePerImporto": 125
     },
     {
       "nome": "D'ANTONI BENEDETTO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1287000,
-      "posizionePerImporto": 122
+      "posizionePerImporto": 126
     },
     {
       "nome": "ECOH MEDIA S.R.L.",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 1280000,
-      "posizionePerImporto": 123
+      "posizionePerImporto": 127
     },
     {
       "nome": "FILIPPO INFUSO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1220000,
-      "posizionePerImporto": 124
+      "posizionePerImporto": 128
     },
     {
       "nome": "GANDOLFO S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1078000,
-      "posizionePerImporto": 125
+      "posizionePerImporto": 129
     },
     {
       "nome": "SERVIZI FORNITURE LAVORI INCLUSIONE-SOCIETA' COOPERATIVA SOCIALE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1050000,
-      "posizionePerImporto": 126
+      "posizionePerImporto": 130
     },
     {
       "nome": "SCEBBA MARCO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1037791,
-      "posizionePerImporto": 127
+      "posizionePerImporto": 131
     },
     {
       "nome": "CONTRAFATTO SALVATORE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1000000,
-      "posizionePerImporto": 128
+      "posizionePerImporto": 132
     },
     {
       "nome": "MALANDRINO GUENDALINA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 1000000,
-      "posizionePerImporto": 129
+      "posizionePerImporto": 133
     },
     {
       "nome": "EREDI FORMAGGIO GIUSEPPE DI GIOVANNI FORMAGGIO & C. S.N.C.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 983606,
-      "posizionePerImporto": 130
+      "posizionePerImporto": 134
     },
     {
       "nome": "CASAMENTO TRAVEL S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 975000,
-      "posizionePerImporto": 131
+      "posizionePerImporto": 135
     },
     {
       "nome": "MIGI PRESS DI MICHELE FERRARO E GIORGIO VAIANA S.N.C.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 975000,
-      "posizionePerImporto": 132
+      "posizionePerImporto": 136
     },
     {
       "nome": "CO.RA. S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 960000,
-      "posizionePerImporto": 133
+      "posizionePerImporto": 137
     },
     {
       "nome": "VESPO MARIO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 940000,
-      "posizionePerImporto": 134
+      "posizionePerImporto": 138
     },
     {
       "nome": "CAPEZZI",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 884000,
-      "posizionePerImporto": 135
+      "posizionePerImporto": 139
     },
     {
       "nome": "LO FARO ANNALISA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 881600,
-      "posizionePerImporto": 136
+      "posizionePerImporto": 140
     },
     {
       "nome": "WIND TRE S.P.A.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 854244,
-      "posizionePerImporto": 137
+      "posizionePerImporto": 141
     },
     {
       "nome": "CARUSO ALFIO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 807270,
-      "posizionePerImporto": 138
+      "posizionePerImporto": 142
     },
     {
       "nome": "POSTE ITALIANE SPA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 800000,
-      "posizionePerImporto": 139
+      "posizionePerImporto": 143
     },
     {
       "nome": "RUSSO MARIO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 800000,
-      "posizionePerImporto": 140
+      "posizionePerImporto": 144
     },
     {
       "nome": "MAIOLICHE ARTISTICHE DI GIORGIO & IVANO ALEMANNA S.R.L",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 740000,
-      "posizionePerImporto": 141
+      "posizionePerImporto": 145
     },
     {
       "nome": "Denominazione non disponibile nei dati ANAC",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 738461,
-      "posizionePerImporto": 142
+      "posizionePerImporto": 146
     },
     {
       "nome": "IMPRESA EDILE GIULIANO SALVATORE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 730100,
-      "posizionePerImporto": 143
+      "posizionePerImporto": 147
     },
     {
       "nome": "CHECKS S.P.A.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 717250,
-      "posizionePerImporto": 144
+      "posizionePerImporto": 148
     },
     {
       "nome": "POSTE ITALIANE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 700000,
-      "posizionePerImporto": 145
+      "posizionePerImporto": 149
     },
     {
       "nome": "STEFANIA PADALINO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 676000,
-      "posizionePerImporto": 146
+      "posizionePerImporto": 150
     },
     {
       "nome": "PATERNITI BARBINO ROSALINDA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 661700,
-      "posizionePerImporto": 147
+      "posizionePerImporto": 151
     },
     {
       "nome": "PERETTI S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 650000,
-      "posizionePerImporto": 148
+      "posizionePerImporto": 152
     },
     {
       "nome": "AMOROSO DOMENICO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 620000,
-      "posizionePerImporto": 149
+      "posizionePerImporto": 153
     },
     {
       "nome": "GULIZIA VALENTINA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 590000,
-      "posizionePerImporto": 150
+      "posizionePerImporto": 154
     },
     {
       "nome": "CONTINO LUCIO MARIA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 587300,
-      "posizionePerImporto": 151
+      "posizionePerImporto": 155
     },
     {
       "nome": "STUDIO CONTINO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 587300,
-      "posizionePerImporto": 152
+      "posizionePerImporto": 156
     },
     {
       "nome": "DISMAT SRL",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 526800,
-      "posizionePerImporto": 153
+      "posizionePerImporto": 157
     },
     {
       "nome": "SOMMAMED S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 520000,
-      "posizionePerImporto": 154
+      "posizionePerImporto": 158
     },
     {
       "nome": "ARROGANTE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 500000,
-      "posizionePerImporto": 155
+      "posizionePerImporto": 159
     },
     {
       "nome": "MARINO MARIA GIACOMA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 500000,
-      "posizionePerImporto": 156
+      "posizionePerImporto": 160
     },
     {
       "nome": "MARTINA MARIA GRAZIOSO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 500000,
-      "posizionePerImporto": 157
+      "posizionePerImporto": 161
     },
     {
       "nome": "SELETEK S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 500000,
-      "posizionePerImporto": 158
+      "posizionePerImporto": 162
     },
     {
       "nome": "CANNAVO' FRANCESCO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 490000,
-      "posizionePerImporto": 159
+      "posizionePerImporto": 163
     },
     {
       "nome": "IDEE S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 480000,
-      "posizionePerImporto": 160
+      "posizionePerImporto": 164
     },
     {
       "nome": "INTAV S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 354200,
-      "posizionePerImporto": 161
+      "posizionePerImporto": 165
     },
     {
       "nome": "INTAV S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 294700,
-      "posizionePerImporto": 162
+      "posizionePerImporto": 166
     },
     {
       "nome": "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA",
       "aggiudicazioni": 3,
       "importoAttribuitoCentesimi": 287010,
-      "posizionePerImporto": 163
+      "posizionePerImporto": 167
     },
     {
       "nome": "SATCOM S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 200000,
-      "posizionePerImporto": 164
+      "posizionePerImporto": 168
     },
     {
       "nome": "FURFARO MASSIMO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 179400,
-      "posizionePerImporto": 165
+      "posizionePerImporto": 169
     },
     {
       "nome": "MESSINA DANILO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 146000,
-      "posizionePerImporto": 166
+      "posizionePerImporto": 170
     },
     {
       "nome": "PAPPALARDO FORTUNATO",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 105080,
-      "posizionePerImporto": 167
+      "posizionePerImporto": 171
     },
     {
       "nome": "GAETA GIUSEPPE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 99900,
-      "posizionePerImporto": 168
+      "posizionePerImporto": 172
     },
     {
       "nome": "BAIDEK S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 0,
-      "posizionePerImporto": 169
+      "posizionePerImporto": 173
     },
     {
       "nome": "IRIDE SOCIETA' COOPERATIVA SOCIALE",
       "aggiudicazioni": 2,
       "importoAttribuitoCentesimi": 0,
-      "posizionePerImporto": 170
+      "posizionePerImporto": 174
     },
     {
       "nome": "ISTITUTO DELLE SUORE DI GESU' REDENTORE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 0,
-      "posizionePerImporto": 171
+      "posizionePerImporto": 175
     },
     {
       "nome": "LA PINETA",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 0,
-      "posizionePerImporto": 172
+      "posizionePerImporto": 176
     },
     {
       "nome": "OPERA PROSSIMA SOCIETA' COOPERATIVA SOCIALE",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 0,
-      "posizionePerImporto": 173
+      "posizionePerImporto": 177
     },
     {
       "nome": "SAITE S.R.L.",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 0,
-      "posizionePerImporto": 174
+      "posizionePerImporto": 178
     },
     {
       "nome": "SOCIETA' COOPERATIVA SOCIALE IL GERANIO A RESPONSABILITA' LIMITATA ONLUS",
       "aggiudicazioni": 1,
       "importoAttribuitoCentesimi": 0,
-      "posizionePerImporto": 175
+      "posizionePerImporto": 179
     }
   ],
   "aggiudicazioni": [
@@ -1213,7 +1237,13 @@
       "fornitori": [
         "VESPO MARIO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "STRATEGIA NAZIONALE AREE INTERNE SNAI AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PADRI CARMELITANI CUP B29G19000440006 STRATEGIA NAZIONALE AREE INTERNE MODALITA DI SCELTA DEL CONTRAENTE PER INDIVIDUAZIONE COLLAUDATORE STATICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29G19000440006"
+      ]
     },
     {
       "cig": "BDE6BE5B39",
@@ -1223,7 +1253,13 @@
       "fornitori": [
         "D'ANTONI BENEDETTO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PDRI CAMELITANI CUP B29G19000440006 MODALITA DI SCELTA DEL CONTRAENTE PER INDIVIDUAZIONE COLLAUDATORE TECNICO AMMINISTRATIVO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29G19000440006"
+      ]
     },
     {
       "cig": "BDE0AC3329",
@@ -1233,7 +1269,10 @@
       "fornitori": [
         "MERCURIO SERVICE - SOCIETA' PER AZIONI"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "STAMPA IMBUSTAMENTO E NOTIFICA AVVISI DI ACCERTAMENTO IMU E TARI 2021",
+      "procedura": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BDD9498F3B",
@@ -1243,7 +1282,14 @@
       "fornitori": [
         "DEDA NEXT S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "MISURA 2.2.3 DIGITALIZZAZIONE DELLE PROCEDURE (SUAP E SUE) - SUAP - COMUNI - APPROVED02",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "pnrr": true,
+      "cup": [
+        "B21F26000320006"
+      ]
     },
     {
       "cig": "BDCBEE33F3",
@@ -1253,7 +1299,13 @@
       "fornitori": [
         "GECO S.R.L.S. SOCIETA' UNIPERSONALE"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AICA 7 SCUOLA SICURA COMUNE DI CALTAGIRONE INTERVENTO DI MESSA IN SICUREZZA E RIDISEGNO FUNZIONALE GIORGIO ARCOLEO VIA MADONNA DELLA VIA - FORNITURA ATTREZZATURE TECNOLOGICHE E INSTALLAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B29E19001050006"
+      ]
     },
     {
       "cig": "BDB0E05D55",
@@ -1263,7 +1315,10 @@
       "fornitori": [
         "CO.RA. S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "LAVORI DI MANUTENZIONE DI STRADE URBANE CON INTERVENTI DI RIPRISTINO (SMONTAGGIO E RIMONTAGGIO) DI COPERTURE LAVICHE E BASOLATO, PAVIMENTAZIONE STRADALE CON MATTONELLE IN CEMENTO FORNITURA E COLLOCAZIONE DI RINGHIERE IN FERRO PIENO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "BDB08ED93E",
@@ -1273,7 +1328,10 @@
       "fornitori": [
         "EDIL GIULIANO S.R.L. SEMPLIFICATA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PROGETTO DI MANUTENZIONE STRAORDINARIA PER LA COPERTURA DELLA SCUOLA MATERNA LAGO BALLONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "BD9B91A7BB",
@@ -1283,7 +1341,13 @@
       "fornitori": [
         "GANDOLFO S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO _ MIGLIORAMENTO DELLA QUALITA DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO, FINANZIATO NELL AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA _ AFFIDAMENTO INCARICO REALIZZAZIONE ARREDI PER FIORIERE IN LAMIERA CORTEN",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B23D22000190001"
+      ]
     },
     {
       "cig": "BD0B61687E",
@@ -1293,7 +1357,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ADESIONE A CONVENZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BD07816E7F",
@@ -1303,7 +1370,13 @@
       "fornitori": [
         "IMPRESA EDILE GIULIANO SALVATORE"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "SVILUPPO E RIGENERAZIONE DEL VERDE URBANO ED EXTRAURBANO INTERVENTO DI RIQUALIFICAZIONE PRESSO IL GIARDINO PUBBLICO VITTORIO EMANUELE DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B29I26000930002"
+      ]
     },
     {
       "cig": "BCFC4B35A6",
@@ -1313,7 +1386,10 @@
       "fornitori": [
         "INTELISANO MAICOL"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO DIRETTO LAVORI MANUTENZIONE ORDINARIA NIDI D'INFANZIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "BCF39477AD",
@@ -1323,7 +1399,10 @@
       "fornitori": [
         "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA PRODOTTI PARAFARMACEUTICI NIDI D'INFANZIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BCF38AC7C4",
@@ -1333,7 +1412,10 @@
       "fornitori": [
         "FRATELLI ARENA SRL"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA ALIMENTARE NIDI D'INFANZIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BCF27C9850",
@@ -1343,7 +1425,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ADESIONE A CONVENZIONE GAS",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BCEE49966D",
@@ -1353,7 +1438,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ADESIONE CONVENZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BCEE075BAE",
@@ -1363,7 +1451,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ADESIONE A CONVENZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BCEDBDC067",
@@ -1373,7 +1464,10 @@
       "fornitori": [
         "SICURTEL ITALIA S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "SISTEMAZIONE E SOSTITUZIONE DEGLI IMPIANTI DI PROTEZIONE CIVILE SITI SUL COMANDO DI POLIZIA LOCALE DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BCEA9F73C9",
@@ -1383,7 +1477,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA GAS PER STRUTTURE SCOLASTICHE E UFFICI COMUNALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BCDE172A72",
@@ -1393,7 +1490,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA ENERGIA ELETTRICA NUOVE CONCESSIONI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BCDDE64520",
@@ -1403,7 +1503,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMULALI E LA PUBBLICA ILLUMINAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BCDB30BF94",
@@ -1413,7 +1516,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "NUOVA FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMUNALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BCDAA7F200",
@@ -1423,7 +1529,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMULALI E LA PUBBLICA ILLUMINAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BCD40B011A",
@@ -1433,7 +1542,10 @@
       "fornitori": [
         "SICULA TRASPORTI S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO SERVIZIO CONFERIMENTO RIFIUTI INDIFFERENZIATI.",
+      "procedura": "ALTRA PROCEDURA A FASE UNICA",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BCD06C44A5",
@@ -1443,7 +1555,10 @@
       "fornitori": [
         "AVV. ALBERTO SPITALERI"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "SERVIZI LEGALI",
+      "procedura": "ALTRA PROCEDURA A FASE UNICA",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BC9F5DDBD4",
@@ -1453,7 +1568,10 @@
       "fornitori": [
         "M.C.N. EDIZIONI S.A.S. DI AZZURRA GUGLIELMINO & C. S.A.S."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "RICHIESTA OFFERTA PER SPETTACOLO MUSICALE LELLO ANALFINO & T ORKESTAR",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BC9F11CF86",
@@ -1463,7 +1581,10 @@
       "fornitori": [
         "SIKUEL S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA SERVIZI INFORMATICI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BCC74EFC78",
@@ -1473,7 +1594,10 @@
       "fornitori": [
         "HERA COMM S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ADESIONE CONVENZIONE CONSIP ENERGIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BC7580FE4E",
@@ -1483,7 +1607,10 @@
       "fornitori": [
         "ENILIVE S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA BUONI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BC7210420F",
@@ -1493,7 +1620,10 @@
       "fornitori": [
         "ENILIVE S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACQUSITO BUONI CARBURANTI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BC6E414886",
@@ -1503,7 +1633,10 @@
       "fornitori": [
         "DOG VILLAGE S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO SERVIZIO CANILE RIFUGIO DAL 1/7 AL 30/09/2026 MESI TRE.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BB67C21027",
@@ -1515,7 +1648,13 @@
         "ISTITUTO DELLE SUORE DI GESU' REDENTORE",
         "LA PINETA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "CALTAGIRONE - SERVIZI SAI MSNA - PROG. 701",
+      "procedura": "PROCEDURA APERTA",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29I26000030005"
+      ]
     },
     {
       "cig": "BB67838618",
@@ -1527,7 +1666,13 @@
         "OPERA PROSSIMA SOCIETA' COOPERATIVA SOCIALE",
         "SOCIETA' COOPERATIVA SOCIALE IL GERANIO A RESPONSABILITA' LIMITATA ONLUS"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "CALTAGIRONE - SERVIZI SAI ORD - PROG. N. 700",
+      "procedura": "PROCEDURA APERTA",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29I26000020005"
+      ]
     },
     {
       "cig": "BC347142FD",
@@ -1537,7 +1682,13 @@
       "fornitori": [
         "MARINO MARIA GIACOMA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI. - AFFIDAMENTO ASSISTENZA AL RUP",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29C25000000001"
+      ]
     },
     {
       "cig": "BC346ACD27",
@@ -1547,7 +1698,13 @@
       "fornitori": [
         "GAETA GIUSEPPE"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI - AFFIDAMENTO INCARICO CONSULENZA STRUTTURE MONUMENTALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29C25000000001"
+      ]
     },
     {
       "cig": "BC3462C389",
@@ -1557,7 +1714,13 @@
       "fornitori": [
         "DISMAT SRL"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI. AFFIDAMENTO INCARICO INDAGINI STRUTTURALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29C25000000001"
+      ]
     },
     {
       "cig": "BC2D505336",
@@ -1567,7 +1730,13 @@
       "fornitori": [
         "Non identificato"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO - REALIZZAZIONE COMPOSIZIONE ARTISTICA CON BASSORILIEVO IN CERAMICA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B23D22000190001"
+      ]
     },
     {
       "cig": "BC175AF4B9",
@@ -1577,7 +1746,10 @@
       "fornitori": [
         "HYA SRL"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACCONTO E SALDO TARI 2026",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BC174B88E3",
@@ -1587,7 +1759,10 @@
       "fornitori": [
         "POLIZZI SIMONA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACCERTAMENTI IMU E TARI 2020",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BC117741CC",
@@ -1597,7 +1772,10 @@
       "fornitori": [
         "SICULA TRASPORTI S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "CONFERIMENTO RIFIUTI INDIFFERENZIATI CER 200301",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BC116D8110",
@@ -1607,7 +1785,13 @@
       "fornitori": [
         "CASAMENTO TRAVEL S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO DIRETTO REALIZZAZIONE SERVIZI TURISTICI, RICETTIVI E ORGANIZZAZIONE VIAGGI PREVISTI DAL PROGETTO SICILIACHEPIACE2026 - SICILY HANDS IN LANDS",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29I26000900006"
+      ]
     },
     {
       "cig": "BC1118E3B4",
@@ -1617,7 +1801,13 @@
       "fornitori": [
         "MIGI PRESS DI MICHELE FERRARO E GIORGIO VAIANA S.N.C."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "SERVIZI SPECIALISTICI DI ORGANIZZAZIONE EVENTO, NOLEGGIO SPAZI E ALLESTIMENTI ESPOSITIVI, SEGRETERIA ORGANIZZATIVA, UFFICIO STAMPA, LOGISTICA, COPERTURE ASSICURATIVE E SERVIZI GRAFICI NELL'AMBITO DEL PROGETTO SICILY LANDS IN HANDS FINANZIATO A VALERE SULL'AVVISO SICILIA CHE PIACE 2026 ENTI LOCALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29I26000900006"
+      ]
     },
     {
       "cig": "BBFBAADFD1",
@@ -1627,7 +1817,10 @@
       "fornitori": [
         "VONA COSTRUZIONI DI VONA GIOVANNI"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "LAVORI DI ADEGUAMENTO ABITATIVO DELL'IMMOBILE SITO A CALTAGIRONE IN VIA G. VERGA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "BBF06C5936",
@@ -1637,7 +1830,10 @@
       "fornitori": [
         "DEDA NEXT S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA SERVIZI PROFESSIONALI A CONSUMO CIVILIA NEXT AREA TRIBUTI E CONTABILITA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BBE3A9482B",
@@ -1647,7 +1843,10 @@
       "fornitori": [
         "MARCOPOLO S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "RESIDUI PULIZIA STADALE CER 20.03.03",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BBF365CEEF",
@@ -1657,7 +1856,10 @@
       "fornitori": [
         "VERBATEL S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACQUISTO SOFTWARE PER CENTRALE OPERATIVA",
+      "procedura": "ALTRA PROCEDURA A FASE UNICA",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BBDD11BE3B",
@@ -1667,7 +1869,13 @@
       "fornitori": [
         "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B94H22000240006"
+      ]
     },
     {
       "cig": "BBDD075541",
@@ -1677,7 +1885,13 @@
       "fornitori": [
         "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B94H22000200006"
+      ]
     },
     {
       "cig": "BBDCF02319",
@@ -1687,7 +1901,13 @@
       "fornitori": [
         "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B94H22000220006"
+      ]
     },
     {
       "cig": "BBD815E0E8",
@@ -1697,7 +1917,13 @@
       "fornitori": [
         "SPAZIO DI GAETANO GROSSO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 - FORNITURA ARREDI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B94H22000220006"
+      ]
     },
     {
       "cig": "BBD7D9A562",
@@ -1707,7 +1933,13 @@
       "fornitori": [
         "TK HOME SOLUTIONS S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 FORNITURA SERVOSCALA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B94H22000220006"
+      ]
     },
     {
       "cig": "BBCE3E5D8D",
@@ -1717,7 +1949,14 @@
       "fornitori": [
         "SPAZIO DI GAETANO GROSSO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - FORNITURA ARREDI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B94H22000200006"
+      ]
     },
     {
       "cig": "BBCDD56402",
@@ -1727,7 +1966,13 @@
       "fornitori": [
         "MARTINA MARIA GRAZIOSO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - AFFIDAMENTO SERVIZIO PROFESSIONALE ARREDI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B94H22000200006"
+      ]
     },
     {
       "cig": "BBCDBA6F7F",
@@ -1737,7 +1982,14 @@
       "fornitori": [
         "SPAZIO DI GAETANO GROSSO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO PER ARREDI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B94H22000240006"
+      ]
     },
     {
       "cig": "BBCD9BECCA",
@@ -1747,7 +1999,14 @@
       "fornitori": [
         "ARROGANTE"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO SERVIZIO PROFESSIONALE PER ARREDI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "pnrr": true,
+      "cup": [
+        "B94H22000240006"
+      ]
     },
     {
       "cig": "BBD8FC31DD",
@@ -1757,7 +2016,10 @@
       "fornitori": [
         "DEDA NEXT S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "SERVIZIO DI GESTIONE IMPOSTA DI SOGGIORNO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BBB0C741DA",
@@ -1767,7 +2029,13 @@
       "fornitori": [
         "TRIMETA S.R.L. SEMPLIFICATA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO DIRETTO DEL SERVIZIO INTEGRATO DI ORGANIZZAZIONE GIORNATE DI LANCIO, N. 2 COMITATI DI PILOTAGGIO E ATTIVITÀ DI COMUNICAZIONE E PROMOZIONE PER LA DURATA DEL PROGETTO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29G25000070008"
+      ]
     },
     {
       "cig": "BBAF991BDF",
@@ -1777,7 +2045,10 @@
       "fornitori": [
         "GIAL S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACCORDO QUADRO - CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BBAE206E3B",
@@ -1787,7 +2058,10 @@
       "fornitori": [
         "NICASTRO EMANUELE"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2 4 - LINEA DI AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO TORRI CAMPANILI -- CHIESA DELLA ANNUNZIATA DEL CARMINE- CALTAGIRONE - CUP B29C25000000001 - 1 STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BBAD9956ED",
@@ -1797,7 +2071,10 @@
       "fornitori": [
         "AMOROSO DOMENICO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2 4 - LINEA DI AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO TORRI CAMPANILI -- CHIESA DELLA ANNUNZIATA DEL CARMINE- CALTAGIRONE - CUP B29C25000000001 - 1 STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BB665B3DB0",
@@ -1807,7 +2084,13 @@
       "fornitori": [
         "Non identificato"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "RIGENERAZIONE URBANA ATTRAVERSO IL RECUPERO LA RISTRUTTURAZIONE E LA RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELLE STRUTTURE EDILIZIE E DELLE AREE PUBBLICHE _SISTEMAZIONE PIAZZA RINASCITA_SCELTA E MODALITA DI AFFIDAMENTO PER LA INDIVIDUAZIONE DEL CONTRAENTE PER LA FORNITURA DI UNA PENSILINA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B29J21002730001"
+      ]
     },
     {
       "cig": "BB511D12C7",
@@ -1817,7 +2100,13 @@
       "fornitori": [
         "CAFICI SALVATORE"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AICA 43B - AREE INTERNE PER EFFICIENTAMENTO ENERGETICO EX CONVENTO PADRI CARMELITANI CUP B29J21004770002 - COORDINAMENTO DELLA SICUREZZA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29J21004770002"
+      ]
     },
     {
       "cig": "BB50E88CC0",
@@ -1827,7 +2116,13 @@
       "fornitori": [
         "CASTELLINO ANGELO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AICA 43B - AREE INTERNE PER EFFICIENTAMENTO ENERGETICO EX CONVENTO PADRI CARMELITANI CUP B29J21004770002 - DIREZIONE DEI LAVORI MISURA E CONTABILITA'",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29J21004770002"
+      ]
     },
     {
       "cig": "BB41C66C49",
@@ -1837,7 +2132,10 @@
       "fornitori": [
         "RUSSO EDIL CRISE SOCIETA' A RESPONSABILITA' LIMITATA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "COPIA DI PNRR -MISSIONE 5 PROGETTO 1 3 1 HOUSING FIRST INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE CUP B94H22000240006",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "BB390469C7",
@@ -1847,7 +2145,10 @@
       "fornitori": [
         "VI.RO SRL"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEI PLESSI SCOLASTICI DELLE SCUOLE PRIMARIE E SECONDARIE DI PRIMO GRADO DI PROPRIETÀ COMUNALE (ART.59 DEL D.LGS. N.36/2023)",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "BB0EB79648",
@@ -1857,7 +2158,10 @@
       "fornitori": [
         "ENILIVE S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACQUISTO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BB0023DDAC",
@@ -1867,7 +2171,10 @@
       "fornitori": [
         "POSTE ITALIANE SPA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "RINNOVO DEL SERVIZIO POSTE EASY 30026049-029 A PAGAMENTO ANTICIPATO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BAF8E4498A",
@@ -1877,7 +2184,10 @@
       "fornitori": [
         "ENILIVE S.P.A."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACQUISTO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "BAE4B798FB",
@@ -1887,7 +2197,10 @@
       "fornitori": [
         "DOG VILLAGE S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "SERVIZIO CANILE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BAE488E08C",
@@ -1897,7 +2210,13 @@
       "fornitori": [
         "MDM S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "LAVORI DI MESSA IN SICUREZZA E CONSOLIDAMENTO DELLA SCARPATA IN LOCALITÀ POGGIO SAN FRANCESCO ( CIRC. PONENTE ) PER PREVENZIONE DA RISCHIO IDROGEOLOGICO. (ART. 2, COMMA 2. LETT. A DECRETO DI FINANZA LOCALE 02/08/2019). MODALITA' DI SCELTA DEL CONTRAENTE - CUP: B23H19000920001 - AFFIDAMENTO LAVORI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B23H19000920001"
+      ]
     },
     {
       "cig": "BADB9F7550",
@@ -1905,9 +2224,15 @@
       "importoCentesimi": 1523300,
       "attribuzione": "single-operator",
       "fornitori": [
-        ""
+        "Denominazione non disponibile nei dati ANAC"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AICA 43A CODICE CARONTE: SI 1 28269 PER EFFICIENTEMENTE ENERGETICO DI TORRE SAN GREGORIO CUP B29J21004780002 AFFIDAMENTO CSE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29J21004780002"
+      ]
     },
     {
       "cig": "BADB61B5FD",
@@ -1915,9 +2240,15 @@
       "importoCentesimi": 2070000,
       "attribuzione": "single-operator",
       "fornitori": [
-        ""
+        "Denominazione non disponibile nei dati ANAC"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AICA 43A - CODICE CARONTE: SI_1_28269 PER EFFICIENTEMENTE ENERGETICO DI TORRE SAN GREGORIO CUP: B29J21004780002 - AFFIDAMENTO DIREZIONE DEI LAVORI E CRE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29J21004780002"
+      ]
     },
     {
       "cig": "BAE0B06993",
@@ -1927,7 +2258,10 @@
       "fornitori": [
         "CAPEZZI"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO INCARICO DI REDAZIONE PIANO SICUREZZA E COORDINATORE PER LA SICUREZZA ED IMPEGNO SOMME PER IL PROGETTO DI RIGENERAZIONE E RIQUALIFICAZIONE DEL QUARTIERE MATRICE SANT AGOSTINO_ AREA UNESCO DEL CENTRO URBANO DEL COMUNE DI CALTAGIRONE _PROGETTI DI VALORE INVESTIMENTI PER LA CRESCITA SOSTENIBILE DEI COMUNI SICILIANI DDG N 2937 DEL 18_12_2025",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BAC06761AF",
@@ -1937,7 +2271,13 @@
       "fornitori": [
         "AZ.LU.CE. S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO PER LAVORI DI ILLUMINAZIONE PER IL PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETO-LEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B23D22000190001"
+      ]
     },
     {
       "cig": "BAA80F4316",
@@ -1945,9 +2285,15 @@
       "importoCentesimi": 6310300,
       "attribuzione": "single-operator",
       "fornitori": [
-        ""
+        "Denominazione non disponibile nei dati ANAC"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "INTERVENTI DI MANUTENZIONE STRAORDINARIA PER LA MESSA IN SICUREZZA DEL PALAZZETTO DELLO SPORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B29H19000420002"
+      ]
     },
     {
       "cig": "BA9742D5C0",
@@ -1957,7 +2303,14 @@
       "fornitori": [
         "SPEHA FRESIA SOCIETA' COOPERATIVA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO DEI SERVIZI RELATIVI AL PROGETTO DEL COMUNE DI CALTAGIRONE INNOVAZIONE DIGITALE E TRASPARENZA AMMINISTRATIVA.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "pnrr": true,
+      "cup": [
+        "B53C25006970006"
+      ]
     },
     {
       "cig": "BA78640C07",
@@ -1965,9 +2318,15 @@
       "importoCentesimi": 4589700,
       "attribuzione": "single-operator",
       "fornitori": [
-        ""
+        "Denominazione non disponibile nei dati ANAC"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "INTERVENTI DI MANUTENZIONE S TRAORDINARIA PER LA MES S A IN S ICUREZZA DEL P ALAZZETTO DELLO S PORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B29H19000420002"
+      ]
     },
     {
       "cig": "BA7648CBFA",
@@ -1977,7 +2336,10 @@
       "fornitori": [
         "CRISTINA S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "MANUTENZIONE E RIPARAZIONI VEICOLI IN CAPO ALL'AUTOPARCO COMUNALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BA4F3241FD",
@@ -1987,7 +2349,10 @@
       "fornitori": [
         "ECOH MEDIA S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO DIRETTO RINNOVO CANONE ANNUALE ECOH MEDIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BA2E8A43BE",
@@ -1997,7 +2362,10 @@
       "fornitori": [
         "MORGAN'S S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "SERVIZIO CONFERIMENTO CER 200138",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BA1E309187",
@@ -2005,9 +2373,12 @@
       "importoCentesimi": 8940000,
       "attribuzione": "single-operator",
       "fornitori": [
-        ""
+        "Denominazione non disponibile nei dati ANAC"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO SERVIZIO CONFERIMENTO R.D. 200307",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "BA17A05824",
@@ -2017,7 +2388,10 @@
       "fornitori": [
         "CONTINO LUCIO MARIA"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "AFFIDAMENTO SERVIZIO ASSISTENZA SOFTWARE GESTIONE PRESENZE 2026",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B9DC293FCF",
@@ -2026,7 +2400,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ENILIVE S.P.A."
-      ]
+      ],
+      "oggetto": "FORNITURA BUONI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B97C4F8D91",
@@ -2036,7 +2413,14 @@
       "fornitori": [
         "ALBANI GAETANO"
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "LAVORI MANUTENZIONE STRAORDINARIA EDIFICIO VIA SANT'AGATA",
+      "procedura": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+      "contratto": "LAVORI",
+      "pnrr": true,
+      "cup": [
+        "B94H22000220006"
+      ]
     },
     {
       "cig": "B9D8D2AC7F",
@@ -2045,7 +2429,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AUDIOTECH DI LIBERTO SOCIETÀ COOPERATIVA"
-      ]
+      ],
+      "oggetto": "SERVIZIO DI AMPLIFICAZIONE AUDIO E VIDEO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B99E1DFB74",
@@ -2055,7 +2442,13 @@
       "fornitori": [
         "COMITEL S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "PALAZZO COMUNALE CALTAGIRONE",
+      "procedura": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+      "contratto": "LAVORI",
+      "cup": [
+        "B29J21004790002"
+      ]
     },
     {
       "cig": "B9CAA9D7DD",
@@ -2064,7 +2457,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
-      ]
+      ],
+      "oggetto": "FORNITURA PROTEZIONE CIVILE E POLIZIA LOCALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B9C9BF1C4F",
@@ -2073,7 +2469,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
-      ]
+      ],
+      "oggetto": "LAVORI DI MANUTENZIONE E PRONTO INTERVENTO NECESSARI PER GARANTIRE L'EFFICIENZA FUNZIONALE, DAL PUNTO DI VISTA EDILE ED IMPIANTISTICO, DEGLI IMMOBILI DI PROPRIETÀ COMUNALE, IVI COMPRESI I PLESSI SCOLASTICI.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9C53D5AA3",
@@ -2082,7 +2481,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "M.T. COSTRUZIONI S.N.C. DI MANDUCA ANGELO & C."
-      ]
+      ],
+      "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE DELLE STRADE COMUNALI EXTRAURBANE DEL TERRITORIO COMUNALE DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9C4D55D75",
@@ -2091,7 +2493,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "EFFELLE ENGINEERING S.R.L."
-      ]
+      ],
+      "oggetto": "INCARICO VERIFICA E VALIDAZIONE DEL PIANO ECONOMICO FINANZIARIO RELATIVO ALL'INTERVENTO IN PROJECT FINANCING PER L'AFFIDAMENTO IN CONCESSIONE PER LA PROGETTAZIONE, REALIZZAZIONE E GESTIONE DELL'IMPIANTO DI PUBBLICA ILLUMINAZIONE NEL TERRITORIO DEL COMUNE DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B9C08AF6F1",
@@ -2100,6 +2505,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
+      ],
+      "oggetto": "AICA 43 C PROGETTO ESECUTIVO EFFICIENTAMENTO ENERGETICO PALAZZO COMUNALE SEDE DEL MUNICIPIO DI CALTAGIRONE CUP B29J21004790002",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29J21004790002"
       ]
     },
     {
@@ -2109,7 +2520,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ROMANO LUCIA ANTONIETTA"
-      ]
+      ],
+      "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE DELLA SEGNALETICA ORIZZONTALE E VERTICALE DELLA VIABILITÀ COMUNALE DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9BE8B6478",
@@ -2118,7 +2532,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
-      ]
+      ],
+      "oggetto": "LAVORI DI STRAORDINARIA MANUTENZIONE NELL'IMMOBILE DI PROPRIETÀ COMUNALE SITO IN FRAZ. PIANO SAN PAOLO A CALTAGIRONE, ADIBITO A SEDE DELEGAZIONE E PER SEGGIO ELETTORALE, IN CATASTO AL FOG. 226 PART.LLA 258",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9BE5B8C56",
@@ -2127,7 +2544,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VONA COSTRUZIONI DI VONA GIOVANNI"
-      ]
+      ],
+      "oggetto": "LAVORI DI RISTRUTTURAZIONE EDILIZIA E STRAORDINARIA MANUTENZIONE AD EDIFICI E INFRASTRUTTURE DI PROPRIETA' COMUNALE ALL'INTERNO DEL GIARDINO PUBBLICO.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9BE1B2A5B",
@@ -2136,7 +2556,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
-      ]
+      ],
+      "oggetto": "RICHIESTA PARERE LEGALE PROJECT FINANCING SERVIZIO PUBBLICA ILLUMINAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B9BDDFB991",
@@ -2145,7 +2568,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "INTELISANO MAICOL"
-      ]
+      ],
+      "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE DELLE STRADE COMUNALI URBANE DEL TERRITORIO COMUNALE DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9BD7352A2",
@@ -2154,7 +2580,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MADRE TERRA DI FULVIO PEPI"
-      ]
+      ],
+      "oggetto": "ACCORDO QUADRO PER LAVORI URGENTI DI MANUTENZIONE, PULIZIA E SCERBATURA DEL VERDE URBANO DELLA CITTÀ DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9B0234BDE",
@@ -2163,6 +2592,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ARIA SOC. COOP. SOCIALE"
+      ],
+      "oggetto": "FORNITURA SEGNALETICA PER ALLESTIMENTO PERCORSI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B97J19000090002"
       ]
     },
     {
@@ -2172,6 +2607,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
+      ],
+      "oggetto": "FORNITURA BIKE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B97J19000090002"
       ]
     },
     {
@@ -2181,6 +2622,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "INT.GEO.MOD. S.R.L."
+      ],
+      "oggetto": "SERVIZI IMMATERIALI APP E SITO WEB",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B97J19000090002"
       ]
     },
     {
@@ -2190,6 +2637,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
+      ],
+      "oggetto": "STRUTTURAZIONE DMO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B97J19000090002"
       ]
     },
     {
@@ -2199,6 +2652,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VAL DI KAM SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA"
+      ],
+      "oggetto": "STUDIO E CREAZIONE DEGLI ITINERARI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B97J19000090002"
       ]
     },
     {
@@ -2208,6 +2667,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "LET'S TRAVEL S.R.L."
+      ],
+      "oggetto": "GESTIONE SERVIZIO BIKE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B97J19000090002"
       ]
     },
     {
@@ -2217,6 +2682,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "Denominazione non disponibile nei dati ANAC"
+      ],
+      "oggetto": "DIREZIONE TECNICA E SUPPORTO AL RUP",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B97J19000090002"
       ]
     },
     {
@@ -2226,7 +2697,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "GECO S.R.L.S. SOCIETA' UNIPERSONALE"
-      ]
+      ],
+      "oggetto": "MANUTENZIONE STRAORDINARIA PER RECUPERO E RIFUNZIONALIZZAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B9873912B6",
@@ -2235,7 +2709,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ENILIVE S.P.A."
-      ]
+      ],
+      "oggetto": "BUONI CARBURANTI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B98709C204",
@@ -2244,7 +2721,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "A. FABIO CARS S.R.L. CON SOCIO UNICO"
-      ]
+      ],
+      "oggetto": "IMPLEMETAZIONE AUTOPARCO COMUNALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B980B65B92",
@@ -2253,6 +2733,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARLO BOERO"
+      ],
+      "oggetto": "PNRR PER LA PRESENTAZIONE DI PROPOSTE PER LA MESSA IN SICUREZZA E/O REALIZZAZIONE DI MENSE SCOLASTICHE, DA FINANZIARE NELL'AMBITO DEL PNNR, MISSIONE 4 - ISTRUZIONE E RICERCA - COMPONENTE 1 -POTENZIAMENTO DELL'OFFERTA DEI SERVIZI DI ISTRUZIONE: DAGLI ASILI NIDO ALLE UNIVERSITÀ - INVESTIMENTO 1.2: PIANO DI ESTENSIONE DEL TEMPO PIENO E MENSE, FINANZIATO DALL'UNIONE EUROPEA - NEXT GENERATION EU. - REALIZZAZIONE DI UNA MENSA SCOLASTICA E CUCINA PRESSO LA SCUOLA DELL'INFANZIA DEL PLESSO SCOLASTICO VIA VERGA I.C. MONTESSORI CUP B27G24000270006 - ACCATASTAMENTO IMMOBILE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B27G24000270006"
       ]
     },
     {
@@ -2262,7 +2748,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "IM.EL. ASCENSORI S.R.L."
-      ]
+      ],
+      "oggetto": "SERVIZIO DI MANUTENZIONE ORDINARIA COMPLETA DEGLI IMPIANTI ELEVATORI SERVOSCALE E PIATTAFORME INSTALLATI NEGLI EDIFICI E SCUOLE DI COMPETENZA COMUNALE PER IL PERIODO ANNO 2025/2026 (12MESI)",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B96B467FC3",
@@ -2271,7 +2760,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARUSO GIUSEPPE"
-      ]
+      ],
+      "oggetto": "INCARICO DI AGGIORNAMENTO DEGLI STUDI GEOLOGICI, COMPATIBILITÀ IDRAULICA, STUDIO DI INVARIANZA IDRAULICA E COMPILAZIONE SCHEDE DI COERENZA E SUPPORTO AL PUG",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B9601A8E3E",
@@ -2280,6 +2772,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "LO FARO ANNALISA"
+      ],
+      "oggetto": "L'AFFIDAMENTO DEL COORDINAMENTO DELLA SICUREZZA DEI LAVORI DI RIPRISTINO DELLE STRUTTURE E CONSOLIDAMENTO DELLA ZONA URBANA DI VIA SCUTO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B24H20002320001"
       ]
     },
     {
@@ -2289,7 +2787,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AMATO SIMONE"
-      ]
+      ],
+      "oggetto": "INCARICO DI AGGIORNAMENTO DELLO STUDIO AGRICOLO-FORESTALE E DI REDAZIONE DEGLI ELABORATI PER LA PROCEDURA DI VALUTAZIONE AMBIENTALE STRATEGICA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B95FE67ED4",
@@ -2298,6 +2799,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "IDEE S.R.L."
+      ],
+      "oggetto": "FORNITURA ARREDI DA CUCINA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B27G24000270006"
       ]
     },
     {
@@ -2307,7 +2814,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CONTRAFATTO SALVATORE"
-      ]
+      ],
+      "oggetto": "VERIFICA STATO DEI LAVORI CIMITERO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B930D2EA9C",
@@ -2316,7 +2826,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA"
-      ]
+      ],
+      "oggetto": "FORNITURA BENI ALIMENTARI NIDI D'INFANZIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B907AD83F6",
@@ -2325,7 +2838,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SAIMBENE VINCENZO"
-      ]
+      ],
+      "oggetto": "FORNITURA ED ALLESTIMENTO PALCHI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B902368C17",
@@ -2334,7 +2850,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AUTOLINEE REGIONALI S.R.L."
-      ]
+      ],
+      "oggetto": "TRASPORTO SCOLASTICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B9022407D4",
@@ -2343,7 +2862,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "INTELISANO MAICOL"
-      ]
+      ],
+      "oggetto": "MANUTENZIONE ORDINARIA NIDI D'INFANZIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B8F5415539",
@@ -2352,6 +2874,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AZ.LU.CE. S.R.L."
+      ],
+      "oggetto": "PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETOLEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2 - SPOSTAMENTO PALI E RETI DELLA PUBBLICA ILLUMINAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B23D22000190001"
       ]
     },
     {
@@ -2361,7 +2889,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MADRE TERRA DI FULVIO PEPI"
-      ]
+      ],
+      "oggetto": "LAVORI URGENTI DI MESSA IN SICUREZZA STRADALE, MANUTENZIONE, PULIZIA E SCERBATURE CENTRO URBANO DELLA CITTÀ DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B89CCDC448",
@@ -2370,7 +2901,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PLUXEE ITALIA SRL"
-      ]
+      ],
+      "oggetto": "BUONI PASTO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B897580CEA",
@@ -2379,6 +2913,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "DEDA NEXT S.R.L."
+      ],
+      "oggetto": "MISURA 1.3.1 PIATTAFORMA DIGITALE NAZIONALE DATI CONFERIMENTO DEI DATI RELATIVI AI NUMERI CIVICI GEOREFERENZIATI NELL'ARCHIVIO NAZIONALE DEI NUMERI CIVICI DELLE STRADE URBANE (ANNCSU) COMUNI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B71J25000520006"
       ]
     },
     {
@@ -2388,7 +2929,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MC SERVICE S.R.L."
-      ]
+      ],
+      "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE STRADALE, SEGNALETICA ORIZZONTALE E INTERVENTI DI SCERBATURA IN TUTTA LA VIABILITÀ DEL TERRITORIO COMUNALE DI CALTAGIRONE ANNI 2025/2026, AI SENSI DELLA'ART.59 DEL D.LGS N.36/2023.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B887B112DB",
@@ -2397,6 +2941,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARLO BOERO"
+      ],
+      "oggetto": "MANUTENZIONE MODIFICA E AMMODERNAMENTO DEL CPI DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B24J24000930002"
       ]
     },
     {
@@ -2406,7 +2956,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "INTERGREEN S.R.L."
-      ]
+      ],
+      "oggetto": "LAVORI DI RIQUALIFICAZIONE URBANA DI PIAZZA MUNICIPIO NEL CENTRO STORICO DEL COMUNE DI CALTAGIRONE - CUP G17H03000130001 - MODALITÀ DI SCELTA DEL CONTRAENTE PER FORNITURA E COLLOCAZIONE ARREDO URBANO.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B839979054",
@@ -2415,7 +2968,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "DOG VILLAGE S.R.L."
-      ]
+      ],
+      "oggetto": "CANILE RIFUGIO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B8F3056594",
@@ -2424,7 +2980,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PROJECT AUTOMATION S.P.A."
-      ]
+      ],
+      "oggetto": "NOLEGGIO SEMAFORICO INFRAZIONI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B8691D3695",
@@ -2433,7 +2992,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "WIND TRE S.P.A."
-      ]
+      ],
+      "oggetto": "SERVIZI DI TELEFONIA FISSA, DATI E ICT",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B857D5074D",
@@ -2442,6 +3004,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "DEDA NEXT S.R.L."
+      ],
+      "oggetto": "DIGITALIZZAZIONE DELLE PROCEDURE (SUAP & SUE) M1C1-2.2.3 PNRR",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B21F24000680006"
       ]
     },
     {
@@ -2451,6 +3020,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PAMPALLONA SALVATORE"
+      ],
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001- PROGETTAZIONE E DL STRUTTURALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29C25000000001"
       ]
     },
     {
@@ -2460,7 +3035,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VITO PRIOLO ARCHITETTO"
-      ]
+      ],
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001-PROGETTAZIONE E DL ARCHITETTONICA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B6E7DAB3FC",
@@ -2471,7 +3049,14 @@
         "BAIDEK S.R.L.",
         "SAITE S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "LAVORI DI AMMODERNAMENTO C.P.I. IN VIA SCILLAMÀ",
+      "procedura": "PROCEDURA APERTA",
+      "contratto": "LAVORI",
+      "pnrr": true,
+      "cup": [
+        "B24J24000930002"
+      ]
     },
     {
       "cig": "B84DD3ABE1",
@@ -2480,7 +3065,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AZ.LU.CE. S.R.L."
-      ]
+      ],
+      "oggetto": "RIPRISTINO IMPIANTO SEMAFORICO - CENTRALINA ELETTRONICA E LAMPADE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B8470FC8DE",
@@ -2489,6 +3077,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MAMMANA CARMELO"
+      ],
+      "oggetto": "LAVORI DI ADEGUAMENTO AGLI STANDARD SPORTIVI DEL PATTINODROMO COMUNALE TRA LE VIE BALATAZZE - FILIPPO PALADINI - FRANCESCO NIGRO - FRA UMILE DA PETRALIA SITO IN CALTAGIRONE - AFFIDAMENTO PER ATTIVITA DI SCERBATURA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B29H19000430002"
       ]
     },
     {
@@ -2498,6 +3092,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "REGALBUTO"
+      ],
+      "oggetto": "SERVIZI DI INGEGNERIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "pnrr": true,
+      "cup": [
+        "B28H25000570006"
       ]
     },
     {
@@ -2507,7 +3108,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ANTONIO ALESIO MAZZOTTA INGEGNERE CIVILE"
-      ]
+      ],
+      "oggetto": "ATTIVITÀ DI SUPPORTO UFFICIO URBANISTICA ALLA PROGETTAZIONE PER I PROCEDIMENTI DI RICLASSIFICAZIONE DELLE COSIDDETTE AREE BIANCHE - UFFICIO PIANO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B8162B1750",
@@ -2516,6 +3120,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MATAFU' PAOLA"
+      ],
+      "oggetto": "OPERE DI URBANIZZAZIONE DELLA GIACOMO MATTEOTTI MEDIANTE LA STABILIZZAZIONE DEL VERSANTE VERSO VALLE DI DETTA VIA. IN TERRTITORIO DI CALTAGIRONE. PER MESSA IN SICUREZZA DEL TERRITORIO COMUNALE E DELLA VIABILITÀ. DELLE VIE GIACOMO MATTEOTTI E VIA RE. CUP B25F25000140002 - SERVIZIO DI INGEGNERIA - DL - CSE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B25F25000140002"
       ]
     },
     {
@@ -2525,6 +3135,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARUSO GIUSEPPE"
+      ],
+      "oggetto": "OPERE DI URBANIZZAZIONE DELLA GIACOMO MATTEOTTI MEDIANTE LA STABILIZZAZIONE DEL VERSANTE VERSO VALLE DI DETTA VIA. IN TERRTITORIO DI CALTAGIRONE. PER MESSA IN SICUREZZA DEL TERRITORIO COMUNALE E DELLA VIABILITÀ. DELLE VIE GIACOMO MATTEOTTI E VIA RE. CUP B25F25000140002 - GEOLOGO E INDAGINI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B25F25000140002"
       ]
     },
     {
@@ -2534,6 +3150,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SCEBBA MARCO"
+      ],
+      "oggetto": "INTERVENTI DI MANUTENZIONE STRAORDINARIA PER LA MESSA IN SICUREZZA DEL PALAZZETTO DELLO SPORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE - DIREZIONE LAVORI E CSE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29H19000420002"
       ]
     },
     {
@@ -2543,7 +3165,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CHECKS S.P.A."
-      ]
+      ],
+      "oggetto": "AFFIDAMENTO DEL SERVIZIO DI VERIFICA MESSA A TERRA DEGLI EDIFICI E CABINE COMUNALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7AF8E5CC6",
@@ -2552,7 +3177,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SOMMAMED S.R.L."
-      ]
+      ],
+      "oggetto": "FORNITURA ALLESTIMENTO GRAFICHE E MONTAGGIO LAMPEGGIANTI E KIT AUDIO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B7F6E30FE8",
@@ -2561,7 +3189,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SERVIZI FORNITURE LAVORI INCLUSIONE-SOCIETA' COOPERATIVA SOCIALE"
-      ]
+      ],
+      "oggetto": "FORNITURA MATERIALE SCOLASTICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B7F0CCAFB8",
@@ -2570,7 +3201,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VITO PRIOLO ARCHITETTO"
-      ]
+      ],
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001-PROGETTAZIONE E DL ARCHITETTONICA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7F09D9257",
@@ -2579,7 +3213,11 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PAMPALLONA SALVATORE"
-      ]
+      ],
+      "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI-CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001- PROGETTAZIONE E DL STRUTTURALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "pnrr": true
     },
     {
       "cig": "B7E81AB14F",
@@ -2588,7 +3226,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "POLIZZI SIMONA"
-      ]
+      ],
+      "oggetto": "SERVIZIO UNICO POSTALIZZAZIONE DEI PREAVVISI DI ACCERTAMENTO TARI 2020 2021",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7C191B39E",
@@ -2597,7 +3238,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MARIO RUSSO"
-      ]
+      ],
+      "oggetto": "ALLESTIMENTO SCALA ILLUMINATA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7BB39F43E",
@@ -2606,7 +3250,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PIROTECNICA D'AMPLO S.R.L."
-      ]
+      ],
+      "oggetto": "SPETTACOLI PIROTECNICI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7B8149A5F",
@@ -2615,7 +3262,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SATCOM S.R.L."
-      ]
+      ],
+      "oggetto": "FORNITURA DI APPARECCHI PER L'ACCERTAMENTO 186 E 187 CDS",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B7BF015916",
@@ -2624,7 +3274,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "EREDI FORMAGGIO GIUSEPPE DI GIOVANNI FORMAGGIO & C. S.N.C."
-      ]
+      ],
+      "oggetto": "IMPIANTI DI ILLUMINAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7AC7A4781",
@@ -2633,7 +3286,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "GULIZIA VALENTINA"
-      ]
+      ],
+      "oggetto": "SERVIZI PROMOZIONE PROGETTO ACOPE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7A606EB60",
@@ -2642,7 +3298,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AREA S.R.L."
-      ]
+      ],
+      "oggetto": "CONCESSIONE RISCOSSIONE COATTIVA TRIBUTI COMUNALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B78CF44E4D",
@@ -2651,7 +3310,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MESSINA DANILO"
-      ]
+      ],
+      "oggetto": "PROGETTO PER LA REALIZZAZIONE DEI LAVORI DI SISTEMAZIONE ESTERNA D'INGRESSO ALL'IMPIANTO SPORTIVO DI QUARTIERE CAMPETTO CAPPUCCINI IN VIA CAPPUCCINI CALTAGIRONE - SISTEMAZIONE DELL'AREA A VERDE NEL PENDIO SOTTOSTANTE L'INGRESSO - INCARICO DI GEOLOGO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B78CDDE6E1",
@@ -2660,7 +3322,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PAPPALARDO FORTUNATO"
-      ]
+      ],
+      "oggetto": "PROGETTO PER LA REALIZZAZIONE DEI LAVORI DI SISTEMAZIONE ESTERNA D'INGRESSO ALL'IMPIANTO SPORTIVO DI QUARTIERE CAMPETTO CAPPUCCINI IN VIA CAPPUCCINI CALTAGIRONE - SISTEMAZIONE DELL'AREA A VERDE NEL PENDIO SOTTOSTANTE L'INGRESSO - INCARICO DI COLLAUDATORE TECNICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B783F48C78",
@@ -2669,7 +3334,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "KIBERNETES S.R.L."
-      ]
+      ],
+      "oggetto": "CONTRATTO PER LA GESTIONE E LA MANUTENZIONE DEGLI APPLICATIVI KIBERNETES CONTABILE/PERSONALE ANNO 2024",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B76E67A1C6",
@@ -2678,7 +3346,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SELETEK S.R.L."
-      ]
+      ],
+      "oggetto": "SERVIZI SUPPORTO E CONSULENZA IN AMBITO ICT - CONCORSI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B77A83E848",
@@ -2687,7 +3358,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MAMMANA CARMELO"
-      ]
+      ],
+      "oggetto": "FORNITURA E MESSA A DIMORA DI PRATO A ROTOLI E RIPRISTINO IMPIANTO DI IRRIGAZIONE - DEL GIARDINO PUBBLICO VITTORIO EMANUELE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B6F9408A6A",
@@ -2696,7 +3370,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MARCOPOLO S.R.L."
-      ]
+      ],
+      "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B779B6D4B8",
@@ -2705,7 +3382,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "INTAV S.R.L."
-      ]
+      ],
+      "oggetto": "FONRITURA ALLESTIMENTO MATERIALI PER POLIZIA LOCALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B786C53828",
@@ -2714,7 +3394,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AUDIOTECH DI LIBERTO SOCIETÀ COOPERATIVA"
-      ]
+      ],
+      "oggetto": "SERVIZIO DI AMPLIFICAZIONE AUDIO E VIDEO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7731CEB6C",
@@ -2723,7 +3406,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ALEO ANTONINO"
-      ]
+      ],
+      "oggetto": "ADEGUAMENTO FUNZIONALE SALA IMMERSIVA SNAI CALATINO - AICA 48 SISTEMA SMART DI VALORIZZAZIONE CULTURALE E AMBIENTALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B77039DD1F",
@@ -2732,7 +3418,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "A. FABIO CARS S.R.L. CON SOCIO UNICO"
-      ]
+      ],
+      "oggetto": "FORNITURA VETTURE POLIZIA LOCALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B760184FF4",
@@ -2741,6 +3430,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "A.G.S. INFORMATICA E UFFICIO SOCIETA' COOPERATIVA"
+      ],
+      "oggetto": "ACQUISTO 12 ASUS VIVOBOOK",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B94H22000200006"
       ]
     },
     {
@@ -2750,7 +3446,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "INTAV S.R.L."
-      ]
+      ],
+      "oggetto": "FORNITURA KIT MATERIALE PER ALLESTIMENTO AUTOVETTURE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B75E182610",
@@ -2759,7 +3458,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MULTICAR S.P.A. GRUPPO AMARU'"
-      ]
+      ],
+      "oggetto": "FORNITURA DI UN VEICOLO PER LA POLIZIA LOCALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B7570EABBD",
@@ -2768,6 +3470,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "DEDA NEXT S.R.L."
+      ],
+      "oggetto": "ACQUISTO SOFTWARE AP-4-ANSC-2024",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B51F24004970006"
       ]
     },
     {
@@ -2777,7 +3486,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "EDIL GIULIANO S.R.L. SEMPLIFICATA"
-      ]
+      ],
+      "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEGLI EDIFICI E PLESSI SCOLASTICI DI PROPRIETÀ COMUNALE, ANNI 202/2026",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B74B9384AA",
@@ -2786,7 +3498,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MC SERVICE S.R.L."
-      ]
+      ],
+      "oggetto": "LAVORI DI MANUTENZIONE E SCERBATURE NELLE STRADE COMUNALI EXTRAURBANE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B72F339E66",
@@ -2795,7 +3510,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "FURFARO CESARE"
-      ]
+      ],
+      "oggetto": "FORNITURA DI DIVISE E ACCESSORI PER LA POLIZIA LOCALE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B725F914DD",
@@ -2804,7 +3522,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARLO BOERO"
-      ]
+      ],
+      "oggetto": "MANUTENZIONE , MODIFICA E AMMODERNAMENTO DEL CPI DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7256512BB",
@@ -2813,6 +3534,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ING. DI STEFANO GIUSEPPE"
+      ],
+      "oggetto": "AFFIDAMENTO INCARICO ISPETTORE DI CANTIERE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B23D22000190001"
       ]
     },
     {
@@ -2822,7 +3549,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "A2A ENERGIA S.P.A."
-      ]
+      ],
+      "oggetto": "ADESIONE CONSIP ENERGIA ELETTRICA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B717658EBA",
@@ -2831,6 +3561,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ALU' SALVATORE MARIA"
+      ],
+      "oggetto": "INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - PROGETTAZIONE DIREZIONE LAVORI, MISURA E CONTABILITÀ E CRE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B94H22000240006"
       ]
     },
     {
@@ -2840,7 +3576,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PACE MICHELANGELO"
-      ]
+      ],
+      "oggetto": "INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE COORDINAMENTO SICUREZZA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B7120AFE58",
@@ -2849,6 +3588,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CONTRAFATTO FRANCESCA ROMANA"
+      ],
+      "oggetto": "LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO - PROGETTAZIONE DIREZIONE LAVORI CONTABILITA CRE E COORDINAMENTO ALLA SICUREZZA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B94H22000200006"
       ]
     },
     {
@@ -2858,6 +3603,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "FRANCESCO GRASSI"
+      ],
+      "oggetto": "LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - PROGETTAZIONE DIREZIONE LAVORI CONTABILITA CRE E COORDINAMENTO ALLA SICUREZZA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B94H22000220006"
       ]
     },
     {
@@ -2867,7 +3618,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "RUSSO MARIO"
-      ]
+      ],
+      "oggetto": "REALIZZAZIONE LA LUMINARIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B72BB6A069",
@@ -2876,7 +3630,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AZ.LU.CE. S.R.L."
-      ]
+      ],
+      "oggetto": "IMPIANTI DI ILLUMINAZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B720FC397D",
@@ -2885,7 +3642,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARUSO ALFIO"
-      ]
+      ],
+      "oggetto": "RECUPERO ARCHIVISTICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B6F812EBDF",
@@ -2894,7 +3654,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AB SERVICE DI ANGELO TROMBINO"
-      ]
+      ],
+      "oggetto": "SERVIZIO DI SUPPORTO PER LA GESTIONE DEL CUP",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B6ECDB400C",
@@ -2903,6 +3666,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SINERGIS S.R.L."
+      ],
+      "oggetto": "DIGITALIZZAZIONE DELLE PROCEDURE (SUAP & SUE) M1C1-2.2.3 PNRR",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B21F24000430006"
       ]
     },
     {
@@ -2912,6 +3682,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PERSEC S.R.L."
+      ],
+      "oggetto": "ACQISTO N.100 HARD DISK KIT FDS",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "pnrr": true,
+      "cup": [
+        "B94H22000220006"
       ]
     },
     {
@@ -2921,7 +3698,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CANNAVO' FRANCESCO"
-      ]
+      ],
+      "oggetto": "FONDO DI PROGETTAZIONE PER LA BONIFICA DEI SITI INQUINATI - AFFIDAMENTO INCARICO A PROFESSIONISTA PER SITO PORTELLA GIOIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B6AA0DF8D8",
@@ -2930,7 +3710,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PATERNITI BARBINO ROSALINDA"
-      ]
+      ],
+      "oggetto": "RECUPERO ARCHIVISTICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B6914C0525",
@@ -2939,6 +3722,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "FILIPPO INFUSO"
+      ],
+      "oggetto": "AICA 7 SCUOLA SICURA COMUNE DI CALTAGIRONE INTERVENTO DI MESSA IN SICUREZZA E RIDISEGNO FUNZIONALE DELL I S C GIORGIO ARCOLEO SEDE CENTRALE VIA MADONNA DELLA VIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29E19001050006"
       ]
     },
     {
@@ -2948,6 +3737,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARFI' GIUSEPPE"
+      ],
+      "oggetto": "AICA 5 SCUOLA SICURA COMUNE DI CALTAGIRONE INTERVENTO DI MESSA IN SICUREZZA E RIDISEGNO FUNZIONALE DELL I S C ARCOLEO PLESSO FISICARA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29E19001060006"
       ]
     },
     {
@@ -2957,6 +3752,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SCOLLO GIULIANA"
+      ],
+      "oggetto": "AICA 47 - RIFUNZIONALIZZAZIONE DI TORRE SAN GREGORIO - AFFIDAMENTO DIREZIONE LAVORI - MISURA E CONTABILITÀ E CRE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29G19000450006"
       ]
     },
     {
@@ -2966,6 +3767,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CAROBENE SALVATORE"
+      ],
+      "oggetto": "AICA 47 - RIFUNZIONALIZZAZIONE DI TORRE SAN GREGORIO AFFIDAMENTO INCARICO COORDINATORE ALLA SICUREZZA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29G19000450006"
       ]
     },
     {
@@ -2975,6 +3782,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CAFICI SALVATORE"
+      ],
+      "oggetto": "AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PADRI CARMELITANI AFFIDAMENTO COORDINATORE ALLA SICUREZZA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29G19000440006"
       ]
     },
     {
@@ -2984,6 +3797,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CASTELLINO ANGELO"
+      ],
+      "oggetto": "AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PADRI CARMELITANI AFFIDAMENTO DIREZIONE LAVORI MISURA E CONTABILITA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29G19000440006"
       ]
     },
     {
@@ -2993,7 +3812,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "windtre"
-      ]
+      ],
+      "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B681E9503A",
@@ -3002,7 +3824,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "DAT S.R.L."
-      ]
+      ],
+      "oggetto": "SERVIZIO DI STAMPA , IMBUSTAMENTO E POSTALIZZAZIONE TARI 2024",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B6798664E1",
@@ -3011,6 +3836,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SEMINARA GIOVANNI"
+      ],
+      "oggetto": "LAVORI DI MESSA IN SICUREZZA DEI LOCALI E DELLE AULE DEL PLESSO SCOLASTICO PIERO GOBETTI SITO IN VIA PIERSANTI MATTARELLA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B22B25000150005"
       ]
     },
     {
@@ -3020,7 +3851,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "POSTE ITALIANE"
-      ]
+      ],
+      "oggetto": "POSTALIZZAZIONE E RITIRO CORRISPONDENZA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B6352C0307",
@@ -3029,6 +3863,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SAVATTERI MICHELE"
+      ],
+      "oggetto": "SERVIZIO PROFESSIONALE DI COORDINAMENTO DELLA SICUREZZA IN FASE ESECUTIVA PER I LAVORI DI AMMODERNAMENTO DELLO STADIO AGESILAO GRECO DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29H19000410002"
       ]
     },
     {
@@ -3038,6 +3878,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "STEFANIA PADALINO"
+      ],
+      "oggetto": "SERVIZIO PROFESSIONALE DI SUPPORTO TECNICO AL RUP IN FASE ESECUTIVA PER I LAVORI DI AMMODERNAMENTO DELLO STADIO AGESILAO GRECO DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "cup": [
+        "B29H19000410002"
       ]
     },
     {
@@ -3047,6 +3893,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ALEO ANTONINO"
+      ],
+      "oggetto": "REALIZZAZIONE DI UNA MENSA PRESSO LA SCUOLA DI INFANZIA MONTESSORI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI",
+      "cup": [
+        "B27G24000270006"
       ]
     },
     {
@@ -3056,7 +3908,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VINCENZO MORGANTI"
-      ]
+      ],
+      "oggetto": "INCARICO DI PROGETTAZIONE , DIREZIONE LAVORI , MISURA E CONTABILITÀ E CRE PER I LAVORI DI MESSA IN SICUREZZA DEI LOCALI E DELLE AULE DEL PLESSO SCOLASTICO PIERO GOBETTI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B615887380",
@@ -3065,7 +3920,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "LABCONSULENZE S.R.L."
-      ]
+      ],
+      "oggetto": "RISCOSSIONE COATTIVA RUOLI 2020 E 2021 E CDS",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B60FED0A86",
@@ -3074,7 +3932,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VILLA SERENA DI ISABELLE SEYNS"
-      ]
+      ],
+      "oggetto": "ORGANIZZAZIONE FIERE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B604A6DE67",
@@ -3083,7 +3944,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "windtre"
-      ]
+      ],
+      "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B60264CDE3",
@@ -3092,7 +3956,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "GESTIONI E SERVIZI SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA (S.R.L.S.)"
-      ]
+      ],
+      "oggetto": "MANUTENZIONE VERDE PUBBLICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B5DF1CE878",
@@ -3101,6 +3968,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MAIOLICHE ARTISTICHE DI GIORGIO & IVANO ALEMANNA S.R.L"
+      ],
+      "oggetto": "AFFIDAMENTO DELLA FORNITURA DI RIVESTIMENTI CERAMICI RIFERITI AL PROGETTO DI RIQUALIFICAZIONE URBANA DELLA SCALINATA DI VIA GURGONE NEL QUARTIERE ACQUANUOVA NEL CENTRO STORICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B29J21002720001"
       ]
     },
     {
@@ -3110,6 +3983,12 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "LBC SOCIETA' COOPERATIVA ARTIGIANA"
+      ],
+      "oggetto": "AFFIDAMENTO DELLA FORNITURA DI RIVESTIMENTI CERAMICI RIFERITI AL PROGETTO DI RIQUALIFICAZIONE URBANA DELLA SCALINATA DI VIA LO NOBILE NEL QUARTIERE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE",
+      "cup": [
+        "B29J21002710001"
       ]
     },
     {
@@ -3119,7 +3998,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "STUDIO CONTINO"
-      ]
+      ],
+      "oggetto": "ASSISTENZA E MANUTENZIONE SOFTWARE PRESENZE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B5C46BB9AC",
@@ -3128,7 +4010,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ENEL ENERGIA SPA"
-      ]
+      ],
+      "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMUNALI E P.I.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B5BFF4D797",
@@ -3137,7 +4022,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "LAROCCA MULTISERVIZI S.R.L. UNIPERSONALE"
-      ]
+      ],
+      "oggetto": "LAVORI DI COMPLETAMENTO PER LA REALIZZAZIONE DI UN PARCHEGGIO DI INTERSCAMBIO IN PIAZZA RISORGIMENTO - CALTAGIRONE - CUP: B12B20000000002 (FONDI DI CUI ALLA L.R. 3/2016, ART. 47, E SS.MM.II., REG.TO DALLA RAGIONERIA CENTRALE PRESSO L'ASSESSORATO REGIONALE DELLE INFRASTRUTTURE E DELLA MOBILITÀ CAPITOLO 672484, IMPEGNO N.3/2020)",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B5A7498E9C",
@@ -3146,7 +4034,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ECOH MEDIA S.R.L."
-      ]
+      ],
+      "oggetto": "SOFTWARE DI GESTIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B5B919B199",
@@ -3155,7 +4046,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ENEL ENERGIA SPA"
-      ]
+      ],
+      "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMUNALI E P.I.",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B5B6BF0BEE",
@@ -3164,7 +4058,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "KIBERNETES S.R.L."
-      ]
+      ],
+      "oggetto": "PROGETTO AGGIORNAMENTO INVENTARIO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B587F0CAE2",
@@ -3173,7 +4070,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "E.P. - SOCIETA' PER AZIONI"
-      ]
+      ],
+      "oggetto": "BUONI PASTO CARTACEI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B5960DA1EA",
@@ -3182,7 +4082,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SAVATORE MATTIA"
-      ]
+      ],
+      "oggetto": "MANUTENZIONE IMPIANTI TERMICI E POMPE DI CALORE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B57C1F71D3",
@@ -3191,7 +4094,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SIKUEL S.R.L."
-      ]
+      ],
+      "oggetto": "RINNOVO ASSISTENZA SOFTWARE 2025",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B576C697B7",
@@ -3200,7 +4106,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "AB SERVICE DI ANGELO TROMBINO"
-      ]
+      ],
+      "oggetto": "SERVIZI SUPPORTO E CONSULENZA CUP",
+      "procedura": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B57233C4C2",
@@ -3209,7 +4118,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PAPPALARDO FORTUNATO"
-      ]
+      ],
+      "oggetto": "COLLAUDO AMMINISTRATIVO LAVORI DI RESTAURO DEL GIARDINO PUBBLICO VITTORIO EMANUELE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B60DAF214F",
@@ -3218,6 +4130,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "UNIVERSITA' DEGLI STUDI DI CATANIA"
+      ],
+      "oggetto": "ONSULENZA TECNICO-SCIENTIFICA SPECIALISTICA A SUPPORTO DELLA DIREZIONE ARTISTICA RELATIVA AL PROGETTO DI MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO-SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO INSERITO NEL PIANO URBANO INTEGRATO RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINOONSULENZA TECNICO-SCIENTIFICA SPECIALISTICA A SUPPORTO DELLA DIREZIONE ARTISTICA RELATIVA AL PROGETTO DI MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO-SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO INSERITO NEL PIANO URBANO INTEGRATO RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "pnrr": true,
+      "cup": [
+        "B23D22000190001"
       ]
     },
     {
@@ -3227,7 +4146,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "BELVEDERE LUIGI"
-      ]
+      ],
+      "oggetto": "PROGETTO PER SEGNALETICA ILLUSTRATIVA E PUBBLICAZIONE TURISTICO ITINERANTE CULTURALE DEL GIARDINO PUBBLICO VITTORIO EMANUELE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B57CA4B135",
@@ -3236,7 +4158,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MALANDRINO GUENDALINA"
-      ]
+      ],
+      "oggetto": "SERVIZIO DI CONSULENZA GESTIONE RETRIBUZIONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B5567DF4C5",
@@ -3245,7 +4170,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "PERETTI S.R.L."
-      ]
+      ],
+      "oggetto": "FORNITURA NUMERO DIECI DEFIBRILLATORI SEMI AUTOMATICI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B54D5C0F86",
@@ -3254,7 +4182,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "KIBERNETES S.R.L."
-      ]
+      ],
+      "oggetto": "CONTRATTO PER LA GESTIONE E LA MANUTENZIONE DEGLI APPLICATIVI KIBERNETES CONTABILE/PERSONALE ANNO 2024",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B54CF7E586",
@@ -3263,7 +4194,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VOLATILE BERNARDO S.R.L."
-      ]
+      ],
+      "oggetto": "FORNITURA DI UN MEZZO D'OPERA, DI TIPO FULL ELETTICO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B53D6B57B2",
@@ -3272,7 +4206,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "ISTITUTO PER LA RICERCA SOCIALE SOCIETA' COOPERATIVA"
-      ]
+      ],
+      "oggetto": "INCARICO VALUTATORE ESTERNO PER IL PROGETTO POLITEIA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B53970CEFA",
@@ -3281,7 +4218,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MEDIA BROKER SRL"
-      ]
+      ],
+      "oggetto": "FORNITURA POLIZZE ASSICURATIVE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B53854C928",
@@ -3290,7 +4230,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "DOMENICO AMOROSO"
-      ]
+      ],
+      "oggetto": "CONSULENZA PER LAVORI DI RESTAURO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B533715DA6",
@@ -3299,7 +4242,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "IMPIANTI S.R.R. ATO 4 CALTANISSETTA PROVINCIA SUD S.R.L."
-      ]
+      ],
+      "oggetto": "CONFERIMENTO RIFIUTI INDIFFERENZIATI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B531CFB380",
@@ -3308,7 +4254,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "VI.RO SRL"
-      ]
+      ],
+      "oggetto": "LAVORI DI MANUTENZIONE STRADALE SEGNALETICA ORIZZONTALE E INTERVENTI DI SCERBATURA IN TUTTA LA VIABILITA DEL TERRITORIO COMUNALE DI CALTAGIRONE ANNI 2024 2025",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B52D36AE01",
@@ -3317,7 +4266,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "LAURIA ROBERTO"
-      ]
+      ],
+      "oggetto": "PROGETTAZIONE ESECUTIVA MANUTENZIONE STRAORDINARIA VIA CRISTOFORO COLOMBO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B52820FB06",
@@ -3326,7 +4278,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "EMMEDI DI MONTELEONE GIACOMO S.A.S."
-      ]
+      ],
+      "oggetto": "PROGETTO DI RIPRISTINO E MESSA IN SICUREZZA DELL'AREA DI INGRESSO AL CAMPETTO CAPPUCCINI IN VIA CAPPUCCINI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B527F16708",
@@ -3335,7 +4290,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "CARLO BOERO"
-      ]
+      ],
+      "oggetto": "PREDISPOSIZIONE PROGETTO ESECUTIVO LAVORI MENSA SCOLASTICA SCUOLA VERGA",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B52651D81A",
@@ -3344,7 +4302,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "MAMMANA CARMELO"
-      ]
+      ],
+      "oggetto": "MANUTENZIONE, REALIZZAZIONE SEGNALETICA ORIZZONTALE E INTERVENTI DI SCERBATURA NELLA ZONA INDUSTRIALE DI CALTAGIRONE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B525B053B9",
@@ -3353,7 +4314,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SAGONE FRANCESCO"
-      ]
+      ],
+      "oggetto": "PROGETTAZIONE DELLA RIGENERAZIONE URBANA DI PIAZZA INNOCENZO MARCINNO E DELLA SCALINATA DI VIA DISCESA VERDUMAI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B52175CDF8",
@@ -3362,7 +4326,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "windtre"
-      ]
+      ],
+      "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B51B11CCDA",
@@ -3371,7 +4338,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "FURFARO MASSIMO"
-      ]
+      ],
+      "oggetto": "FORNITURA DIVISE PROTEZIONE CIVILE",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B520D70DE5",
@@ -3380,7 +4350,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "windtre"
-      ]
+      ],
+      "oggetto": "SERVIZI DI FONIA E CONNETTIVITÀ",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI"
     },
     {
       "cig": "B4EA2EB0C4",
@@ -3389,7 +4362,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "RINNOVAPA S.R.L."
-      ]
+      ],
+      "oggetto": "FORNITURA SOFTWARE GESTIONE VERBALI",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B4E9FB8CE4",
@@ -3399,7 +4375,10 @@
       "fornitori": [
         "RINNOVAPA S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "FORNITURA DISPOSITIVO PER LA VELOCITA'",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B82C8A4AE7",
@@ -3408,7 +4387,10 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "SAEM FER SRL"
-      ]
+      ],
+      "oggetto": "STRATEGIA NAZIONALE DELLE AREE INTERNE (SNAI) - PO FESR 2014/2020 - AREA INTERNA CALATINO - D.L. N. 120/21 CONVERTITO IN LEGGE N. 155/21, ART. 4 C. 2 - INTERVENTI DI PREVENZIONE INCENDI COMUNE DI CALTAGIRONE - DELIBERAZIONE GIUNTA REGIONALE DELLA REGIONE SICILIANA N. 143 DEL 30 MARZO 2023 - PREVENZIONE INCENDI BOSCHIVI - ACQUISTO MEZZI ANTINCENDIO NELL'AREA SIC-ITA070005-BOSCO DI SANTO PIETRO, IN TERRITORIO DEL COMUNE DI CALTAGIRONE (CT).",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "FORNITURE"
     },
     {
       "cig": "B27F22C910",
@@ -3418,7 +4400,10 @@
       "fornitori": [
         "DELTA G & I S.R.L."
       ],
-      "origine": "ANAC, file mensile"
+      "origine": "ANAC, file mensile",
+      "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEGLI EDIFICI E PLESSI SCOLASTICI DI PROPRIETA' COMUNALE, ANNI 2024/2026 (ART.59 DEL D.LGS. N.36/2023)",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "LAVORI"
     },
     {
       "cig": "B5E3FD4B88",
@@ -3427,6 +4412,13 @@
       "attribuzione": "single-operator",
       "fornitori": [
         "RTP MAROTTA CAPOGRUPPO MIRIZZI ARCH. ASSOCIATI ING. CIFARELLI ING. CATANIA MANDANTI"
+      ],
+      "oggetto": "RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETO-LEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2 - CUP B23D22000190001 - LOTTO GEOGRAFICO 6 MESSINA- CATANIA-PALERMO - SUBLOTTO PRESTAZIONALE 3 LAVORI - CLUSTER Q1 MESSINA- CATANIAPALERMO - AFFIDAMENTO INCARICO REDAZIONE VARIANTE AL PROGETTO",
+      "procedura": "AFFIDAMENTO DIRETTO",
+      "contratto": "SERVIZI",
+      "pnrr": true,
+      "cup": [
+        "B23D22000190001"
       ]
     }
   ],
@@ -4241,5 +5233,137 @@
         }
       ]
     }
+  },
+  "procedure": {
+    "anno": "2025",
+    "nota": "CIG pubblicati nell'anno dal Comune e dai Comuni di confronto (file annuali ANAC dei CIG, esclusi i cancellati): quanti e per quale importo a base di gara con affidamento diretto.",
+    "enti": [
+      {
+        "nome": "Caltagirone",
+        "codiceFiscale": "82000230878",
+        "popolazione": 35610,
+        "cig": 187,
+        "diretti": 150,
+        "importoCentesimi": 1545121474,
+        "importoDirettiCentesimi": 1011944502
+      },
+      {
+        "nome": "Acireale",
+        "codiceFiscale": "81000970871",
+        "popolazione": 50505,
+        "cig": 273,
+        "diretti": 215,
+        "importoCentesimi": 2930917600,
+        "importoDirettiCentesimi": 1170999086
+      },
+      {
+        "nome": "Paternò",
+        "codiceFiscale": "00243770872",
+        "popolazione": 44954,
+        "cig": 147,
+        "diretti": 120,
+        "importoCentesimi": 2338697111,
+        "importoDirettiCentesimi": 1006228299
+      },
+      {
+        "nome": "Misterbianco",
+        "codiceFiscale": "80006270872",
+        "popolazione": 48878,
+        "cig": 204,
+        "diretti": 170,
+        "importoCentesimi": 2025199354,
+        "importoDirettiCentesimi": 908623054
+      },
+      {
+        "nome": "Adrano",
+        "codiceFiscale": "80001490871",
+        "popolazione": 33781,
+        "cig": 175,
+        "diretti": 157,
+        "importoCentesimi": 4702867237,
+        "importoDirettiCentesimi": 650390413
+      },
+      {
+        "nome": "Belpasso",
+        "codiceFiscale": "80008430870",
+        "popolazione": 28177,
+        "cig": 132,
+        "diretti": 105,
+        "importoCentesimi": 601522062,
+        "importoDirettiCentesimi": 370975851
+      },
+      {
+        "nome": "Gela",
+        "codiceFiscale": "82000890853",
+        "popolazione": 70856,
+        "cig": 197,
+        "diretti": 103,
+        "importoCentesimi": 1618131837,
+        "importoDirettiCentesimi": 574528677
+      },
+      {
+        "nome": "Caltanissetta",
+        "codiceFiscale": "80001130857",
+        "popolazione": 58343,
+        "cig": 175,
+        "diretti": 151,
+        "importoCentesimi": 3526823650,
+        "importoDirettiCentesimi": 1110884432
+      },
+      {
+        "nome": "Niscemi",
+        "codiceFiscale": "82002100855",
+        "popolazione": 24885,
+        "cig": 49,
+        "diretti": 46,
+        "importoCentesimi": 290058467,
+        "importoDirettiCentesimi": 169190425
+      },
+      {
+        "nome": "Enna",
+        "codiceFiscale": "00100490861",
+        "popolazione": 25332,
+        "cig": 184,
+        "diretti": 156,
+        "importoCentesimi": 11093058739,
+        "importoDirettiCentesimi": 559212696
+      },
+      {
+        "nome": "Piazza Armerina",
+        "codiceFiscale": "00046540860",
+        "popolazione": 20619,
+        "cig": 155,
+        "diretti": 118,
+        "importoCentesimi": 1270118538,
+        "importoDirettiCentesimi": 356886113
+      },
+      {
+        "nome": "Vittoria",
+        "codiceFiscale": "82000830883",
+        "popolazione": 64649,
+        "cig": 227,
+        "diretti": 208,
+        "importoCentesimi": 675825667,
+        "importoDirettiCentesimi": 446168520
+      },
+      {
+        "nome": "Modica",
+        "codiceFiscale": "00175500883",
+        "popolazione": 53485,
+        "cig": 101,
+        "diretti": 82,
+        "importoCentesimi": 917805411,
+        "importoDirettiCentesimi": 267928215
+      },
+      {
+        "nome": "Augusta",
+        "codiceFiscale": "81002050896",
+        "popolazione": 34703,
+        "cig": 256,
+        "diretti": 220,
+        "importoCentesimi": 2624712260,
+        "importoDirettiCentesimi": 1333223395
+      }
+    ]
   }
 }

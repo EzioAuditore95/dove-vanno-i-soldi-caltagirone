@@ -16,6 +16,7 @@ export const CITTA = {
   cap: config.citta.cap,
   istat: config.citta.istat,
   ipa: config.citta.ipa,
+  codiceFiscale: config.citta.codiceFiscale,
   pec: config.citta.pec,
   accessoCivicoUrl: config.citta.accessoCivicoUrl,
   regione: config.citta.regione.nome,

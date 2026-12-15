@@ -325,6 +325,15 @@ export const FAQ: Gruppo[] = [
         ],
         vedi: { href: "/appalti", testo: "Appalti del Comune" },
       },
+      {
+        id: "affidamento-diretto",
+        domanda: "Cos'è un «affidamento diretto»? È legale?",
+        risposta: [
+          "Nell'affidamento diretto il Comune sceglie l'operatore senza una gara, anche senza confrontare più preventivi. Il Codice dei contratti pubblici (decreto legislativo 36/2023, articolo 50) lo ammette sotto 150.000 euro per i lavori e sotto 140.000 euro per servizi e forniture: è una procedura legale e molto usata.",
+          "Nelle altre procedure (aperta, ristretta, negoziata) più operatori presentano un'offerta. Se una quota molto alta degli appalti passa per affidamento diretto, conta meno la concorrenza: vale la pena chiedere come il Comune sceglie a chi affidare e se ruota gli operatori, come chiede il Codice.",
+        ],
+        vedi: { href: "/appalti", testo: "Appalti del Comune" },
+      },
     ],
   },
   {
@@ -490,6 +499,7 @@ export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"]],
   Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"]],
   PNRR: [["pnrr", "PNRR e ReGiS"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
+  Appalti: [["affidamento-diretto", "affidamento diretto"], ["aggiudicazione", "aggiudicazione e CIG"], ["mediana", "mediana"]],
   "Fondi europei": [["coesione", "politiche di coesione"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
   Personale: [["personale-stabile", "dipendenti stabili"], ["conto-annuale", "Conto annuale"]],
   Patrimonio: [["censimento-immobili", "censimento degli immobili pubblici"]],

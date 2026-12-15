@@ -25,6 +25,10 @@ export const DOCUMENTI_PER_AREA: Record<Area, string[]> = {
     "il cronoprogramma aggiornato dei progetti in ritardo, con le cause del ritardo e le scadenze previste",
     "gli atti di aggiudicazione e gli eventuali provvedimenti di proroga",
   ],
+  Appalti: [
+    "l'elenco degli affidamenti diretti dell'ultimo anno, con oggetto, operatore, importo e motivazione della scelta dell'operatore",
+    "gli atti con cui il Comune applica il principio di rotazione degli affidamenti (art. 49 del D.Lgs. 36/2023) e l'elenco degli operatori consultati",
+  ],
   Personale: [
     "il piano triennale dei fabbisogni di personale (sezione del PIAO) in vigore e la dotazione organica",
     "le cessazioni e le assunzioni degli ultimi tre anni, per area e categoria",

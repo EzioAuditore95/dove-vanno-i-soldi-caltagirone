@@ -185,6 +185,46 @@ class AnacTest(unittest.TestCase):
         for k in ("riepilogo", "fornitori", "aggiudicazioni", "avvertenze", "estratto", "fonte"):
             self.assertEqual(una[k], due[k], k)
 
+    def test_unisci_aggiunge_oggetto_procedura_e_cup(self):
+        salvati = self.mesi()
+        salvati["mesi"][0]["cig"] = {"B2": {"oggetto": "LAVORI SCUOLA", "procedura": "AFFIDAMENTO DIRETTO", "contratto": "LAVORI", "pnrr": True}}
+        salvati["storico"] = {"letti": {}, "cig": {"A1": {"oggetto": "VECCHIO", "procedura": "PROCEDURA APERTA", "contratto": "SERVIZI", "pnrr": False}}}
+        salvati["cup"] = {"cig": {"B2": ["J1"]}}
+        salvati["confrontoProcedure"] = {"anno": "2025", "enti": [{"nome": "X", "cig": 3}]}
+        out, _ = anac.unisci(self.base(), salvati)
+        per_cig = {a["cig"]: a for a in out["aggiudicazioni"]}
+        self.assertEqual(per_cig["B2"]["oggetto"], "LAVORI SCUOLA")
+        self.assertEqual((per_cig["B2"]["procedura"], per_cig["B2"]["contratto"], per_cig["B2"]["pnrr"], per_cig["B2"]["cup"]), ("AFFIDAMENTO DIRETTO", "LAVORI", True, ["J1"]))
+        self.assertEqual((per_cig["A1"]["oggetto"], per_cig["A1"]["procedura"]), ("VECCHIO", "PROCEDURA APERTA"))
+        self.assertNotIn("pnrr", per_cig["A1"])
+        self.assertNotIn("oggetto", per_cig["B5"])
+        self.assertEqual(out["procedure"]["anno"], "2025")
+        # Rifare l'unione non lascia dettagli vecchi
+        salvati["cup"] = {"cig": {}}
+        due, _ = anac.unisci(out, salvati)
+        self.assertNotIn("cup", next(a for a in due["aggiudicazioni"] if a["cig"] == "B2"))
+
+    def test_dettaglio_cig(self):
+        d = anac.dettaglio_cig({"oggetto_lotto": " LAVORI  DI   RIPARAZIONE ", "importo_lotto": "1234.5", "data_pubblicazione": "2025-03-01 00:00",
+                                "tipo_scelta_contraente": "AFFIDAMENTO DIRETTO", "oggetto_principale_contratto": "LAVORI", "FLAG_PNRR_PNC": "1"})
+        self.assertEqual((d["oggetto"], d["importoLottoCentesimi"], d["pubblicazione"], d["procedura"], d["contratto"], d["pnrr"]),
+                         ("LAVORI DI RIPARAZIONE", 123450, "2025-03-01", "AFFIDAMENTO DIRETTO", "LAVORI", True))
+
+    def test_denominazione_vuota_non_unisce_operatori_diversi(self):
+        salvati = self.mesi()
+        m = salvati["mesi"][0]
+        m["aggiudicazioni"].append({"cig": "B6", "id": "5", "data": "2026-03-04", "esito": "AGGIUDICATA", "importoCentesimi": 100})
+        m["aggiudicatari"] += [{"cig": "B2", "id": "9", "codiceFiscale": "9", "denominazione": "", "ruolo": "x"},
+                               {"cig": "B6", "id": "5", "codiceFiscale": "8", "denominazione": "", "ruolo": "x"}]
+        m["aggiudicatari"] = [s for s in m["aggiudicatari"] if not (s["cig"] == "B2" and s["denominazione"])]
+        out, _ = anac.unisci(self.base(), salvati)
+        senza = [f for f in out["fornitori"] if f["nome"] == anac.SENZA_NOME]
+        self.assertEqual([f["aggiudicazioni"] for f in senza], [1, 1])
+        self.assertNotIn("", [f["nome"] for f in out["fornitori"]])
+
+    def test_mesi_indietro(self):
+        self.assertEqual(anac.mesi_indietro("2026-02", 3), ["2026-02", "2026-01", "2025-12", "2025-11"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { isComune, pnrr } from "@/lib/dati";
+import { isComune, linkAppalti, pnrr } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
@@ -130,7 +130,7 @@ export default function PnrrPage() {
               importo: attribuito(p),
               filtri: { gestione: delComune ? "Il Comune" : "Altri enti", missione: p.missioneDescrizione, stato: p.stato },
               celle: [
-                { t: leggibile(p.titolo), href: `https://www.opencup.gov.it/portale/web/opencup/home/progetto/-/cup/${p.cup}`, tag: delComune ? "Comune" : undefined, nota: `${p.submisura} · CUP ${p.cup}` },
+                { t: leggibile(p.titolo), href: `https://www.opencup.gov.it/portale/web/opencup/home/progetto/-/cup/${p.cup}`, tag: delComune ? "Comune" : undefined, nota: `${p.submisura} · CUP ${p.cup}`, extra: linkAppalti(p.cup) },
                 { t: leggibile(p.soggettoAttuatore) },
                 { t: euro(attribuito(p)), v: attribuito(p) },
                 {

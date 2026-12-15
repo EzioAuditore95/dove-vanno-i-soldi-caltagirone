@@ -26,6 +26,10 @@ async function pagineDallaSitemap() {
   const xml = await (await fetch(`${SITO}/sitemap.xml`)).text();
   const pagine = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   if (pagine.length === 0) throw new Error("Sitemap vuota o non raggiungibile");
+  // Le schede degli operatori non sono nella sitemap (non indicizzate): se ne controlla una.
+  const appalti = await (await fetch(`${SITO}/appalti`)).text();
+  const scheda = appalti.match(/href="(\/appalti\/operatori\/[^"#?]+)"/)?.[1];
+  if (scheda) pagine.push(scheda);
   return [...new Set(pagine)];
 }
 

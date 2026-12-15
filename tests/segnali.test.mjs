@@ -19,6 +19,12 @@ const dati = () => ({
   pagamenti: load("pagamenti"),
   opencoesione: load("opencoesione"),
   rifiuti: load("rifiuti"),
+  appalti: (() => {
+    const a = load("appalti");
+    const enti = a.procedure.enti;
+    const citta = enti.find((e) => e.codiceFiscale === CITTA.codiceFiscale);
+    return { procedure: { anno: a.procedure.anno, enti: [citta, ...enti.filter((e) => e !== citta)] } };
+  })(),
 });
 const byId = (segnali, id) => segnali.find((s) => s.id === id);
 
@@ -169,4 +175,16 @@ test("rifiuti: senza dati ISPRA nessuna regola sui rifiuti", () => {
   const d = dati();
   delete d.rifiuti;
   assert.ok(![...calcolaSegnali(d), ...calcolaCoseCheVanno(d)].some((x) => x.area === "Rifiuti"));
+});
+
+test("appalti: quota dell'importo affidata direttamente contro la mediana dei Comuni di confronto", () => {
+  const d = dati();
+  const s = byId(calcolaSegnali(d), "affidamenti-diretti");
+  assert.ok(s);
+  assert.equal(s.dato, "65% dell'importo dei CIG del 2025 con affidamento diretto");
+  assert.equal(s.confronto, "mediana di 13 Comuni di confronto 40% (26 punti in più)");
+  assert.equal(byId(calcolaCoseCheVanno(d), "affidamenti-diretti-pochi"), undefined);
+  // Senza abbastanza Comuni di confronto il punto non compare.
+  d.appalti.procedure.enti = d.appalti.procedure.enti.slice(0, 5);
+  assert.equal(byId(calcolaSegnali(d), "affidamenti-diretti"), undefined);
 });

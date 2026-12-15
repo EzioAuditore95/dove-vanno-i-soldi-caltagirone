@@ -24,9 +24,11 @@ export const SOGLIE = {
   ritardoPagamenti: 0,
   /** Calo del debito commerciale scaduto, per segnalarlo tra le cose che vanno bene. */
   caloDebito: -25,
+  /** Quota dell'importo dei CIG affidata direttamente, in punti percentuali sopra (o sotto) la mediana dei Comuni di confronto. */
+  direttiPunti: 15,
 } as const;
 
-export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti" | "Rifiuti";
+export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Appalti" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti" | "Rifiuti";
 
 export type Segnale = {
   id: string;
@@ -62,6 +64,24 @@ function rifiuti(d: DatiSegnali) {
 }
 const fonteRifiuti = (anno: number) => `ISPRA · Catasto nazionale rifiuti ${anno}`;
 
+type EnteProcedure = { nome: string; codiceFiscale: string; cig: number; importoCentesimi: number; importoDirettiCentesimi: number };
+
+/** Quota dell'importo dei CIG dell'anno affidata direttamente: il Comune contro la mediana dei Comuni di confronto. */
+function affidamentiDiretti(d: DatiSegnali) {
+  const p = d.appalti?.procedure;
+  if (!p || p.enti.length < 2) return null;
+  const quota = (e: EnteProcedure) => (e.importoDirettiCentesimi / e.importoCentesimi) * 100;
+  const [citta, ...altri] = p.enti;
+  // Con meno di 20 CIG nell'anno la quota dipende da pochi contratti: quei Comuni restano fuori.
+  const confronto = altri.filter((e) => e.cig >= 20 && e.importoCentesimi > 0);
+  if (citta.cig < 20 || citta.importoCentesimi <= 0 || confronto.length < 5) return null;
+  const q = quota(citta);
+  const med = mediana(confronto.map(quota));
+  return { anno: p.anno, q, med, n: confronto.length, cig: citta.cig, scarto: q - med };
+}
+
+const fonteProcedure = (anno: string) => `ANAC · banca dati dei contratti pubblici, CIG ${anno}`;
+
 export type DatiSegnali = {
   /** Il Comune: nome per i testi e codice IPA per trovarlo nelle fonti. */
   citta: { nome: string; ipa: string };
@@ -79,6 +99,8 @@ export type DatiSegnali = {
     }[];
   };
   rifiuti?: { obiettivoDifferenziata: number; anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[] };
+  /** CIG dell'ultimo anno completo: il Comune per primo, poi i Comuni di confronto. */
+  appalti?: { procedure?: { anno: string; enti: EnteProcedure[] } };
   opencoesione?: {
     dataDati: string | null;
     progetti: { stato: string | null; finePrevista: string | null; comuni: number; delComune: boolean; finanziamentoCentesimi: number | null; pagamentiCentesimi: number | null }[];
@@ -401,6 +423,22 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
     });
   }
 
+  // ---------------------------------------------------------------- Appalti
+  const ad = affidamentiDiretti(d);
+  if (ad && ad.scarto >= SOGLIE.direttiPunti) {
+    out.push({
+      id: "affidamenti-diretti",
+      area: "Appalti",
+      titolo: "Più appalti affidati senza gara che nei Comuni simili",
+      dato: `${percentuale(ad.q)} dell'importo dei CIG del ${ad.anno} con affidamento diretto`,
+      confronto: `mediana di ${ad.n} Comuni di confronto ${percentuale(ad.med)} (${Math.round(ad.scarto)} punti in più)`,
+      spiegazione:
+        "L'affidamento diretto è legale sotto 150.000 euro per i lavori e 140.000 per servizi e forniture, ma non mette in concorrenza più operatori. La quota è calcolata sull'importo a base di gara di tutti i CIG pubblicati nell'anno.",
+      domanda: "Con quali criteri il Comune sceglie gli operatori negli affidamenti diretti, e come applica la rotazione prevista dal Codice dei contratti?",
+      fonte: fonteProcedure(ad.anno),
+      link: "/appalti#procedure",
+    });
+  }
   return out;
 }
 
@@ -475,6 +513,21 @@ export function calcolaCoseCheVanno(d: DatiSegnali): Segnale[] {
         link: "/comune#pagamenti",
       });
     }
+  }
+
+  const ad = affidamentiDiretti(d);
+  if (ad && ad.scarto <= -SOGLIE.direttiPunti) {
+    out.push({
+      id: "affidamenti-diretti-pochi",
+      area: "Appalti",
+      titolo: "Meno appalti affidati senza gara che nei Comuni simili",
+      dato: `${percentuale(ad.q)} dell'importo dei CIG del ${ad.anno} con affidamento diretto`,
+      confronto: `mediana di ${ad.n} Comuni di confronto ${percentuale(ad.med)} (${Math.round(-ad.scarto)} punti in meno)`,
+      spiegazione: "Una quota più bassa vuol dire che una parte maggiore dell'importo passa per procedure in cui più operatori presentano un'offerta.",
+      domanda: "Le gare hanno avuto più offerte, e con quali ribassi?",
+      fonte: fonteProcedure(ad.anno),
+      link: "/appalti#procedure",
+    });
   }
   return out;
 }
