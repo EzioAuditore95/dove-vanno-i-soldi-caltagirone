@@ -30,6 +30,7 @@ const dati = () => ({
   debitiFuoriBilancio: JSON.parse(readFileSync(new URL("../src/data/comune/registro/debiti-fuori-bilancio.json", import.meta.url), "utf8")),
   rendiconto: JSON.parse(readFileSync(new URL("../src/data/comune/registro/rendiconto-verifica.json", import.meta.url), "utf8")),
   incarichiLegali: JSON.parse(readFileSync(new URL("../src/data/comune/registro/incarichi-legali.json", import.meta.url), "utf8")),
+  attiVerifica: JSON.parse(readFileSync(new URL("../src/data/comune/registro/atti-verifica.json", import.meta.url), "utf8")),
   oggi: "2026-12-18",
 });
 const byId = (segnali, id) => segnali.find((s) => s.id === id);
@@ -320,4 +321,19 @@ test("TARI: il punto scatta senza pagoPA o senza piano finanziario", () => {
   const d = dati();
   d.rendiconto = { ...d.rendiconto, tari: { ...d.rendiconto.tari, pagoPA: true, pianoFinanziarioApprovato: true } };
   assert.equal(byId(calcolaSegnali(d), "tari-pagopa"), undefined);
+});
+
+test("quinto giro: coesione in scadenza, vecchi cicli, canile, indennità ed energia", () => {
+  const segnali = calcolaSegnali(dati());
+  const scad = byId(segnali, "coesione-in-scadenza");
+  assert.ok(scad, "manca il punto sui progetti in scadenza");
+  assert.match(scad.dato, /entro il 28 febbraio 2027/);
+  const vecchi = byId(segnali, "coesione-vecchi-cicli");
+  assert.match(vecchi.dato, /^16 progetti del Comune dei cicli 2000-2006 e 2007-2013/);
+  const canile = byId(segnali, "servizio-in-proroga-canile");
+  assert.match(canile.dato, /^proroghe dal 15 dicembre 2021, poi 3 affidamenti diretti per 355\.122/);
+  assert.match(canile.confronto, /400\.000/);
+  const ind = byId(segnali, "indennita-amministratori");
+  assert.match(ind.dato, /nel 2025/);
+  assert.ok(byId(segnali, "energia-elettrica"));
 });

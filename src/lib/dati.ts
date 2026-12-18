@@ -27,6 +27,8 @@ import rendicontoVerificaJson from "@/data/comune/registro/rendiconto-verifica.j
 import type { VerificaRendiconto } from "./rendiconto";
 import incarichiLegaliJson from "@/data/comune/registro/incarichi-legali.json";
 import type { RegistroLegali } from "./incarichi-legali";
+import attiVerificaJson from "@/data/comune/registro/atti-verifica.json";
+import type { VerificaAtti } from "./atti-verifica";
 import type { Verifica } from "./amministratori";
 import type { AnnoPerlapa, Incarico } from "./incarichi";
 
@@ -48,11 +50,11 @@ export type AnnoVoci = {
   anno: number;
   ultimoMese: number;
   completo: boolean;
-  citta: EnteVoci & { voci: { codice: string; voce: string; centesimi: number }[] };
-  confronto: EnteVoci[];
+  citta: EnteVoci & { voci: { codice: string; voce: string; centesimi: number }[]; vociConfronto: { codice: string; centesimi: number }[] };
+  confronto: (EnteVoci & { vociConfronto: { codice: string; centesimi: number }[] })[];
   gestioneCommissariale: { nome: string; dal: string; al: string | null; totaleCentesimi: number; macro: { codice: string; centesimi: number }[] }[];
 };
-export const voci = vociJson as unknown as Dataset & { macroaggregati: Record<string, string>; anni: AnnoVoci[] };
+export const voci = vociJson as unknown as Dataset & { macroaggregati: Record<string, string>; vociConfronto: Record<string, string>; anni: AnnoVoci[] };
 export const ultimoAnnoVoci = voci.anni.filter((a) => a.completo).at(-1)!;
 
 /** Lo "scontrino": pagamenti del Comune per abitante, voce per voce, nell'ultimo anno completo. */
@@ -351,6 +353,8 @@ export const debitiFuoriBilancio = debitiFuoriBilancioJson as unknown as Registr
 export const rendiconto = rendicontoVerificaJson as unknown as VerificaRendiconto;
 /** Incarichi ad avvocati conferiti dal Comune, letti nel registro degli atti. */
 export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
+/** Proroghe, indennità, atti in regime di dissesto e transazioni, letti nel registro degli atti. */
+export const attiVerifica = attiVerificaJson as unknown as VerificaAtti;
 
 export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
@@ -364,7 +368,7 @@ export const ultimoAggiornamento: string | null =
 
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza, debitiFuoriBilancio, rendiconto, incarichiLegali,
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza, debitiFuoriBilancio, rendiconto, incarichiLegali, attiVerifica,
   // La data dell'ultimo aggiornamento dei dati, non l'orologio: lo specchietto resta uguale a ogni build con gli stessi dati.
   oggi: [ultimoAggiornamento?.slice(0, 10), trasparenza.verificatoIl].filter((x): x is string => !!x).sort().at(-1),
   appalti: { procedure: ordinaProcedure(appalti.procedure), aggiudicazioni: appalti.aggiudicazioni } } as unknown as DatiSegnali;

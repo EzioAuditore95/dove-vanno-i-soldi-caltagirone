@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { opencoesione, type ProgettoCoesione } from "@/lib/dati";
-import { euro, euroMln, numero, percentuale } from "@/lib/format";
+import { data, euro, euroMln, leggibile, numero, percentuale } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
 import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
 import { anteprimaFondi } from "@/lib/righe-fondi";
+import { inScadenza, REGOLE_COESIONE, vecchiCicli } from "@/lib/coesione";
 
 export const metadata: Metadata = {
   title: "Fondi europei e di coesione",
@@ -44,6 +45,8 @@ export default function FondiEuropeiPage() {
   const perStato = raggruppa(qui, (p) => p.stato ?? "Non indicato");
   const perTema = raggruppa(qui, (p) => p.tema ?? "Non indicato").slice(0, 10);
   const anteprima = anteprimaFondi();
+  const scadenza = inScadenza(tutti, opencoesione.dataDati);
+  const vecchi = vecchiCicli(tutti);
   const perCiclo = raggruppa(qui, (p) => p.ciclo || "Non indicato").sort((a, b) => a.nome.localeCompare(b.nome));
 
   return (
@@ -81,6 +84,8 @@ export default function FondiEuropeiPage() {
       <IndicePagina
         voci={[
           ["riepilogo", "Per stato e ciclo"],
+          ...(scadenza.progetti.length > 0 ? [["in-scadenza", "In scadenza"] as [string, string]] : []),
+          ...(vecchi.progetti.length > 0 ? [["vecchi-cicli", "Vecchi cicli ancora aperti"] as [string, string]] : []),
           ["temi", "Per tema"],
           ["elenco", "Tutti i progetti"],
         ]}
@@ -110,6 +115,87 @@ export default function FondiEuropeiPage() {
           <p className="note">Ogni ciclo dura sette anni, ma gli enti possono pagare i progetti anche dopo.</p>
         </div>
       </section>
+
+      {scadenza.progetti.length > 0 && (
+        <section className="section" id="in-scadenza">
+          <div className="section-head">
+            <h2>Progetti del Comune in scadenza e quasi senza pagamenti</h2>
+            <p>
+              {numero(scadenza.progetti.length)} progetti del Comune hanno la fine prevista entro il {data(scadenza.limite)} ({REGOLE_COESIONE.mesiScadenza} mesi dalla data
+              dei dati) e al {data(opencoesione.dataDati)} erano pagati per meno del {REGOLE_COESIONE.quotaPagata}%: {euroMln(scadenza.finanziamento)} assegnati,{" "}
+              {euro(scadenza.pagato)} pagati. Se un progetto non si chiude in tempo il finanziamento può essere revocato; può anche darsi che i pagamenti ci
+              siano e non siano ancora registrati.
+            </p>
+          </div>
+          <div className="table-wrap" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Progetto</th>
+                  <th>Fondo</th>
+                  <th>Stato</th>
+                  <th>Fine prevista</th>
+                  <th className="n">Assegnato</th>
+                  <th className="n">Pagato</th>
+                </tr>
+              </thead>
+              <tbody>
+                {scadenza.progetti.map((p) => (
+                  <tr key={p.codice}>
+                    <td>{p.link ? <a href={p.link}>{leggibile(p.titolo)}</a> : leggibile(p.titolo)}</td>
+                    <td>{p.fondo ?? ""}</td>
+                    <td>{p.stato}</td>
+                    <td>{p.finePrevista ? data(p.finePrevista) : "non indicata"}</td>
+                    <td className="n">{euro(fin(p))}</td>
+                    <td className="n">{euro(pag(p))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">Domanda per il Comune: questi progetti si chiudono in tempo? Se no, è stata chiesta una proroga o i fondi vanno persi?</p>
+        </section>
+      )}
+
+      {vecchi.progetti.length > 0 && (
+        <section className="section" id="vecchi-cicli">
+          <div className="section-head">
+            <h2>Progetti dei vecchi cicli ancora aperti</h2>
+            <p>
+              {numero(vecchi.progetti.length)} progetti del Comune finanziati nei cicli {REGOLE_COESIONE.cicliChiusi.join(" e ")}, chiusi da anni, risultano ancora in
+              corso o non avviati: {euroMln(vecchi.finanziamento)} assegnati, {euroMln(vecchi.finanziamento - vecchi.pagato)} non pagati. Dovrebbero essere conclusi o
+              revocati: spesso è solo un dato non aggiornato nel sistema di monitoraggio.
+            </p>
+          </div>
+          <div className="table-wrap" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Progetto</th>
+                  <th>Ciclo</th>
+                  <th>Stato</th>
+                  <th>Fine prevista</th>
+                  <th className="n">Assegnato</th>
+                  <th className="n">Pagato</th>
+                </tr>
+              </thead>
+              <tbody>
+                {vecchi.progetti.map((p) => (
+                  <tr key={p.codice}>
+                    <td>{p.link ? <a href={p.link}>{leggibile(p.titolo)}</a> : leggibile(p.titolo)}</td>
+                    <td>{p.ciclo}</td>
+                    <td>{p.stato}</td>
+                    <td>{p.finePrevista ? data(p.finePrevista) : "non indicata"}</td>
+                    <td className="n">{euro(fin(p))}</td>
+                    <td className="n">{euro(pag(p))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">Domanda per il Comune: questi progetti sono conclusi, revocati o fermi? Chi deve aggiornare i dati?</p>
+        </section>
+      )}
 
       <section className="section" id="temi">
         <div className="panel">

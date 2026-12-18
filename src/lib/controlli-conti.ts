@@ -137,3 +137,57 @@ export function debitoNonComunicato(comuni: ComuneDebito[], ipa: string): Debito
       return { periodo: x.periodo, centesimi: x.centesimi, comunicatoDa: stesso.filter((y) => y.tipo && y.tipo !== NON_COMUNICATO).length, enti: stesso.length };
     });
 }
+
+/** Una voce del quinto livello pagata dal Comune e dai Comuni di confronto (voci.json, vociConfronto). */
+export type VoceConfrontata = {
+  anno: number;
+  completo: boolean;
+  euro: number;
+  perAbitante: number;
+  /** Mediana dei Comuni di confronto che hanno pagamenti nella voce: chi ha zero la registra altrove. */
+  mediana: number;
+  /** Scarto dalla mediana, per cento. */
+  scarto: number;
+  /** Posizione del Comune tra chi ha pagamenti nella voce (1 = spende di più per abitante). */
+  posizione: number;
+  enti: number;
+  /** Comuni di confronto senza pagamenti nella voce. */
+  senzaVoce: number;
+};
+
+type EnteConVoci = EnteVoci & { vociConfronto?: { codice: string; centesimi: number }[] };
+
+const voceAbitante = (e: EnteConVoci, codice: string) => {
+  const c = e.vociConfronto?.find((v) => v.codice === codice);
+  return c === undefined ? null : c.centesimi / 100 / e.popolazione;
+};
+
+/** La voce per abitante, anno per anno, contro la mediana dei Comuni di confronto. */
+export function voceConfrontata(anni: { anno: number; completo: boolean; citta: EnteConVoci; confronto: EnteConVoci[] }[], codice: string): VoceConfrontata[] {
+  const out: VoceConfrontata[] = [];
+  for (const a of anni) {
+    const pa = voceAbitante(a.citta, codice);
+    if (pa === null) continue;
+    const tutti = a.confronto.map((e) => voceAbitante(e, codice)).filter((v): v is number => v !== null);
+    const altri = tutti.filter((v) => v > 0);
+    if (altri.length < 5) continue;
+    const med = mediana(altri);
+    out.push({
+      anno: a.anno,
+      completo: a.completo,
+      euro: pa * a.citta.popolazione,
+      perAbitante: pa,
+      mediana: med,
+      scarto: ((pa - med) / med) * 100,
+      posizione: 1 + altri.filter((v) => v > pa).length,
+      enti: altri.length + 1,
+      senzaVoce: tutti.length - altri.length,
+    });
+  }
+  return out;
+}
+
+/** Oggetto dei CIG di fornitura di energia elettrica (edifici e illuminazione pubblica). */
+export const OGGETTO_ENERGIA = /ENERGIA ELETTRICA|CONSIP ENERGIA/i;
+/** Voce SIOPE dell'energia elettrica. */
+export const VOCE_ENERGIA = "1.03.02.05.004";

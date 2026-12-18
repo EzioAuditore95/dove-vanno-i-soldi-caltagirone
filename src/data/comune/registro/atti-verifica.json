@@ -1,0 +1,66 @@
+{
+  "titolo": "Atti letti nel registro del Comune: servizi in proroga, indennità, dissesto e transazioni",
+  "verificatoIl": "2026-12-18",
+  "prossimoControllo": "2027-03-31",
+  "fonte": {
+    "nome": "Amministrazione trasparente, provvedimenti degli organi di indirizzo politico",
+    "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvOrgani"
+  },
+  "nota": "Atti trovati con la ricerca per parole nel registro degli organi politici (Consiglio, Giunta, sindaco). Niente nomi di persone: per le transazioni solo il tipo di controparte. Il registro non riporta gli importi.",
+  "serviziInProroga": [
+    {
+      "id": "canile",
+      "servizio": "Cattura, ricovero e mantenimento dei cani randagi (canile rifugio)",
+      "cercaInAnac": "CANILE|RANDAG",
+      "ricerche": ["cani randagi", "canile"],
+      "atti": [
+        { "tipo": "Ordinanza contingibile e urgente", "numero": 103, "data": "2021-12-15", "oggetto": "Proroga del servizio per due mesi" },
+        { "tipo": "Ordinanza contingibile e urgente", "numero": 24, "data": "2023-02-22", "oggetto": "Proroga del servizio per due mesi dal 1° marzo 2023" }
+      ],
+      "ultimoAffidamentoMesi": 3
+    }
+  ],
+  "indennita": {
+    "voce": "1.03.02.01.001",
+    "norma": "Art. 13, comma 51, della legge regionale 25 maggio 2022, n. 13",
+    "spiegazione": "La legge regionale porta le indennità di sindaco, vicesindaco, assessori e presidente del Consiglio ai livelli fissati per legge; la Regione dà un contributo e il Comune adegua le indennità «fino alla concorrenza» di quel contributo.",
+    "atti": [
+      { "tipo": "Delibera di Giunta", "numero": 217, "data": "2021-12-06", "oggetto": "Determinazione delle indennità del sindaco e della Giunta" },
+      { "tipo": "Delibera di Giunta", "numero": 114, "data": "2024-12-12", "oggetto": "Adeguamento delle indennità fino alla concorrenza del contributo regionale (D.A. n. 92/2024)" },
+      { "tipo": "Delibera di Giunta", "numero": 27, "data": "2025-03-05", "oggetto": "Adeguamento delle indennità e variazione di bilancio (D.A. n. 92/2024)" },
+      { "tipo": "Delibera di Giunta", "numero": 85, "data": "2026-10-06", "oggetto": "Conferma dell'adeguamento e richiesta del contributo regionale (D.A. n. 507/2026)" }
+    ]
+  },
+  "attiDissesto": {
+    "ricerca": "250 comma 2",
+    "spiegazione": "Durante il dissesto, finché non c'è un bilancio stabilmente riequilibrato, l'art. 250, comma 2 del TUEL vuole che le spese non previste siano approvate dal Consiglio; spesso la Giunta le adotta d'urgenza e il Consiglio le ratifica dopo. Il conteggio comprende sia le delibere d'urgenza sia le ratifiche.",
+    "perAnno": [
+      { "anno": 2022, "atti": 56 },
+      { "anno": 2023, "atti": 40 },
+      { "anno": 2024, "atti": 48 },
+      { "anno": 2025, "atti": 73 },
+      { "anno": 2026, "atti": 0 }
+    ]
+  },
+  "transazioni": {
+    "ricerca": "transazione",
+    "atti": [
+      { "numero": 3, "data": "2021-01-14", "controparte": "impresa", "nota": "presa d'atto di una transazione del 2020" },
+      { "numero": 7, "data": "2021-01-14", "controparte": "associazione", "nota": "presa d'atto di una transazione del 2020" },
+      { "numero": 10, "data": "2021-01-14", "controparte": "impresa", "nota": "presa d'atto di una transazione del 2020" },
+      { "numero": 26, "data": "2021-01-28", "controparte": "privato cittadino", "nota": null },
+      { "numero": 75, "data": "2021-04-28", "controparte": "privato cittadino", "nota": null },
+      { "numero": 78, "data": "2021-04-28", "controparte": "privato cittadino", "nota": null },
+      { "numero": 95, "data": "2021-05-20", "controparte": "professionista", "nota": null },
+      { "numero": 109, "data": "2021-06-07", "controparte": "impresa", "nota": null },
+      { "numero": 156, "data": "2022-08-05", "controparte": "cooperativa edilizia e professionista", "nota": "modificata con la delibera n. 197 del 21/10/2022" },
+      { "numero": 158, "data": "2022-08-08", "controparte": "impresa", "nota": null },
+      { "numero": 239, "data": "2022-12-19", "controparte": "cooperativa edilizia", "nota": null },
+      { "numero": 240, "data": "2022-12-19", "controparte": "professionista", "nota": null },
+      { "numero": 22, "data": "2025-02-21", "controparte": "impresa", "nota": "società che gestiva la sosta a pagamento; tariffe aggiornate con la delibera n. 175 del 17/11/2025" },
+      { "numero": 66, "data": "2025-05-13", "controparte": "privato cittadino", "nota": null },
+      { "numero": 67, "data": "2025-05-13", "controparte": "privato cittadino", "nota": null },
+      { "numero": 45, "data": "2026-04-22", "controparte": "avvocato", "nota": "compensi per incarichi di patrocinio legale del 2021" }
+    ]
+  }
+}

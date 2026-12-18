@@ -3,7 +3,8 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { chiaveNome, differenzeGiunta, documentiDi, giuntaInCarica, riepilogoDichiarazioni } from "@/lib/amministratori";
-import { amministratori, amministratoriVerifica as verifica, CITTA, type Amministratore } from "@/lib/dati";
+import { amministratori, amministratoriVerifica as verifica, attiVerifica, CITTA, voci, type Amministratore } from "@/lib/dati";
+import { VoceConfrontata } from "@/components/voce-confrontata";
 import { data, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -58,6 +59,7 @@ export default function AmministratoriPage() {
         voci={[
           ["giunta", "Giunta e liste"],
           ["consiglio", "Il consiglio comunale"],
+          ["indennita", "Indennità"],
           ["documenti", "Documenti"],
         ]}
       />
@@ -104,6 +106,33 @@ export default function AmministratoriPage() {
           <h2>Il consiglio comunale</h2>
         </div>
         <Elenco persone={consiglio} />
+      </section>
+
+      <section className="section" id="indennita">
+        <div className="section-head">
+          <h2>Quanto costano le indennità degli amministratori</h2>
+          <p>
+            Sono i compensi di sindaco, vicesindaco, assessori e presidente del Consiglio, pagati dal Comune.{" "}
+            {attiVerifica.indennita.norma}: {attiVerifica.indennita.spiegazione.charAt(0).toLowerCase() + attiVerifica.indennita.spiegazione.slice(1)}
+          </p>
+        </div>
+        <VoceConfrontata codice={attiVerifica.indennita.voce} />
+        <p className="note">
+          La mediana esclude i Comuni di confronto che non hanno pagamenti in questa voce: li registrano altrove.
+        </p>
+        <h3>Gli atti</h3>
+        <ul>
+          {attiVerifica.indennita.atti.map((a) => (
+            <li key={a.numero + a.data}>
+              {a.tipo} n. {a.numero} del {data(a.data)}: {a.oggetto}
+            </li>
+          ))}
+        </ul>
+        <p className="note">
+          Domanda per il Comune: quanto ha dato la Regione per le indennità e quanto paga il Comune con i suoi fondi? Atti letti il{" "}
+          {data(attiVerifica.verificatoIl)} nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
+        </p>
+        <Fonte dataset={voci} avvertenze={false} />
       </section>
 
       <section className="section" id="documenti">

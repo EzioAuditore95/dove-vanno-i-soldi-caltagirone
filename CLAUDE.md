@@ -9,7 +9,7 @@ Codice, nomi, commenti, commit e testi del sito sono in italiano. Rispondi in it
 - Ogni numero mostrato ha fonte, periodo e limiti (componente `src/components/fonte.tsx`, pagina `/fonti`).
 - Un dato insolito non è un'accusa: i segnali di "Cosa non va" nascono da regole e soglie fisse in `src/lib/segnali.ts`, con la domanda da fare al Comune.
 - Il Comune si sceglie solo in `scripts/comune.config.json`: mai scrivere a mano nome o codici del Comune in `src/` (lo controlla `tests/nomi-comune.test.mjs`).
-- I file in `src/data/comune/` sono generati dagli script, tranne quelli curati a mano dagli atti (`dissesto.json`, `corte-conti.json`, `registro/novita.json`, `registro/amministratori-verifica.json`, `registro/trasparenza-verifica.json`, `registro/debiti-fuori-bilancio.json`, `registro/rendiconto-verifica.json`, `registro/incarichi-legali.json`, `registro/incarichi-trasparenza.csv`). Non modificarli a mano: rilancia l'estrattore.
+- I file in `src/data/comune/` sono generati dagli script, tranne quelli curati a mano dagli atti (`dissesto.json`, `corte-conti.json`, `registro/novita.json`, `registro/amministratori-verifica.json`, `registro/trasparenza-verifica.json`, `registro/debiti-fuori-bilancio.json`, `registro/rendiconto-verifica.json`, `registro/incarichi-legali.json`, `registro/atti-verifica.json`, `registro/incarichi-trasparenza.csv`). Non modificarli a mano: rilancia l'estrattore.
 - Aliquote e tariffe del calcolatore sono in `src/lib/regole-fiscali.ts`, ognuna con il link alla fonte.
 - Next.js 16.4: le API possono differire da quanto sai. Prima di scrivere codice Next leggi la guida in `node_modules/next/dist/docs/` (vedi `AGENTS.md`).
 

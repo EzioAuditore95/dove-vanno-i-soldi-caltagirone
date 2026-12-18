@@ -43,9 +43,13 @@
     "7.02": "Uscite per conto terzi",
     "0.00": "Pagamenti da regolarizzare"
   },
+  "vociConfronto": {
+    "1.03.02.01.001": "Indennità degli organi istituzionali (sindaco, giunta, presidente del Consiglio)",
+    "1.03.02.05.004": "Energia elettrica"
+  },
   "estratto": {
     "repository": "https://www.siope.it/documenti/siope2/open/last",
-    "scaricato": "2026-12-12",
+    "scaricato": "2026-12-18",
     "file": [
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ANAGRAFICHE.zip",
@@ -65,7 +69,7 @@
       }
     ]
   },
-  "generato": "2026-12-12T13:23:48.898992+00:00",
+  "generato": "2026-12-18T15:44:51.716951+00:00",
   "anni": [
     {
       "anno": 2024,
@@ -137,6 +141,16 @@
           {
             "codice": "7.02",
             "centesimi": 445306893
+          }
+        ],
+        "vociConfronto": [
+          {
+            "codice": "1.03.02.01.001",
+            "centesimi": 38563107
+          },
+          {
+            "codice": "1.03.02.05.004",
+            "centesimi": 296282707
           }
         ],
         "voci": [
@@ -409,6 +423,16 @@
               "codice": "7.02",
               "centesimi": 215353395
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 81094824
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 205495094
+            }
           ]
         },
         {
@@ -472,6 +496,16 @@
             {
               "codice": "7.02",
               "centesimi": 266579104
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 55382559
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 146625889
             }
           ]
         },
@@ -537,6 +571,16 @@
               "codice": "7.02",
               "centesimi": 11336460
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 50039300
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 366545858
+            }
           ]
         },
         {
@@ -596,6 +640,16 @@
             {
               "codice": "7.01",
               "centesimi": 361049007
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 0
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
             }
           ]
         },
@@ -661,6 +715,16 @@
               "codice": "7.02",
               "centesimi": 8034941
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 21350706
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 99959748
+            }
           ]
         },
         {
@@ -725,6 +789,16 @@
               "codice": "7.02",
               "centesimi": 7284900
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 43153235
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 86959606
+            }
           ]
         },
         {
@@ -780,6 +854,16 @@
             {
               "codice": "7.02",
               "centesimi": 337821824
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 82699032
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 232627199
             }
           ]
         },
@@ -845,6 +929,16 @@
               "codice": "7.02",
               "centesimi": 295870803
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 14294931
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 142870408
+            }
           ]
         },
         {
@@ -905,6 +999,16 @@
               "codice": "7.02",
               "centesimi": 29317043
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 27872838
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 187136000
+            }
           ]
         },
         {
@@ -964,6 +1068,16 @@
             {
               "codice": "7.02",
               "centesimi": 267148436
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 19465019
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 36353305
             }
           ]
         },
@@ -1033,6 +1147,16 @@
               "codice": "7.02",
               "centesimi": 222865359
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 37922401
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 74045804
+            }
           ]
         },
         {
@@ -1101,6 +1225,16 @@
               "codice": "7.02",
               "centesimi": 3375968619
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 25692850
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 499643910
+            }
           ]
         },
         {
@@ -1161,6 +1295,16 @@
               "codice": "7.02",
               "centesimi": 136593105
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 35571804
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 104513834
+            }
           ]
         }
       ],
@@ -1186,6 +1330,16 @@
             {
               "codice": "1.10",
               "centesimi": 18682327
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 0
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
             }
           ]
         }
@@ -1261,6 +1415,16 @@
           {
             "codice": "7.02",
             "centesimi": 552106524
+          }
+        ],
+        "vociConfronto": [
+          {
+            "codice": "1.03.02.01.001",
+            "centesimi": 66569103
+          },
+          {
+            "codice": "1.03.02.05.004",
+            "centesimi": 289186640
           }
         ],
         "voci": [
@@ -1537,6 +1701,16 @@
               "codice": "7.02",
               "centesimi": 192692195
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 89305236
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 219690976
+            }
           ]
         },
         {
@@ -1600,6 +1774,16 @@
             {
               "codice": "7.02",
               "centesimi": 268698896
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 44499518
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 191200770
             }
           ]
         },
@@ -1669,6 +1853,16 @@
               "codice": "7.02",
               "centesimi": 11970336
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 56102262
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 252914241
+            }
           ]
         },
         {
@@ -1728,6 +1922,16 @@
             {
               "codice": "7.02",
               "centesimi": 612830
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 0
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
             }
           ]
         },
@@ -1793,6 +1997,16 @@
               "codice": "7.02",
               "centesimi": 9531635
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 19898208
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 110111832
+            }
           ]
         },
         {
@@ -1853,6 +2067,16 @@
               "codice": "7.02",
               "centesimi": 9541565
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 50077052
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 74994840
+            }
           ]
         },
         {
@@ -1908,6 +2132,16 @@
             {
               "codice": "7.02",
               "centesimi": 341291273
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 133569385
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 216420761
             }
           ]
         },
@@ -1981,6 +2215,16 @@
               "codice": "7.02",
               "centesimi": 242326877
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 14384726
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 114881124
+            }
           ]
         },
         {
@@ -2041,6 +2285,16 @@
               "codice": "7.02",
               "centesimi": 23760850
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 29249827
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 133635159
+            }
           ]
         },
         {
@@ -2096,6 +2350,16 @@
             {
               "codice": "7.02",
               "centesimi": 101163928
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 13909167
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 30557508
             }
           ]
         },
@@ -2160,6 +2424,16 @@
             {
               "codice": "7.02",
               "centesimi": 218518600
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 42112172
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
             }
           ]
         },
@@ -2229,6 +2503,16 @@
               "codice": "7.02",
               "centesimi": 1233511524
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 18872257
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 582959949
+            }
           ]
         },
         {
@@ -2289,6 +2573,16 @@
               "codice": "7.02",
               "centesimi": 49953578
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 36919468
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 106134801
+            }
           ]
         }
       ],
@@ -2314,6 +2608,16 @@
             {
               "codice": "1.10",
               "centesimi": 18877187
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 0
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
             }
           ]
         }
@@ -2393,6 +2697,16 @@
           {
             "codice": "7.02",
             "centesimi": 18094970
+          }
+        ],
+        "vociConfronto": [
+          {
+            "codice": "1.03.02.01.001",
+            "centesimi": 57059023
+          },
+          {
+            "codice": "1.03.02.05.004",
+            "centesimi": 211209848
           }
         ],
         "voci": [
@@ -2665,6 +2979,16 @@
               "codice": "7.02",
               "centesimi": 65954931
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 84983770
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 187098110
+            }
           ]
         },
         {
@@ -2720,6 +3044,16 @@
             {
               "codice": "7.02",
               "centesimi": 361203550
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 24793660
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 103967432
             }
           ]
         },
@@ -2789,6 +3123,16 @@
               "codice": "7.02",
               "centesimi": 20229983
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 54560016
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 230604173
+            }
           ]
         },
         {
@@ -2852,6 +3196,16 @@
             {
               "codice": "7.02",
               "centesimi": 749216
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 0
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
             }
           ]
         },
@@ -2917,6 +3271,16 @@
               "codice": "7.02",
               "centesimi": 15678082
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 19166449
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 70686874
+            }
           ]
         },
         {
@@ -2981,6 +3345,16 @@
               "codice": "7.02",
               "centesimi": 1085989633
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 42099282
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 59675144
+            }
           ]
         },
         {
@@ -3036,6 +3410,16 @@
             {
               "codice": "7.02",
               "centesimi": 275551778
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 131029604
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 192056577
             }
           ]
         },
@@ -3105,6 +3489,16 @@
               "codice": "7.02",
               "centesimi": 121231566
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 12858271
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 89802570
+            }
           ]
         },
         {
@@ -3165,6 +3559,16 @@
               "codice": "7.02",
               "centesimi": 5840488
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 27928136
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 137966374
+            }
           ]
         },
         {
@@ -3224,6 +3628,16 @@
             {
               "codice": "7.02",
               "centesimi": 185708245
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 20436632
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 23437207
             }
           ]
         },
@@ -3293,6 +3707,16 @@
               "codice": "7.02",
               "centesimi": 175873520
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 37398805
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
+            }
           ]
         },
         {
@@ -3361,6 +3785,16 @@
               "codice": "7.02",
               "centesimi": 246410133
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 18178194
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 222423823
+            }
           ]
         },
         {
@@ -3421,6 +3855,16 @@
               "codice": "7.02",
               "centesimi": 62018348
             }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 32750256
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 92727749
+            }
           ]
         }
       ],
@@ -3446,6 +3890,16 @@
             {
               "codice": "1.10",
               "centesimi": 65977715
+            }
+          ],
+          "vociConfronto": [
+            {
+              "codice": "1.03.02.01.001",
+              "centesimi": 0
+            },
+            {
+              "codice": "1.03.02.05.004",
+              "centesimi": 0
             }
           ]
         }
