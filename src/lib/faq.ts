@@ -232,6 +232,14 @@ export const FAQ: Gruppo[] = [
         ],
       },
       {
+        id: "ente-deficitario",
+        domanda: "Cosa vuol dire Comune «strutturalmente deficitario»?",
+        risposta: [
+          "Ogni anno il rendiconto riporta 8 parametri fissati dalla legge (decreto del 4 agosto 2023): spese rigide, incassi delle entrate proprie, anticipazioni di cassa non restituite, debiti, disavanzo, debiti fuori bilancio, capacità di riscossione.",
+          "Un Comune con almeno la metà dei parametri fuori soglia è «strutturalmente deficitario» (art. 242 del TUEL) e passa sotto controlli più stretti, per esempio sulla copertura dei costi dei servizi e sulle assunzioni. Non è il dissesto, ma un segnale di conti fragili.",
+        ],
+      },
+      {
         id: "debiti-accertati",
         domanda: "Cosa sono i «debiti accertati» (o «massa passiva»)?",
         risposta: [
@@ -367,6 +375,15 @@ export const FAQ: Gruppo[] = [
           "Per legge il Comune deve pubblicarli in Amministrazione trasparente, con nome, compenso e atto (art. 15 del D.Lgs. 33/2013), e comunicarli al Dipartimento della funzione pubblica (art. 53, comma 14, del D.Lgs. 165/2001), che li raccoglie nella banca dati Consulenti pubblici del portale PerlaPA. Pubblicazione e comunicazione sono condizioni perché l'incarico sia efficace e il compenso si possa pagare.",
         ],
         vedi: { href: "/incarichi", testo: "Incarichi di consulenza" },
+      },
+      {
+        id: "incarichi-legali",
+        domanda: "Perché contano gli incarichi agli avvocati?",
+        risposta: [
+          "Quando il Comune è chiamato in causa, o vuole fare causa, si affida di solito a un avvocato esterno con un provvedimento del Sindaco o della Giunta. Ogni incarico ha un costo, e se la causa è persa si aggiungono le spese di lite e i debiti fuori bilancio.",
+          "L'incarico legale è un contratto di servizi: ha un CIG e va pubblicato in Amministrazione trasparente con il compenso, tra i consulenti o tra i contratti pubblici secondo il tipo di incarico (D.Lgs. 33/2013 e D.Lgs. 36/2023). Senza questi dati non si può sapere quanto spende il Comune per il contenzioso.",
+        ],
+        vedi: { href: "/incarichi#legali", testo: "Incarichi agli avvocati" },
       },
     ],
   },
@@ -539,7 +556,7 @@ export const FAQ: Gruppo[] = [
 /** Le parole da capire per ogni area dei punti critici («Cosa non va»): [id della domanda, termine]. */
 export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Spesa: [["voce-economica", "voce economica"], ["cassa", "pagamenti di cassa"], ["mediana", "mediana"], ["comuni-simili", "Comuni simili"], ["fabbisogno-standard", "fabbisogno standard"], ["nac", "n.a.c."]],
-  Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"], ["anticipazione-tesoreria", "anticipazione di tesoreria"], ["debito-fuori-bilancio", "debito fuori bilancio"]],
+  Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"], ["anticipazione-tesoreria", "anticipazione di tesoreria"], ["debito-fuori-bilancio", "debito fuori bilancio"], ["ente-deficitario", "ente strutturalmente deficitario"]],
   Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"], ["da-regolarizzare", "da regolarizzare"]],
   PNRR: [["pnrr", "PNRR e ReGiS"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
   Appalti: [["affidamento-diretto", "affidamento diretto"], ["frazionamento", "frazionamento"], ["aggiudicazione", "aggiudicazione e CIG"], ["cup", "CUP"], ["mediana", "mediana"]],
@@ -549,7 +566,7 @@ export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Contesto: [["redditi-dichiarati", "reddito e IRPEF dichiarati"], ["addizionali", "addizionali"]],
   Pagamenti: [["tempi-pagamento", "tempo medio ponderato"], ["debito-scaduto", "debito scaduto"]],
   Trasparenza: [["amministrazione-trasparente", "Amministrazione trasparente"], ["debito-scaduto", "debito commerciale"], ["rendiconto", "rendiconto"], ["accesso-civico", "accesso civico"]],
-  Incarichi: [["incarichi-perlapa", "incarichi e PerlaPA"], ["accesso-civico", "accesso civico"]],
+  Incarichi: [["incarichi-perlapa", "incarichi e PerlaPA"], ["incarichi-legali", "incarichi agli avvocati"], ["accesso-civico", "accesso civico"]],
   Rifiuti: [["raccolta-differenziata", "raccolta differenziata"], ["costo-rifiuti", "costo del servizio"], ["tari", "TARI"], ["mediana", "mediana"]],
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
-import { CITTA, pagamenti, trasparenza as v } from "@/lib/dati";
+import { CITTA, pagamenti, rendiconto, trasparenza as v } from "@/lib/dati";
 import { data, euro, numero } from "@/lib/format";
 import { durata, ETICHETTE_STATO, obblighiDaGuardare, ritardoGiorni, TOLLERANZA_BILANCI_GIORNI } from "@/lib/trasparenza";
 
@@ -35,6 +35,7 @@ export default function TrasparenzaPage() {
           ["sezioni", "Le sezioni da completare"],
           ["bilanci", "Quando sono stati approvati i bilanci"],
           ["tempestivita", "I tempi di pagamento secondo il Comune"],
+          ["discordanze", "Numeri che non tornano"],
         ]}
       />
 
@@ -163,6 +164,54 @@ export default function TrasparenzaPage() {
               </p>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="section" id="discordanze">
+        <div className="section-head">
+          <h2>Numeri che non tornano tra documenti ufficiali</h2>
+          <p>
+            Nei documenti del rendiconto {rendiconto.anno} lo stesso dato compare con valori diversi. Non è per forza un errore nei conti, ma chi legge non sa quale numero
+            usare: è una domanda da fare al Comune e ai revisori.
+          </p>
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Dato</th>
+                <th scope="col">Un documento dice</th>
+                <th scope="col">Un altro dice</th>
+                <th scope="col">Cosa ne sappiamo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rendiconto.discordanze.map((x) => (
+                <tr key={x.tema}>
+                  <td>{x.tema}</td>
+                  <td>
+                    {x.a.valore}
+                    <br />
+                    <small className="muted">
+                      <a href={rendiconto.fonti[x.a.fonte]?.url}>{rendiconto.fonti[x.a.fonte]?.nome}</a>
+                    </small>
+                  </td>
+                  <td>
+                    {x.b.valore}
+                    <br />
+                    <small className="muted">
+                      <a href={rendiconto.fonti[x.b.fonte]?.url}>{rendiconto.fonti[x.b.fonte]?.nome}</a>
+                    </small>
+                  </td>
+                  <td>{x.nota}</td>
+                </tr>
+              ))}
+            </tbody>
+            <caption>
+              Letti negli allegati della {rendiconto.atto.charAt(0).toLowerCase() + rendiconto.atto.slice(1)}. Verificato il {data(rendiconto.verificatoIl)}. Gli altri numeri del
+              rendiconto sono in <Link href="/comune#rendiconto">Il rendiconto {rendiconto.anno}</Link>.
+            </caption>
+          </table>
         </div>
       </section>
     </div>

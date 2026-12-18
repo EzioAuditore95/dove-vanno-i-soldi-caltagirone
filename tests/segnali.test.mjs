@@ -28,6 +28,8 @@ const dati = () => ({
   })(),
   trasparenza: JSON.parse(readFileSync(new URL("../src/data/comune/registro/trasparenza-verifica.json", import.meta.url), "utf8")),
   debitiFuoriBilancio: JSON.parse(readFileSync(new URL("../src/data/comune/registro/debiti-fuori-bilancio.json", import.meta.url), "utf8")),
+  rendiconto: JSON.parse(readFileSync(new URL("../src/data/comune/registro/rendiconto-verifica.json", import.meta.url), "utf8")),
+  incarichiLegali: JSON.parse(readFileSync(new URL("../src/data/comune/registro/incarichi-legali.json", import.meta.url), "utf8")),
   oggi: "2026-12-18",
 });
 const byId = (segnali, id) => segnali.find((s) => s.id === id);
@@ -277,4 +279,29 @@ test("debiti fuori bilancio: il punto scatta da 10 atti in un anno", () => {
   const d = dati();
   d.debitiFuoriBilancio = { ...d.debitiFuoriBilancio, atti: d.debitiFuoriBilancio.atti.slice(0, 9) };
   assert.equal(byId(calcolaSegnali(d), "debiti-fuori-bilancio"), undefined);
+});
+
+test("parametri di deficitarietà: il punto scatta a un parametro dalla soglia", () => {
+  const s = byId(calcolaSegnali(dati()), "parametri-deficitari");
+  assert.match(s.dato, /^3 parametri su 8 fuori soglia nel rendiconto 2025: P2, P3, P8/);
+  assert.match(s.titolo, /a un passo/);
+  const d = dati();
+  d.rendiconto = { ...d.rendiconto, parametri: d.rendiconto.parametri.map((p) => (p.codice === "P8" ? { ...p, fuoriSoglia: false } : p)) };
+  assert.equal(byId(calcolaSegnali(d), "parametri-deficitari"), undefined);
+});
+
+test("recupero dell'evasione: il punto scatta quando nell'anno non si accerta nulla", () => {
+  const s = byId(calcolaSegnali(dati()), "recupero-evasione");
+  assert.match(s.dato, /^0\s€ accertati nel 2025 per il recupero dell'evasione di IMU e TARI, su 300\.000\s€ previsti/);
+  const d = dati();
+  d.rendiconto = { ...d.rendiconto, recuperoEvasione: d.rendiconto.recuperoEvasione.map((r) => ({ ...r, accertamentiCentesimi: 100 })) };
+  assert.equal(byId(calcolaSegnali(d), "recupero-evasione"), undefined);
+});
+
+test("incarichi agli avvocati: il punto scatta se molti negli atti e nessuno tra i consulenti", () => {
+  const s = byId(calcolaSegnali(dati()), "incarichi-legali");
+  assert.match(s.dato, /^61 incarichi ad avvocati negli atti del 2026 \(98 dal 1 luglio 2025\): nessuno è nell'elenco.*ha 2 CIG per servizi legali/);
+  const d = dati();
+  d.incarichi = { ...d.incarichi, incarichi: [...d.incarichi.incarichi, { nominativo: "Prova", descrizione: "Patrocinio legale in giudizio", anno: 2026 }] };
+  assert.equal(byId(calcolaSegnali(d), "incarichi-legali"), undefined);
 });

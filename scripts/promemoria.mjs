@@ -25,6 +25,10 @@ const trasparenza = JSON.parse(readFileSync(new URL("registro/trasparenza-verifi
 curati.push({ id: "registro/trasparenza-verifica", titolo: "Amministrazione trasparente: sezioni e date dei bilanci", prossimoControllo: trasparenza.prossimoControllo });
 const debitiFb = JSON.parse(readFileSync(new URL("registro/debiti-fuori-bilancio.json", cartella), "utf8"));
 curati.push({ id: "registro/debiti-fuori-bilancio", titolo: debitiFb.titolo, prossimoControllo: debitiFb.prossimoControllo });
+for (const f of ["rendiconto-verifica", "incarichi-legali"]) {
+  const r = JSON.parse(readFileSync(new URL(`registro/${f}.json`, cartella), "utf8"));
+  curati.push({ id: `registro/${f}`, titolo: r.titolo, prossimoControllo: r.prossimoControllo });
+}
 
 async function openBdap() {
   if (process.argv.includes("--senza-rete")) return null;
