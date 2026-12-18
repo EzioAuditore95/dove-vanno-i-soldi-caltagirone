@@ -17,9 +17,18 @@
         { "tipo": "Ordinanza contingibile e urgente", "numero": 103, "data": "2021-12-15", "oggetto": "Proroga del servizio per due mesi" },
         { "tipo": "Ordinanza contingibile e urgente", "numero": 24, "data": "2023-02-22", "oggetto": "Proroga del servizio per due mesi dal 1° marzo 2023" }
       ],
-      "ultimoAffidamentoMesi": 3
+      "ultimoAffidamentoMesi": 3,
+      "gara": { "tipo": "Delibera di Consiglio", "numero": 29, "data": "2026-06-09", "oggetto": "Convenzione con la centrale unica di committenza «Trinacria Sud» (capofila Comiso) per affidare il servizio per tre anni" }
     }
   ],
+  "sanzioni": {
+    "spiegazione": "Dal decreto del Prefetto del 30/10/2025 funziona un rilevatore fisso della velocità sulla strada statale 417. Su una strada che non è del Comune, metà dei proventi delle multe per eccesso di velocità spetta all'ente proprietario della strada (art. 142, comma 12-bis del codice della strada).",
+    "atti": [
+      { "tipo": "Delibera di Giunta", "numero": 180, "data": "2025-12-16", "oggetto": "Prelievo dal fondo di riserva per l'accertamento delle infrazioni con dispositivi fissi di rilevazione" },
+      { "tipo": "Delibera di Giunta", "numero": 54, "data": "2026-05-29", "oggetto": "Presa d'atto della fase sperimentale e prosecuzione del rilevamento della velocità sulla S.S. 417" },
+      { "tipo": "Delibera di Consiglio", "numero": 53, "data": "2026-08-11", "oggetto": "Convenzione con la centrale unica di committenza «Trinacria Sud» per la gara triennale di gestione delle infrazioni e della postazione fissa" }
+    ]
+  },
   "indennita": {
     "voce": "1.03.02.01.001",
     "norma": "Art. 13, comma 51, della legge regionale 25 maggio 2022, n. 13",

@@ -15,6 +15,7 @@ import { cassaTesoreria, debitoNonComunicato, REGOLE_CONTI, speseSenzaVoce } fro
 import { inScadenza, REGOLE_COESIONE, vecchiCicli } from "./coesione.ts";
 import { storiaServizio, type VerificaAtti } from "./atti-verifica.ts";
 import { voceConfrontata } from "./controlli-conti.ts";
+import { entrataConfrontata, entrateSparite, perequativi, REGOLE_ENTRATE, type AnnoEntrataControllo } from "./controlli-entrate.ts";
 import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
 
 export const SOGLIE = {
@@ -121,6 +122,8 @@ export type DatiSegnali = {
   incarichiLegali?: RegistroLegali;
   /** Proroghe, indennità, atti del dissesto e transazioni, dal registro degli atti. */
   attiVerifica?: VerificaAtti;
+  /** Incassi SIOPE per voce (entrate.json): fondo dello Stato, voci confrontate, voci della città. */
+  entrate?: { anni: AnnoEntrataControllo[] };
   /** Data del calcolo (AAAA-MM-GG): serve per le scadenze già passate rispetto alla data della fonte. */
   oggi?: string;
   /** Incarichi pubblicati in Amministrazione trasparente e totali di PerlaPA. */
@@ -244,15 +247,18 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   const tribNow = ente("incassi", ultimo);
   const tribPrev = ente("incassi", precedente);
   if (tribNow && tribPrev) {
-    const nuovo = titolo(tribNow, "1");
-    const vecchio = titolo(tribPrev, "1");
+    // Il fondo perequativo dello Stato è nel titolo 1 ma arriva anche in anni diversi: si guarda ai tributi propri.
+    const fNow = perequativi(d.entrate?.anni.find((a) => a.anno === ultimo));
+    const fPrev = perequativi(d.entrate?.anni.find((a) => a.anno === precedente));
+    const nuovo = titolo(tribNow, "1") - fNow;
+    const vecchio = titolo(tribPrev, "1") - fPrev;
     const v = variazione(nuovo, vecchio);
     if (v <= SOGLIE.caloTributi) {
       out.push({
         id: "tributi-in-calo",
         area: "Entrate",
         titolo: "I tributi incassati sono calati",
-        dato: `${euroMln(nuovo)} incassati nel ${ultimo}`,
+        dato: `${euroMln(nuovo)} di tributi propri incassati nel ${ultimo}${d.entrate ? ", senza il fondo dello Stato" : ""}`,
         confronto: `${euroMln(vecchio)} nel ${precedente} (${percentualeConSegno(v)})`,
         spiegazione:
           "Sono incassi di cassa (IMU, TARI, addizionale, fondo di solidarietà): un calo può dipendere da tributi più bassi, da ritardi nella riscossione o da incassi spostati da un anno all'altro.",
@@ -432,15 +438,16 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
     const st = storiaServizio(s, d.appalti?.aggiudicazioni ?? []);
     if (!st.sopraSoglia || st.conGara > 0 || s.atti.length === 0) continue;
     const primo = [...s.atti].sort((a, b) => a.data.localeCompare(b.data))[0];
+    const gara = s.gara;
     out.push({
       id: `servizio-in-proroga-${s.id}`,
       area: "Appalti",
-      titolo: `${s.servizio}: proroghe e affidamenti diretti, senza gara`,
+      titolo: gara ? `${s.servizio}: la gara è decisa, intanto proroghe e affidamenti diretti` : `${s.servizio}: proroghe e affidamenti diretti, senza gara`,
       dato: `proroghe dal ${data(primo.data)}, poi ${numero(st.diretti)} affidamenti diretti per ${euro(st.totaleCentesimi / 100)}`,
-      confronto: `costo annuo stimato dall'ultimo affidamento ${euro((st.costoAnnuoCentesimi ?? 0) / 100)}, sopra la soglia dell'affidamento diretto (140.000 €)`,
+      confronto: `costo annuo stimato dall'ultimo affidamento ${euro((st.costoAnnuoCentesimi ?? 0) / 100)}, sopra la soglia dell'affidamento diretto (140.000 €)${gara ? ` · gara decisa con ${gara.tipo.toLowerCase()} n. ${gara.numero} del ${data(gara.data)}, non ancora aggiudicata in ANAC` : ""}`,
       spiegazione:
         "Un servizio che serve tutto l'anno e costa più della soglia va messo a gara per più anni. Proroghe e affidamenti di pochi mesi alla volta sono ammessi solo in casi di urgenza.",
-      domanda: "Perché il servizio non è stato messo a gara, e quando sarà bandita?",
+      domanda: gara ? "A che punto è la gara, e quando sarà aggiudicata?" : "Perché il servizio non è stato messo a gara, e quando sarà bandita?",
       fonte: "Registro degli atti del Comune · ANAC",
       link: `/appalti#proroga-${s.id}`,
     });
@@ -464,6 +471,21 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       domanda: "Quanto pesa l'illuminazione pubblica sulla bolletta, e quali interventi sono previsti per ridurla?",
       link: "/comune#energia",
     },
+    "1.03.02.15.008": {
+      id: "assistenza-residenziale",
+      titolo: "L'assistenza sociale in strutture costa molto più che nei Comuni simili",
+      spiegazione:
+        "Sono i contratti per ospitare anziani, disabili e minori in strutture residenziali o diurne. Il Comune capofila di un distretto socio-sanitario paga anche per gli altri Comuni del distretto, con fondi della Regione: per questo la voce può essere più alta.",
+      domanda: "Quanta di questa spesa è per il distretto e quanta per il solo Comune, e quante persone sono ospitate?",
+      link: "/comune#voci-confrontate",
+    },
+    "1.03.02.13.002": {
+      id: "pulizie",
+      titolo: "Le pulizie costano molto più che nei Comuni simili",
+      spiegazione: "Sono i servizi di pulizia e lavanderia degli edifici comunali. Possono pesare di più se il Comune ha molti edifici o se paga anche quelli delle scuole.",
+      domanda: "Chi fa le pulizie, con quale contratto e per quali edifici?",
+      link: "/comune#voci-confrontate",
+    },
   };
   for (const [codice, t] of Object.entries(VOCI_SINGOLE)) {
     const v = voceConfrontata(d.voci.anni, codice).filter((x) => x.completo).at(-1);
@@ -479,6 +501,45 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       fonte: `SIOPE ${v.anno}`,
       link: t.link,
     });
+  }
+
+  // ---------------------------------------------------------------- Entrate voce per voce
+  if (d.entrate) {
+    const sanz = entrataConfrontata(d.entrate.anni, "sanzioni").at(-1);
+    if (sanz && sanz.multiplo >= REGOLE_ENTRATE.multiploSanzioni) {
+      const strada = entrataConfrontata(d.entrate.anni, "sanzioni-strada").find((x) => x.anno === sanz.anno);
+      const periodo = sanz.completo ? `nel ${sanz.anno}` : `nel ${sanz.anno} (fino a ${nomeMese(sanz.ultimoMese)})`;
+      out.push({
+        id: "sanzioni-alte",
+        area: "Entrate",
+        titolo: "Multe e sanzioni molto più alte che nei Comuni simili",
+        dato: `${euroMln(sanz.euro)} incassati ${periodo}, ${euro(sanz.perAbitante)} per abitante`,
+        confronto: `mediana di ${numero(sanz.conIncassi)} Comuni di confronto ${euro(sanz.mediana)} (${numero(Math.round(sanz.multiplo))} volte)${strada ? ` · registrate come multe del codice della strada: ${euro(strada.euro)}` : ""}`,
+        spiegazione:
+          "Un aumento così forte di solito viene da un autovelox o da altri controlli automatici. Su una strada che non è del Comune metà dei proventi della velocità va all'ente proprietario, e tutte le multe stradali hanno vincoli su come spenderle.",
+        domanda: "Da dove vengono queste multe, quanto va versato all'ente proprietario della strada e come vengono spesi i proventi?",
+        fonte: `SIOPE ${sanz.anno}`,
+        link: "/comune#sanzioni",
+      });
+    }
+    const sp = entrateSparite(d.entrate.anni);
+    if (sp && sp.voci.length > 0) {
+      out.push({
+        id: "entrate-sparite",
+        area: "Entrate",
+        titolo: "Entrate che quasi spariscono da un anno all'altro",
+        dato: `${numero(sp.voci.length)} voci di entrata da almeno ${euro(REGOLE_ENTRATE.minimoSparite)} nel ${sp.annoPrima} scese sotto il ${REGOLE_ENTRATE.quotaSparite}% nel ${sp.annoDopo}: ${euroMln(sp.persi)} in meno`,
+        confronto: sp.voci
+          .slice(0, 3)
+          .map((v) => `${v.voce.toLowerCase()} ${euro(v.prima)} → ${euro(v.dopo)}`)
+          .join(" · "),
+        spiegazione:
+          "Può essere un incasso spostato all'anno dopo, una voce registrata in modo diverso o un'entrata che il Comune ha smesso di riscuotere: dai soli dati di cassa non si capisce quale.",
+        domanda: "Perché queste entrate sono quasi sparite, e quanto è stato accertato e non ancora incassato?",
+        fonte: `SIOPE ${sp.annoPrima}-${sp.annoDopo}`,
+        link: "/comune#entrate-sparite",
+      });
+    }
   }
 
   // ---------------------------------------------------------------- Pagamenti ai fornitori
@@ -569,7 +630,12 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       area: "Entrate",
       titolo: "Nessun accertamento contro l'evasione dei tributi",
       dato: `0 € accertati nel ${d.rendiconto.anno} per il recupero dell'evasione di ${d.rendiconto.recuperoEvasione.map((r) => r.tributo).join(" e ")}${re.previsioneCentesimi > 0 ? `, su ${euro(re.previsioneCentesimi / 100)} previsti` : ""}`,
-      confronto: `${euroMln(re.fondoCreditiCentesimi / 100)} accantonati per vecchi crediti da evasione che il Comune rischia di non incassare`,
+      confronto: `${euroMln(re.fondoCreditiCentesimi / 100)} accantonati per vecchi crediti da evasione che il Comune rischia di non incassare${(() => {
+        const imu = d.entrate ? entrataConfrontata(d.entrate.anni, "recupero-imu").find((x) => x.anno === d.rendiconto!.anno) : undefined;
+        return imu && imu.mediana > 0
+          ? ` · IMU incassata dopo i controlli: ${euro(imu.perAbitante, true)} per abitante, contro una mediana di ${euro(imu.mediana)} nei ${numero(imu.conIncassi)} Comuni di confronto che la incassano`
+          : "";
+      })()}`,
       spiegazione:
         "Recuperare l'evasione vuol dire mandare gli avvisi a chi non ha pagato IMU o TARI. Se il Comune non lo fa, paga di più chi è in regola e il bilancio resta senza soldi. Lo scrivono gli stessi revisori: i risultati attesi non sono stati raggiunti.",
       domanda: "Perché nell'anno non è partito nessun avviso di accertamento per IMU e TARI, e quando partirà la riscossione?",

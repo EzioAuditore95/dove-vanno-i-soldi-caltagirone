@@ -16,6 +16,8 @@ export type ServizioInProroga = {
   atti: Atto[];
   /** Mesi coperti dall'ultimo affidamento, quando l'oggetto lo dice. */
   ultimoAffidamentoMesi: number | null;
+  /** L'atto con cui è stata decisa la gara, se c'è. */
+  gara?: Atto | null;
 };
 
 export type Transazione = { numero: number; data: string; controparte: string; nota: string | null };
@@ -27,6 +29,7 @@ export type VerificaAtti = {
   fonte: { nome: string; url: string };
   nota: string;
   serviziInProroga: ServizioInProroga[];
+  sanzioni: { spiegazione: string; atti: Atto[] };
   indennita: { voce: string; norma: string; spiegazione: string; atti: Atto[] };
   attiDissesto: { ricerca: string; spiegazione: string; perAnno: { anno: number; atti: number }[] };
   transazioni: { ricerca: string; atti: Transazione[] };
