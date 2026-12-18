@@ -1,0 +1,128 @@
+{
+  "nota": "Verifica fatta a mano su Amministrazione trasparente del Comune, che non risponde ai server di GitHub. Per ogni sezione: cosa chiede la legge, cosa si trova e l'atto più recente. Lo stato è una lettura della pagina in quel giorno: il Comune può aver pubblicato altrove (per esempio negli atti di Consiglio). Da ricontrollare ogni tre mesi.",
+  "verificatoIl": "2026-12-18",
+  "prossimoControllo": "2027-03-31",
+  "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/index.php",
+  "obblighi": [
+    {
+      "id": "dati-pagamenti",
+      "sezione": "Pagamenti dell'amministrazione · Dati sui pagamenti",
+      "norma": "art. 4-bis, comma 2, D.Lgs. 33/2013",
+      "chiede": "Ogni tre mesi, i pagamenti fatti divisi per tipo di spesa, periodo e beneficiari.",
+      "stato": "vuota",
+      "trovato": "La pagina dice «Nessun elemento»; nel registro collegato c'è solo un file «Pagamenti ANAC al 31/12/2023» (atto del 31/05/2024).",
+      "ultimoAtto": "2024-05-31",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=82"
+    },
+    {
+      "id": "debiti",
+      "sezione": "Pagamenti dell'amministrazione · Ammontare complessivo dei debiti",
+      "norma": "art. 33 D.Lgs. 33/2013",
+      "chiede": "Ogni anno, quanti debiti ha il Comune verso i fornitori e quante imprese aspettano.",
+      "stato": "vuota",
+      "trovato": "Il registro della sezione è vuoto; la pagina risulta aggiornata il 30/05/2021. Gli importi compaiono solo dentro due documenti degli indicatori annuali pubblicati l'11/02/2025.",
+      "ultimoAtto": null,
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=87"
+    },
+    {
+      "id": "tempestivita",
+      "sezione": "Pagamenti dell'amministrazione · Indicatore di tempestività dei pagamenti",
+      "norma": "art. 33 D.Lgs. 33/2013 · DPCM 22/09/2014",
+      "chiede": "L'indicatore annuale entro il 31 gennaio dell'anno dopo e quello di ogni trimestre entro 30 giorni, in formato aperto.",
+      "stato": "in ritardo",
+      "trovato": "L'indicatore del 2025 è pubblicato l'08/06/2026, come scansione; quelli del 2022, 2023 e 2024 solo a gennaio-febbraio 2025. Mancano i trimestri del 2025.",
+      "ultimoAtto": "2026-10-01",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=66"
+    },
+    {
+      "id": "bilanci",
+      "sezione": "Bilanci · Bilancio preventivo e consuntivo",
+      "norma": "art. 29 D.Lgs. 33/2013",
+      "chiede": "Il bilancio di previsione e il rendiconto di ogni anno, anche in forma semplificata.",
+      "stato": "incompleta",
+      "trovato": "Mancano i bilanci di previsione dal 2021 al 2024 e quello 2026-2028 (approvato l'11/05/2026, si trova solo tra le delibere di Consiglio). I rendiconti ci sono, ma approvati con anni di ritardo.",
+      "ultimoAtto": "2026-11-13",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=54"
+    },
+    {
+      "id": "finanza-progetto",
+      "sezione": "Bandi di gara e contratti · Finanza di progetto",
+      "norma": "art. 37 D.Lgs. 33/2013 · art. 28 D.Lgs. 36/2023",
+      "chiede": "Gli atti delle proposte di finanza di progetto (project financing).",
+      "stato": "incompleta",
+      "trovato": "La sezione dice «Non ci sono atti da pubblicare» al 31/12/2025. A dicembre 2025 però l'ANAC registra un parere legale sul project financing della pubblica illuminazione (CIG B9BE1B2A5B) e l'incarico di verifica del suo piano economico-finanziario (CIG B9C4D55D75).",
+      "ultimoAtto": "2025-12-31",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=93"
+    },
+    {
+      "id": "partecipate",
+      "sezione": "Enti controllati · Società partecipate, enti vigilati, enti di diritto privato",
+      "norma": "art. 22 D.Lgs. 33/2013 · art. 20 D.Lgs. 175/2016",
+      "chiede": "Ogni anno l'elenco delle società ed enti partecipati, con quote, costi per il Comune, amministratori e bilanci; ogni anno la revisione delle partecipazioni.",
+      "stato": "ferma",
+      "trovato": "Per le società partecipate c'è solo la razionalizzazione del 27/06/2022; le sezioni degli enti pubblici vigilati e degli enti di diritto privato controllati sono vuote.",
+      "ultimoAtto": "2022-06-27",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=37"
+    },
+    {
+      "id": "sovvenzioni",
+      "sezione": "Sovvenzioni, contributi, sussidi · Atti di concessione",
+      "norma": "artt. 26 e 27 D.Lgs. 33/2013",
+      "chiede": "Ogni contributo o vantaggio economico sopra i 1.000 euro, con beneficiario, importo e criterio, in un elenco annuale.",
+      "stato": "incompleta",
+      "trovato": "L'elenco ha 38 righe, tutte del 2025 e tutte dei servizi sociali: niente nel 2026, niente da sport, cultura, turismo o altri uffici.",
+      "ultimoAtto": "2025-12-17",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=52"
+    },
+    {
+      "id": "opere-pubbliche",
+      "sezione": "Opere pubbliche · Tempi, costi e indicatori di realizzazione",
+      "norma": "art. 38, comma 2, D.Lgs. 33/2013",
+      "chiede": "Tempi, costi unitari e indicatori delle opere pubbliche completate.",
+      "stato": "ferma",
+      "trovato": "Un solo atto, una perizia di variante del 04/09/2025.",
+      "ultimoAtto": "2025-09-04",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=85"
+    },
+    {
+      "id": "commissioni",
+      "sezione": "Bandi di gara e contratti · Commissione giudicatrice",
+      "norma": "art. 28 D.Lgs. 36/2023 · delibera ANAC 264/2023",
+      "chiede": "Composizione e curriculum delle commissioni che valutano le offerte.",
+      "stato": "vuota",
+      "trovato": "La sezione per le gare dal 2024 è vuota, anche se nel 2026 il Comune ha aggiudicato con procedura aperta i servizi SAI per circa 14 milioni.",
+      "ultimoAtto": null,
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=93"
+    },
+    {
+      "id": "canoni",
+      "sezione": "Beni immobili · Patrimonio immobiliare e canoni di locazione",
+      "norma": "art. 30 D.Lgs. 33/2013",
+      "chiede": "Gli immobili posseduti e gli affitti pagati o incassati, aggiornati.",
+      "stato": "ferma",
+      "trovato": "L'elenco degli immobili è del 13/05/2021 e i canoni di locazione si fermano al 2021.",
+      "ultimoAtto": "2024-05-09",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=57"
+    }
+  ],
+  "bilanci": [
+    { "documento": "Rendiconto 2021", "scadenza": "2022-04-30", "approvato": "2025-04-29", "atto": "Delibera di Consiglio n. 33 del 29/04/2025" },
+    { "documento": "Rendiconto 2022", "scadenza": "2023-04-30", "approvato": "2025-06-27", "atto": "Delibera di Consiglio n. 51 del 27/06/2025" },
+    { "documento": "Rendiconto 2023", "scadenza": "2024-04-30", "approvato": "2025-07-28", "atto": "Delibera di Consiglio n. 67 del 28/07/2025" },
+    { "documento": "Rendiconto 2024", "scadenza": "2025-04-30", "approvato": "2025-09-30", "atto": "Delibera di Consiglio n. 82 del 30/09/2025" },
+    { "documento": "Bilancio di previsione 2025-2027", "scadenza": "2024-12-31", "approvato": "2025-12-02", "atto": "Delibera di Consiglio n. 110 del 02/12/2025" },
+    { "documento": "Bilancio di previsione 2026-2028", "scadenza": "2025-12-31", "approvato": "2026-05-11", "atto": "Delibera di Consiglio n. 22 dell'11/05/2026" },
+    { "documento": "Rendiconto 2025", "scadenza": "2026-04-30", "approvato": "2026-10-02", "atto": "Delibera del commissario ad acta n. 1 del 02/10/2026, dopo che il Consiglio non l'aveva approvato (delibera n. 57 del 28/09/2026); con la delibera n. 2 dello stesso giorno il commissario ha disposto il ripiano di un disavanzo emerso dal rendiconto" }
+  ],
+  "fonteBilanci": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvOrgani",
+  "tempestivita": {
+    "anno": 2025,
+    "indicatoreGiorni": 82.25,
+    "fatture": 5022,
+    "importoCentesimi": 2877576939,
+    "pubblicato": "2026-06-08",
+    "scadenza": "2026-01-31",
+    "formato": "scansione (immagine, non formato aperto)",
+    "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=tempiPagamento"
+  }
+}

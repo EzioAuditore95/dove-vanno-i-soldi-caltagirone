@@ -7,6 +7,8 @@
 import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type EnteVoci, type IdGruppo } from "./conti.ts";
 import { data, euro, euroMln, numero, percentuale, percentualeConSegno } from "./format.ts";
 import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
+import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
+import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
 
 export const SOGLIE = {
   /** Voce di spesa per abitante sopra la mediana dei Comuni di confronto (per cento). */
@@ -29,7 +31,7 @@ export const SOGLIE = {
   direttiPunti: 15,
 } as const;
 
-export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Appalti" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti" | "Rifiuti" | "Incarichi";
+export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Appalti" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti" | "Rifiuti" | "Incarichi" | "Trasparenza";
 
 export type Segnale = {
   id: string;
@@ -101,7 +103,11 @@ export type DatiSegnali = {
   };
   rifiuti?: { obiettivoDifferenziata: number; anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[] };
   /** CIG dell'ultimo anno completo: il Comune per primo, poi i Comuni di confronto. */
-  appalti?: { procedure?: { anno: string; enti: EnteProcedure[] } };
+  appalti?: { procedure?: { anno: string; enti: EnteProcedure[] }; aggiudicazioni?: AggiudicazioneControllo[] };
+  /** Amministrazione trasparente e date dei bilanci, verificate a mano. */
+  trasparenza?: VerificaTrasparenza;
+  /** Data del calcolo (AAAA-MM-GG): serve per le scadenze già passate rispetto alla data della fonte. */
+  oggi?: string;
   /** Incarichi pubblicati in Amministrazione trasparente e totali di PerlaPA. */
   incarichi?: DatiIncarichi;
   opencoesione?: {
@@ -265,6 +271,32 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         spiegazione:
           "Il PNRR ha scadenze stringenti: un progetto che non si chiude in tempo rischia di perdere il finanziamento. Lo stato è quello comunicato da chi gestisce il progetto, che può aggiornarlo in ritardo.",
         domanda: "A che punto sono i progetti in ritardo, a partire da quelli del Comune, e i fondi sono al sicuro?",
+        fonte: "Italia Domani · ReGiS",
+        link: "/pnrr",
+      });
+    }
+  }
+
+  // Progetti che alla data della fonte erano ancora nei tempi, ma la cui fine
+  // prevista è passata quando il sito è stato aggiornato: il dato pubblico non
+  // dice ancora se sono stati chiusi.
+  if (rif && d.oggi && d.oggi > rif) {
+    const delComune = d.pnrr.progetti.filter((p) => {
+      const fine = daGgMmAaaa(p.finePrevista);
+      return p.stato === "In Corso" && fine !== null && fine >= rif && fine < d.oggi! && p.soggettoAttuatore.toUpperCase().startsWith(`COMUNE DI ${d.citta.nome.toUpperCase()}`);
+    });
+    if (delComune.length > 0) {
+      const valore = delComune.reduce((a, p) => a + (p.finanziamentoAttribuitoCentesimi ?? 0), 0) / 100;
+      const fini = [...new Set(delComune.map((p) => daGgMmAaaa(p.finePrevista)!))].sort();
+      out.push({
+        id: "pnrr-scadenza-passata",
+        area: "PNRR",
+        titolo: "Progetti PNRR del Comune con la scadenza passata, senza un dato aggiornato",
+        dato: `${numero(delComune.length)} progetti del Comune per ${euroMln(valore)} dovevano finire entro il ${data(fini.at(-1))}`,
+        confronto: `l'ultimo dato pubblico, del ${data(rif)}, li dava ancora in corso`,
+        spiegazione:
+          "Il PNRR si chiude nel 2026: un progetto non concluso rischia di perdere il finanziamento. Italia Domani non ha ancora pubblicato un aggiornamento successivo, quindi non si sa se questi progetti sono stati chiusi in tempo.",
+        domanda: "I progetti PNRR del Comune con scadenza nel 2026 sono stati conclusi e rendicontati, e ci sono fondi a rischio?",
         fonte: "Italia Domani · ReGiS",
         link: "/pnrr",
       });
@@ -443,6 +475,101 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
     });
   }
 
+  // Regole sulle singole aggiudicazioni (src/lib/controlli-appalti.ts): ognuna
+  // indica dove leggere gli atti, non un'irregolarità.
+  const agg = d.appalti?.aggiudicazioni ?? [];
+  const periodo = (g: GruppoDiretti) => (g.dal === g.al ? `il ${data(g.dal)}` : `tra il ${data(g.dal)} e il ${data(g.al)}`);
+  const altri = (n: number, cosa: [string, string]) => (n > 1 ? ` · ${n === 2 ? `c'è un altro ${cosa[0]}` : `ci sono altri ${n - 1} ${cosa[1]}`}` : "");
+
+  const cup = direttiStessoCup(agg);
+  if (cup.length > 0) {
+    const g = cup[0];
+    out.push({
+      id: "appalti-stesso-cup",
+      area: "Appalti",
+      titolo: "Un progetto affidato in più parti senza gara, ognuna sotto la soglia",
+      dato: `${numero(g.aggiudicazioni.length)} affidamenti diretti con lo stesso CUP ${g.chiave} ${periodo(g)}, per ${euro(g.totaleCentesimi / 100)} in tutto`,
+      confronto: `ognuno sotto la soglia di ${euro(g.sogliaCentesimi / 100)} oltre la quale serve una procedura; insieme la superano${altri(cup.length, ["progetto", "progetti"])}`,
+      spiegazione:
+        `Il Codice dei contratti vieta di dividere un appalto per restare sotto le soglie dell'affidamento diretto (D.Lgs. 36/2023, art. 14, comma 6). La regola guarda gli affidamenti diretti con lo stesso CUP registrati in ${REGOLE_CONTROLLI.giorniCup} giorni: le parti di un progetto possono essere davvero diverse, ma va spiegato perché non si è fatta una gara.`,
+      domanda: `Perché il progetto con CUP ${g.chiave} è stato affidato in ${g.aggiudicazioni.length} parti senza gara, e quali atti spiegano che sono prestazioni diverse?`,
+      fonte: "ANAC · banca dati dei contratti pubblici",
+      link: "/appalti#controlli",
+    });
+  }
+
+  const ripetuti = direttiStessoOperatore(agg);
+  if (ripetuti.length > 0) {
+    const g = ripetuti[0];
+    out.push({
+      id: "appalti-stesso-operatore",
+      area: "Appalti",
+      titolo: "Lo stesso operatore scelto più volte senza gara",
+      dato: `${g.chiave}: ${numero(g.aggiudicazioni.length)} affidamenti diretti ${periodo(g)}, per ${euro(g.totaleCentesimi / 100)}`,
+      confronto: `ognuno sotto la soglia di ${euro(g.sogliaCentesimi / 100)}; insieme la superano${altri(ripetuti.length, ["operatore", "operatori"])}`,
+      spiegazione:
+        "Il Codice dei contratti chiede di ruotare gli operatori negli affidamenti diretti (D.Lgs. 36/2023, art. 49). La regola guarda chi ha ricevuto almeno tre affidamenti diretti in un anno, esclusi le adesioni a convenzioni e i possibili CIG doppi: un servizio continuativo affidato a pezzi, per esempio con proroghe, andrebbe messo a gara.",
+      domanda: `Perché ${g.chiave} ha ricevuto ${g.aggiudicazioni.length} affidamenti diretti in un anno, e quando il servizio sarà messo a gara?`,
+      fonte: "ANAC · banca dati dei contratti pubblici",
+      link: "/appalti#controlli",
+    });
+  }
+
+  const sopra = direttiSopraSoglia(agg);
+  if (sopra.length > 0) {
+    const top = sopra[0];
+    const tot = sopra.reduce((t, a) => t + (a.importoCentesimi ?? 0), 0);
+    out.push({
+      id: "appalti-diretti-sopra-soglia",
+      area: "Appalti",
+      titolo: "Affidamenti diretti registrati sopra la soglia di legge",
+      dato: `${numero(sopra.length)} ${sopra.length === 1 ? "affidamento diretto" : "affidamenti diretti"} per ${euroMln(tot / 100)}; il più alto ${euro((top.importoCentesimi ?? 0) / 100)} (${top.fornitori.join(", ")})`,
+      confronto: "soglie dell'affidamento diretto: 150.000 € per i lavori, 140.000 € per servizi e forniture",
+      spiegazione:
+        "Sopra soglia l'affidamento diretto non è ammesso. Spesso è un'adesione a una convenzione o a un accordo quadro di una centrale di acquisto (che ha già fatto la gara) registrata come affidamento diretto: la regola esclude le adesioni dichiarate nell'oggetto, ma per le altre il dato pubblico non permette di distinguerla.",
+      domanda: `Con quale procedura è stato scelto ${top.fornitori.join(", ")} per ${euro((top.importoCentesimi ?? 0) / 100)} (CIG ${top.cig}), e perché all'ANAC risulta un affidamento diretto?`,
+      fonte: "ANAC · banca dati dei contratti pubblici",
+      link: "/appalti#controlli",
+    });
+  }
+
+  // ---------------------------------------------------------------- Trasparenza
+  const tr = d.trasparenza;
+  if (tr) {
+    const ritardi = bilanciInRitardo(tr);
+    if (ritardi.length > 0) {
+      const peggiore = ritardi[0];
+      out.push({
+        id: "bilanci-in-ritardo",
+        area: "Trasparenza",
+        titolo: "Bilanci approvati molto dopo la scadenza",
+        dato: `${numero(ritardi.length)} bilanci su ${tr.bilanci.length} approvati oltre ${TOLLERANZA_BILANCI_GIORNI} giorni dopo la scadenza; il più tardi è il ${peggiore.documento.replace(/^\w/, (c) => c.toLowerCase())}, ${durata(peggiore.giorni)} dopo`,
+        confronto: `ultimo: ${tr.bilanci.at(-1)!.documento.replace(/^\w/, (c) => c.toLowerCase())}, approvato il ${data(tr.bilanci.at(-1)!.approvato)} (scadenza ${data(tr.bilanci.at(-1)!.scadenza)})`,
+        spiegazione:
+          "Il rendiconto va approvato entro il 30 aprile dell'anno dopo e il bilancio di previsione entro il 31 dicembre dell'anno prima (lo Stato spesso rinvia questa scadenza di un paio di mesi, per questo si contano i ritardi oltre 60 giorni). Senza bilanci approvati in tempo il Consiglio comunale e i cittadini non sanno come stanno i conti, e il Comune lavora in esercizio provvisorio.",
+        domanda: "Perché i bilanci arrivano con tanto ritardo, e quando il Comune tornerà a rispettare le scadenze?",
+        fonte: `Delibere del Comune · verifica del ${data(tr.verificatoIl)}`,
+        link: "/trasparenza#bilanci",
+      });
+    }
+    const mancano = obblighiDaGuardare(tr);
+    if (mancano.length > 0) {
+      const vuote = mancano.filter((o) => o.stato === "vuota").length;
+      out.push({
+        id: "obblighi-trasparenza",
+        area: "Trasparenza",
+        titolo: "Sezioni di Amministrazione trasparente vuote o ferme",
+        dato: `${numero(mancano.length)} sezioni obbligatorie su pagamenti, debiti, bilanci e contributi vuote, ferme o incomplete${vuote ? `; ${vuote} sono del tutto vuote` : ""}`,
+        confronto: `tra queste: ${mancano.slice(0, 3).map((o) => o.sezione.split(" · ").at(-1)!.toLowerCase()).join(", ")} · verifica del ${data(tr.verificatoIl)}`,
+        spiegazione:
+          "Il D.Lgs. 33/2013 dice cosa ogni Comune deve pubblicare in Amministrazione trasparente e con quale cadenza: pagamenti, debiti, bilanci, società partecipate, contributi. Una sezione vuota vuol dire che i cittadini non possono controllare quei soldi senza chiederli con l'accesso civico.",
+        domanda: "Quando il Comune pubblicherà i dati mancanti, a partire dai pagamenti e dai debiti verso i fornitori?",
+        fonte: `Amministrazione trasparente del Comune · verifica del ${data(tr.verificatoIl)}`,
+        link: "/trasparenza",
+      });
+    }
+  }
+
   // ---------------------------------------------------------------- Incarichi
   // Regola: almeno un incarico pubblicato dal Comune in un anno in cui PerlaPA
   // non ne riporta nessuno comunicato dal Comune.
@@ -552,23 +679,5 @@ export function calcolaCoseCheVanno(d: DatiSegnali): Segnale[] {
     });
   }
 
-  // ---------------------------------------------------------------- Incarichi
-  // Regola: almeno un incarico pubblicato dal Comune in un anno in cui PerlaPA
-  // non ne riporta nessuno comunicato dal Comune.
-  const nc = d.incarichi ? nonComunicati(d.incarichi) : null;
-  if (nc) {
-    out.push({
-      id: "incarichi-non-comunicati",
-      area: "Incarichi",
-      titolo: "Incarichi di consulenza pubblicati dal Comune ma non comunicati alla banca dati nazionale",
-      dato: `${numero(nc.incarichi)} ${nc.incarichi === 1 ? "incarico" : "incarichi"} iniziati ${nc.dal === nc.al ? `nel ${nc.dal}` : `tra il ${nc.dal} e il ${nc.al}`}, per ${euro(nc.centesimi / 100)} lordi, nell'elenco di Amministrazione trasparente`,
-      confronto: `nessuno comunicato a PerlaPA, la banca dati Consulenti pubblici della Funzione pubblica (controllo del ${data(nc.controllatoIl)})${nc.dipendentiAutorizzati ? `; negli stessi anni il Comune vi ha comunicato ${numero(nc.dipendentiAutorizzati)} autorizzazioni ai propri dipendenti` : ""}`,
-      spiegazione:
-        "Ogni incarico va pubblicato sul sito del Comune e comunicato al Dipartimento della funzione pubblica (art. 15, comma 2, del D.Lgs. 33/2013 e art. 53, comma 14, del D.Lgs. 165/2001): per legge sono le due condizioni perché l'atto sia efficace e il compenso si possa pagare. Gli incarichi sono pubblicati; la comunicazione alla banca dati non risulta.",
-      domanda: "Perché gli incarichi di consulenza e collaborazione non risultano comunicati alla banca dati Consulenti pubblici (PerlaPA), e quando il Comune li comunicherà?",
-      fonte: "Amministrazione trasparente del Comune · Funzione pubblica, banca dati Consulenti pubblici",
-      link: "/incarichi#perlapa",
-    });
-  }
   return out;
 }

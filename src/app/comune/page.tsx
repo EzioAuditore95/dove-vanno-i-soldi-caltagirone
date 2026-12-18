@@ -5,7 +5,7 @@ import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
-import { CITTA, titoliPerAnno, corteConti, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
+import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -562,6 +562,11 @@ function Pagamenti() {
             }))}
           />
           <p className="note">Dal più veloce al più lento. Un numero negativo vuol dire che il Comune paga in media prima della scadenza.</p>
+          <p className="callout">
+            Secondo il Comune stesso, nel {trasparenza.tempestivita.anno} le fatture pagate sono state saldate in media{" "}
+            <strong>{numero(Math.round(trasparenza.tempestivita.indicatoreGiorni))} giorni dopo la scadenza</strong> (indicatore di tempestività,
+            che conta anche le fatture arretrate pagate nell&apos;anno). <Link href="/trasparenza#tempestivita">Come leggere i due numeri</Link>
+          </p>
         </div>
         <div className="panel">
           <p className="panel-title">{CITTA.nome} nel tempo</p>

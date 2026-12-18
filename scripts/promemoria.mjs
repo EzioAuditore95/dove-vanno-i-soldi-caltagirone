@@ -20,6 +20,9 @@ const curati = readdirSync(cartella)
   .map((f) => JSON.parse(readFileSync(new URL(f, cartella), "utf8")))
   .filter((d) => d.curato?.prossimoControllo)
   .map((d) => ({ id: d.id, titolo: d.titolo, prossimoControllo: d.curato.prossimoControllo }));
+// Il registro di Amministrazione trasparente, verificato a mano: stessa regola.
+const trasparenza = JSON.parse(readFileSync(new URL("registro/trasparenza-verifica.json", cartella), "utf8"));
+curati.push({ id: "registro/trasparenza-verifica", titolo: "Amministrazione trasparente: sezioni e date dei bilanci", prossimoControllo: trasparenza.prossimoControllo });
 
 async function openBdap() {
   if (process.argv.includes("--senza-rete")) return null;

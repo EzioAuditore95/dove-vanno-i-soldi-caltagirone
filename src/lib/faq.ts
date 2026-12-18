@@ -335,6 +335,15 @@ export const FAQ: Gruppo[] = [
         vedi: { href: "/appalti", testo: "Appalti del Comune" },
       },
       {
+        id: "frazionamento",
+        domanda: "Cosa vuol dire «frazionare» un appalto?",
+        risposta: [
+          "Dividere in più parti un lavoro, un servizio o una fornitura che è in realtà uno solo, così che ogni parte resti sotto la soglia dell'affidamento diretto e non serva una gara. Il Codice dei contratti lo vieta (decreto legislativo 36/2023, articolo 14, comma 6).",
+          "Non ogni divisione è un frazionamento: un progetto può avere parti davvero diverse (una fornitura, un servizio, una progettazione) affidate a operatori diversi. Per capirlo servono gli atti, a partire dalla determina a contrarre.",
+        ],
+        vedi: { href: "/appalti#controlli", testo: "Controlli sugli affidamenti" },
+      },
+      {
         id: "incarichi-perlapa",
         domanda: "Cosa sono gli incarichi di consulenza e cos'è PerlaPA?",
         risposta: [
@@ -477,6 +486,15 @@ export const FAQ: Gruppo[] = [
         vedi: { href: "/comune#corte-conti", testo: "Cosa ha detto la Corte dei conti" },
       },
       {
+        id: "amministrazione-trasparente",
+        domanda: "Cos'è «Amministrazione trasparente»?",
+        risposta: [
+          "È la sezione che ogni Comune deve avere sul proprio sito, con le stesse sotto-sezioni in tutta Italia (decreto legislativo 33/2013): bilanci, pagamenti, debiti, appalti, consulenti, contributi, società partecipate, con cadenze di aggiornamento fissate dalla legge.",
+          "Se una sezione è vuota o ferma, chiunque può chiedere i dati con l'accesso civico «semplice» (articolo 5, comma 1): il Comune deve pubblicarli entro 30 giorni. Sulle mancate pubblicazioni vigila l'ANAC.",
+        ],
+        vedi: { href: "/trasparenza", testo: "Cosa manca in Amministrazione trasparente" },
+      },
+      {
         id: "accesso-civico",
         domanda: "Cos'è l'«accesso civico»?",
         risposta: [
@@ -508,12 +526,13 @@ export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"]],
   Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"]],
   PNRR: [["pnrr", "PNRR e ReGiS"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
-  Appalti: [["affidamento-diretto", "affidamento diretto"], ["aggiudicazione", "aggiudicazione e CIG"], ["mediana", "mediana"]],
+  Appalti: [["affidamento-diretto", "affidamento diretto"], ["frazionamento", "frazionamento"], ["aggiudicazione", "aggiudicazione e CIG"], ["cup", "CUP"], ["mediana", "mediana"]],
   "Fondi europei": [["coesione", "politiche di coesione"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
   Personale: [["personale-stabile", "dipendenti stabili"], ["conto-annuale", "Conto annuale"]],
   Patrimonio: [["censimento-immobili", "censimento degli immobili pubblici"]],
   Contesto: [["redditi-dichiarati", "reddito e IRPEF dichiarati"], ["addizionali", "addizionali"]],
   Pagamenti: [["tempi-pagamento", "tempo medio ponderato"], ["debito-scaduto", "debito scaduto"]],
+  Trasparenza: [["amministrazione-trasparente", "Amministrazione trasparente"], ["rendiconto", "rendiconto"], ["accesso-civico", "accesso civico"]],
   Incarichi: [["incarichi-perlapa", "incarichi e PerlaPA"], ["accesso-civico", "accesso civico"]],
   Rifiuti: [["raccolta-differenziata", "raccolta differenziata"], ["costo-rifiuti", "costo del servizio"], ["tari", "TARI"], ["mediana", "mediana"]],
 };

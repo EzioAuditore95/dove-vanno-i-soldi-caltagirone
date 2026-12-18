@@ -19,6 +19,8 @@ import siopeJson from "@/data/comune/siope.json";
 import vociJson from "@/data/comune/voci.json";
 import statoFontiJson from "@/data/comune/registro/stato-fonti.json";
 import amministratoriVerificaJson from "@/data/comune/registro/amministratori-verifica.json";
+import trasparenzaVerificaJson from "@/data/comune/registro/trasparenza-verifica.json";
+import type { VerificaTrasparenza } from "./trasparenza";
 import type { Verifica } from "./amministratori";
 import type { AnnoPerlapa, Incarico } from "./incarichi";
 
@@ -318,12 +320,9 @@ export const incarichi = incarichiJson as unknown as Dataset & {
   incarichi: Incarico[];
 };
 
-// ------------------------------------------------------------------ Cosa non va (e cosa va)
-import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi,
-  appalti: { procedure: ordinaProcedure(appalti.procedure) } } as unknown as DatiSegnali;
-export const segnali = calcolaSegnali(datiSegnali);
-export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
+// ------------------------------------------------------------------ Amministrazione trasparente (verificata a mano)
+/** Obblighi di pubblicazione e date dei bilanci, verificati a mano sul sito del Comune. */
+export const trasparenza = trasparenzaVerificaJson as unknown as VerificaTrasparenza;
 
 export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
@@ -334,6 +333,15 @@ export const ultimoAggiornamento: string | null =
     .filter((g): g is string => !!g)
     .sort()
     .at(-1) ?? null;
+
+// ------------------------------------------------------------------ Cosa non va (e cosa va)
+import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza,
+  // La data dell'ultimo aggiornamento dei dati, non l'orologio: lo specchietto resta uguale a ogni build con gli stessi dati.
+  oggi: [ultimoAggiornamento?.slice(0, 10), trasparenza.verificatoIl].filter((x): x is string => !!x).sort().at(-1),
+  appalti: { procedure: ordinaProcedure(appalti.procedure), aggiudicazioni: appalti.aggiudicazioni } } as unknown as DatiSegnali;
+export const segnali = calcolaSegnali(datiSegnali);
+export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
 /** Fonti che l'aggiornamento settimanale non riesce a scaricare (restano i dati precedenti). */
 export const statoFonti = statoFontiJson.fonti as RegistroStato;

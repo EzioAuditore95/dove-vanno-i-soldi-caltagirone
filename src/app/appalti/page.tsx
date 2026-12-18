@@ -11,6 +11,7 @@ import { Spiega } from "@/components/spiega";
 import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
 import { dataOrdinabile } from "@/lib/tabella";
+import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, possibiliDoppi, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "@/lib/controlli-appalti";
 
 export const metadata: Metadata = {
   title: "Appalti del Comune",
@@ -36,6 +37,12 @@ export default function AppaltiPage() {
     .filter((e) => e.importoCentesimi > 0)
     .map((e) => ({ ...e, quota: (e.importoDirettiCentesimi / e.importoCentesimi) * 100, citta: e.codiceFiscale === CITTA.codiceFiscale }))
     .sort((a, b) => b.quota - a.quota);
+  const perCup = direttiStessoCup(appalti.aggiudicazioni);
+  const perOperatore = direttiStessoOperatore(appalti.aggiudicazioni);
+  const sopraSoglia = direttiSopraSoglia(appalti.aggiudicazioni);
+  const doppi = possibiliDoppi(appalti.aggiudicazioni);
+  const eccedenza = doppi.reduce((t, g) => t + g.eccedenzaCentesimi, 0) / 100;
+  const controlli = perCup.length + perOperatore.length + sopraSoglia.length + doppi.length > 0;
   const collegati = appalti.aggiudicazioni.flatMap((a) => (a.cup ?? []).flatMap((c) => {
     const p = progettiPerCup.get(c);
     return p ? [{ a, p }] : [];
@@ -50,6 +57,11 @@ export default function AppaltiPage() {
           {numero(r.awardCount)} <Spiega id="aggiudicazione">aggiudicazioni</Spiega> per <strong>{euroCompatto(totale)}</strong> a {numero(numeroOperatoriAppalti)} operatori diversi,
           secondo la banca dati nazionale dei contratti pubblici. L&apos;importo è quello con cui il Comune ha assegnato
           l&apos;appalto; quanto ha già pagato può essere diverso.
+          {eccedenza > 0 && (
+            <>
+              {" "}Il totale comprende circa {euroCompatto(eccedenza)} di <a href="#doppi">possibili CIG registrati due volte</a>.
+            </>
+          )}
         </p>
       </section>
 
@@ -58,6 +70,7 @@ export default function AppaltiPage() {
           ["operatori", "Operatori principali"],
           descritte > 0 && ["scelta", "Come sono scelti"],
           proc && quote.length > 1 && ["procedure", "Affidamenti diretti"],
+          controlli && ["controlli", "Affidamenti da controllare"],
           ["elenco", "Tutte le aggiudicazioni"],
           collegati.length > 0 && ["progetti", "Legati a PNRR e fondi europei"],
         ]}
@@ -170,6 +183,95 @@ export default function AppaltiPage() {
         </section>
       )}
 
+      {controlli && (
+        <section className="section" id="controlli">
+          <div className="section-head">
+            <h2>Affidamenti da controllare</h2>
+            <p>
+              Regole fisse sulle singole aggiudicazioni: affidamenti diretti che, presi insieme, superano la soglia oltre la quale serve una
+              procedura (150.000 € per i lavori, 140.000 € per servizi e forniture). Sono esclusi le adesioni a convenzioni dichiarate
+              nell&apos;oggetto e i possibili doppioni. Ogni caso indica quali atti leggere, non un&apos;irregolarità:{" "}
+              <Spiega id="frazionamento">cosa vuol dire frazionare</Spiega>.
+            </p>
+          </div>
+
+          {perCup.length > 0 && (
+            <>
+              <h3>Lo stesso progetto in più affidamenti diretti</h3>
+              <p className="note">
+                Almeno {REGOLE_CONTROLLI.minimo} affidamenti diretti con lo stesso <Spiega id="cup">CUP</Spiega> in {REGOLE_CONTROLLI.giorniCup} giorni,
+                ognuno sotto la soglia e insieme sopra.
+              </p>
+              {perCup.map((g) => (
+                <Gruppo key={g.chiave} g={g} titolo={<>CUP <Link href={`/appalti?q=${g.chiave}#elenco`}>{g.chiave}</Link></>} />
+              ))}
+            </>
+          )}
+
+          {perOperatore.length > 0 && (
+            <>
+              <h3>Lo stesso operatore scelto più volte senza gara</h3>
+              <p className="note">
+                Almeno {REGOLE_CONTROLLI.minimo} affidamenti diretti allo stesso operatore in un anno, ognuno sotto la soglia e insieme sopra. Il
+                Codice chiede di ruotare gli operatori (art. 49 del D.Lgs. 36/2023).
+              </p>
+              {perOperatore.map((g) => (
+                <Gruppo key={g.chiave} g={g} titolo={<LinkOperatore nome={nomeOperatoreAppalti(g.aggiudicazioni[0].fornitori[0])} />} />
+              ))}
+            </>
+          )}
+
+          {sopraSoglia.length > 0 && (
+            <>
+              <h3>Affidamenti diretti registrati sopra soglia</h3>
+              <p className="note">
+                Sopra soglia l&apos;affidamento diretto non è ammesso. Spesso è un&apos;adesione a una convenzione o a un accordo quadro di una
+                centrale di acquisto registrata così: il dato ANAC non permette di distinguerla, lo dicono gli atti.
+              </p>
+              <Righe righe={sopraSoglia} />
+            </>
+          )}
+
+          {doppi.length > 0 && (
+            <>
+              <h3 id="doppi">Possibili CIG registrati due volte</h3>
+              <p className="note">
+                Stesso operatore e stesso importo, con CIG diversi registrati a meno di {REGOLE_CONTROLLI.giorniDoppio} giorni: possono essere
+                doppioni, CIG annullati e rifatti o lotti uguali. Se fossero doppioni, il totale degli appalti sarebbe più basso di{" "}
+                {euro(eccedenza)}. Restano nel totale perché ANAC li conta.
+              </p>
+              <div className="table-wrap" tabIndex={0}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Operatore</th>
+                      <th scope="col">CIG</th>
+                      <th scope="col" className="n">Importo di ciascuno</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {doppi.map((g) => (
+                      <tr key={g.aggiudicazioni.map((a) => a.cig).join("-")}>
+                        <td>{leggibile(nomeOperatoreAppalti(g.fornitori))}</td>
+                        <td>
+                          {g.aggiudicazioni.map((a, i) => (
+                            <span key={a.cig}>
+                              {i > 0 && " · "}
+                              <a href={`https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=${a.cig}&standalone=2`}>{a.cig}</a> ({data(a.data)})
+                            </span>
+                          ))}
+                        </td>
+                        <td className="n">{euro(g.importoCentesimi / 100, true)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </section>
+      )}
+
       <section className="section" id="elenco">
         <div className="section-head">
           <h2>Tutte le aggiudicazioni</h2>
@@ -265,6 +367,54 @@ export default function AppaltiPage() {
           </div>
         </section>
       )}
+    </div>
+  );
+}
+
+/** Un gruppo di affidamenti diretti: chi o cosa li lega, totale e righe. */
+function Gruppo({ g, titolo }: { g: GruppoDiretti; titolo: React.ReactNode }) {
+  return (
+    <div className="panel">
+      <p className="panel-title">
+        {titolo}: {numero(g.aggiudicazioni.length)} affidamenti diretti per {euro(g.totaleCentesimi / 100)}
+      </p>
+      <p className="note">
+        {g.dal === g.al ? <>Il {data(g.dal)}</> : <>Dal {data(g.dal)} al {data(g.al)}</>} · soglia {euro(g.sogliaCentesimi / 100)}
+      </p>
+      <Righe righe={g.aggiudicazioni} />
+    </div>
+  );
+}
+
+function Righe({ righe }: { righe: AggiudicazioneControllo[] }) {
+  return (
+    <div className="table-wrap" tabIndex={0}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Data</th>
+            <th scope="col">Oggetto</th>
+            <th scope="col">Aggiudicatario</th>
+            <th scope="col" className="n">Importo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {righe.map((a) => (
+            <tr key={a.cig}>
+              <td>{data(a.data)}</td>
+              <td>
+                {a.oggetto ? frase(a.oggetto) : "Oggetto non indicato"}
+                <div className="note">
+                  CIG <a href={`https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=${a.cig}&standalone=2`}>{a.cig}</a>
+                  {a.contratto && <> · {contrattoBreve(a.contratto)}</>}
+                </div>
+              </td>
+              <td>{a.fornitori.map((n) => leggibile(nomeOperatoreAppalti(n))).join(" · ")}</td>
+              <td className="n">{euro((a.importoCentesimi ?? 0) / 100, true)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
