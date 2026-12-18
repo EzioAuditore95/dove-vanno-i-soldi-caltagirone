@@ -88,6 +88,10 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
     colonne: ["nome", "carica", "organo", "liste", "eletto il", "in carica dal"],
     righe: d.persone.map((p: J) => [p.nome, p.carica, p.organo, (p.liste ?? []).join(" | "), p.eletto, p.inCaricaDal]),
   }),
+  incarichi: (d) => ({
+    colonne: ["inizio", "fine", "incaricato", "incarico", "tipo", "rapporto", "compenso lordo previsto (€)", "atto"],
+    righe: d.incarichi.map((x: J) => [x.inizio, x.fine, x.nominativo, x.descrizione, x.tipo, x.rapporto, euroCsv(x.compensoCentesimi), x.atto]),
+  }),
   personale: (d) => ({
     colonne: ["anno", "donne", "uomini", "a tempo indeterminato", "flessibili"],
     righe: d.dipendenti.map((r: J) => [r.anno, r.donne, r.uomini, r.tempoIndeterminato, r.flessibili]),

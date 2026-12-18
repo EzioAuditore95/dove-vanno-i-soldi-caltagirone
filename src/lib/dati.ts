@@ -11,6 +11,7 @@ import pagamentiJson from "@/data/comune/pagamenti.json";
 import patrimonioJson from "@/data/comune/patrimonio.json";
 import rifiutiJson from "@/data/comune/rifiuti.json";
 import amministratoriJson from "@/data/comune/amministratori.json";
+import incarichiJson from "@/data/comune/incarichi.json";
 import personaleJson from "@/data/comune/personale.json";
 import pnrrJson from "@/data/comune/pnrr.json";
 import scuoleJson from "@/data/comune/scuole.json";
@@ -19,6 +20,7 @@ import vociJson from "@/data/comune/voci.json";
 import statoFontiJson from "@/data/comune/registro/stato-fonti.json";
 import amministratoriVerificaJson from "@/data/comune/registro/amministratori-verifica.json";
 import type { Verifica } from "./amministratori";
+import type { AnnoPerlapa, Incarico } from "./incarichi";
 
 export type Fonte = { ente: string; url: string; licenza: string; periodo: string; fileUfficiale?: string; pubblicato?: string };
 export type Dataset = { id: string; titolo: string; fonte: Fonte; avvertenze: string[]; estratto: { repository: string; commit?: string; scaricato?: string | null }; generato?: string };
@@ -309,14 +311,21 @@ export const amministratori = amministratoriJson as unknown as Dataset & { aggio
 /** Giunta e documenti di Amministrazione trasparente, verificati a mano sul sito del Comune. */
 export const amministratoriVerifica = amministratoriVerificaJson as unknown as Verifica;
 
+// ------------------------------------------------------------------ Incarichi di consulenza e collaborazione
+export const incarichi = incarichiJson as unknown as Dataset & {
+  trasparenza: { url: string; salvatoIl: string };
+  perlapa: { url: string; codice: string; controllatoIl: string; fonte: string; anni: AnnoPerlapa[] };
+  incarichi: Incarico[];
+};
+
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti,
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi,
   appalti: { procedure: ordinaProcedure(appalti.procedure) } } as unknown as DatiSegnali;
 export const segnali = calcolaSegnali(datiSegnali);
 export const coseCheVanno = calcolaCoseCheVanno(datiSegnali);
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */

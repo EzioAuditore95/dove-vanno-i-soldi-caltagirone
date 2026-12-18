@@ -58,6 +58,13 @@ jobs:
         continue-on-error: true
         run: npm run dati:amministratori
 
+      # Incarichi: l'elenco del Comune si salva a mano (il suo sito non risponde ai
+      # server di GitHub); qui si ricontrollano solo i totali comunicati a PerlaPA.
+      - name: Incarichi comunicati a PerlaPA (Funzione pubblica)
+        id: perlapa
+        continue-on-error: true
+        run: npm run dati:incarichi
+
       # Le fonti scaricate direttamente possono non rispondere (o bloccare i server
       # di GitHub): in quel caso si tengono i dati della settimana prima, si
       # aggiornano le altre fonti e alla fine il workflow segnala l'errore.
@@ -106,6 +113,7 @@ jobs:
           pagamenti=${{ steps.pagamenti.outcome }}
           anac=${{ steps.anac.outcome }}
           amministratori=${{ steps.amministratori.outcome }}
+          perlapa=${{ steps.perlapa.outcome }}
 
       - name: Controlli
         run: |
@@ -138,6 +146,12 @@ jobs:
         run: |
           echo "::warning title=Amministratori::Amministratori non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:amministratori."
           echo "- Ministero dell'Interno (amministratori): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avviso se PerlaPA non ha risposto
+        if: steps.perlapa.outcome == 'failure'
+        run: |
+          echo "::warning title=PerlaPA::Incarichi non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:incarichi."
+          echo "- Funzione pubblica (PerlaPA, incarichi): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Avviso se ISPRA non ha risposto
         if: steps.rifiuti.outcome == 'failure'

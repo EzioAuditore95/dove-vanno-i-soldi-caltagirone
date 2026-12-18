@@ -97,6 +97,8 @@ const config = {
     cap: DA_COMPLETARE,
     pec: DA_COMPLETARE,
     accessoCivicoUrl: DA_COMPLETARE,
+    incarichiUrl: DA_COMPLETARE,
+    perlapa: DA_COMPLETARE,
     rgsIstituzione: codiceRgs(citta.irpef[2]),
     regione: { nome: citta.regione, codice: citta.irpef[5] },
     provincia: { nome: provincia, sigla: citta.irpef[4], codice: citta.irpef[3] },

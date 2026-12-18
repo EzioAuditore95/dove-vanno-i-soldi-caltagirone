@@ -45,6 +45,10 @@ export const DOCUMENTI_PER_AREA: Record<Area, string[]> = {
     "il piano economico finanziario (PEF) del servizio rifiuti in vigore, con la ripartizione dei costi tra le voci",
     "il contratto di affidamento del servizio di raccolta e la relazione annuale sulla qualità del servizio",
   ],
+  Incarichi: [
+    "l'elenco degli incarichi di consulenza e collaborazione conferiti negli ultimi tre anni, con atto di conferimento, compenso previsto e somme già pagate",
+    "le ricevute della comunicazione di ciascun incarico al Dipartimento della funzione pubblica (art. 53, comma 14, del D.Lgs. 165/2001)",
+  ],
   Contesto: ["i documenti di programmazione che tengono conto di questo dato, con le misure previste"],
 };
 

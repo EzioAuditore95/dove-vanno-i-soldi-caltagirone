@@ -20,6 +20,7 @@ const GRUPPI: readonly Gruppo[] = [
     voci: [
       ["/comune", "Conti del Comune"],
       ["/appalti", "Appalti"],
+      ["/incarichi", "Incarichi e consulenze"],
       ["/personale", "Personale"],
       ["/patrimonio", "Patrimonio"],
       ["/rifiuti", "Rifiuti"],

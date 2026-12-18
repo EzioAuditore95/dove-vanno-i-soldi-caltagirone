@@ -1,5 +1,5 @@
 {
-  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito (nome, abitanti con il loro articolo, codici). Per un altro Comune: node scripts/nuovo-comune.mjs <codice ISTAT>. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente. sito.dominio è il dominio pubblico del sito (null finché non c'è: su Vercel si usa l'indirizzo di produzione del progetto); sito.autore (nome) e sito.repository (link al codice) danno i credits a fondo pagina (autore null: niente credits).",
+  "_nota": "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito (nome, abitanti con il loro articolo, codici). Per un altro Comune: node scripts/nuovo-comune.mjs <codice ISTAT>. I codici si verificano sugli snapshot (IRPEF MEF per ISTAT/catastale, SIOPE per codice fiscale e IPA). PEC e CAP dall'Indice PA (open data, CC BY 4.0); accessoCivicoUrl è la pagina Accesso civico di Amministrazione trasparente; incarichiUrl la sua sezione Consulenti e collaboratori. perlapa è il codice del Comune nella banca dati Consulenti pubblici del Dipartimento della funzione pubblica (uniqueCodeDfp, si trova su consulentipubblici.dfp.gov.it). sito.dominio è il dominio pubblico del sito (null finché non c'è: su Vercel si usa l'indirizzo di produzione del progetto); sito.autore (nome) e sito.repository (link al codice) danno i credits a fondo pagina (autore null: niente credits).",
   "sito": {
     "dominio": "dovevannoisoldideicaltagironesi.it",
     "autore": "Francesco Branciforti",
@@ -18,6 +18,8 @@
     "cap": "95041",
     "pec": "protocollo.caltagirone@pec.it",
     "accessoCivicoUrl": "https://caltagirone.soluzionipa.it/openweb/trasparenza/pagina.php?id=5",
+    "incarichiUrl": "https://servizi.comune.caltagirone.ct.it/openweb/benefici/consulenti.php",
+    "perlapa": "DFP00004550",
     "rgsIstituzione": "1325",
     "regione": { "nome": "Sicilia", "codice": "19" },
     "provincia": { "nome": "Città metropolitana di Catania", "sigla": "CT", "codice": "087" },
