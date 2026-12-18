@@ -5,12 +5,14 @@ import { isEnteCitta, patrimonio } from "@/lib/dati";
 import { leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
+import { terreniNonUtilizzati } from "@/lib/patrimonio";
 
 export const metadata: Metadata = {
   title: "Immobili pubblici",
   description: `Gli immobili pubblici a ${CITTA.nome} dichiarati al censimento del MEF, compresi quelli non utilizzati.`,
 };
 
+const ettari = (mq: number) => `${numero(Math.round(mq / 10_000))} ettari`;
 const mq = (n: number | null) => (n === null ? "superficie non dichiarata" : `${numero(Math.round(n))} m²`);
 
 export default function PatrimonioPage() {
@@ -19,6 +21,8 @@ export default function PatrimonioPage() {
   const nonUsati = fermiComune.filter((f) => f.utilizzo !== "In ristrutturazione/manutenzione");
   const totNonUsati = nonUsati.reduce((a, f) => a + (f.fabbricati ?? 0), 0);
 
+  const terreni = terreniNonUtilizzati(patrimonio.beni, isEnteCitta);
+  const totTerreni = terreni.reduce((a, t) => a + t.superficieMq, 0);
   const perEnte = Object.values(
     patrimonio.beni.reduce<Record<string, { ente: string; beni: number; mq: number }>>((acc, b) => {
       acc[b.ente] ??= { ente: b.ente, beni: 0, mq: 0 };
@@ -70,6 +74,40 @@ export default function PatrimonioPage() {
           </table>
         </div>
       </section>
+
+      {terreni.length > 0 && (
+        <section className="section" id="terreni">
+          <div className="section-head">
+            <h2>Terreni del Comune non utilizzati</h2>
+            <p>
+              Oltre ai fabbricati, il Comune ha dichiarato <strong>{ettari(totTerreni)}</strong> di terreni non utilizzati e non dati a terzi, cioè circa{" "}
+              {numero(Math.round(totTerreni / 1_000_000))} km². Pascoli, boschi e terreni agricoli possono essere dati in affitto o in concessione: per un Comune in
+              dissesto sono entrate possibili, oltre che una cura del territorio.
+            </p>
+          </div>
+          <div className="table-wrap" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo di bene</th>
+                  <th className="n">Beni</th>
+                  <th className="n">Superficie</th>
+                </tr>
+              </thead>
+              <tbody>
+                {terreni.map((t) => (
+                  <tr key={t.tipologiaBene}>
+                    <td>{t.tipologiaBene}</td>
+                    <td className="n">{numero(t.beni)}</td>
+                    <td className="n">{ettari(t.superficieMq)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">Domanda per il Comune: c&apos;è un piano per affittare, concedere o valorizzare questi terreni?</p>
+        </section>
+      )}
 
       <section className="section">
         <div className="panel">

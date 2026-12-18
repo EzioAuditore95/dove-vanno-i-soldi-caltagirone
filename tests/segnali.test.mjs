@@ -256,3 +256,16 @@ test("i punti critici non compaiono tra le cose che vanno", () => {
   const critici = new Set(calcolaSegnali(dati()).map((s) => s.id));
   for (const s of calcolaCoseCheVanno(dati())) assert.ok(!critici.has(s.id), s.id);
 });
+
+test("conti: spese senza voce, anticipazioni di cassa, incassi da regolarizzare, debito non comunicato", () => {
+  const s = calcolaSegnali(dati());
+  assert.match(byId(s, "spese-senza-voce").dato, /^3,4\smln\s€ nel 2025 in «altre spese in conto capitale», 95\s€ per abitante, quasi tutti «non altrimenti classificati»/);
+  assert.match(byId(s, "spese-senza-voce").confronto, /1° su 14$/);
+  assert.match(byId(s, "anticipazioni-tesoreria").dato, /restituite nel 2025 e nel 2026 \(fino a settembre\)$/);
+  assert.match(byId(s, "incassi-da-regolarizzare").dato, /il 17,6% degli incassi$/);
+  assert.match(byId(s, "debito-non-comunicato").dato, /^stock al 31\/12\/2024 calcolato dalla piattaforma/);
+  // Se il Comune comunica lo stock, il punto sparisce.
+  const d = dati();
+  for (const c of d.pagamenti.comuni) for (const x of c.debito) x.tipo = "comunicato dal Comune";
+  assert.equal(byId(calcolaSegnali(d), "debito-non-comunicato"), undefined);
+});

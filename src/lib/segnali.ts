@@ -5,9 +5,10 @@
 // Funzione pura: riceve i dati già caricati, così i test la eseguono con Node.
 
 import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type EnteVoci, type IdGruppo } from "./conti.ts";
-import { data, euro, euroMln, numero, percentuale, percentualeConSegno } from "./format.ts";
+import { data, euro, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "./format.ts";
 import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
 import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
+import { cassaTesoreria, debitoNonComunicato, REGOLE_CONTI, speseSenzaVoce } from "./controlli-conti.ts";
 import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
 
 export const SOGLIE = {
@@ -89,7 +90,7 @@ export type DatiSegnali = {
   /** Il Comune: nome per i testi e codice IPA per trovarlo nelle fonti. */
   citta: { nome: string; ipa: string };
   voci: { anni: AnnoVoci[] };
-  siope: { anni: { anno: number; completo: boolean; tipo: "pagamenti" | "incassi"; citta: EnteSiope; confronto: EnteSiope[] }[] };
+  siope: { anni: { anno: number; completo: boolean; ultimoMese?: number; tipo: "pagamenti" | "incassi"; citta: EnteSiope; confronto: EnteSiope[] }[] };
   personale: { dipendenti: { anno: number; tempoIndeterminato: number }[] };
   patrimonio: { fabbricatiFermi: { ente: string; utilizzo: string; fabbricati: number | null }[] };
   pnrr: { dataEstrazione: string | null; progetti: { stato: string; finePrevista: string; soggettoAttuatore: string; finanziamentoAttribuitoCentesimi: number | null }[] };
@@ -98,7 +99,7 @@ export type DatiSegnali = {
       ipa: string;
       nome: string;
       tempi: { periodo: string; anno: number; completo: boolean; ritardoGiorni: number | null; pagamentoGiorni: number | null }[];
-      debito: { periodo: string; anno: number; completo: boolean; centesimi: number | null }[];
+      debito: { periodo: string; anno: number; completo: boolean; centesimi: number | null; tipo?: string }[];
     }[];
   };
   rifiuti?: { obiettivoDifferenziata: number; anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[] };
@@ -201,6 +202,23 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         link: "/comune#voci",
       });
     }
+
+    // Spese per investimenti registrate senza una voce precisa (2.05): non si sa cosa si è comprato.
+    const sv = speseSenzaVoce(annoVoci);
+    if (sv?.sopraSoglia) {
+      out.push({
+        id: "spese-senza-voce",
+        area: "Spesa",
+        titolo: "Milioni di spese per investimenti registrate senza una voce precisa",
+        dato: `${euroMln(sv.euro)} nel ${sv.anno} in «altre spese in conto capitale», ${euro(sv.perAbitante)} per abitante${sv.euroNac === null ? "" : sv.euroNac >= sv.euro * 0.95 ? ", quasi tutti «non altrimenti classificati»" : ` (di cui ${euroMln(sv.euroNac)} «non altrimenti classificati»)`}`,
+        confronto: `mediana dei Comuni di confronto ${euro(sv.mediana)} per abitante · ${sv.posizione}° su ${sv.enti}`,
+        spiegazione:
+          "Nel piano dei conti ogni pagamento ha una voce che dice cosa si compra: opere, mezzi, terreni, contributi. Questa voce residua raccoglie ciò che non rientra altrove, quindi dai dati non si capisce di che spese si tratta.",
+        domanda: "Che spese sono state pagate come «altre spese in conto capitale», e perché non sono registrate come opere o acquisti di beni?",
+        fonte: `SIOPE ${sv.anno}`,
+        link: "/comune#cassa",
+      });
+    }
   }
 
   // ---------------------------------------------------------------- SIOPE
@@ -250,6 +268,46 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         link: "/comune",
       });
     }
+  }
+
+  // Anticipazioni di tesoreria: il tesoriere presta soldi quando in cassa non ce ne sono.
+  const cassa = cassaTesoreria(d.siope.anni);
+  const conAnticipazioni = cassa.filter((c) => c.anticipazioniRicevute > 0 || c.anticipazioniRestituite > 0).slice(-3);
+  if (conAnticipazioni.length > 0) {
+    const ricevute = conAnticipazioni.reduce((a, c) => a + c.anticipazioniRicevute, 0);
+    const restituite = conAnticipazioni.reduce((a, c) => a + c.anticipazioniRestituite, 0);
+    const ult = conAnticipazioni.at(-1)!;
+    const fino = (c: (typeof cassa)[number]) => (c.completo || !c.ultimoMese ? "" : ` (fino a ${nomeMese(c.ultimoMese)})`);
+    const anniTesto = conAnticipazioni.map((c) => `${c.anno}${fino(c)}`).join(" e nel ");
+    out.push({
+      id: "anticipazioni-tesoreria",
+      area: "Debiti",
+      titolo: "Il Comune è ricorso all'anticipazione di cassa del tesoriere",
+      dato: `${euroMln(ricevute)} di anticipazioni ricevute e ${euroMln(restituite)} restituite nel ${anniTesto}`,
+      confronto: `nel ${ult.anno} ne hanno ricevute ${numero(ult.confrontoConAnticipazioni)} dei ${numero(ult.enti)} Comuni di confronto`,
+      spiegazione:
+        "L'anticipazione di tesoreria è un prestito a breve della banca che gestisce la cassa del Comune: serve quando non ci sono soldi per pagare stipendi e fornitori, e costa interessi. Un uso ripetuto indica che la cassa è in difficoltà.",
+      domanda: "Per quanti giorni il Comune è rimasto in anticipazione, quanto è costata di interessi e perché la cassa non bastava?",
+      fonte: `SIOPE ${conAnticipazioni[0].anno}-${ult.anno}`,
+      link: "/comune#cassa",
+    });
+  }
+
+  // Incassi da regolarizzare: soldi arrivati in cassa ma non ancora attribuiti a una voce.
+  const reg = cassa.at(-1);
+  if (reg?.regolarizzareSopraSoglia) {
+    out.push({
+      id: "incassi-da-regolarizzare",
+      area: "Entrate",
+      titolo: "Molti incassi non sono ancora attribuiti a una voce di bilancio",
+      dato: `${euroMln(reg.daRegolarizzare)} da regolarizzare nel ${reg.anno}${reg.completo || !reg.ultimoMese ? "" : ` (fino a ${nomeMese(reg.ultimoMese)})`}, il ${percentuale(reg.quotaRegolarizzare, 1)} degli incassi`,
+      confronto: `mediana dei Comuni di confronto ${percentuale(reg.medianaRegolarizzare, 1)} (soglia: ${REGOLE_CONTI.quotaRegolarizzare}% e ${REGOLE_CONTI.multiploRegolarizzare} volte la mediana)`,
+      spiegazione:
+        "Quando arriva un incasso, il Comune deve dire a quale entrata corrisponde (tributi, trasferimenti, multe...). Finché non lo fa non si sa da dove vengono quei soldi, e anche i conti di questo sito sono meno completi.",
+      domanda: "Perché tanti incassi restano senza voce, e entro quando saranno regolarizzati?",
+      fonte: `SIOPE ${reg.anno}`,
+      link: "/comune#cassa",
+    });
   }
 
   // ---------------------------------------------------------------- PNRR
@@ -370,6 +428,24 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         link: "/comune#pagamenti",
       });
     }
+  }
+
+  // Stock di debito al 31 dicembre non comunicato dal Comune (lo calcola la piattaforma).
+  const nonCom = debitoNonComunicato(d.pagamenti?.comuni ?? [], d.citta.ipa).slice(-3);
+  if (nonCom.length > 0) {
+    const ult = nonCom.at(-1)!;
+    out.push({
+      id: "debito-non-comunicato",
+      area: "Trasparenza",
+      titolo: "Il Comune non ha comunicato il suo debito verso i fornitori",
+      dato: `stock al ${nonCom.map((x) => x.periodo).join(", al ")} calcolato dalla piattaforma, non comunicato dal Comune`,
+      confronto: `al ${ult.periodo} l'hanno comunicato ${numero(ult.comunicatoDa)} dei ${numero(ult.enti)} Comuni di confronto`,
+      spiegazione:
+        "Ogni anno, entro il 31 gennaio, il Comune deve comunicare alla piattaforma dei crediti commerciali quanto deve ai fornitori al 31 dicembre (legge 145/2018, art. 1, comma 867). Se non lo fa, la piattaforma lo stima dalle fatture, che possono includere anche debiti già pagati o contestati.",
+      domanda: "Perché lo stock di debito non è stato comunicato, e quale è il debito vero verso i fornitori?",
+      fonte: "MEF-RGS · Piattaforma crediti commerciali",
+      link: "/comune#pagamenti",
+    });
   }
 
   // ---------------------------------------------------------------- Personale

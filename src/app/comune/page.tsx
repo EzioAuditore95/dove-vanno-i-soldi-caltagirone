@@ -6,7 +6,8 @@ import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
-import { data, euro, euroCompatto, euroMln, nomeMese, numero } from "@/lib/format";
+import { data, euro, euroCompatto, euroMln, nomeMese, numero, percentuale } from "@/lib/format";
+import { cassaTesoreria, REGOLE_CONTI, speseSenzaVoce } from "@/lib/controlli-conti";
 
 export const metadata: Metadata = {
   title: "Il Comune: entrate e uscite",
@@ -90,6 +91,7 @@ export default function ComunePage() {
           ["anni", "Anno per anno"],
           ["entrate", "Entrate voce per voce"],
           ["voci", "Spese voce per voce"],
+          ["cassa", "Cassa e voci da chiarire"],
           ["dissesto", "Il dissesto"],
           ["corte-conti", "Corte dei conti"],
           ["pagamenti", "Pagamenti ai fornitori"],
@@ -162,6 +164,8 @@ export default function ComunePage() {
       <Entrate />
 
       <Voci />
+
+      <Cassa />
 
       <Dissesto />
 
@@ -376,6 +380,95 @@ function Voci() {
 }
 
 /** Il dissesto: tappe dagli atti, debiti accertati e pagamenti della gestione commissariale da SIOPE. */
+/** Anticipazioni del tesoriere, incassi da regolarizzare e spese registrate senza una voce precisa. */
+function Cassa() {
+  const anni = cassaTesoreria(siope.anni as unknown as Parameters<typeof cassaTesoreria>[0]);
+  const sv = voci.anni
+    .map((a) => speseSenzaVoce(a as unknown as Parameters<typeof speseSenzaVoce>[0]))
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+  const fino = (a: { completo: boolean; ultimoMese: number | null }) => (a.completo || !a.ultimoMese ? "" : ` (gen-${nomeMese(a.ultimoMese).slice(0, 3)})`);
+  return (
+    <section className="section" id="cassa">
+      <div className="section-head">
+        <h2>Cassa e voci da chiarire</h2>
+        <p>
+          Tre numeri della tesoreria che dicono quanto la cassa è sotto pressione e quanto i conti sono leggibili: le{" "}
+          <Spiega id="anticipazione-tesoreria">anticipazioni di tesoreria</Spiega>, gli incassi ancora <Spiega id="da-regolarizzare">da regolarizzare</Spiega> e
+          le spese per investimenti registrate come «altre spese», senza dire cosa si è comprato.
+        </p>
+      </div>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>Anno</th>
+              <th className="n">Anticipazioni ricevute</th>
+              <th className="n">Anticipazioni restituite</th>
+              <th className="n">Incassi da regolarizzare</th>
+              <th className="n">Comuni simili</th>
+            </tr>
+          </thead>
+          <tbody>
+            {anni.map((a) => (
+              <tr key={a.anno}>
+                <td>
+                  {a.anno}
+                  {fino(a)}
+                </td>
+                <td className="n">{euro(a.anticipazioniRicevute)}</td>
+                <td className="n">{euro(a.anticipazioniRestituite)}</td>
+                <td className="n">
+                  {euro(a.daRegolarizzare)} ({percentuale(a.quotaRegolarizzare, 1)})
+                </td>
+                <td className="n">{Number.isNaN(a.medianaRegolarizzare) ? "–" : percentuale(a.medianaRegolarizzare, 1)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <caption>
+            Comuni simili: mediana della quota di incassi da regolarizzare. Il segnale in «Cosa non va» scatta oltre il {REGOLE_CONTI.quotaRegolarizzare}% e{" "}
+            {REGOLE_CONTI.multiploRegolarizzare} volte la mediana. Nell&apos;anno in corso i movimenti da regolarizzare sono di solito più alti.
+          </caption>
+        </table>
+      </div>
+      <div className="table-wrap" tabIndex={0} style={{ marginTop: 16 }}>
+        <table>
+          <thead>
+            <tr>
+              <th>Anno</th>
+              <th className="n">Altre spese in conto capitale</th>
+              <th className="n">Per abitante</th>
+              <th className="n">Comuni simili</th>
+              <th className="n">Posizione</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sv.map((a) => (
+              <tr key={a.anno}>
+                <td>
+                  {a.anno}
+                  {a.completo ? "" : " (parziale)"}
+                </td>
+                <td className="n">{euro(a.euro)}</td>
+                <td className="n">{euro(a.perAbitante)}</td>
+                <td className="n">{euro(a.mediana)}</td>
+                <td className="n">
+                  {a.posizione}° su {a.enti}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <caption>
+            Macroaggregato SIOPE 2.05, per abitante, contro la mediana dei Comuni di confronto (posizione 1 = spende di più). La voce residua «altre spese in
+            conto capitale <Spiega id="nac">n.a.c.</Spiega>» non dice di che spese si tratta: va chiesto al Comune.
+          </caption>
+        </table>
+      </div>
+      <Fonte dataset={siope} />
+      <Fonte dataset={voci} />
+    </section>
+  );
+}
+
 function Dissesto() {
   const { cifre, tappe, pagamentiGestione: pg } = dissesto;
   const pagato = pg.anni.reduce((x, a) => x + a.centesimi, 0) / 100;

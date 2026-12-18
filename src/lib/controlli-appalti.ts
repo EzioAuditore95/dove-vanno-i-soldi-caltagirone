@@ -177,3 +177,16 @@ export function direttiSopraSoglia(aggiudicazioni: AggiudicazioneControllo[]): A
     .filter((a) => DIRETTO.test(a.procedura ?? "") && !CONVENZIONE.test(a.oggetto ?? "") && importo(a) >= sogliaDi(a.contratto))
     .sort((a, b) => importo(b) - importo(a));
 }
+
+export type ProgettoCup = { cup: string | null; stato: string; soggettoAttuatore: string };
+
+/**
+ * Progetti in corso senza nessuna aggiudicazione ANAC con il loro CUP, nel
+ * periodo coperto dai dati degli appalti. Un progetto può essere stato
+ * appaltato prima di quel periodo, o non avere appalti (personale proprio,
+ * convenzioni, contributi): è un controllo da fare, non una prova.
+ */
+export function progettiSenzaAppalto<P extends ProgettoCup>(progetti: P[], aggiudicazioni: AggiudicazioneControllo[], soloDi?: (soggetto: string) => boolean): P[] {
+  const cups = new Set(aggiudicazioni.flatMap((a) => a.cup ?? []));
+  return progetti.filter((p) => p.stato === "In Corso" && !!p.cup && !cups.has(p.cup) && (!soloDi || soloDi(p.soggettoAttuatore)));
+}
