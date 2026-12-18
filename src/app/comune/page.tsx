@@ -7,6 +7,8 @@ import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, nomeMese, numero, percentuale } from "@/lib/format";
+import { debitiFuoriBilancio } from "@/lib/dati";
+import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { cassaTesoreria, REGOLE_CONTI, speseSenzaVoce } from "@/lib/controlli-conti";
 
 export const metadata: Metadata = {
@@ -93,6 +95,7 @@ export default function ComunePage() {
           ["voci", "Spese voce per voce"],
           ["cassa", "Cassa e voci da chiarire"],
           ["dissesto", "Il dissesto"],
+          ["debiti-fuori-bilancio", "Debiti fuori bilancio"],
           ["corte-conti", "Corte dei conti"],
           ["pagamenti", "Pagamenti ai fornitori"],
         ]}
@@ -168,6 +171,8 @@ export default function ComunePage() {
       <Cassa />
 
       <Dissesto />
+
+      <DebitiFuoriBilancio />
 
       <CorteConti />
 
@@ -474,6 +479,7 @@ function Dissesto() {
   const pagato = pg.anni.reduce((x, a) => x + a.centesimi, 0) / 100;
   const debiti = cifre.debitiAccertatiCentesimi / 100;
   const ultimo = pg.anni.at(-1)!;
+  const pop2025 = siopeAnno("pagamenti", ultimoAnnoSiope).citta.popolazione;
   return (
     <section className="section" id="dissesto">
       <div className="section-head">
@@ -504,6 +510,17 @@ function Dissesto() {
           <span className="exact">stima: i pagamenti comprendono anche le spese della procedura</span>
         </div>
       </div>
+
+      {cifre.disavanzoRendiconto2025Centesimi && cifre.ripianoAnnuoCentesimi && (
+        <p className="callout" style={{ marginTop: 16 }}>
+            <strong>Il nuovo disavanzo.</strong> Il rendiconto 2025 chiude con un <Spiega id="disavanzo">disavanzo</Spiega> di{" "}
+            <strong>{euro(cifre.disavanzoRendiconto2025Centesimi / 100)}</strong>, da ripianare dal {cifre.ripianoDal} al {cifre.ripianoAl} con{" "}
+            <strong>{euro(cifre.ripianoAnnuoCentesimi / 100)}</strong> l&apos;anno, circa {euro(cifre.ripianoAnnuoCentesimi / 100 / pop2025)} per abitante: soldi
+            che ogni anno vanno a coprire il passato invece che ai servizi. Secondo l&apos;atto non è nuova spesa: nasce dall&apos;obbligo di accantonare il Fondo
+            anticipazione di liquidità{cifre.fondoAnticipazioneLiquiditaCentesimi ? ` (${euroMln(cifre.fondoAnticipazioneLiquiditaCentesimi / 100)})` : ""}, cioè i
+            prestiti dello Stato usati per pagare i debiti. Domanda per il Comune: con quali entrate e quali tagli si trovano queste somme per dieci anni?
+        </p>
+      )}
 
       <div className="grid-2" style={{ marginTop: 16 }}>
         <div className="panel">
@@ -578,6 +595,64 @@ const PAGINE_TEMI: Record<string, { href: string; nome: string }> = {
 };
 
 /** Le pronunce della Sezione di controllo della Corte dei conti sul Comune, dalla più recente. */
+/** Debiti fuori bilancio riconosciuti dal Consiglio, dal registro curato a mano. */
+function DebitiFuoriBilancio() {
+  const r = debitiFuoriBilancio;
+  const anni = debitiPerAnno(r);
+  const atti = [...r.atti].sort((a, b) => b.data.localeCompare(a.data) || b.numero - a.numero);
+  return (
+    <section className="section" id="debiti-fuori-bilancio">
+      <div className="section-head">
+        <h2>Debiti fuori bilancio</h2>
+        <p>
+          I <Spiega id="debito-fuori-bilancio">debiti fuori bilancio</Spiega> che il Consiglio comunale ha riconosciuto, letti uno per uno nelle delibere. Quasi
+          tutti nascono da cause perse: sentenze, spese legali e compensi dei commissari nominati dal giudice per eseguire una sentenza. Il punto in «Cosa non va»
+          scatta da {SOGLIA_DEBITI_ANNO} atti in un anno.
+        </p>
+      </div>
+      <div className="grid-3">
+        {anni.map((a) => (
+          <div className="panel figure" key={a.anno}>
+            <span className="label">Atti nel {a.anno}</span>
+            <span className="value">{numero(a.atti)}</span>
+            <span className="exact">
+              {numero(a.sentenze)} da sentenze o spese legali · {numero(a.senzaImpegno)} per servizi senza impegno
+              {a.commissari ? ` · ${numero(a.commissari)} commissario ad acta` : ""}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="table-wrap" tabIndex={0} style={{ marginTop: 16 }}>
+        <table>
+          <thead>
+            <tr>
+              <th>Delibera</th>
+              <th>Tipo</th>
+              <th>Causa</th>
+              <th className="n">Importo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {atti.map((a) => (
+              <tr key={`${a.data}-${a.numero}`}>
+                <td>
+                  n. {a.numero} del {data(a.data)}
+                </td>
+                <td>{a.tipo}</td>
+                <td>{a.causa}</td>
+                <td className="n">{a.importoCentesimi === null ? "non indicato" : euro(a.importoCentesimi / 100, true)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <caption>
+            {r.nota} Verificato il {data(r.verificatoIl)}: <a href={r.fonte.url}>{r.fonte.nome}</a>.
+          </caption>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 function CorteConti() {
   const pronunce = [...corteConti.pronunce].sort((a, b) => b.depositato.localeCompare(a.depositato));
   return (

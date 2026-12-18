@@ -27,6 +27,7 @@ const dati = () => ({
     return { procedure: { anno: a.procedure.anno, enti: [citta, ...enti.filter((e) => e !== citta)] }, aggiudicazioni: a.aggiudicazioni };
   })(),
   trasparenza: JSON.parse(readFileSync(new URL("../src/data/comune/registro/trasparenza-verifica.json", import.meta.url), "utf8")),
+  debitiFuoriBilancio: JSON.parse(readFileSync(new URL("../src/data/comune/registro/debiti-fuori-bilancio.json", import.meta.url), "utf8")),
   oggi: "2026-12-18",
 });
 const byId = (segnali, id) => segnali.find((s) => s.id === id);
@@ -268,4 +269,12 @@ test("conti: spese senza voce, anticipazioni di cassa, incassi da regolarizzare,
   const d = dati();
   for (const c of d.pagamenti.comuni) for (const x of c.debito) x.tipo = "comunicato dal Comune";
   assert.equal(byId(calcolaSegnali(d), "debito-non-comunicato"), undefined);
+});
+
+test("debiti fuori bilancio: il punto scatta da 10 atti in un anno", () => {
+  const s = byId(calcolaSegnali(dati()), "debiti-fuori-bilancio");
+  assert.match(s.dato, /^12 debiti fuori bilancio riconosciuti dal Consiglio nel 2026: 10 da sentenze o spese legali, di cui 1 per pagare un commissario ad acta/);
+  const d = dati();
+  d.debitiFuoriBilancio = { ...d.debitiFuoriBilancio, atti: d.debitiFuoriBilancio.atti.slice(0, 9) };
+  assert.equal(byId(calcolaSegnali(d), "debiti-fuori-bilancio"), undefined);
 });

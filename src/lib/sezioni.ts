@@ -12,6 +12,7 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/comune#entrate", titolo: "Da dove arrivano i soldi, voce per voce", parole: "entrate imu tari addizionale irpef tasse tributi multe recupero evasione" },
   { url: "/comune#voci", titolo: "Per cosa paga il Comune, voce per voce", parole: "spese uscite personale beni servizi rifiuti energia contributi mutui scontrino" },
   { url: "/comune#dissesto", titolo: "Il dissesto: debiti e pagamenti", parole: "dissesto finanziario debiti commissione straordinaria liquidazione osl" },
+  { url: "/comune#debiti-fuori-bilancio", titolo: "Debiti fuori bilancio riconosciuti dal Consiglio", parole: "debiti fuori bilancio sentenze cause perse spese legali commissario ad acta art 194 tuel" },
   { url: "/comune#corte-conti", titolo: "Cosa ha detto la Corte dei conti", parole: "corte dei conti delibere pronunce rilievi controllo" },
   { url: "/comune#cassa", titolo: "Cassa: anticipazioni, incassi da regolarizzare e spese senza voce", parole: "anticipazione di tesoreria tesoriere cassa incassi da regolarizzare altre spese conto capitale nac" },
   { url: "/comune#pagamenti", titolo: "Paga in tempo i fornitori?", parole: "tempi di pagamento ritardo fatture debito commerciale fornitori" },

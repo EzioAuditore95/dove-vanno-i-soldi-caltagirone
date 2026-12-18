@@ -23,6 +23,8 @@ const curati = readdirSync(cartella)
 // Il registro di Amministrazione trasparente, verificato a mano: stessa regola.
 const trasparenza = JSON.parse(readFileSync(new URL("registro/trasparenza-verifica.json", cartella), "utf8"));
 curati.push({ id: "registro/trasparenza-verifica", titolo: "Amministrazione trasparente: sezioni e date dei bilanci", prossimoControllo: trasparenza.prossimoControllo });
+const debitiFb = JSON.parse(readFileSync(new URL("registro/debiti-fuori-bilancio.json", cartella), "utf8"));
+curati.push({ id: "registro/debiti-fuori-bilancio", titolo: debitiFb.titolo, prossimoControllo: debitiFb.prossimoControllo });
 
 async function openBdap() {
   if (process.argv.includes("--senza-rete")) return null;
