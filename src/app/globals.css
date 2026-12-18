@@ -585,3 +585,19 @@ main:focus { outline: none; }
 .cerca-link:hover, .cerca-link[aria-current="page"] { color: var(--on-brand); background: rgba(255, 255, 255, 0.12); }
 .cerca-link svg { width: 20px; height: 20px; flex: none; }
 @media (max-width: 1100px) { .cerca-testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .cerca-link { padding: 0; } }
+
+/* Modulo «Scrivici» (/feedback) */
+.fb-form, .fb-esito { display: grid; gap: var(--space-4); max-width: 720px; }
+.fb-tipi { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.fb-tipi legend, .fb-campo > span:first-child { font-weight: 700; margin-bottom: var(--space-2); }
+.fb-tipi label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: var(--raised); cursor: pointer; }
+.fb-tipi label:has(input:checked) { border-color: var(--data); box-shadow: inset 4px 0 0 var(--data); }
+.fb-tipi input { width: 20px; height: 20px; accent-color: var(--data); }
+.fb-campo { display: grid; gap: 6px; }
+.fb-input { font-size: 17px; font-weight: 400; font-variant-numeric: normal; }
+textarea.fb-input { resize: vertical; min-height: 160px; line-height: 1.5; }
+.fb-avviso { font-size: 15px; padding: var(--space-3) var(--space-4); border-left: 4px solid var(--data); background: var(--surface); border-radius: var(--radius-md); }
+.fb-errore { font-weight: 600; color: var(--data); }
+.fb-trappola { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.fb-esito strong { font-size: 18px; }
+.footer-feedback { font-size: 15px; color: var(--on-footer); }

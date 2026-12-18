@@ -34,4 +34,5 @@ export const PAGINE = [
   "/domande",
   "/fonti",
   "/cerca",
+  "/feedback",
 ] as const;
