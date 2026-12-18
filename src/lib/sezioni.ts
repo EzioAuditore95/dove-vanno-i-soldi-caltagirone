@@ -40,6 +40,7 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/confronto", titolo: "Confronto con i Comuni simili", parole: "confronto comuni simili spesa per abitante classifica" },
   { url: "/domande", titolo: "Domande frequenti: cosa vogliono dire le parole", parole: "glossario faq spiegazioni" },
   { url: "/novita", titolo: "Cosa è cambiato nel sito", parole: "novità aggiornamenti cronologia" },
+  { url: "/feedback", titolo: "Scrivici: segnala un errore o proponi un'idea", parole: "feedback contatti segnalazione errore suggerimento proposta commento scrivere" },
   { url: "/fonti", titolo: "Fonti e metodo", parole: "fonti metodo dati ufficiali licenze aggiornamento" },
   { url: "/fonti#stato", titolo: "Stato degli aggiornamenti delle fonti", parole: "aggiornamento lunedì fonti ferme" },
   { url: "/fonti#calcolatore", titolo: "Le regole del calcolatore", parole: "aliquote scaglioni detrazioni addizionale" },
