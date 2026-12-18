@@ -19,6 +19,8 @@ export const CITTA = {
   codiceFiscale: config.citta.codiceFiscale,
   pec: config.citta.pec,
   accessoCivicoUrl: config.citta.accessoCivicoUrl,
+  /** Sezione Consulenti e collaboratori di Amministrazione trasparente. */
+  incarichiUrl: config.citta.incarichiUrl,
   regione: config.citta.regione.nome,
   provincia: config.citta.provincia.nome,
   confronto: config.confronto.length,

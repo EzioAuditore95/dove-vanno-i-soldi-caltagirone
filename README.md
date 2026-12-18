@@ -21,6 +21,7 @@ Sito civico che spiega ai cittadini di Caltagirone, con dati pubblici ufficiali,
 | `/pnrr` | Progetti PNRR localizzati in città | Italia Domani (ReGiS) |
 | `/appalti` | Aggiudicazioni del Comune con oggetto e procedura, operatori, appalti legati ai progetti PNRR e dei fondi europei (CUP) | ANAC |
 | `/amministratori` | Sindaco, giunta e consiglio comunale in carica, con le liste di elezione e i documenti pubblicati in Amministrazione trasparente | Ministero dell'Interno; giunta e documenti verificati a mano sul sito del Comune |
+| `/incarichi` | Incarichi di consulenza e collaborazione pubblicati dal Comune, con compensi e atti, e i totali comunicati alla banca dati nazionale | Amministrazione trasparente del Comune (salvata a mano); Funzione pubblica, PerlaPA |
 | `/appalti/operatori/<nome>` | Scheda di ogni operatore economico (non indicizzata dai motori di ricerca: fra gli operatori ci sono professionisti) | ANAC |
 | `/personale` | Dipendenti del Comune 2010-2024 e costo del lavoro 2020 | RGS Conto annuale |
 | `/redditi` | Redditi e IRPEF dichiarati dai caltagironesi | MEF Dipartimento Finanze |
@@ -56,6 +57,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 | `npm run dati:coesione` | Progetti dei fondi di coesione localizzati in città | OpenCoesione (file della Sicilia) |
 | `npm run dati:amministratori` | Amministratori in carica dall'Anagrafe del Ministero dell'Interno (file nazionale di circa 30 MB): tiene solo nome, carica, liste e date, non dati anagrafici | Ministero dell'Interno (DAIT) |
 | `npm run dati:appalti` | Aggiunge agli appalti della base (copia completa ANAC di gennaio 2026) le aggiudicazioni dei file mensili ANAC; scarica solo i mesi nuovi (100-500 MB ciascuno) e salva le righe del Comune in `src/data/grezzi/anac-appalti.json`. Cerca oggetto e procedura dei CIG della base nei file annuali dei CIG (`cig-AAAA`, solo finché ne manca qualcuno), i CUP nel dataset `cup` (solo quando ANAC lo ripubblica) e, una volta l'anno, conta gli affidamenti diretti del Comune e dei Comuni di confronto per lo specchietto "Cosa non va" | ANAC open data (CC BY-SA 4.0) |
+| `npm run dati:incarichi` | Legge l'elenco degli incarichi salvato dal sito del Comune (`src/data/comune/registro/incarichi-trasparenza.csv`) e conta, anno per anno, gli incarichi comunicati dal Comune alla banca dati Consulenti pubblici (solo i totali, con il codice `citta.perlapa`) | Comune, Amministrazione trasparente; Funzione pubblica (PerlaPA) |
 | `npm run dati:aggiorna` | Tutti i precedenti, in ordine | |
 
 Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository originale oppure impronta SHA-256 del file scaricato) e viene riscritto solo se i dati cambiano.
@@ -67,6 +69,8 @@ Alcuni file sono curati a mano dagli atti (`dissesto.json`, `corte-conti.json`) 
 Quando OpenCoesione, ISPRA, la Ragioneria o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
 
 La giunta della pagina `/amministratori` e i documenti di Amministrazione trasparente vengono da `src/data/comune/registro/amministratori-verifica.json`, compilato a mano: il sito del Comune non risponde ai server di GitHub e l'Anagrafe del Ministero resta indietro dopo i rimpasti. Va ricontrollato dopo ogni cambio in giunta e almeno una volta l'anno, quando escono le nuove dichiarazioni.
+
+L'elenco degli incarichi (`src/data/comune/registro/incarichi-trasparenza.csv`) viene dallo stesso sito, per lo stesso motivo: dalla pagina [Consulenti e collaboratori](https://servizi.comune.caltagirone.ct.it/openweb/benefici/consulenti.php) si scarica «Elenco in formato aperto», si toglie la colonna del codice fiscale e si lancia `npm run dati:incarichi -- --salvato AAAA-MM-GG`. Il workflow del lunedì ricontrolla solo PerlaPA.
 
 ## Il tuo Comune in 10 passi
 

@@ -25,6 +25,7 @@ export const PAGINE = [
   "/pnrr",
   "/fondi-europei",
   "/appalti",
+  "/incarichi",
   "/redditi",
   "/personale",
   "/patrimonio", "/rifiuti", "/amministratori",

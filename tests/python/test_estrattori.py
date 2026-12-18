@@ -4,6 +4,7 @@ Gli script hanno il trattino nel nome: si caricano con importlib.
 Uso:  python -I -m unittest discover -s tests/python
 """
 import csv
+import json
 import importlib.util
 import io
 import tempfile
@@ -28,6 +29,7 @@ coesione = carica("estrai-opencoesione")
 pagamenti = carica("estrai-pagamenti")
 anac = carica("estrai-appalti-anac")
 amm = carica("estrai-amministratori")
+inc = carica("estrai-incarichi")
 
 
 class SiopeTest(unittest.TestCase):
@@ -252,6 +254,38 @@ class TestAmministratori(unittest.TestCase):
         self.assertEqual(p[0]["liste"], ["A", "B"])
         self.assertEqual(p[2]["inCaricaDal"], "2021-10-26")
         self.assertEqual(set(p[0]), {"nome", "carica", "organo", "liste", "eletto", "inCaricaDal"})
+
+
+
+class TestIncarichi(unittest.TestCase):
+    TESTO = (
+        "\ufeffTipo,Nominativo,Codice Fiscale,Importo lordo,Quota Variabile,Importo Liquidato,Tipo Rapporto,Natura Conferimento,Descrizione,Inizio,Fine,Motivazione,Ufficio,Provvedimento,Notepubbliche\n"
+        'Consulenti e collaboratori,Arch. Uno,RSSMRA70A01B428X,"30.000,00","0,00",0,Prestazione Occasionale,Discrezionale,Incarico all&#39 Arch. Uno per l&#39 attivit? del PNRR,15/07/2026,,,,D.S. 72,\n'
+        'Consulenti e collaboratori,Dott. Due,000,"1.745,50","0,00",0,Prestazione Occasionale,Discrezionale,Componente commissione del concorso,26/01/2024,27/01/2024,,,107,\n'
+        'Consulenti e collaboratori,Dott. Due,000,"1.745,50","0,00",0,Prestazione Occasionale,Discrezionale,Componente commissione del concorso,26/01/2024,27/01/2024,,,107,\n'
+        'Consulenti e collaboratori,Tre,000,"0,00","0,00",0,Collaborazione coordinata e continuativa,Discrezionale,"Esperto &quot Analista&quot  per la comunit? , revisore",01/05/2023,31/12/2025,,,,\n'
+    )
+
+    def test_righe_doppie_codice_fiscale_e_importi(self):
+        righe, doppie = inc.leggi_comune(self.TESTO)
+        self.assertEqual(doppie, 1)
+        self.assertEqual([r["nominativo"] for r in righe], ["Arch. Uno", "Dott. Due", "Tre"])
+        self.assertEqual([r["compensoCentesimi"] for r in righe], [3000000, 174550, 0])
+        self.assertEqual([r["anno"] for r in righe], [2026, 2024, 2023])
+        self.assertEqual(righe[1]["fine"], "2024-01-27")
+        self.assertIsNone(righe[0]["fine"])
+        self.assertNotIn("Codice Fiscale", righe[0])
+        self.assertTrue(all("RSSMRA" not in json.dumps(r) for r in righe))
+
+    def test_testo_ripulito(self):
+        righe, _ = inc.leggi_comune(self.TESTO)
+        self.assertEqual(righe[0]["descrizione"], "Incarico all'Arch. Uno per l'attività del PNRR")
+        self.assertEqual(righe[2]["descrizione"], "Esperto «Analista» per la comunità , revisore")
+        self.assertEqual(inc.pulisci("Dott. Schilir?"), "Dott. Schilir?")
+
+    def test_tipo(self):
+        righe, _ = inc.leggi_comune(self.TESTO)
+        self.assertEqual([r["tipo"] for r in righe], ["PNRR e fondi europei", "Commissioni di concorso", "Altri incarichi"])
 
 
 if __name__ == "__main__":

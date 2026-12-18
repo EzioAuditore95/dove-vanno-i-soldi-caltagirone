@@ -18,6 +18,7 @@ export const FONTI_SEGUITE = {
   pagamenti: { dataset: "pagamenti", nome: "Ragioneria dello Stato (tempi di pagamento)" },
   anac: { dataset: "appalti", nome: "ANAC (appalti, file mensili)" },
   amministratori: { dataset: "amministratori", nome: "Ministero dell'Interno (amministratori)" },
+  perlapa: { dataset: "incarichi", nome: "Funzione pubblica (PerlaPA, incarichi comunicati)" },
 } as const;
 export type ChiaveFonte = keyof typeof FONTI_SEGUITE;
 

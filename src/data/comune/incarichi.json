@@ -1,0 +1,373 @@
+{
+  "id": "incarichi",
+  "titolo": "Incarichi di consulenza e collaborazione",
+  "fonte": {
+    "ente": "Comune di Caltagirone · Amministrazione trasparente, Consulenti e collaboratori",
+    "url": "https://servizi.comune.caltagirone.ct.it/openweb/benefici/consulenti.php",
+    "licenza": "Dati di tipo aperto (art. 7 del D.Lgs. 33/2013)",
+    "periodo": "Incarichi iniziati dal 2019 al 2026, elenco salvato il 18/12/2026"
+  },
+  "avvertenze": [
+    "L'elenco è quello che il Comune pubblica: un incarico che non ha pubblicato qui non compare.",
+    "L'anno è quello di inizio dell'incarico: l'elenco del Comune non riporta la data di conferimento.",
+    "Il compenso è quello lordo previsto; il Comune non indica quanto ha già pagato (la colonna «importo liquidato» è a zero).",
+    "Il Comune pubblica 1 riga due volte, identiche: qui si contano una volta.",
+    "Il sito del Comune non risponde ai server di GitHub: l'elenco si salva a mano dal browser e si aggiorna quando lo ricontrolliamo."
+  ],
+  "trasparenza": {
+    "url": "https://servizi.comune.caltagirone.ct.it/openweb/benefici/consulenti.php",
+    "salvatoIl": "2026-12-18",
+    "sha256": "ab864dd793a56b824c9ff4d6704c76db96a3aa845d19922b37cc7dbcfea32ec4"
+  },
+  "perlapa": {
+    "url": "https://consulentipubblici.dfp.gov.it/",
+    "codice": "DFP00004550",
+    "controllatoIl": "2026-12-18",
+    "fonte": "Dipartimento della funzione pubblica · Banca dati Consulenti pubblici (PerlaPA)",
+    "anni": [
+      {
+        "anno": 2018,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 0,
+        "conferitiADipendentiPa": 0
+      },
+      {
+        "anno": 2019,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 0,
+        "conferitiADipendentiPa": 1
+      },
+      {
+        "anno": 2020,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 0,
+        "conferitiADipendentiPa": 0
+      },
+      {
+        "anno": 2021,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 0,
+        "conferitiADipendentiPa": 0
+      },
+      {
+        "anno": 2022,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 0,
+        "conferitiADipendentiPa": 1
+      },
+      {
+        "anno": 2023,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 5,
+        "conferitiADipendentiPa": 2
+      },
+      {
+        "anno": 2024,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 2,
+        "conferitiADipendentiPa": 3
+      },
+      {
+        "anno": 2025,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 2,
+        "conferitiADipendentiPa": 4
+      },
+      {
+        "anno": 2026,
+        "consulenti": 0,
+        "dipendentiAutorizzati": 0,
+        "conferitiADipendentiPa": 1
+      }
+    ]
+  },
+  "estratto": {
+    "repository": "https://consulentipubblici.dfp.gov.it/",
+    "scaricato": "2026-12-18",
+    "file": [
+      {
+        "url": "https://servizi.comune.caltagirone.ct.it/openweb/benefici/consulenti.php",
+        "sha256": "ab864dd793a56b824c9ff4d6704c76db96a3aa845d19922b37cc7dbcfea32ec4"
+      }
+    ]
+  },
+  "generato": "2026-12-18T11:32:44.659148+00:00",
+  "incarichi": [
+    {
+      "nominativo": "Arch. Stefania Padalino",
+      "descrizione": "Conferimento incarico di esperto del Sindaco all'Arch. Stefania Padalino per consulenza e supporto specialistico nel campo dei lavori pubblici.",
+      "tipo": "Altri incarichi",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2026-07-15",
+      "fine": null,
+      "anno": 2026,
+      "compensoCentesimi": 3000000,
+      "liquidatoCentesimi": null,
+      "atto": "Determinazione Sindacale n. 72 del 03/07/2026"
+    },
+    {
+      "nominativo": "Arch. Salvatore Lentini",
+      "descrizione": "Commissione esaminatrice per la selezione pubblica ex art. 110 c. 1del D. Lgs. 267/2000, indetta con determinazione dirigenziale n. 376 del 20/05/2026, per l'assunzione a tempo determinato e pieno di n. 1 dirigente, profilo professionale dirigente tecnico, nominata con determinazione dirigenziale n. 512 del 17/6/2026.",
+      "tipo": "Commissioni di concorso",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2026-06-30",
+      "fine": null,
+      "anno": 2026,
+      "compensoCentesimi": 0,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Prof.ssa Melissa Scollo",
+      "descrizione": "Commissione esaminatrice per il concorso pubblico per soli esami per la copertura di n. 3 posti a tempo pieno e indeterminato di Funzionario amministrativo-contabile, appartenenti all'area dei Funzionari E.Q. ex cat. D, nominata con Determinazione Dirigenziale n.274 del 23/03/2026. Membro aggregato nominato con Det. dirigenziale n. 585 del 7/7/2026.",
+      "tipo": "Commissioni di concorso",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2026-04-28",
+      "fine": null,
+      "anno": 2026,
+      "compensoCentesimi": 91700,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Dott. Pietro Vincenzo Fallica",
+      "descrizione": "Commissione esaminatrice per il concorso pubblico per soli esami per la copertura di n. 3 posti a tempo pieno e indeterminato di Funzionario amministrativo-contabile, appartenenti all'area dei Funzionari E.Q. ex cat. D, nominata con Determinazione Dirigenziale n.274 del 23/03/2026. Membro aggregato nominato con Det. dirigenziale n. 585 del 7/7/2026.",
+      "tipo": "Commissioni di concorso",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2026-04-28",
+      "fine": null,
+      "anno": 2026,
+      "compensoCentesimi": 186850,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Prof.ssa Melissa Scollo",
+      "descrizione": "Commissione esaminatrice per il concorso pubblico per soli esami per la copertura di n. 1 posto a tempo pieno e indeterminato di Dirigente Responsabile del servizio finanziario, nominata con Determinazione Dirigenziale n. 911 del 18/09/2025. Membro aggregato nominato con Det. Dirigenziale n. 1160 del 14/11/2025.",
+      "tipo": "Commissioni di concorso",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2025-09-24",
+      "fine": null,
+      "anno": 2025,
+      "compensoCentesimi": 100700,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Dott. Francesco Schilir?",
+      "descrizione": "Commissione esaminatrice per il concorso pubblico per soli esami per la copertura di n. 1 posto a tempo pieno e indeterminato di Dirigente Responsabile del servizio finanziario, nominata con Determinazione Dirigenziale n. 911 del 18/09/2025. Membro aggregato nominato con Det. dirigenziale n. 1160 del 14/11/2025.",
+      "tipo": "Commissioni di concorso",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2025-09-24",
+      "fine": null,
+      "anno": 2025,
+      "compensoCentesimi": 202860,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Dott. Alessandro Basile",
+      "descrizione": "Commissione esaminatrice per il concorso pubblico per soli esami per la copertura di n. 1 posto a tempo pieno e indeterminato di Dirigente Responsabile del servizio finanziario, nominata con Determinazione Dirigenziale n. 911 del 18/09/2025. Membro aggregato nominato con Det. Dirigenziale n. 1160 del 14/11/2025.",
+      "tipo": "Commissioni di concorso",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2025-09-24",
+      "fine": null,
+      "anno": 2025,
+      "compensoCentesimi": 202860,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Dott.ssa De Caro Margherita",
+      "descrizione": "Assistente sociale Fondo povertà 2022",
+      "tipo": "Altri incarichi",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2025-05-19",
+      "fine": "2026-05-18",
+      "anno": 2025,
+      "compensoCentesimi": 2516800,
+      "liquidatoCentesimi": null,
+      "atto": "D.D. 671/2025"
+    },
+    {
+      "nominativo": "Avv. Giovanna Caruso",
+      "descrizione": "Conferimento di un incarico di lavoro autonomo a un esperto profilo giuridico - amministrativo per l'attuazione e gestione dei fondi strutturali del nuovo ciclo di programmazione 2021/2027 e degli interventi del Piano Nazionale di Ripresa e Resilienza - Profilo Junior. CUP E99J21007460005.",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2025-03-19",
+      "fine": "2026-12-31",
+      "anno": 2025,
+      "compensoCentesimi": 3836600,
+      "liquidatoCentesimi": null,
+      "atto": "prot. n.10398/2025"
+    },
+    {
+      "nominativo": "Dott.ssa Domenica Maria",
+      "descrizione": "Piano Nazionale di Ripresa e Resilienza (PNRR) Missione 5 «Inclusione e coesione» Componente 2 «Infrastrutture sociali, famiglie, comunità e terzo settore» Progetto: AZIONI PER UNA VITA AUTONOMA E DEISTITUZIONALIZZAZIONE DEGLI ANZIANI NEL DSS 13 - CUP: B94H22000210006, CIG: B108304006 CONTRATTO DI COLLABORAZIONE PROFESSIONALE PER INCARICO DI ASSISTENTE SOCIALE CON FUNZIONI DI COORDINAMENTO",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2025-02-20",
+      "fine": "2026-03-31",
+      "anno": 2025,
+      "compensoCentesimi": 2845000,
+      "liquidatoCentesimi": null,
+      "atto": "D.D. n. 487 del 20/05/2025"
+    },
+    {
+      "nominativo": "Dott. Ing. Antonio Flavio Porto",
+      "descrizione": "Conferimento incarico professionale al Dott. Ing. Antonio Flavio Porto, iscritto all'albo degli ingegneri della provincia di Catania al n.1482, designandolo come proprio consulente tecnico di parte nel procedimento pendente avanti il Tribunale Civile di Catania, sezione specializzata in materia di imprese, rubricato al n. 4256/2024 R.G., instaurato dal Comune di Caltagirone per risarcimento di danni e restituzione delle somme nei confronti della Caltagirone Housing s.r.l.s",
+      "tipo": "Altri incarichi",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2025-01-28",
+      "fine": null,
+      "anno": 2025,
+      "compensoCentesimi": 491100,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Giusto Giuseppe",
+      "descrizione": "incarico di collaborazione professionale esperto progetto e animazione territoriale",
+      "tipo": "Altri incarichi",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2024-12-20",
+      "fine": "2026-03-31",
+      "anno": 2024,
+      "compensoCentesimi": 1080000,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Dott. Salvatore Vinciguerra",
+      "descrizione": "Conferimento di un incarico di lavoro autonomo a un esperto profilo «progettazione e animazione territoriale» per l'attuazione e gestione dei fondi strutturali del nuovo ciclo di programmazione 2021/2027 e degli interventi del Piano Nazionale di Ripresa e Resilienza - Profilo Junior. CUP E99J21007460005.",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2024-06-28",
+      "fine": "2026-12-31",
+      "anno": 2024,
+      "compensoCentesimi": 3836623,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Ing. Giovanni Di Caro",
+      "descrizione": "Conferimento di un incarico di lavoro autonomo ex art. art. 7, co. 6, del Decreto legislativo 30 marzo 2001, n. 165 e s.m.i. a un esperto «Analista Informatico» a beneficio delle politiche del territorio per l'attuazione e gestione dei fondi strutturali del nuovo ciclo di programmazione 2021/2027 e degli interventi del Piano Nazionale di Ripresa e Resilienza - Profilo Junior. CUP E99J21007460005.",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2024-04-01",
+      "fine": "2026-12-31",
+      "anno": 2024,
+      "compensoCentesimi": 3836600,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Dott. Valentino Pepe",
+      "descrizione": "Componente commissione giudicatrice del concorso pubblico per esami per il conferimento di n.1 posto di Educatore/Educatrice Asili Nido",
+      "tipo": "Commissioni di concorso",
+      "rapporto": "Prestazione Occasionale",
+      "inizio": "2024-01-26",
+      "fine": "2024-01-27",
+      "anno": 2024,
+      "compensoCentesimi": 174500,
+      "liquidatoCentesimi": null,
+      "atto": "107 del 20/02/2024"
+    },
+    {
+      "nominativo": "Giusto Giuseppe",
+      "descrizione": "PNRR- Missione 5 - Componente 2 - Sottocomponente 1 - Investimento 1.2 Collaborazione professionale per incarico di Assistente Sociale con funzioni di coordinamento.",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2023-10-19",
+      "fine": "2026-03-31",
+      "anno": 2023,
+      "compensoCentesimi": 3340000,
+      "liquidatoCentesimi": null,
+      "atto": "820/2023"
+    },
+    {
+      "nominativo": "Avv. Maria Marinello",
+      "descrizione": "Conferimento di un incarico di lavoro autonomo ex art. art. 7, co. 6, del Decreto legislativo 30 marzo 2001, n. 165 e s.m.i. relativamente a un esperto tematico giuridico-amministrativo a supporto delle Aree e Servizi del Comune competenti alla definizione e attuazione degli interventi previsti nell'ambito dei progetti ricadenti nel PNRR - Decreto Agenzia Coesione Territoriale n.150 del 10/05/2022. Programma Operativo complementare al PON Governance e Capacità Istituzionale 2014-2020 - Progetto «Professionisti al Sud» CUP E11C22001300005.",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2023-10-04",
+      "fine": "2026-10-03",
+      "anno": 2023,
+      "compensoCentesimi": 5075200,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Arch. Maria Giacoma Marino",
+      "descrizione": "Conferimento incarico di collaborazione professionale a n.1 esperto tecnico in progettazione tecnica, esecuzione di opere e interventi pubblici e gestione dei procedimenti legati alla loro realizzazione a supporto delle strutture comunali competenti alla definizione e attuazione degli interventi finanziati dal PNRR.Decreto Agenzia per la Coesione Territoriale n. 150 del 10/05/2022. Programma Operativo complementare al PON Governance e Capacità Istituzionale 2014-2020 - Progetto «Professionisti al Sud» - CUP E11C22001300005 .",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2023-08-29",
+      "fine": "2026-08-28",
+      "anno": 2023,
+      "compensoCentesimi": 10150400,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Ricupero Sebastiano",
+      "descrizione": "Consulente Junior project manager Ufficio unico Snai calatino.",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2023-05-15",
+      "fine": null,
+      "anno": 2023,
+      "compensoCentesimi": 3792000,
+      "liquidatoCentesimi": null,
+      "atto": "380"
+    },
+    {
+      "nominativo": "Rosignoli Massimiliano",
+      "descrizione": "Progetti SAI - incarico di revisore contabile indipendente",
+      "tipo": "Altri incarichi",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2023-05-01",
+      "fine": "2025-12-31",
+      "anno": 2023,
+      "compensoCentesimi": 4500000,
+      "liquidatoCentesimi": null,
+      "atto": "753/2023"
+    },
+    {
+      "nominativo": "Arch. Stefania Padalino",
+      "descrizione": "Attuazione Piano Nazionale di Ripresa e Resilienza",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2023-01-09",
+      "fine": "2026-01-08",
+      "anno": 2023,
+      "compensoCentesimi": 3836600,
+      "liquidatoCentesimi": null,
+      "atto": null
+    },
+    {
+      "nominativo": "Cacciola Anna",
+      "descrizione": "Nomina del Medico Competente, ai sensi dell'art. 18 del D.Lgs n. 81/2008 e ssmm. ed ii per il triennio 2020/2023 - Dr.ssa. Anna Cacciola - Impegno di spesa - CIG : Z022F6836F",
+      "tipo": "Altri incarichi",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2020-11-22",
+      "fine": "2023-11-22",
+      "anno": 2020,
+      "compensoCentesimi": 2250000,
+      "liquidatoCentesimi": null,
+      "atto": "920/2020"
+    },
+    {
+      "nominativo": "Lipara Agatino",
+      "descrizione": "Pon Inclusione - Avviso 3/2016- Contratto di collaborazione per attività di monitoraggio e rendicontazione",
+      "tipo": "PNRR e fondi europei",
+      "rapporto": "Collaborazione coordinata e continuativa",
+      "inizio": "2019-04-01",
+      "fine": "2023-12-31",
+      "anno": 2019,
+      "compensoCentesimi": 1600000,
+      "liquidatoCentesimi": null,
+      "atto": "53/2019"
+    }
+  ]
+}

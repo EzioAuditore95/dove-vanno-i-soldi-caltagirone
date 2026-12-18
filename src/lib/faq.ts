@@ -334,6 +334,15 @@ export const FAQ: Gruppo[] = [
         ],
         vedi: { href: "/appalti", testo: "Appalti del Comune" },
       },
+      {
+        id: "incarichi-perlapa",
+        domanda: "Cosa sono gli incarichi di consulenza e cos'è PerlaPA?",
+        risposta: [
+          "Sono gli incarichi che il Comune dà a professionisti esterni: consulenti, esperti per gestire i progetti, componenti esterni delle commissioni di concorso. Non sono appalti e non hanno un CIG, quindi nella banca dati dell'ANAC di solito non compaiono.",
+          "Per legge il Comune deve pubblicarli in Amministrazione trasparente, con nome, compenso e atto (art. 15 del D.Lgs. 33/2013), e comunicarli al Dipartimento della funzione pubblica (art. 53, comma 14, del D.Lgs. 165/2001), che li raccoglie nella banca dati Consulenti pubblici del portale PerlaPA. Pubblicazione e comunicazione sono condizioni perché l'incarico sia efficace e il compenso si possa pagare.",
+        ],
+        vedi: { href: "/incarichi", testo: "Incarichi di consulenza" },
+      },
     ],
   },
   {
@@ -505,6 +514,7 @@ export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Patrimonio: [["censimento-immobili", "censimento degli immobili pubblici"]],
   Contesto: [["redditi-dichiarati", "reddito e IRPEF dichiarati"], ["addizionali", "addizionali"]],
   Pagamenti: [["tempi-pagamento", "tempo medio ponderato"], ["debito-scaduto", "debito scaduto"]],
+  Incarichi: [["incarichi-perlapa", "incarichi e PerlaPA"], ["accesso-civico", "accesso civico"]],
   Rifiuti: [["raccolta-differenziata", "raccolta differenziata"], ["costo-rifiuti", "costo del servizio"], ["tari", "TARI"], ["mediana", "mediana"]],
 };
 

@@ -19,6 +19,7 @@ const dati = () => ({
   pagamenti: load("pagamenti"),
   opencoesione: load("opencoesione"),
   rifiuti: load("rifiuti"),
+  incarichi: load("incarichi"),
   appalti: (() => {
     const a = load("appalti");
     const enti = a.procedure.enti;
@@ -187,4 +188,20 @@ test("appalti: quota dell'importo affidata direttamente contro la mediana dei Co
   // Senza abbastanza Comuni di confronto il punto non compare.
   d.appalti.procedure.enti = d.appalti.procedure.enti.slice(0, 5);
   assert.equal(byId(calcolaSegnali(d), "affidamenti-diretti"), undefined);
+});
+
+test("incarichi: pubblicati in Amministrazione trasparente ma non comunicati a PerlaPA", () => {
+  const s = byId(calcolaSegnali(dati()), "incarichi-non-comunicati");
+  assert.ok(s);
+  assert.match(s.dato, /^23 incarichi iniziati tra il 2019 e il 2026/);
+  assert.match(s.confronto, /nessuno comunicato a PerlaPA/);
+  assert.match(s.confronto, /9 autorizzazioni ai propri dipendenti/);
+  assert.equal(s.link, "/incarichi#perlapa");
+});
+
+test("incarichi: se il Comune li comunica a PerlaPA il punto sparisce", () => {
+  const d = dati();
+  d.incarichi = { ...d.incarichi, perlapa: { ...d.incarichi.perlapa, anni: d.incarichi.perlapa.anni.map((a) => ({ ...a, consulenti: 3 })) } };
+  assert.equal(byId(calcolaSegnali(d), "incarichi-non-comunicati"), undefined);
+  assert.equal(byId(calcolaSegnali({ ...dati(), incarichi: undefined }), "incarichi-non-comunicati"), undefined);
 });

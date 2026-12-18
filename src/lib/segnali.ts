@@ -6,6 +6,7 @@
 
 import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type EnteVoci, type IdGruppo } from "./conti.ts";
 import { data, euro, euroMln, numero, percentuale, percentualeConSegno } from "./format.ts";
+import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
 
 export const SOGLIE = {
   /** Voce di spesa per abitante sopra la mediana dei Comuni di confronto (per cento). */
@@ -28,7 +29,7 @@ export const SOGLIE = {
   direttiPunti: 15,
 } as const;
 
-export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Appalti" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti" | "Rifiuti";
+export type Area = "Spesa" | "Debiti" | "Entrate" | "PNRR" | "Fondi europei" | "Appalti" | "Personale" | "Patrimonio" | "Contesto" | "Pagamenti" | "Rifiuti" | "Incarichi";
 
 export type Segnale = {
   id: string;
@@ -101,6 +102,8 @@ export type DatiSegnali = {
   rifiuti?: { obiettivoDifferenziata: number; anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[] };
   /** CIG dell'ultimo anno completo: il Comune per primo, poi i Comuni di confronto. */
   appalti?: { procedure?: { anno: string; enti: EnteProcedure[] } };
+  /** Incarichi pubblicati in Amministrazione trasparente e totali di PerlaPA. */
+  incarichi?: DatiIncarichi;
   opencoesione?: {
     dataDati: string | null;
     progetti: { stato: string | null; finePrevista: string | null; comuni: number; delComune: boolean; finanziamentoCentesimi: number | null; pagamentiCentesimi: number | null }[];
@@ -439,6 +442,25 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       link: "/appalti#procedure",
     });
   }
+
+  // ---------------------------------------------------------------- Incarichi
+  // Regola: almeno un incarico pubblicato dal Comune in un anno in cui PerlaPA
+  // non ne riporta nessuno comunicato dal Comune.
+  const nc = d.incarichi ? nonComunicati(d.incarichi) : null;
+  if (nc) {
+    out.push({
+      id: "incarichi-non-comunicati",
+      area: "Incarichi",
+      titolo: "Incarichi di consulenza pubblicati dal Comune ma non comunicati alla banca dati nazionale",
+      dato: `${numero(nc.incarichi)} ${nc.incarichi === 1 ? "incarico" : "incarichi"} iniziati ${nc.dal === nc.al ? `nel ${nc.dal}` : `tra il ${nc.dal} e il ${nc.al}`}, per ${euro(nc.centesimi / 100)} lordi, nell'elenco di Amministrazione trasparente`,
+      confronto: `nessuno comunicato a PerlaPA, la banca dati Consulenti pubblici della Funzione pubblica (dati letti il ${data(nc.controllatoIl)})${nc.dipendentiAutorizzati ? `; negli stessi anni il Comune vi ha comunicato ${numero(nc.dipendentiAutorizzati)} autorizzazioni ai propri dipendenti` : ""}`,
+      spiegazione:
+        "Ogni incarico va pubblicato sul sito del Comune e comunicato al Dipartimento della funzione pubblica (art. 15, comma 2, del D.Lgs. 33/2013 e art. 53, comma 14, del D.Lgs. 165/2001): per legge sono le due condizioni perché l'atto sia efficace e il compenso si possa pagare. Gli incarichi sono pubblicati; la comunicazione alla banca dati non risulta.",
+      domanda: "Perché gli incarichi di consulenza e collaborazione non risultano comunicati alla banca dati Consulenti pubblici (PerlaPA), e quando il Comune li comunicherà?",
+      fonte: "Amministrazione trasparente del Comune · Funzione pubblica, banca dati Consulenti pubblici",
+      link: "/incarichi#perlapa",
+    });
+  }
   return out;
 }
 
@@ -527,6 +549,25 @@ export function calcolaCoseCheVanno(d: DatiSegnali): Segnale[] {
       domanda: "Le gare hanno avuto più offerte, e con quali ribassi?",
       fonte: fonteProcedure(ad.anno),
       link: "/appalti#procedure",
+    });
+  }
+
+  // ---------------------------------------------------------------- Incarichi
+  // Regola: almeno un incarico pubblicato dal Comune in un anno in cui PerlaPA
+  // non ne riporta nessuno comunicato dal Comune.
+  const nc = d.incarichi ? nonComunicati(d.incarichi) : null;
+  if (nc) {
+    out.push({
+      id: "incarichi-non-comunicati",
+      area: "Incarichi",
+      titolo: "Incarichi di consulenza pubblicati dal Comune ma non comunicati alla banca dati nazionale",
+      dato: `${numero(nc.incarichi)} ${nc.incarichi === 1 ? "incarico" : "incarichi"} iniziati ${nc.dal === nc.al ? `nel ${nc.dal}` : `tra il ${nc.dal} e il ${nc.al}`}, per ${euro(nc.centesimi / 100)} lordi, nell'elenco di Amministrazione trasparente`,
+      confronto: `nessuno comunicato a PerlaPA, la banca dati Consulenti pubblici della Funzione pubblica (controllo del ${data(nc.controllatoIl)})${nc.dipendentiAutorizzati ? `; negli stessi anni il Comune vi ha comunicato ${numero(nc.dipendentiAutorizzati)} autorizzazioni ai propri dipendenti` : ""}`,
+      spiegazione:
+        "Ogni incarico va pubblicato sul sito del Comune e comunicato al Dipartimento della funzione pubblica (art. 15, comma 2, del D.Lgs. 33/2013 e art. 53, comma 14, del D.Lgs. 165/2001): per legge sono le due condizioni perché l'atto sia efficace e il compenso si possa pagare. Gli incarichi sono pubblicati; la comunicazione alla banca dati non risulta.",
+      domanda: "Perché gli incarichi di consulenza e collaborazione non risultano comunicati alla banca dati Consulenti pubblici (PerlaPA), e quando il Comune li comunicherà?",
+      fonte: "Amministrazione trasparente del Comune · Funzione pubblica, banca dati Consulenti pubblici",
+      link: "/incarichi#perlapa",
     });
   }
   return out;
