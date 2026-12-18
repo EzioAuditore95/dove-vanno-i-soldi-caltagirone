@@ -15,6 +15,8 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/comune#debiti-fuori-bilancio", titolo: "Debiti fuori bilancio riconosciuti dal Consiglio", parole: "debiti fuori bilancio sentenze cause perse spese legali commissario ad acta art 194 tuel" },
   { url: "/comune#rendiconto", titolo: "Il rendiconto letto negli allegati: parametri, evasione, spesa corrente", parole: "rendiconto parametri deficitarietà ente strutturalmente deficitario recupero evasione accertamenti anticipazione fondo contenzioso spesa corrente revisori" },
   { url: "/comune#partecipate", titolo: "Le società partecipate dal Comune", parole: "società partecipate quote liquidazione srr rifiuti acqua gal asi" },
+  { url: "/comune#riscossione", titolo: "Riscossione esterna e TARI", parole: "riscossione coattiva esternalizzazione concessione ruoli prescrizione tari pagopa piano economico finanziario" },
+  { url: "/comune#concessioni", titolo: "Concessioni di lunga durata", parole: "concessioni project financing partenariato illuminazione pubblica cimitero sosta strisce blu parcheggio" },
   { url: "/comune#corte-conti", titolo: "Cosa ha detto la Corte dei conti", parole: "corte dei conti delibere pronunce rilievi controllo" },
   { url: "/comune#cassa", titolo: "Cassa: anticipazioni, incassi da regolarizzare e spese senza voce", parole: "anticipazione di tesoreria tesoriere cassa incassi da regolarizzare altre spese conto capitale nac" },
   { url: "/comune#pagamenti", titolo: "Paga in tempo i fornitori?", parole: "tempi di pagamento ritardo fatture debito commerciale fornitori" },

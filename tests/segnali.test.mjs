@@ -243,7 +243,7 @@ test("trasparenza: bilanci approvati in ritardo e sezioni non in regola", () => 
   assert.ok(b);
   assert.match(b.dato, /^7 bilanci su 7 approvati oltre 60 giorni dopo la scadenza; il più tardi è il rendiconto 2021, 3 anni/);
   const o = byId(calcolaSegnali(dati()), "obblighi-trasparenza");
-  assert.match(o.dato, /^10 sezioni obbligatorie su pagamenti, debiti, bilanci e contributi vuote, ferme o incomplete; 3 sono del tutto vuote/);
+  assert.match(o.dato, /^11 sezioni obbligatorie su pagamenti, debiti, bilanci e contributi vuote, ferme o incomplete; 3 sono del tutto vuote/);
   assert.equal(byId(calcolaSegnali({ ...dati(), trasparenza: undefined }), "bilanci-in-ritardo"), undefined);
 });
 
@@ -304,4 +304,20 @@ test("incarichi agli avvocati: il punto scatta se molti negli atti e nessuno tra
   const d = dati();
   d.incarichi = { ...d.incarichi, incarichi: [...d.incarichi.incarichi, { nominativo: "Prova", descrizione: "Patrocinio legale in giudizio", anno: 2026 }] };
   assert.equal(byId(calcolaSegnali(d), "incarichi-legali"), undefined);
+});
+
+test("riscossione esterna: il punto scatta dopo 12 mesi dalla decisione senza affidamento", () => {
+  const s = byId(calcolaSegnali(dati()), "riscossione-esterna");
+  assert.match(s.dato, /^21 mesi dalla prima decisione della Giunta \(n\. 37 del 17 marzo 2025\)/);
+  const d = dati();
+  d.rendiconto = { ...d.rendiconto, riscossioneEsterna: { ...d.rendiconto.riscossioneEsterna, affidata: true } };
+  assert.equal(byId(calcolaSegnali(d), "riscossione-esterna"), undefined);
+});
+
+test("TARI: il punto scatta senza pagoPA o senza piano finanziario", () => {
+  const s = byId(calcolaSegnali(dati()), "tari-pagopa");
+  assert.match(s.dato, /non si paga con pagoPA e il piano economico finanziario non era approvato/);
+  const d = dati();
+  d.rendiconto = { ...d.rendiconto, tari: { ...d.rendiconto.tari, pagoPA: true, pianoFinanziarioApprovato: true } };
+  assert.equal(byId(calcolaSegnali(d), "tari-pagopa"), undefined);
 });
