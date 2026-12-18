@@ -12,6 +12,9 @@ import { debitiPerAnno, SOGLIA_DEBITI_ANNO, type RegistroDebiti } from "./debiti
 import { MESI_RISCOSSIONE, parametriDeficitari, recuperoEvasione, riscossioneFerma, type VerificaRendiconto } from "./rendiconto.ts";
 import { cigLegali, legaliPerAnno, legaliPubblicati, SOGLIA_LEGALI_ANNO, type RegistroLegali } from "./incarichi-legali.ts";
 import { cassaTesoreria, debitoNonComunicato, REGOLE_CONTI, speseSenzaVoce } from "./controlli-conti.ts";
+import { inScadenza, REGOLE_COESIONE, vecchiCicli } from "./coesione.ts";
+import { storiaServizio, type VerificaAtti } from "./atti-verifica.ts";
+import { voceConfrontata } from "./controlli-conti.ts";
 import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
 
 export const SOGLIE = {
@@ -116,13 +119,15 @@ export type DatiSegnali = {
   rendiconto?: VerificaRendiconto;
   /** Incarichi ad avvocati, dal registro degli atti. */
   incarichiLegali?: RegistroLegali;
+  /** Proroghe, indennità, atti del dissesto e transazioni, dal registro degli atti. */
+  attiVerifica?: VerificaAtti;
   /** Data del calcolo (AAAA-MM-GG): serve per le scadenze già passate rispetto alla data della fonte. */
   oggi?: string;
   /** Incarichi pubblicati in Amministrazione trasparente e totali di PerlaPA. */
   incarichi?: DatiIncarichi;
   opencoesione?: {
     dataDati: string | null;
-    progetti: { stato: string | null; finePrevista: string | null; comuni: number; delComune: boolean; finanziamentoCentesimi: number | null; pagamentiCentesimi: number | null }[];
+    progetti: { titolo?: string; ciclo?: string; stato: string | null; finePrevista: string | null; comuni: number; delComune: boolean; finanziamentoCentesimi: number | null; pagamentiCentesimi: number | null }[];
   };
   irpef: {
     annoImposta: number;
@@ -391,6 +396,89 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         link: "/fondi-europei",
       });
     }
+    const scad = inScadenza(oc.progetti, oc.dataDati);
+    if (scad.progetti.length > 0) {
+      out.push({
+        id: "coesione-in-scadenza",
+        area: "Fondi europei",
+        titolo: "Progetti del Comune vicini alla scadenza e quasi senza pagamenti",
+        dato: `${numero(scad.progetti.length)} progetti con la fine prevista entro il ${data(scad.limite)}, per ${euroMln(scad.finanziamento)}: pagati ${euro(scad.pagato)}`,
+        confronto: `dati al ${data(oc.dataDati)} · regola: fine entro ${REGOLE_COESIONE.mesiScadenza} mesi e meno del ${REGOLE_COESIONE.quotaPagata}% pagato`,
+        spiegazione:
+          "Se un progetto non si chiude entro la scadenza del programma, il finanziamento può essere revocato. Può anche darsi che i pagamenti ci siano e non siano ancora registrati.",
+        domanda: "Questi progetti si chiudono in tempo? Se no, è stata chiesta una proroga o i fondi vanno persi?",
+        fonte: "OpenCoesione",
+        link: "/fondi-europei#in-scadenza",
+      });
+    }
+    const vecchi = vecchiCicli(oc.progetti);
+    if (vecchi.progetti.length > 0) {
+      out.push({
+        id: "coesione-vecchi-cicli",
+        area: "Fondi europei",
+        titolo: "Progetti di programmazioni chiuse da anni risultano ancora aperti",
+        dato: `${numero(vecchi.progetti.length)} progetti del Comune dei cicli ${REGOLE_COESIONE.cicliChiusi.join(" e ")} ancora in corso o non avviati, per ${euroMln(vecchi.finanziamento)}`,
+        confronto: `non pagati ${euroMln(vecchi.finanziamento - vecchi.pagato)} · dati al ${data(oc.dataDati)}`,
+        spiegazione: "Questi cicli si sono chiusi da anni: i progetti dovrebbero essere conclusi o revocati. Spesso è solo un dato non aggiornato, ma chi gestisce il progetto deve aggiornarlo.",
+        domanda: "Questi progetti sono conclusi, revocati o fermi? Che fine hanno fatto i soldi non pagati?",
+        fonte: "OpenCoesione",
+        link: "/fondi-europei#vecchi-cicli",
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------- Servizi tirati avanti con proroghe
+  for (const s of d.attiVerifica?.serviziInProroga ?? []) {
+    const st = storiaServizio(s, d.appalti?.aggiudicazioni ?? []);
+    if (!st.sopraSoglia || st.conGara > 0 || s.atti.length === 0) continue;
+    const primo = [...s.atti].sort((a, b) => a.data.localeCompare(b.data))[0];
+    out.push({
+      id: `servizio-in-proroga-${s.id}`,
+      area: "Appalti",
+      titolo: `${s.servizio}: proroghe e affidamenti diretti, senza gara`,
+      dato: `proroghe dal ${data(primo.data)}, poi ${numero(st.diretti)} affidamenti diretti per ${euro(st.totaleCentesimi / 100)}`,
+      confronto: `costo annuo stimato dall'ultimo affidamento ${euro((st.costoAnnuoCentesimi ?? 0) / 100)}, sopra la soglia dell'affidamento diretto (140.000 €)`,
+      spiegazione:
+        "Un servizio che serve tutto l'anno e costa più della soglia va messo a gara per più anni. Proroghe e affidamenti di pochi mesi alla volta sono ammessi solo in casi di urgenza.",
+      domanda: "Perché il servizio non è stato messo a gara, e quando sarà bandita?",
+      fonte: "Registro degli atti del Comune · ANAC",
+      link: `/appalti#proroga-${s.id}`,
+    });
+  }
+
+  // ---------------------------------------------------------------- Voci confrontate una per una
+  const VOCI_SINGOLE: Record<string, { id: string; titolo: string; spiegazione: string; domanda: string; link: string }> = {
+    "1.03.02.01.001": {
+      id: "indennita-amministratori",
+      titolo: "Le indennità degli amministratori costano più che nei Comuni simili",
+      spiegazione:
+        "Sono le indennità di sindaco, giunta e presidente del Consiglio. In Sicilia una legge regionale le ha adeguate con un contributo della Regione, quindi l'aumento può essere in parte pagato da fuori.",
+      domanda: "Quanto ha dato la Regione per le indennità e quanto paga il Comune con i suoi fondi?",
+      link: "/amministratori#indennita",
+    },
+    "1.03.02.05.004": {
+      id: "energia-elettrica",
+      titolo: "L'energia elettrica costa più che nei Comuni simili",
+      spiegazione:
+        "Comprende edifici comunali e illuminazione pubblica. Alcuni Comuni la pagano dentro un contratto di servizio e qui risultano a zero: per questo sono esclusi dalla mediana.",
+      domanda: "Quanto pesa l'illuminazione pubblica sulla bolletta, e quali interventi sono previsti per ridurla?",
+      link: "/comune#energia",
+    },
+  };
+  for (const [codice, t] of Object.entries(VOCI_SINGOLE)) {
+    const v = voceConfrontata(d.voci.anni, codice).filter((x) => x.completo).at(-1);
+    if (!v || v.scarto < SOGLIE.sopraMediana) continue;
+    out.push({
+      id: t.id,
+      area: "Spesa",
+      titolo: t.titolo,
+      dato: `${euro(v.perAbitante)} per abitante nel ${v.anno} (${euroMln(v.euro)})`,
+      confronto: `mediana di ${numero(v.enti - 1)} Comuni di confronto ${euro(v.mediana)} (${percentualeConSegno(v.scarto)}) · ${v.posizione}° su ${v.enti}`,
+      spiegazione: t.spiegazione,
+      domanda: t.domanda,
+      fonte: `SIOPE ${v.anno}`,
+      link: t.link,
+    });
   }
 
   // ---------------------------------------------------------------- Pagamenti ai fornitori

@@ -67,6 +67,11 @@ MACRO = {
 }
 # Soldi di passaggio, non spesa propria (come in src/lib/conti.ts).
 DI_PASSAGGIO = ("0", "5", "7")
+# Voci del quinto livello confrontate anche con gli altri Comuni (pagina del Comune e amministratori).
+VOCI_CONFRONTO = {
+    "1.03.02.01.001": "Indennità degli organi istituzionali (sindaco, giunta, presidente del Consiglio)",
+    "1.03.02.05.004": "Energia elettrica",
+}
 
 
 def contesto_ssl():
@@ -170,6 +175,7 @@ def main():
         file_usati.append({"url": f"{BASE}/SIOPE_USCITE.{anno}.zip", "sha256": sha256(z)})
         macro = {k: {} for k in [*comuni, *gestioni]}
         quinto = {}
+        scelte = {k: {} for k in macro}
         mesi = set()
         # Righe: [codice ente, anno, mese, codice gestionale, importo in centesimi]
         for r in righe_csv(z, "USCITE_"):
@@ -179,6 +185,8 @@ def main():
             cod, cent = r[3], int(r[4])
             m = macro[ente]
             m[cod[:4]] = m.get(cod[:4], 0) + cent
+            if cod in VOCI_CONFRONTO:
+                scelte[ente][cod] = scelte[ente].get(cod, 0) + cent
             if ente == ente_citta:
                 # Il file dell'anno in corso contiene già righe del mese appena iniziato, anche a zero:
                 # conta solo i mesi con pagamenti, sennò il periodo indicato sarebbe più lungo dei dati.
@@ -193,6 +201,7 @@ def main():
             return {
                 "totaleCentesimi": sum(m.values()),
                 "macro": [{"codice": k, "centesimi": v} for k, v in sorted(m.items())],
+                "vociConfronto": [{"codice": k, "centesimi": scelte[ente].get(k, 0)} for k in VOCI_CONFRONTO],
             }
 
         voci = sorted(
@@ -236,6 +245,7 @@ def main():
             "La gestione commissariale (l'organismo che liquida i debiti del dissesto) ha un conto SIOPE separato: i suoi pagamenti non sono nei totali del Comune.",
         ],
         "macroaggregati": MACRO,
+        "vociConfronto": VOCI_CONFRONTO,
         "estratto": {"repository": BASE, "scaricato": adesso.date().isoformat(), "file": file_usati},
         "generato": adesso.isoformat(),
         "anni": anni,

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
-import { CITTA, pagamenti, rendiconto, trasparenza as v } from "@/lib/dati";
+import { attiVerifica as atti, CITTA, pagamenti, rendiconto, trasparenza as v } from "@/lib/dati";
+import { transazioniPerAnno } from "@/lib/atti-verifica";
 import { data, euro, numero } from "@/lib/format";
 import { durata, ETICHETTE_STATO, obblighiDaGuardare, ritardoGiorni, TOLLERANZA_BILANCI_GIORNI } from "@/lib/trasparenza";
 
@@ -36,6 +37,8 @@ export default function TrasparenzaPage() {
           ["bilanci", "Quando sono stati approvati i bilanci"],
           ["tempestivita", "I tempi di pagamento secondo il Comune"],
           ["discordanze", "Numeri che non tornano"],
+          ["dissesto", "Le spese approvate in regime di dissesto"],
+          ["transazioni", "Le transazioni"],
         ]}
       />
 
@@ -213,6 +216,77 @@ export default function TrasparenzaPage() {
             </caption>
           </table>
         </div>
+      </section>
+      <section className="section" id="dissesto">
+        <div className="section-head">
+          <h2>Le spese approvate in regime di dissesto</h2>
+          <p>{atti.attiDissesto.spiegazione}</p>
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Anno</th>
+                <th scope="col" className="n">Atti che citano l&apos;art. 250, comma 2</th>
+              </tr>
+            </thead>
+            <tbody>
+              {atti.attiDissesto.perAnno.map((x) => (
+                <tr key={x.anno}>
+                  <td>{x.anno}</td>
+                  <td className="n">{numero(x.atti)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <caption>
+              Ricerca «{atti.attiDissesto.ricerca}» nel <a href={atti.fonte.url}>registro degli atti</a>, il {data(atti.verificatoIl)}. Sono tanti perché i bilanci sono stati
+              approvati in ritardo: vedi <Link href="#bilanci">quando sono stati approvati i bilanci</Link>.
+            </caption>
+          </table>
+        </div>
+        <p className="note">
+          Domanda per il Comune: quante variazioni di bilancio d&apos;urgenza della Giunta sono state ratificate dal Consiglio oltre i 60 giorni previsti dalla legge?
+        </p>
+      </section>
+
+      <section className="section" id="transazioni">
+        <div className="section-head">
+          <h2>Le transazioni</h2>
+          <p>
+            Una transazione è un accordo con cui il Comune chiude una lite o un debito pagando una somma concordata, invece di aspettare la sentenza. Dal{" "}
+            {atti.transazioni.atti[0] ? data(atti.transazioni.atti[0].data) : ""} il registro ne riporta {numero(atti.transazioni.atti.length)} (
+            {transazioniPerAnno(atti)
+              .map((x) => `${x.n} nel ${x.anno}`)
+              .join(", ")}
+            ), ma non gli importi. Al posto dei nomi c&apos;è il tipo di controparte.
+          </p>
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Atto</th>
+                <th scope="col">Controparte</th>
+                <th scope="col">Nota</th>
+              </tr>
+            </thead>
+            <tbody>
+              {atti.transazioni.atti.map((t) => (
+                <tr key={t.numero + t.data}>
+                  <td>
+                    n. {t.numero} del {data(t.data)}
+                  </td>
+                  <td>{t.controparte}</td>
+                  <td>{t.nota ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+            <caption>
+              Ricerca «{atti.transazioni.ricerca}» nel <a href={atti.fonte.url}>registro degli atti</a>, il {data(atti.verificatoIl)}.
+            </caption>
+          </table>
+        </div>
+        <p className="note">Domanda per il Comune: quanto sono costate in tutto le transazioni, e quante riguardano compensi o fatture non pagati?</p>
       </section>
     </div>
   );

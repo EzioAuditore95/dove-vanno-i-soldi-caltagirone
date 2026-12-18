@@ -9,7 +9,9 @@ import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPP
 import { data, euro, euroCompatto, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "@/lib/format";
 import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
-import { cassaTesoreria, REGOLE_CONTI, speseSenzaVoce } from "@/lib/controlli-conti";
+import { cassaTesoreria, OGGETTO_ENERGIA, REGOLE_CONTI, speseSenzaVoce, VOCE_ENERGIA } from "@/lib/controlli-conti";
+import { VoceConfrontata } from "@/components/voce-confrontata";
+import { appalti } from "@/lib/dati";
 import { rendiconto } from "@/lib/dati";
 import { parametriDeficitari, recuperoEvasione, riscossioneFerma, variazioneSpesa } from "@/lib/rendiconto";
 
@@ -96,6 +98,7 @@ export default function ComunePage() {
           ["entrate", "Entrate voce per voce"],
           ["voci", "Spese voce per voce"],
           ["cassa", "Cassa e voci da chiarire"],
+          ["energia", "Energia elettrica"],
           ["dissesto", "Il dissesto"],
           ["debiti-fuori-bilancio", "Debiti fuori bilancio"],
           ["rendiconto", `Il rendiconto ${rendiconto.anno}`],
@@ -175,6 +178,8 @@ export default function ComunePage() {
       <Voci />
 
       <Cassa />
+
+      <Energia />
 
       <Dissesto />
 
@@ -877,6 +882,49 @@ function Riscossione() {
 }
 
 /** Concessioni e partenariati di lunga durata, con i fatti trovati negli atti. */
+function Energia() {
+  const cig = appalti.aggiudicazioni.filter((a) => OGGETTO_ENERGIA.test(a.oggetto ?? "")).sort((a, b) => (a.data ?? "").localeCompare(b.data ?? ""));
+  const perAnno = new Map<string, { n: number; centesimi: number }>();
+  for (const a of cig) {
+    const k = (a.data ?? "").slice(0, 4) || "senza data";
+    const g = perAnno.get(k) ?? { n: 0, centesimi: 0 };
+    g.n += 1;
+    g.centesimi += a.importoCentesimi ?? 0;
+    perAnno.set(k, g);
+  }
+  return (
+    <section className="section" id="energia">
+      <div className="section-head">
+        <h2>Energia elettrica</h2>
+        <p>
+          Quanto paga il Comune per l&apos;elettricità di edifici comunali e illuminazione pubblica, per abitante, contro la <Spiega id="mediana">mediana</Spiega> dei Comuni di
+          confronto. Alcuni Comuni pagano l&apos;energia dentro un contratto di servizio e in questa voce risultano a zero: sono esclusi dalla mediana.
+        </p>
+      </div>
+      <VoceConfrontata codice={VOCE_ENERGIA} />
+      {cig.length > 0 && (
+        <>
+          <h3>Le forniture registrate in ANAC</h3>
+          <ul>
+            {[...perAnno].map(([anno, g]) => (
+              <li key={anno}>
+                {anno}: {numero(g.n)} CIG di fornitura per {euro(g.centesimi / 100)}
+              </li>
+            ))}
+          </ul>
+          <p className="note">
+            Importi dei CIG, cioè il valore massimo dei contratti, non quanto è stato pagato. Alcuni possono essere registrati due volte: vedi i{" "}
+            <Link href="/appalti#doppi">possibili CIG doppi</Link>. Il Comune sta valutando una finanza di progetto per l&apos;illuminazione pubblica: vedi le{" "}
+            <Link href="#concessioni">concessioni di lunga durata</Link>.
+          </p>
+        </>
+      )}
+      <p className="note">Domanda per il Comune: quanto pesa l&apos;illuminazione pubblica sulla bolletta, e quali interventi sono previsti per ridurla?</p>
+      <Fonte dataset={voci} avvertenze={false} />
+    </section>
+  );
+}
+
 function Concessioni() {
   const r = rendiconto;
   return (

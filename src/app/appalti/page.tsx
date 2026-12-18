@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import Link from "next/link";
-import { aggiudicazioniOperatore, appalti, trasparenza, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, schedaOperatore, slugAppalti, type Aggiudicazione } from "@/lib/dati";
+import { aggiudicazioniOperatore, appalti, attiVerifica, trasparenza, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, schedaOperatore, slugAppalti, type Aggiudicazione } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, frase, leggibile, numero, percentuale } from "@/lib/format";
 import { contrattoBreve, PROCEDURE, proceduraBreve } from "@/lib/procedure";
 import { progettiPerCup } from "@/lib/collegamenti";
@@ -11,6 +11,7 @@ import { Spiega } from "@/components/spiega";
 import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
 import { dataOrdinabile } from "@/lib/tabella";
+import { storiaServizio } from "@/lib/atti-verifica";
 import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, possibiliDoppi, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "@/lib/controlli-appalti";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function AppaltiPage() {
     .map((e) => ({ ...e, quota: (e.importoDirettiCentesimi / e.importoCentesimi) * 100, citta: e.codiceFiscale === CITTA.codiceFiscale }))
     .sort((a, b) => b.quota - a.quota);
   const perCup = direttiStessoCup(appalti.aggiudicazioni);
+  const proroghe = attiVerifica.serviziInProroga.map((sv) => storiaServizio(sv, appalti.aggiudicazioni)).filter((st) => st.affidamenti.length > 0 || st.servizio.atti.length > 0);
   // Il primo operatore: quota dell'importo e con quali procedure l'ha ottenuto.
   const primo = top[0];
   const garePrimo = primo ? raggruppa(aggiudicazioniOperatore(primo.nome), (a) => (a.procedura ? proceduraBreve(a.procedura) : null)) : [];
@@ -52,7 +54,7 @@ export default function AppaltiPage() {
   const sopraSoglia = direttiSopraSoglia(appalti.aggiudicazioni);
   const doppi = possibiliDoppi(appalti.aggiudicazioni);
   const eccedenza = doppi.reduce((t, g) => t + g.eccedenzaCentesimi, 0) / 100;
-  const controlli = perCup.length + perOperatore.length + sopraSoglia.length + doppi.length > 0;
+  const controlli = perCup.length + perOperatore.length + proroghe.length + sopraSoglia.length + doppi.length > 0;
   const collegati = appalti.aggiudicazioni.flatMap((a) => (a.cup ?? []).flatMap((c) => {
     const p = progettiPerCup.get(c);
     return p ? [{ a, p }] : [];
@@ -256,6 +258,34 @@ export default function AppaltiPage() {
               ))}
             </>
           )}
+
+          {proroghe.map((st) => (
+            <div key={st.servizio.id} id={`proroga-${st.servizio.id}`}>
+              <h3>Un servizio tirato avanti con proroghe: {st.servizio.servizio.toLowerCase()}</h3>
+              <p className="note">
+                Negli atti degli organi politici il servizio risulta prorogato{" "}
+                {st.servizio.atti.map((a, i) => (
+                  <span key={a.numero + a.data}>
+                    {i > 0 && (i === st.servizio.atti.length - 1 ? " e " : ", ")}
+                    con {a.tipo.toLowerCase()} n. {a.numero} del {data(a.data)}
+                  </span>
+                ))}
+                . In ANAC risultano {numero(st.diretti)} affidamenti diretti{st.conGara > 0 ? ` e ${numero(st.conGara)} con altre procedure` : ""}, per{" "}
+                {euro(st.totaleCentesimi / 100)}.
+                {st.costoAnnuoCentesimi !== null && (
+                  <>
+                    {" "}L&apos;ultimo copre {numero(st.servizio.ultimoAffidamentoMesi ?? 0)} mesi: riportato a un anno fa circa {euro(st.costoAnnuoCentesimi / 100)}
+                    {st.sopraSoglia ? ", sopra la soglia dell'affidamento diretto." : "."}
+                  </>
+                )}
+              </p>
+              <Righe righe={st.affidamenti} />
+              <p className="note">
+                Domanda per il Comune: perché il servizio non è stato messo a gara per più anni, e quando sarà bandita? Atti letti il {data(attiVerifica.verificatoIl)}{" "}
+                nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
+              </p>
+            </div>
+          ))}
 
           {sopraSoglia.length > 0 && (
             <>
