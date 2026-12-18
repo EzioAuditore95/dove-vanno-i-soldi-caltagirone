@@ -614,7 +614,8 @@ function DebitiFuoriBilancio() {
         <h2>Debiti fuori bilancio</h2>
         <p>
           I <Spiega id="debito-fuori-bilancio">debiti fuori bilancio</Spiega> che il Consiglio comunale ha riconosciuto, letti uno per uno nelle delibere. Quasi
-          tutti nascono da cause perse: sentenze, spese legali e compensi dei commissari nominati dal giudice per eseguire una sentenza. Il punto in «Cosa non va»
+          tutti nascono da cause perse: sentenze, spese legali e compensi dei commissari nominati dal giudice per eseguire una sentenza. Nel 2023 e nel 2024 alcuni creditori
+          hanno fatto pignorare i soldi del Comune direttamente sul conto in banca. Il punto in «Cosa non va»
           scatta da {SOGLIA_DEBITI_ANNO} atti in un anno.
         </p>
       </div>
@@ -626,6 +627,7 @@ function DebitiFuoriBilancio() {
             <span className="exact">
               {numero(a.sentenze)} da sentenze o spese legali · {numero(a.senzaImpegno)} per servizi senza impegno
               {a.commissari ? ` · ${numero(a.commissari)} commissario ad acta` : ""}
+              {a.pignoramenti ? ` · ${numero(a.pignoramenti)} somme pignorate sul conto del Comune` : ""}
             </span>
           </div>
         ))}
