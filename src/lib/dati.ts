@@ -73,6 +73,7 @@ export type EnteEntrate = {
   propriCentesimi: number;
   recuperoEvasioneCentesimi: number;
   gruppi: Record<string, number>;
+  vociConfronto: Record<string, number>;
 };
 export type AnnoEntrate = {
   anno: number;
@@ -82,7 +83,7 @@ export type AnnoEntrate = {
   citta: EnteEntrate & { mesiCentesimi: number[]; voci: { codice: string; voce: string; centesimi: number }[] };
   confronto: EnteEntrate[];
 };
-export const entrate = entrateJson as unknown as Dataset & { gruppi: { id: string; nome: string; spiegazione: string }[]; anni: AnnoEntrate[] };
+export const entrate = entrateJson as unknown as Dataset & { gruppi: { id: string; nome: string; spiegazione: string }[]; vociConfronto: Record<string, string>; anni: AnnoEntrate[] };
 export const ultimoAnnoEntrate = entrate.anni.filter((a) => a.completo).at(-1)!;
 
 // ------------------------------------------------------------------ SIOPE
@@ -368,7 +369,7 @@ export const ultimoAggiornamento: string | null =
 
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza, debitiFuoriBilancio, rendiconto, incarichiLegali, attiVerifica,
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza, debitiFuoriBilancio, rendiconto, incarichiLegali, attiVerifica, entrate,
   // La data dell'ultimo aggiornamento dei dati, non l'orologio: lo specchietto resta uguale a ogni build con gli stessi dati.
   oggi: [ultimoAggiornamento?.slice(0, 10), trasparenza.verificatoIl].filter((x): x is string => !!x).sort().at(-1),
   appalti: { procedure: ordinaProcedure(appalti.procedure), aggiudicazioni: appalti.aggiudicazioni } } as unknown as DatiSegnali;

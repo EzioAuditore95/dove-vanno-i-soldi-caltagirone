@@ -71,6 +71,8 @@ DI_PASSAGGIO = ("0", "5", "7")
 VOCI_CONFRONTO = {
     "1.03.02.01.001": "Indennità degli organi istituzionali (sindaco, giunta, presidente del Consiglio)",
     "1.03.02.05.004": "Energia elettrica",
+    "1.03.02.15.008": "Contratti di servizio di assistenza sociale residenziale e semiresidenziale",
+    "1.03.02.13.002": "Servizi di pulizia e lavanderia",
 }
 
 

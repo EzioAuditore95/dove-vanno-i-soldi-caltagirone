@@ -11,6 +11,8 @@ import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { cassaTesoreria, OGGETTO_ENERGIA, REGOLE_CONTI, speseSenzaVoce, VOCE_ENERGIA } from "@/lib/controlli-conti";
 import { VoceConfrontata } from "@/components/voce-confrontata";
+import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE } from "@/lib/controlli-entrate";
+import { attiVerifica } from "@/lib/dati";
 import { appalti } from "@/lib/dati";
 import { rendiconto } from "@/lib/dati";
 import { parametriDeficitari, recuperoEvasione, riscossioneFerma, variazioneSpesa } from "@/lib/rendiconto";
@@ -96,9 +98,12 @@ export default function ComunePage() {
           ["sintesi", "Entrate e uscite"],
           ["anni", "Anno per anno"],
           ["entrate", "Entrate voce per voce"],
+          ["sanzioni", "Multe e sanzioni"],
+          ["entrate-sparite", "Entrate quasi sparite"],
           ["voci", "Spese voce per voce"],
           ["cassa", "Cassa e voci da chiarire"],
           ["energia", "Energia elettrica"],
+          ["voci-confrontate", "Assistenza in strutture e pulizie"],
           ["dissesto", "Il dissesto"],
           ["debiti-fuori-bilancio", "Debiti fuori bilancio"],
           ["rendiconto", `Il rendiconto ${rendiconto.anno}`],
@@ -175,11 +180,17 @@ export default function ComunePage() {
 
       <Entrate />
 
+      <Sanzioni />
+
+      <EntrateSparite />
+
       <Voci />
 
       <Cassa />
 
       <Energia />
+
+      <VociConfrontate />
 
       <Dissesto />
 
@@ -882,6 +893,131 @@ function Riscossione() {
 }
 
 /** Concessioni e partenariati di lunga durata, con i fatti trovati negli atti. */
+function Sanzioni() {
+  const righe = entrataConfrontata(entrate.anni, "sanzioni");
+  const strada = entrataConfrontata(entrate.anni, "sanzioni-strada");
+  const s = attiVerifica.sanzioni;
+  return (
+    <section className="section" id="sanzioni">
+      <div className="section-head">
+        <h2>Multe e sanzioni</h2>
+        <p>
+          Quanto incassa il Comune da multe, ammende e sanzioni, per abitante, contro la <Spiega id="mediana">mediana</Spiega> dei Comuni di confronto. Nell&apos;ultima colonna la
+          parte registrata nella voce delle multe del codice della strada: le altre finiscono in voci generiche, e dai dati non si vede da dove vengono.
+        </p>
+      </div>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Anno</th>
+              <th scope="col" className="n">Incassato</th>
+              <th scope="col" className="n">Per abitante</th>
+              <th scope="col" className="n">Mediana dei Comuni di confronto</th>
+              <th scope="col" className="n">Come multe del codice della strada</th>
+            </tr>
+          </thead>
+          <tbody>
+            {righe.map((r) => (
+              <tr key={r.anno}>
+                <td>
+                  {r.anno}
+                  {!r.completo && ` (fino a ${nomeMese(r.ultimoMese)})`}
+                </td>
+                <td className="n">{euro(r.euro)}</td>
+                <td className="n">{euro(r.perAbitante, true)}</td>
+                <td className="n">{euro(r.mediana, true)}</td>
+                <td className="n">{euro(strada.find((x) => x.anno === r.anno)?.euro ?? 0)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">{s.spiegazione}</p>
+      <ul>
+        {s.atti.map((a) => (
+          <li key={a.numero + a.data}>
+            {a.tipo} n. {a.numero} del {data(a.data)}: {a.oggetto}
+          </li>
+        ))}
+      </ul>
+      <p className="note">
+        Domanda per il Comune: da dove vengono queste multe, quanto va versato all&apos;ente proprietario della strada e come vengono spesi i proventi? Atti letti il{" "}
+        {data(attiVerifica.verificatoIl)} nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
+      </p>
+      <Fonte dataset={entrate} avvertenze={false} />
+    </section>
+  );
+}
+
+function EntrateSparite() {
+  const sp = entrateSparite(entrate.anni);
+  if (!sp || sp.voci.length === 0) return null;
+  return (
+    <section className="section" id="entrate-sparite">
+      <div className="section-head">
+        <h2>Entrate quasi sparite</h2>
+        <p>
+          Voci di tributi ed entrate extratributarie che nel {sp.annoPrima} valevano almeno {euro(REGOLE_ENTRATE.minimoSparite)} e nel {sp.annoDopo} sono scese sotto il{" "}
+          {REGOLE_ENTRATE.quotaSparite}%. Può essere un incasso spostato all&apos;anno dopo, una voce registrata in modo diverso o un&apos;entrata che il Comune ha smesso di
+          riscuotere: va chiesto al Comune.
+        </p>
+      </div>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Voce</th>
+              <th scope="col" className="n">{sp.annoPrima}</th>
+              <th scope="col" className="n">{sp.annoDopo}</th>
+              {sp.successivo && (
+                <th scope="col" className="n">
+                  {sp.successivo.anno}
+                  {!sp.successivo.completo && ` (fino a ${nomeMese(sp.successivo.ultimoMese)})`}
+                </th>
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {sp.voci.map((v) => (
+              <tr key={v.codice}>
+                <td>
+                  {v.voce} <small className="muted">{v.codice}</small>
+                </td>
+                <td className="n">{euro(v.prima)}</td>
+                <td className="n">{euro(v.dopo)}</td>
+                {sp.successivo && <td className="n">{euro(v.ancoraDopo ?? 0)}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        Nell&apos;anno in corso parte degli incassi può essere ancora <Spiega id="da-regolarizzare">da regolarizzare</Spiega>, cioè non ancora attribuita a una voce.
+      </p>
+      <Fonte dataset={entrate} avvertenze={false} />
+    </section>
+  );
+}
+
+function VociConfrontate() {
+  return (
+    <section className="section" id="voci-confrontate">
+      <div className="section-head">
+        <h2>Assistenza in strutture e pulizie</h2>
+        <p>
+          Due voci di spesa che pesano molto più che nei Comuni di confronto. L&apos;assistenza in strutture comprende gli ospiti di case di riposo, comunità e centri diurni: il
+          Comune capofila di un distretto socio-sanitario la paga anche per gli altri Comuni del distretto.
+        </p>
+      </div>
+      <VoceConfrontata codice="1.03.02.15.008" />
+      <VoceConfrontata codice="1.03.02.13.002" />
+      <p className="note">La mediana esclude i Comuni di confronto che non hanno pagamenti in queste voci: li registrano altrove.</p>
+      <Fonte dataset={voci} avvertenze={false} />
+    </section>
+  );
+}
+
 function Energia() {
   const cig = appalti.aggiudicazioni.filter((a) => OGGETTO_ENERGIA.test(a.oggetto ?? "")).sort((a, b) => (a.data ?? "").localeCompare(b.data ?? ""));
   const perAnno = new Map<string, { n: number; centesimi: number }>();

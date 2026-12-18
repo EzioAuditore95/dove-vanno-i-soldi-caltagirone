@@ -94,11 +94,12 @@ test("edifici del Comune non utilizzati o inutilizzabili", () => {
   assert.match(s.dato, /^1 fabbricato non utilizzato/);
 });
 
-test("tributi incassati in calo tra gli ultimi due anni completi", () => {
-  const s = byId(calcolaSegnali(dati()), "tributi-in-calo");
-  assert.ok(s);
-  assert.match(s.dato, /12,6\smln\s€/);
-  assert.match(s.confronto, /18,1\smln\s€/);
+test("tributi in calo: il fondo dello Stato, che arriva in anni diversi, non conta", () => {
+  // Con il fondo perequativo il titolo 1 scende da 18,1 a 12,6 mln (−30%), ma il fondo
+  // da solo passa da 5,8 a 0,8 mln e arriva nel 2026: i tributi propri calano del 4%.
+  assert.equal(byId(calcolaSegnali({ ...dati(), entrate: load("entrate") }), "tributi-in-calo"), undefined);
+  const senza = byId(calcolaSegnali(dati()), "tributi-in-calo");
+  assert.match(senza.dato, /12,6\smln\s€/);
 });
 
 test("PNRR: i ritardi si misurano alla data di estrazione della fonte, non a oggi", () => {
@@ -336,4 +337,18 @@ test("quinto giro: coesione in scadenza, vecchi cicli, canile, indennità ed ene
   const ind = byId(segnali, "indennita-amministratori");
   assert.match(ind.dato, /nel 2025/);
   assert.ok(byId(segnali, "energia-elettrica"));
+});
+
+test("sesto giro: multe, entrate sparite, recupero con il confronto, voci di spesa", () => {
+  const segnali = calcolaSegnali({ ...dati(), entrate: load("entrate") });
+  const sanz = byId(segnali, "sanzioni-alte");
+  assert.match(sanz.dato, /^3,7\smln\s€ incassati nel 2026/);
+  assert.match(sanz.confronto, /11 volte/);
+  const sp = byId(segnali, "entrate-sparite");
+  assert.match(sp.dato, /^3 voci di entrata/);
+  assert.doesNotMatch(sp.confronto, /multe/);
+  assert.match(byId(segnali, "recupero-evasione").confronto, /mediana di 18\s€/);
+  assert.ok(byId(segnali, "assistenza-residenziale"));
+  assert.ok(byId(segnali, "pulizie"));
+  assert.match(byId(segnali, "servizio-in-proroga-canile").confronto, /gara decisa con delibera di consiglio n\. 29/);
 });

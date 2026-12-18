@@ -71,9 +71,16 @@
       "spiegazione": "Mutui accesi e riscossione di crediti"
     }
   ],
+  "vociConfronto": {
+    "sanzioni": "Multe e sanzioni",
+    "sanzioni-strada": "di cui multe registrate come codice della strada",
+    "canone": "Canone unico, occupazione del suolo pubblico e pubblicità",
+    "recupero-imu": "IMU riscossa dopo i controlli",
+    "recupero-tari": "TARI riscossa dopo i controlli"
+  },
   "estratto": {
     "repository": "https://www.siope.it/documenti/siope2/open/last",
-    "scaricato": "2026-12-12",
+    "scaricato": "2026-12-18",
     "file": [
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ANAGRAFICHE.zip",
@@ -93,7 +100,7 @@
       }
     ]
   },
-  "generato": "2026-12-12T14:07:55.523825+00:00",
+  "generato": "2026-12-18T16:20:53.960213+00:00",
   "anni": [
     {
       "anno": 2024,
@@ -119,6 +126,13 @@
           "extratributarie": 241330962,
           "capitale": 361552647,
           "debito": 0
+        },
+        "vociConfronto": {
+          "sanzioni": 38146299,
+          "sanzioni-strada": 0,
+          "canone": 35797343,
+          "recupero-imu": 0,
+          "recupero-tari": 0
         },
         "mesiCentesimi": [
           126099386,
@@ -357,6 +371,13 @@
             "extratributarie": 507898013,
             "capitale": 1131238104,
             "debito": 15222593
+          },
+          "vociConfronto": {
+            "sanzioni": 136433969,
+            "sanzioni-strada": 135397619,
+            "canone": 67897766,
+            "recupero-imu": 487910618,
+            "recupero-tari": 291051831
           }
         },
         {
@@ -378,6 +399,13 @@
             "extratributarie": 189248077,
             "capitale": 434150529,
             "debito": 36358572
+          },
+          "vociConfronto": {
+            "sanzioni": 14282750,
+            "sanzioni-strada": 4469345,
+            "canone": 23722604,
+            "recupero-imu": 0,
+            "recupero-tari": 534163194
           }
         },
         {
@@ -399,6 +427,13 @@
             "extratributarie": 784262151,
             "capitale": 755386776,
             "debito": 106248656
+          },
+          "vociConfronto": {
+            "sanzioni": 89362561,
+            "sanzioni-strada": 81362849,
+            "canone": 115863656,
+            "recupero-imu": 179618535,
+            "recupero-tari": 170837742
           }
         },
         {
@@ -420,6 +455,13 @@
             "extratributarie": 175212852,
             "capitale": 481036274,
             "debito": 5026511
+          },
+          "vociConfronto": {
+            "sanzioni": 15135106,
+            "sanzioni-strada": 12229816,
+            "canone": 14620211,
+            "recupero-imu": 9848885,
+            "recupero-tari": 0
           }
         },
         {
@@ -441,6 +483,13 @@
             "extratributarie": 178333987,
             "capitale": 392402074,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 4257153,
+            "sanzioni-strada": 0,
+            "canone": 36773892,
+            "recupero-imu": 0,
+            "recupero-tari": 0
           }
         },
         {
@@ -462,6 +511,13 @@
             "extratributarie": 880629614,
             "capitale": 881861930,
             "debito": 100207529
+          },
+          "vociConfronto": {
+            "sanzioni": 55541333,
+            "sanzioni-strada": 55250548,
+            "canone": 101403032,
+            "recupero-imu": 53232059,
+            "recupero-tari": 80074193
           }
         },
         {
@@ -483,6 +539,13 @@
             "extratributarie": 506311094,
             "capitale": 1078153723,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 100020912,
+            "sanzioni-strada": 0,
+            "canone": 47894897,
+            "recupero-imu": 0,
+            "recupero-tari": 135606946
           }
         },
         {
@@ -504,6 +567,13 @@
             "extratributarie": 121419385,
             "capitale": 365258029,
             "debito": 173045099
+          },
+          "vociConfronto": {
+            "sanzioni": 6060166,
+            "sanzioni-strada": 3138419,
+            "canone": 16349435,
+            "recupero-imu": 0,
+            "recupero-tari": 0
           }
         },
         {
@@ -525,6 +595,13 @@
             "extratributarie": 275103894,
             "capitale": 827008119,
             "debito": 44972947
+          },
+          "vociConfronto": {
+            "sanzioni": 61046092,
+            "sanzioni-strada": 0,
+            "canone": 38142802,
+            "recupero-imu": 38433821,
+            "recupero-tari": 60680253
           }
         },
         {
@@ -546,6 +623,13 @@
             "extratributarie": 151388844,
             "capitale": 245882909,
             "debito": 149644838
+          },
+          "vociConfronto": {
+            "sanzioni": 11435895,
+            "sanzioni-strada": 8241495,
+            "canone": 16761988,
+            "recupero-imu": 46773535,
+            "recupero-tari": 0
           }
         },
         {
@@ -567,6 +651,13 @@
             "extratributarie": 1166740517,
             "capitale": 571726066,
             "debito": 59250209
+          },
+          "vociConfronto": {
+            "sanzioni": 97540229,
+            "sanzioni-strada": 95262708,
+            "canone": 142083865,
+            "recupero-imu": 139798655,
+            "recupero-tari": 77086197
           }
         },
         {
@@ -588,6 +679,13 @@
             "extratributarie": 499746107,
             "capitale": 987548126,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 67850465,
+            "sanzioni-strada": 40423084,
+            "canone": 12669300,
+            "recupero-imu": 55776324,
+            "recupero-tari": 19178864
           }
         },
         {
@@ -609,6 +707,13 @@
             "extratributarie": 691895703,
             "capitale": 658673369,
             "debito": 115777646
+          },
+          "vociConfronto": {
+            "sanzioni": 51498262,
+            "sanzioni-strada": 30244223,
+            "canone": 41602527,
+            "recupero-imu": 108168845,
+            "recupero-tari": 28286400
           }
         }
       ]
@@ -637,6 +742,13 @@
           "extratributarie": 163461181,
           "capitale": 864764884,
           "debito": 0
+        },
+        "vociConfronto": {
+          "sanzioni": 16810583,
+          "sanzioni-strada": 0,
+          "canone": 604711,
+          "recupero-imu": 0,
+          "recupero-tari": 0
         },
         "mesiCentesimi": [
           46379208,
@@ -875,6 +987,13 @@
             "extratributarie": 729642068,
             "capitale": 1715863758,
             "debito": 679405013
+          },
+          "vociConfronto": {
+            "sanzioni": 220863235,
+            "sanzioni-strada": 219601584,
+            "canone": 61861569,
+            "recupero-imu": 238275034,
+            "recupero-tari": 198856837
           }
         },
         {
@@ -896,6 +1015,13 @@
             "extratributarie": 113136090,
             "capitale": 800995476,
             "debito": 49387324
+          },
+          "vociConfronto": {
+            "sanzioni": 10334970,
+            "sanzioni-strada": 0,
+            "canone": 11322867,
+            "recupero-imu": 0,
+            "recupero-tari": 433132928
           }
         },
         {
@@ -917,6 +1043,13 @@
             "extratributarie": 629999211,
             "capitale": 732440564,
             "debito": 4755149
+          },
+          "vociConfronto": {
+            "sanzioni": 65985292,
+            "sanzioni-strada": 41796564,
+            "canone": 119598785,
+            "recupero-imu": 225671982,
+            "recupero-tari": 186803551
           }
         },
         {
@@ -938,6 +1071,13 @@
             "extratributarie": 267663752,
             "capitale": 1237229766,
             "debito": 1044748
+          },
+          "vociConfronto": {
+            "sanzioni": 24223021,
+            "sanzioni-strada": 19486038,
+            "canone": 27185600,
+            "recupero-imu": 23575153,
+            "recupero-tari": 0
           }
         },
         {
@@ -959,6 +1099,13 @@
             "extratributarie": 180285265,
             "capitale": 593177677,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 5791357,
+            "sanzioni-strada": 0,
+            "canone": 56787810,
+            "recupero-imu": 1926,
+            "recupero-tari": 0
           }
         },
         {
@@ -980,6 +1127,13 @@
             "extratributarie": 846006546,
             "capitale": 1476797212,
             "debito": 62763500
+          },
+          "vociConfronto": {
+            "sanzioni": 80188236,
+            "sanzioni-strada": 78593313,
+            "canone": 99401960,
+            "recupero-imu": 17816567,
+            "recupero-tari": 19007859
           }
         },
         {
@@ -1001,6 +1155,13 @@
             "extratributarie": 541187873,
             "capitale": 717658538,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 76597692,
+            "sanzioni-strada": 0,
+            "canone": 70351092,
+            "recupero-imu": 0,
+            "recupero-tari": 219361953
           }
         },
         {
@@ -1022,6 +1183,13 @@
             "extratributarie": 149812889,
             "capitale": 574437136,
             "debito": 176954901
+          },
+          "vociConfronto": {
+            "sanzioni": 7800356,
+            "sanzioni-strada": 5732134,
+            "canone": 24769260,
+            "recupero-imu": 0,
+            "recupero-tari": 0
           }
         },
         {
@@ -1043,6 +1211,13 @@
             "extratributarie": 250289819,
             "capitale": 1551309286,
             "debito": 5715330
+          },
+          "vociConfronto": {
+            "sanzioni": 70752793,
+            "sanzioni-strada": 0,
+            "canone": 31984173,
+            "recupero-imu": 43881335,
+            "recupero-tari": 27358434
           }
         },
         {
@@ -1064,6 +1239,13 @@
             "extratributarie": 201519334,
             "capitale": 280793278,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 10853432,
+            "sanzioni-strada": 7571982,
+            "canone": 20093508,
+            "recupero-imu": 43440920,
+            "recupero-tari": 0
           }
         },
         {
@@ -1085,6 +1267,13 @@
             "extratributarie": 1075615780,
             "capitale": 1478615254,
             "debito": 5289802
+          },
+          "vociConfronto": {
+            "sanzioni": 134435371,
+            "sanzioni-strada": 132831000,
+            "canone": 140496254,
+            "recupero-imu": 124184531,
+            "recupero-tari": 83257083
           }
         },
         {
@@ -1106,6 +1295,13 @@
             "extratributarie": 315674468,
             "capitale": 868543728,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 66364298,
+            "sanzioni-strada": 45168564,
+            "canone": 12233300,
+            "recupero-imu": 89561543,
+            "recupero-tari": 28315328
           }
         },
         {
@@ -1127,6 +1323,13 @@
             "extratributarie": 431684282,
             "capitale": 1117852914,
             "debito": 9274600
+          },
+          "vociConfronto": {
+            "sanzioni": 59903243,
+            "sanzioni-strada": 33952715,
+            "canone": 43700181,
+            "recupero-imu": 143056690,
+            "recupero-tari": 42133588
           }
         }
       ]
@@ -1155,6 +1358,13 @@
           "extratributarie": 536658903,
           "capitale": 716971175,
           "debito": 0
+        },
+        "vociConfronto": {
+          "sanzioni": 365732589,
+          "sanzioni-strada": 0,
+          "canone": 0,
+          "recupero-imu": 2324431,
+          "recupero-tari": 0
         },
         "mesiCentesimi": [
           81534497,
@@ -1383,6 +1593,13 @@
             "extratributarie": 641326832,
             "capitale": 1252151632,
             "debito": 5000000
+          },
+          "vociConfronto": {
+            "sanzioni": 146279838,
+            "sanzioni-strada": 145708619,
+            "canone": 49989767,
+            "recupero-imu": 136008351,
+            "recupero-tari": 153851942
           }
         },
         {
@@ -1404,6 +1621,13 @@
             "extratributarie": 102093237,
             "capitale": 685677684,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 14478260,
+            "sanzioni-strada": 0,
+            "canone": 3807900,
+            "recupero-imu": 0,
+            "recupero-tari": 508204377
           }
         },
         {
@@ -1425,6 +1649,13 @@
             "extratributarie": 518914881,
             "capitale": 1551140832,
             "debito": 23023184
+          },
+          "vociConfronto": {
+            "sanzioni": 47047872,
+            "sanzioni-strada": 29205055,
+            "canone": 88546040,
+            "recupero-imu": 210470328,
+            "recupero-tari": 100630259
           }
         },
         {
@@ -1446,6 +1677,13 @@
             "extratributarie": 201773617,
             "capitale": 1402146824,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 9632141,
+            "sanzioni-strada": 9351928,
+            "canone": 12479397,
+            "recupero-imu": 20642186,
+            "recupero-tari": 0
           }
         },
         {
@@ -1467,6 +1705,13 @@
             "extratributarie": 117460527,
             "capitale": 260981435,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 3210999,
+            "sanzioni-strada": 0,
+            "canone": 22562556,
+            "recupero-imu": 0,
+            "recupero-tari": 0
           }
         },
         {
@@ -1488,6 +1733,13 @@
             "extratributarie": 763665877,
             "capitale": 990247596,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 85754038,
+            "sanzioni-strada": 85603300,
+            "canone": 88647372,
+            "recupero-imu": 29936231,
+            "recupero-tari": 17628076
           }
         },
         {
@@ -1509,6 +1761,13 @@
             "extratributarie": 500682932,
             "capitale": 631885159,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 53416472,
+            "sanzioni-strada": 0,
+            "canone": 87361204,
+            "recupero-imu": 0,
+            "recupero-tari": 94603399
           }
         },
         {
@@ -1530,6 +1789,13 @@
             "extratributarie": 163908843,
             "capitale": 479534101,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 4686114,
+            "sanzioni-strada": 2546794,
+            "canone": 28195845,
+            "recupero-imu": 0,
+            "recupero-tari": 0
           }
         },
         {
@@ -1551,6 +1817,13 @@
             "extratributarie": 302292603,
             "capitale": 810577463,
             "debito": 607208
+          },
+          "vociConfronto": {
+            "sanzioni": 61462520,
+            "sanzioni-strada": 0,
+            "canone": 53142583,
+            "recupero-imu": 40875684,
+            "recupero-tari": 30555359
           }
         },
         {
@@ -1572,6 +1845,13 @@
             "extratributarie": 101134106,
             "capitale": 551759290,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 14675189,
+            "sanzioni-strada": 10376739,
+            "canone": 7773751,
+            "recupero-imu": 32580327,
+            "recupero-tari": 0
           }
         },
         {
@@ -1593,6 +1873,13 @@
             "extratributarie": 946001615,
             "capitale": 1896842920,
             "debito": 135860225
+          },
+          "vociConfronto": {
+            "sanzioni": 124931722,
+            "sanzioni-strada": 118095000,
+            "canone": 125909554,
+            "recupero-imu": 160129064,
+            "recupero-tari": 38966288
           }
         },
         {
@@ -1614,6 +1901,13 @@
             "extratributarie": 193733455,
             "capitale": 876527941,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 38761157,
+            "sanzioni-strada": 25014506,
+            "canone": 4675800,
+            "recupero-imu": 2170878,
+            "recupero-tari": 0
           }
         },
         {
@@ -1635,6 +1929,13 @@
             "extratributarie": 436784672,
             "capitale": 1186478077,
             "debito": 0
+          },
+          "vociConfronto": {
+            "sanzioni": 49008599,
+            "sanzioni-strada": 27477654,
+            "canone": 47405011,
+            "recupero-imu": 111311960,
+            "recupero-tari": 20037289
           }
         }
       ]

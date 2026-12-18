@@ -279,9 +279,15 @@ export default function AppaltiPage() {
                   </>
                 )}
               </p>
+              {st.servizio.gara && (
+                <p className="note">
+                  La gara è stata decisa con la {st.servizio.gara.tipo.toLowerCase()} n. {st.servizio.gara.numero} del {data(st.servizio.gara.data)}:{" "}
+                  {st.servizio.gara.oggetto.charAt(0).toLowerCase() + st.servizio.gara.oggetto.slice(1)}. In ANAC non risulta ancora aggiudicata.
+                </p>
+              )}
               <Righe righe={st.affidamenti} />
               <p className="note">
-                Domanda per il Comune: perché il servizio non è stato messo a gara per più anni, e quando sarà bandita? Atti letti il {data(attiVerifica.verificatoIl)}{" "}
+                Domanda per il Comune: {st.servizio.gara ? "a che punto è la gara, e quando sarà aggiudicata?" : "perché il servizio non è stato messo a gara per più anni, e quando sarà bandita?"} Atti letti il {data(attiVerifica.verificatoIl)}{" "}
                 nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
               </p>
             </div>

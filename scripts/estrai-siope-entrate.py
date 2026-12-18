@@ -48,6 +48,16 @@ DI_PASSAGGIO = ("0", "7", "9")
 # Tributi riscossi dopo verifica e controllo: il recupero dell'evasione.
 RECUPERO_PREFISSO, RECUPERO_SUFFISSO = "1.01.01.", ".002"
 
+# Voci confrontate una per una con i Comuni di confronto (pagina del Comune e
+# "Cosa non va"): per ognuna i prefissi del piano dei conti che la compongono.
+VOCI_CONFRONTO = {
+    "sanzioni": {"nome": "Multe e sanzioni", "prefissi": ["3.02"]},
+    "sanzioni-strada": {"nome": "di cui multe registrate come codice della strada", "prefissi": ["3.02.01.01.004", "3.02.02.01.004", "3.02.03.01.004"]},
+    "canone": {"nome": "Canone unico, occupazione del suolo pubblico e pubblicità", "prefissi": ["3.01.03.01.002", "1.01.01.52", "1.01.01.53"]},
+    "recupero-imu": {"nome": "IMU riscossa dopo i controlli", "prefissi": ["1.01.01.06.002"]},
+    "recupero-tari": {"nome": "TARI riscossa dopo i controlli", "prefissi": ["1.01.01.51.002"]},
+}
+
 PUBBLICATO: dict[str, datetime] = {}
 
 
@@ -152,7 +162,7 @@ def main():
             print(f"- SIOPE entrate {anno}: non ancora pubblicato")
             continue
         file_usati.append({"url": f"{BASE}/{nome}", "sha256": sha256(z)})
-        tot = {e: {"totale": 0, "recupero": 0, "gruppi": {g["id"]: 0 for g in GRUPPI}} for e in comuni}
+        tot = {e: {"totale": 0, "recupero": 0, "gruppi": {g["id"]: 0 for g in GRUPPI}, "scelte": {k: 0 for k in VOCI_CONFRONTO}} for e in comuni}
         quinto, mesi = {}, [0] * 12
         # Righe: [codice ente, anno, mese, codice gestionale, importo in centesimi]
         for r in righe_csv(z, "ENTRATE_"):
@@ -162,6 +172,9 @@ def main():
             cod, cent = r[3], int(r[4])
             t = tot[ente]
             t["totale"] += cent
+            for k, vc in VOCI_CONFRONTO.items():
+                if cod.startswith(tuple(vc["prefissi"])):
+                    t["scelte"][k] += cent
             g = gruppo(cod)
             if g is None:
                 continue
@@ -184,6 +197,7 @@ def main():
                 "propriCentesimi": sum(t["gruppi"].values()),
                 "recuperoEvasioneCentesimi": t["recupero"],
                 "gruppi": t["gruppi"],
+                "vociConfronto": t["scelte"],
             }
 
         voci = sorted(({"codice": k, "voce": voci_nome.get(k, ("Voce non classificata",))[0], "centesimi": v} for k, v in quinto.items() if v > 0), key=lambda x: -x["centesimi"])
@@ -219,6 +233,7 @@ def main():
             "Un mese con incassi alti può dipendere da una scadenza (IMU a giugno e dicembre) o da un trasferimento arrivato in un'unica volta.",
         ],
         "gruppi": [{k: g[k] for k in ("id", "nome", "spiegazione")} for g in GRUPPI],
+        "vociConfronto": {k: v["nome"] for k, v in VOCI_CONFRONTO.items()},
         "estratto": {"repository": BASE, "scaricato": adesso.date().isoformat(), "file": file_usati},
         "generato": adesso.isoformat(),
         "anni": anni,
