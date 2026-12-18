@@ -29,6 +29,10 @@ export const DOCUMENTI_PER_AREA: Record<Area, string[]> = {
     "l'elenco degli affidamenti diretti dell'ultimo anno, con oggetto, operatore, importo e motivazione della scelta dell'operatore",
     "gli atti con cui il Comune applica il principio di rotazione degli affidamenti (art. 49 del D.Lgs. 36/2023) e l'elenco degli operatori consultati",
   ],
+  Trasparenza: [
+    "i dati e i documenti mancanti nelle sezioni di Amministrazione trasparente indicate, oppure l'indicazione della pagina in cui sono già pubblicati",
+    "le delibere di approvazione dei bilanci e dei rendiconti degli ultimi cinque anni, con i pareri dell'organo di revisione",
+  ],
   Personale: [
     "il piano triennale dei fabbisogni di personale (sezione del PIAO) in vigore e la dotazione organica",
     "le cessazioni e le assunzioni degli ultimi tre anni, per area e categoria",

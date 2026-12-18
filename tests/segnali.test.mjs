@@ -24,8 +24,10 @@ const dati = () => ({
     const a = load("appalti");
     const enti = a.procedure.enti;
     const citta = enti.find((e) => e.codiceFiscale === CITTA.codiceFiscale);
-    return { procedure: { anno: a.procedure.anno, enti: [citta, ...enti.filter((e) => e !== citta)] } };
+    return { procedure: { anno: a.procedure.anno, enti: [citta, ...enti.filter((e) => e !== citta)] }, aggiudicazioni: a.aggiudicazioni };
   })(),
+  trasparenza: JSON.parse(readFileSync(new URL("../src/data/comune/registro/trasparenza-verifica.json", import.meta.url), "utf8")),
+  oggi: "2026-12-18",
 });
 const byId = (segnali, id) => segnali.find((s) => s.id === id);
 
@@ -204,4 +206,53 @@ test("incarichi: se il Comune li comunica a PerlaPA il punto sparisce", () => {
   d.incarichi = { ...d.incarichi, perlapa: { ...d.incarichi.perlapa, anni: d.incarichi.perlapa.anni.map((a) => ({ ...a, consulenti: 3 })) } };
   assert.equal(byId(calcolaSegnali(d), "incarichi-non-comunicati"), undefined);
   assert.equal(byId(calcolaSegnali({ ...dati(), incarichi: undefined }), "incarichi-non-comunicati"), undefined);
+});
+
+test("appalti: un progetto (stesso CUP) affidato in più parti senza gara", () => {
+  const s = byId(calcolaSegnali(dati()), "appalti-stesso-cup");
+  assert.ok(s);
+  assert.match(s.dato, /^7 affidamenti diretti con lo stesso CUP B97J19000090002 tra il 19 dicembre 2025 e il 22 dicembre 2025, per 743\.373/);
+  assert.equal(s.link, "/appalti#controlli");
+});
+
+test("appalti: lo stesso operatore scelto più volte senza gara", () => {
+  const s = byId(calcolaSegnali(dati()), "appalti-stesso-operatore");
+  assert.ok(s);
+  assert.match(s.dato, /^DOG VILLAGE S\.R\.L\.: 3 affidamenti diretti/);
+  assert.match(s.confronto, /ci sono altri 2 operatori/);
+});
+
+test("appalti: affidamenti diretti sopra soglia, il più alto per primo", () => {
+  const s = byId(calcolaSegnali(dati()), "appalti-diretti-sopra-soglia");
+  assert.ok(s);
+  assert.match(s.dato, /il più alto 4\.156\.447\s€ \(GIAL S\.R\.L\.\)/);
+});
+
+test("appalti: senza aggiudicazioni nessuna regola sulle singole aggiudicazioni", () => {
+  const d = dati();
+  d.appalti = { procedure: d.appalti.procedure };
+  const ids = calcolaSegnali(d).map((s) => s.id);
+  for (const id of ["appalti-stesso-cup", "appalti-stesso-operatore", "appalti-diretti-sopra-soglia"]) assert.ok(!ids.includes(id), id);
+});
+
+test("trasparenza: bilanci approvati in ritardo e sezioni non in regola", () => {
+  const b = byId(calcolaSegnali(dati()), "bilanci-in-ritardo");
+  assert.ok(b);
+  assert.match(b.dato, /^7 bilanci su 7 approvati oltre 60 giorni dopo la scadenza; il più tardi è il rendiconto 2021, 3 anni/);
+  const o = byId(calcolaSegnali(dati()), "obblighi-trasparenza");
+  assert.match(o.dato, /^10 sezioni obbligatorie su pagamenti, debiti, bilanci e contributi vuote, ferme o incomplete; 3 sono del tutto vuote/);
+  assert.equal(byId(calcolaSegnali({ ...dati(), trasparenza: undefined }), "bilanci-in-ritardo"), undefined);
+});
+
+test("PNRR: progetti del Comune con la scadenza passata dopo l'ultimo dato pubblico", () => {
+  const s = byId(calcolaSegnali(dati()), "pnrr-scadenza-passata");
+  assert.ok(s);
+  assert.match(s.dato, /^16 progetti del Comune per 14,3\smln\s€ dovevano finire entro il 30 settembre 2026/);
+  assert.equal(byId(calcolaSegnali({ ...dati(), oggi: undefined }), "pnrr-scadenza-passata"), undefined);
+  assert.equal(byId(calcolaSegnali({ ...dati(), oggi: "2026-06-20" }), "pnrr-scadenza-passata"), undefined);
+});
+
+test("i punti critici non compaiono tra le cose che vanno", () => {
+  const critici = new Set(calcolaSegnali(dati()).map((s) => s.id));
+  for (const s of calcolaCoseCheVanno(dati())) assert.ok(!critici.has(s.id), s.id);
 });

@@ -28,7 +28,7 @@ export const PAGINE = [
   "/incarichi",
   "/redditi",
   "/personale",
-  "/patrimonio", "/rifiuti", "/amministratori",
+  "/patrimonio", "/rifiuti", "/amministratori", "/trasparenza",
   "/confronto",
   "/dati", "/novita",
   "/domande",
