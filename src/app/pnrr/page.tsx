@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { isComune, linkAppalti, pnrr } from "@/lib/dati";
+import { appalti, isComune, linkAppalti, pnrr } from "@/lib/dati";
+import { progettiSenzaAppalto } from "@/lib/controlli-appalti";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
@@ -22,6 +23,8 @@ export default function PnrrPage() {
   const delComune = progetti.filter((p) => isComune(p.soggettoAttuatore));
   const totComune = delComune.reduce((a, p) => a + attribuito(p), 0);
   const conclusi = progetti.filter((p) => p.stato === "Concluso").length;
+  const senzaAppalto = progettiSenzaAppalto(progetti, appalti.aggiudicazioni, isComune).sort((a, b) => attribuito(b) - attribuito(a));
+  const dateAppalti = appalti.aggiudicazioni.map((a) => a.data).filter((x): x is string => !!x).sort();
 
   const perMissione = Object.values(
     progetti.reduce<Record<string, { nome: string; euro: number; n: number }>>((acc, p) => {
@@ -80,6 +83,7 @@ export default function PnrrPage() {
       <IndicePagina
         voci={[
           ["riepilogo", "Per obiettivo e gestore"],
+          ...(senzaAppalto.length > 0 ? ([["senza-appalti", "Progetti del Comune senza appalti"]] as [string, string][]) : []),
           ["elenco", "Tutti i progetti"],
         ]}
       />
@@ -99,6 +103,43 @@ export default function PnrrPage() {
           />
         </div>
       </section>
+
+      {senzaAppalto.length > 0 && (
+        <section className="section" id="senza-appalti">
+          <div className="section-head">
+            <h2>Progetti del Comune in corso senza appalti registrati</h2>
+            <p>
+              {numero(senzaAppalto.length)} progetti in corso del Comune, per {euroMln(senzaAppalto.reduce((a, p) => a + attribuito(p), 0))}, non hanno nessuna
+              aggiudicazione ANAC con il loro <Spiega id="cup">CUP</Spiega> tra il {data(dateAppalti[0])} e il {data(dateAppalti.at(-1))}, il periodo coperto dai dati
+              degli appalti di questo sito. Può darsi che siano stati appaltati prima, o che non servano appalti (lavori con personale proprio, convenzioni,
+              contributi): è una domanda da fare al Comune, non una prova di ritardo.
+            </p>
+          </div>
+          <div className="table-wrap" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Progetto</th>
+                  <th>CUP</th>
+                  <th>Fine prevista</th>
+                  <th className="n">Finanziamento</th>
+                </tr>
+              </thead>
+              <tbody>
+                {senzaAppalto.map((p) => (
+                  <tr key={p.cup}>
+                    <td>{leggibile(p.titolo)}</td>
+                    <td>{p.cup}</td>
+                    <td>{p.finePrevista}</td>
+                    <td className="n">{euro(attribuito(p))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">Domanda per il Comune: questi progetti sono stati appaltati e conclusi, e i fondi PNRR sono stati rendicontati?</p>
+        </section>
+      )}
 
       <section className="section" id="elenco">
         <div className="section-head">

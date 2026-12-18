@@ -61,6 +61,14 @@ export const FAQ: Gruppo[] = [
         ],
       },
       {
+        id: "anticipazione-tesoreria",
+        domanda: "Cos'è un'«anticipazione di tesoreria»?",
+        risposta: [
+          "Un prestito a breve termine della banca che gestisce la cassa del Comune (il tesoriere). Il Comune lo chiede quando in cassa non ci sono abbastanza soldi per pagare stipendi e fornitori, e lo restituisce appena arrivano gli incassi.",
+          "La legge lo permette entro un limite, ma costa interessi: usarlo spesso indica che la cassa è in difficoltà. In SIOPE si vede tra gli incassi (titolo 7) quando arriva e tra i pagamenti (titolo 5) quando viene restituito.",
+        ],
+      },
+      {
         id: "mediana",
         domanda: "Che cos'è la «mediana» dei Comuni simili?",
         risposta: [
@@ -522,9 +530,9 @@ export const FAQ: Gruppo[] = [
 
 /** Le parole da capire per ogni area dei punti critici («Cosa non va»): [id della domanda, termine]. */
 export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
-  Spesa: [["voce-economica", "voce economica"], ["cassa", "pagamenti di cassa"], ["mediana", "mediana"], ["comuni-simili", "Comuni simili"], ["fabbisogno-standard", "fabbisogno standard"]],
-  Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"]],
-  Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"]],
+  Spesa: [["voce-economica", "voce economica"], ["cassa", "pagamenti di cassa"], ["mediana", "mediana"], ["comuni-simili", "Comuni simili"], ["fabbisogno-standard", "fabbisogno standard"], ["nac", "n.a.c."]],
+  Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"], ["anticipazione-tesoreria", "anticipazione di tesoreria"]],
+  Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"], ["da-regolarizzare", "da regolarizzare"]],
   PNRR: [["pnrr", "PNRR e ReGiS"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
   Appalti: [["affidamento-diretto", "affidamento diretto"], ["frazionamento", "frazionamento"], ["aggiudicazione", "aggiudicazione e CIG"], ["cup", "CUP"], ["mediana", "mediana"]],
   "Fondi europei": [["coesione", "politiche di coesione"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
@@ -532,7 +540,7 @@ export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Patrimonio: [["censimento-immobili", "censimento degli immobili pubblici"]],
   Contesto: [["redditi-dichiarati", "reddito e IRPEF dichiarati"], ["addizionali", "addizionali"]],
   Pagamenti: [["tempi-pagamento", "tempo medio ponderato"], ["debito-scaduto", "debito scaduto"]],
-  Trasparenza: [["amministrazione-trasparente", "Amministrazione trasparente"], ["rendiconto", "rendiconto"], ["accesso-civico", "accesso civico"]],
+  Trasparenza: [["amministrazione-trasparente", "Amministrazione trasparente"], ["debito-scaduto", "debito commerciale"], ["rendiconto", "rendiconto"], ["accesso-civico", "accesso civico"]],
   Incarichi: [["incarichi-perlapa", "incarichi e PerlaPA"], ["accesso-civico", "accesso civico"]],
   Rifiuti: [["raccolta-differenziata", "raccolta differenziata"], ["costo-rifiuti", "costo del servizio"], ["tari", "TARI"], ["mediana", "mediana"]],
 };

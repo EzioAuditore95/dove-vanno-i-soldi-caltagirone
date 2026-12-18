@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import Link from "next/link";
-import { appalti, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, schedaOperatore, slugAppalti, type Aggiudicazione } from "@/lib/dati";
+import { aggiudicazioniOperatore, appalti, trasparenza, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, schedaOperatore, slugAppalti, type Aggiudicazione } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, frase, leggibile, numero, percentuale } from "@/lib/format";
-import { contrattoBreve, proceduraBreve } from "@/lib/procedure";
+import { contrattoBreve, PROCEDURE, proceduraBreve } from "@/lib/procedure";
 import { progettiPerCup } from "@/lib/collegamenti";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
@@ -38,6 +38,16 @@ export default function AppaltiPage() {
     .map((e) => ({ ...e, quota: (e.importoDirettiCentesimi / e.importoCentesimi) * 100, citta: e.codiceFiscale === CITTA.codiceFiscale }))
     .sort((a, b) => b.quota - a.quota);
   const perCup = direttiStessoCup(appalti.aggiudicazioni);
+  // Il primo operatore: quota dell'importo e con quali procedure l'ha ottenuto.
+  const primo = top[0];
+  const garePrimo = primo ? raggruppa(aggiudicazioniOperatore(primo.nome), (a) => (a.procedura ? proceduraBreve(a.procedura) : null)) : [];
+  const commissioni = trasparenza.obblighi.find((o) => o.id === "commissioni");
+  // Le gare (non affidamenti diretti né adesioni) da almeno un milione, le tre più grandi.
+  const GARE = new Set<string>([PROCEDURE.aperta, PROCEDURE.ristretta, PROCEDURE.negoziata]);
+  const gareGrandi = appalti.aggiudicazioni
+    .filter((a) => GARE.has(proceduraBreve(a.procedura)) && (a.importoCentesimi ?? 0) >= 100_000_000)
+    .sort((a, b) => (b.importoCentesimi ?? 0) - (a.importoCentesimi ?? 0))
+    .slice(0, 3);
   const perOperatore = direttiStessoOperatore(appalti.aggiudicazioni);
   const sopraSoglia = direttiSopraSoglia(appalti.aggiudicazioni);
   const doppi = possibiliDoppi(appalti.aggiudicazioni);
@@ -93,6 +103,32 @@ export default function AppaltiPage() {
             <p>
               I primi cinque operatori hanno ricevuto il <strong>{percentuale((primiCinque / attribuito) * 100)}</strong> dell&apos;importo
               aggiudicato a un solo operatore. Un contratto grande, come quello dei rifiuti, basta a spostare questa quota.
+            </p>
+          )}
+          {primo && attribuito > 0 && (
+            <p>
+              Il primo, <LinkOperatore nome={primo.nome} />, da solo ha il <strong>{percentuale((primo.importoAttribuitoCentesimi / attribuito) * 100)}</strong>{" "}
+              ({euroMln(primo.importoAttribuitoCentesimi / 100)}) con {numero(primo.aggiudicazioni)} {primo.aggiudicazioni === 1 ? "aggiudicazione" : "aggiudicazioni"}
+              {garePrimo.length > 0 && ` (${garePrimo.map((g) => `${g.nome.toLowerCase()}: ${numero(g.n)}`).join("; ")})`}.
+            </p>
+          )}
+          {gareGrandi.length > 0 && (
+            <p>
+              Le gare più grandi:{" "}
+              {gareGrandi.map((a, i) => (
+                <span key={a.cig}>
+                  {i > 0 && "; "}
+                  {frase(leggibile(a.oggetto ?? a.cig))}, {euroMln((a.importoCentesimi ?? 0) / 100)} a {a.fornitori.map((f) => leggibile(f)).join(" + ")} ({proceduraBreve(a.procedura).toLowerCase()}, {data(a.data)})
+                </span>
+              ))}
+              . Per gare di questa taglia conta sapere quante offerte sono arrivate e chi le ha valutate
+              {commissioni && commissioni.stato !== "in regola" ? (
+                <>
+                  : la sezione sulle commissioni giudicatrici di Amministrazione trasparente è {commissioni.stato} (<Link href="/trasparenza#sezioni">vedi Trasparenza</Link>).
+                </>
+              ) : (
+                "."
+              )}
             </p>
           )}
           <p className="note">
