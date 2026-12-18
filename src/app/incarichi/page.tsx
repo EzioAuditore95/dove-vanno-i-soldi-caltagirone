@@ -4,7 +4,8 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
-import { CITTA, incarichi } from "@/lib/dati";
+import { appalti, CITTA, incarichi, incarichiLegali } from "@/lib/dati";
+import { cigLegali, ETICHETTE_CAUSA, legaliPerAnno, legaliPubblicati, type TipoCausa } from "@/lib/incarichi-legali";
 import { data, euro, euroCompatto, frase, numero } from "@/lib/format";
 import { nonComunicati, perAnno, perTipo } from "@/lib/incarichi";
 import { dataOrdinabile } from "@/lib/tabella";
@@ -42,6 +43,7 @@ export default function IncarichiPage() {
         voci={[
           ["perlapa", "Pubblicati e comunicati"],
           ["tipi", "Che incarichi sono"],
+          ["legali", "Incarichi agli avvocati"],
           ["elenco", "Tutti gli incarichi"],
         ]}
       />
@@ -156,6 +158,8 @@ export default function IncarichiPage() {
         </div>
       </section>
 
+      <Legali />
+
       <section className="section" id="elenco">
         <div className="section-head">
           <h2>Tutti gli incarichi</h2>
@@ -197,5 +201,72 @@ export default function IncarichiPage() {
         <Fonte dataset={incarichi} />
       </section>
     </div>
+  );
+}
+
+/** Incarichi ad avvocati letti nel registro degli atti, accanto a quanto risulta pubblicato. */
+function Legali() {
+  const r = incarichiLegali;
+  const anni = legaliPerAnno(r);
+  const pubblicati = legaliPubblicati(incarichi.incarichi).length;
+  const cig = cigLegali(appalti.aggiudicazioni, r.dal);
+  const tipi = Object.keys(ETICHETTE_CAUSA) as TipoCausa[];
+  return (
+    <section className="section" id="legali">
+      <div className="section-head">
+        <h2>Incarichi agli avvocati</h2>
+        <p>
+          Gli incarichi ad avvocati esterni non sono nell&apos;elenco qui sotto: li abbiamo contati uno per uno negli atti del Sindaco e della Giunta. Dal {data(r.dal)} sono{" "}
+          <strong>{numero(r.atti.length)}</strong>. Tra i consulenti pubblicati ne risultano {pubblicati === 0 ? "nessuno" : numero(pubblicati)}, e nella banca dati
+          ANAC, nello stesso periodo, ci sono {numero(cig.length)} CIG per servizi legali.
+        </p>
+      </div>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo di causa</th>
+              {anni.map((a) => (
+                <th key={a.anno} className="n">
+                  {a.anno}
+                  {a.mesi < 12 ? ` (da ${numero(a.mesi)} mesi)` : ""}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {tipi
+              .filter((t) => anni.some((a) => a.perTipo[t]))
+              .map((t) => (
+                <tr key={t}>
+                  <td>{ETICHETTE_CAUSA[t]}</td>
+                  {anni.map((a) => (
+                    <td key={a.anno} className="n">
+                      {numero(a.perTipo[t] ?? 0)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            <tr>
+              <td>
+                <strong>Totale</strong>
+              </td>
+              {anni.map((a) => (
+                <td key={a.anno} className="n">
+                  <strong>{numero(a.atti)}</strong>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+          <caption>
+            {r.nota} Verificato il {data(r.verificatoIl)}: <a href={r.fonte.url}>{r.fonte.nome}</a>.
+          </caption>
+        </table>
+      </div>
+      <p className="note" style={{ marginTop: 8 }}>
+        Le cause perse diventano spesso <Link href="/comune#debiti-fuori-bilancio">debiti fuori bilancio</Link>. Per sapere quanto costano gli avvocati si possono chiedere
+        compensi e CIG con l&apos;<a href={CITTA.accessoCivicoUrl}>accesso civico</a>.
+      </p>
+    </section>
   );
 }

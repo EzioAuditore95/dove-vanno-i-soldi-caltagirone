@@ -1,0 +1,76 @@
+{
+  "titolo": "Rendiconto 2025: dati letti negli allegati",
+  "anno": 2025,
+  "verificatoIl": "2026-12-18",
+  "prossimoControllo": "2027-06-30",
+  "atto": "Delibera del commissario ad acta n. 1 del 02/10/2026 (approvazione del rendiconto 2025)",
+  "fonti": {
+    "revisori": { "nome": "Relazione dell'organo di revisione sul rendiconto 2025 (prot. 49971 del 31/08/2026)", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C58966%7C2026-10-02T12:19:54%7Cfile" },
+    "parametri": { "nome": "Allegato 007 al rendiconto 2025: parametri di deficitarietà strutturale", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C58952%7C2026-10-02T12:19:44%7Cfile" },
+    "equilibri": { "nome": "Allegato 004 al rendiconto 2025: quadro generale riassuntivo ed equilibri", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C58948%7C2026-10-02T12:19:39%7Cfile" },
+    "osservazioni": { "nome": "Osservazioni di due consiglieri alla proposta di rendiconto (C.C. n. 69/2026)", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C58967%7C2026-10-02T12:19:55%7Cfile" },
+    "registro": { "nome": "Amministrazione trasparente, provvedimenti degli organi di indirizzo politico", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvOrgani" }
+  },
+  "nota": "Numeri copiati a mano dagli allegati del rendiconto 2025. Il segno Sì o No dei parametri è letto dalla posizione della crocetta nel PDF dell'allegato 007.",
+  "parametri": [
+    { "codice": "P1", "descrizione": "Spese rigide (ripiano del disavanzo, personale e debito) sopra il 48% delle entrate correnti", "fuoriSoglia": false },
+    { "codice": "P2", "descrizione": "Incassi delle entrate proprie sotto il 22% delle previsioni definitive di parte corrente", "fuoriSoglia": true },
+    { "codice": "P3", "descrizione": "Anticipazioni di tesoreria chiuse solo contabilmente (non restituite) sopra lo 0%", "fuoriSoglia": true },
+    { "codice": "P4", "descrizione": "Debiti finanziari sopra il 16% delle entrate correnti", "fuoriSoglia": false },
+    { "codice": "P5", "descrizione": "Disavanzo a carico dell'esercizio sopra l'1,20% delle entrate", "fuoriSoglia": false },
+    { "codice": "P6", "descrizione": "Debiti fuori bilancio riconosciuti e finanziati sopra l'1% degli impegni", "fuoriSoglia": false },
+    { "codice": "P7", "descrizione": "Debiti fuori bilancio da riconoscere o da finanziare sopra lo 0,60% delle entrate", "fuoriSoglia": false },
+    { "codice": "P8", "descrizione": "Capacità di riscossione sotto il 47% del totale delle entrate", "fuoriSoglia": true }
+  ],
+  "recuperoEvasione": [
+    { "tributo": "IMU", "previsioneCentesimi": 30000000, "accertamentiCentesimi": 0, "riscossioniCentesimi": 0, "fondoCreditiCentesimi": 155827181 },
+    { "tributo": "TARI", "previsioneCentesimi": 0, "accertamentiCentesimi": 0, "riscossioniCentesimi": 0, "fondoCreditiCentesimi": 210674545 }
+  ],
+  "anticipazione": { "usataCentesimi": 85809146, "nonRestituitaCentesimi": 85809146, "giorni": 7, "concedibileCentesimi": 0 },
+  "fondoContenziosoCentesimi": 510650614,
+  "spesaCorrente": [
+    { "codice": "101", "voce": "Personale (redditi da lavoro dipendente)", "precedenteCentesimi": 858248178, "annoCentesimi": 705680746 },
+    { "codice": "102", "voce": "Imposte e tasse a carico del Comune", "precedenteCentesimi": 55031802, "annoCentesimi": 39659446 },
+    { "codice": "103", "voce": "Acquisto di beni e servizi", "precedenteCentesimi": 2390055597, "annoCentesimi": 2065626563 },
+    { "codice": "104", "voce": "Trasferimenti correnti", "precedenteCentesimi": 244003903, "annoCentesimi": 111407907 },
+    { "codice": "107", "voce": "Interessi passivi", "precedenteCentesimi": 149917760, "annoCentesimi": 138242088 },
+    { "codice": "109", "voce": "Rimborsi e poste correttive delle entrate", "precedenteCentesimi": 400330, "annoCentesimi": 6092072 },
+    { "codice": "110", "voce": "Altre spese correnti", "precedenteCentesimi": 35212041, "annoCentesimi": 52516872 }
+  ],
+  "previsioniInvariate": { "correntiCentesimi": 4060544028, "investimentiCentesimi": 2102345552, "investimentiImpegnatiPercentuale": 53.55 },
+  "discordanze": [
+    {
+      "tema": "Equilibrio complessivo 2025 (W3)",
+      "a": { "valore": "−24.905.628,22 €", "fonte": "revisori" },
+      "b": { "valore": "−25.908.365,45 €", "fonte": "equilibri" },
+      "nota": "La differenza (1.002.737,23 €) è uguale alla quota accantonata dell'avanzo 2024 usata nel 2025: la relazione dei revisori sembra fatta su una versione precedente dei conti."
+    },
+    {
+      "tema": "Indicatore di ritardo annuale dei pagamenti 2025",
+      "a": { "valore": "125 giorni (tabella)", "fonte": "revisori" },
+      "b": { "valore": "«55 giorni quindi superiore di 25» (testo)", "fonte": "revisori" },
+      "nota": "La stessa relazione dà due valori diversi per lo stesso indicatore. Per l'indicatore di tempestività la relazione scrive 84,07 giorni."
+    },
+    {
+      "tema": "Parametri di deficitarietà fuori soglia",
+      "a": { "valore": "3 su 8 (P2, P3, P8)", "fonte": "parametri" },
+      "b": { "valore": "5 su 8 (P1, P4, P5, P6, P7)", "fonte": "osservazioni" },
+      "nota": "Le osservazioni di due consiglieri leggono la tabella al contrario: la crocetta dei parametri P1, P4, P5, P6 e P7 è sul No. Vale il dato dell'allegato, confermato dai revisori."
+    }
+  ],
+  "partecipate": [
+    { "nome": "Kalat Ambiente S.R.R. società consortile per azioni", "quotaPercentuale": 26.01, "ultimoBilancio": 2024, "inLiquidazione": false },
+    { "nome": "Servizi Idrici Etnei S.p.A.", "quotaPercentuale": 1.5, "ultimoBilancio": 2024, "inLiquidazione": false },
+    { "nome": "GAL Calat S.c.a r.l.", "quotaPercentuale": 3, "ultimoBilancio": 2024, "inLiquidazione": false },
+    { "nome": "Kalat Ambiente S.p.A. in liquidazione", "quotaPercentuale": 25, "ultimoBilancio": null, "inLiquidazione": true },
+    { "nome": "ASI Agenzia Sviluppo Integrata in liquidazione", "quotaPercentuale": 9, "ultimoBilancio": 2023, "inLiquidazione": true }
+  ],
+  "personaleCondiviso": [
+    { "numero": 126, "data": "2025-08-19", "descrizione": "Proroga dell'utilizzo condiviso di un dipendente di un altro Comune" },
+    { "numero": 1, "data": "2026-01-05", "descrizione": "Proroga dell'incarico ad interim della direzione dell'Area 2" },
+    { "numero": 56, "data": "2026-06-09", "descrizione": "Proroga dell'utilizzo condiviso di un dipendente di un altro Comune" },
+    { "numero": 81, "data": "2026-09-01", "descrizione": "Proroga dell'utilizzo condiviso di un dipendente di un altro Comune" },
+    { "numero": 89, "data": "2026-10-12", "descrizione": "Proroga dell'utilizzo condiviso di un funzionario di una Città metropolitana" },
+    { "numero": 88, "data": "2026-11-04", "descrizione": "Incarico dirigenziale a contratto (art. 110 TUEL) per l'Area IV, Lavori pubblici e ambiente" }
+  ]
+}

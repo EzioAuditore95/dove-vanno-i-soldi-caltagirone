@@ -23,6 +23,10 @@ import trasparenzaVerificaJson from "@/data/comune/registro/trasparenza-verifica
 import type { VerificaTrasparenza } from "./trasparenza";
 import debitiFuoriBilancioJson from "@/data/comune/registro/debiti-fuori-bilancio.json";
 import type { RegistroDebiti } from "./debiti-fuori-bilancio";
+import rendicontoVerificaJson from "@/data/comune/registro/rendiconto-verifica.json";
+import type { VerificaRendiconto } from "./rendiconto";
+import incarichiLegaliJson from "@/data/comune/registro/incarichi-legali.json";
+import type { RegistroLegali } from "./incarichi-legali";
 import type { Verifica } from "./amministratori";
 import type { AnnoPerlapa, Incarico } from "./incarichi";
 
@@ -342,6 +346,12 @@ export const trasparenza = trasparenzaVerificaJson as unknown as VerificaTraspar
 /** Debiti fuori bilancio riconosciuti dal Consiglio, letti a mano negli atti. */
 export const debitiFuoriBilancio = debitiFuoriBilancioJson as unknown as RegistroDebiti;
 
+// ------------------------------------------------------------------ Rendiconto e incarichi legali (curati a mano)
+/** Numeri del rendiconto dell'ultimo anno chiuso, letti negli allegati. */
+export const rendiconto = rendicontoVerificaJson as unknown as VerificaRendiconto;
+/** Incarichi ad avvocati conferiti dal Comune, letti nel registro degli atti. */
+export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
+
 export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
@@ -354,7 +364,7 @@ export const ultimoAggiornamento: string | null =
 
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza, debitiFuoriBilancio,
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza, debitiFuoriBilancio, rendiconto, incarichiLegali,
   // La data dell'ultimo aggiornamento dei dati, non l'orologio: lo specchietto resta uguale a ogni build con gli stessi dati.
   oggi: [ultimoAggiornamento?.slice(0, 10), trasparenza.verificatoIl].filter((x): x is string => !!x).sort().at(-1),
   appalti: { procedure: ordinaProcedure(appalti.procedure), aggiudicazioni: appalti.aggiudicazioni } } as unknown as DatiSegnali;

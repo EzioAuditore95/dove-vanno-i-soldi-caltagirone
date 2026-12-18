@@ -6,10 +6,12 @@ import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
-import { data, euro, euroCompatto, euroMln, nomeMese, numero, percentuale } from "@/lib/format";
+import { data, euro, euroCompatto, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "@/lib/format";
 import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { cassaTesoreria, REGOLE_CONTI, speseSenzaVoce } from "@/lib/controlli-conti";
+import { rendiconto } from "@/lib/dati";
+import { parametriDeficitari, recuperoEvasione, variazioneSpesa } from "@/lib/rendiconto";
 
 export const metadata: Metadata = {
   title: "Il Comune: entrate e uscite",
@@ -96,6 +98,8 @@ export default function ComunePage() {
           ["cassa", "Cassa e voci da chiarire"],
           ["dissesto", "Il dissesto"],
           ["debiti-fuori-bilancio", "Debiti fuori bilancio"],
+          ["rendiconto", `Il rendiconto ${rendiconto.anno}`],
+          ["partecipate", "Le società partecipate"],
           ["corte-conti", "Corte dei conti"],
           ["pagamenti", "Pagamenti ai fornitori"],
         ]}
@@ -173,6 +177,10 @@ export default function ComunePage() {
       <Dissesto />
 
       <DebitiFuoriBilancio />
+
+      <Rendiconto />
+
+      <Partecipate />
 
       <CorteConti />
 
@@ -646,6 +654,157 @@ function DebitiFuoriBilancio() {
           </tbody>
           <caption>
             {r.nota} Verificato il {data(r.verificatoIl)}: <a href={r.fonte.url}>{r.fonte.nome}</a>.
+          </caption>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** Il rendiconto dell'ultimo anno chiuso: parametri di deficitarietà, recupero dell'evasione, cassa e spesa corrente, letti negli allegati. */
+function Rendiconto() {
+  const r = rendiconto;
+  const pd = parametriDeficitari(r);
+  const ev = recuperoEvasione(r);
+  const sp = variazioneSpesa(r);
+  const rev = r.fonti.revisori;
+  return (
+    <section className="section" id="rendiconto">
+      <div className="section-head">
+        <h2>Il rendiconto {r.anno}, letto negli allegati</h2>
+        <p>
+          Il <Spiega id="rendiconto">rendiconto</Spiega> {r.anno} è stato approvato con la {r.atto.charAt(0).toLowerCase() + r.atto.slice(1)}. Qui ci sono i numeri che
+          contano di più, copiati dalla relazione dei revisori e dagli allegati. Verificato il {data(r.verificatoIl)}.
+        </p>
+      </div>
+      <div className="grid-3">
+        <div className="panel figure">
+          <span className="label">Parametri di deficitarietà fuori soglia</span>
+          <span className="value">
+            {numero(pd.fuori.length)} su {numero(pd.totale)}
+          </span>
+          <span className="exact">
+            {pd.deficitario ? "Il Comune è strutturalmente deficitario" : `con ${numero(pd.soglia)} sarebbe strutturalmente deficitario`}
+          </span>
+        </div>
+        <div className="panel figure">
+          <span className="label">Accertato contro l&apos;evasione nel {r.anno}</span>
+          <span className="value">{euro(ev.accertamentiCentesimi / 100)}</span>
+          <span className="exact">
+            {ev.previsioneCentesimi > 0 ? `su ${euro(ev.previsioneCentesimi / 100)} previsti · ` : ""}
+            {euroMln(ev.fondoCreditiCentesimi / 100)} accantonati per vecchi crediti
+          </span>
+        </div>
+        <div className="panel figure">
+          <span className="label">Anticipazione di cassa non restituita al 31/12</span>
+          <span className="value">{euro(r.anticipazione.nonRestituitaCentesimi / 100)}</span>
+          <span className="exact">
+            usata per {numero(r.anticipazione.giorni)} giorni · fondo per le cause in corso {euroMln(r.fondoContenziosoCentesimi / 100)}
+          </span>
+        </div>
+      </div>
+
+      <div className="grid-2" style={{ marginTop: 16 }}>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Parametro</th>
+                <th>Cosa misura</th>
+                <th>Fuori soglia</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.parametri.map((p) => (
+                <tr key={p.codice}>
+                  <td>{p.codice}</td>
+                  <td>{p.descrizione}</td>
+                  <td>{p.fuoriSoglia ? <strong>Sì</strong> : "No"}</td>
+                </tr>
+              ))}
+            </tbody>
+            <caption>
+              <Spiega id="ente-deficitario">Parametri di deficitarietà strutturale</Spiega> (art. 242 TUEL): <a href={r.fonti.parametri.url}>{r.fonti.parametri.nome}</a>.
+            </caption>
+          </table>
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>Spesa corrente</th>
+                <th className="n">{r.anno - 1}</th>
+                <th className="n">{r.anno}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.spesaCorrente.map((v) => (
+                <tr key={v.codice}>
+                  <td>{v.voce}</td>
+                  <td className="n">{euroMln(v.precedenteCentesimi / 100)}</td>
+                  <td className="n">{euroMln(v.annoCentesimi / 100)}</td>
+                </tr>
+              ))}
+              <tr>
+                <td>
+                  <strong>Totale</strong>
+                </td>
+                <td className="n">{euroMln(sp.precedente / 100)}</td>
+                <td className="n">
+                  <strong>{euroMln(sp.anno / 100)}</strong> ({percentualeConSegno(sp.percentuale)})
+                </td>
+              </tr>
+            </tbody>
+            <caption>
+              Impegni di spesa corrente per macroaggregato. Nel {r.anno} le previsioni definitive sono rimaste uguali alle iniziali ({euroMln(r.previsioniInvariate.correntiCentesimi / 100)} di spesa corrente,{" "}
+              {euroMln(r.previsioniInvariate.investimentiCentesimi / 100)} di investimenti, impegnati al {percentuale(r.previsioniInvariate.investimentiImpegnatiPercentuale, 1)}). Fonte:{" "}
+              <a href={rev.url}>{rev.nome}</a>.
+            </caption>
+          </table>
+        </div>
+      </div>
+      <p className="note" style={{ marginTop: 8 }}>
+        {r.nota} Alcuni numeri non tornano tra un documento e l&apos;altro: li trovi in <Link href="/trasparenza#discordanze">Cosa manca in Amministrazione trasparente</Link>.
+      </p>
+    </section>
+  );
+}
+
+/** Le società di cui il Comune ha una quota, dalla relazione dei revisori. */
+function Partecipate() {
+  const r = rendiconto;
+  const liq = r.partecipate.filter((p) => p.inLiquidazione);
+  return (
+    <section className="section" id="partecipate">
+      <div className="section-head">
+        <h2>Le società partecipate</h2>
+        <p>
+          Le società di cui il Comune ha una quota, secondo la relazione dei revisori sul rendiconto {r.anno}. {numero(liq.length)} sono in liquidazione: per queste la legge non chiede di
+          accantonare soldi per le perdite, ma un debito non pagato alla chiusura può ricadere sui soci.
+        </p>
+      </div>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>Società</th>
+              <th className="n">Quota del Comune</th>
+              <th>Ultimo bilancio approvato</th>
+              <th>Stato</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.partecipate.map((p) => (
+              <tr key={p.nome}>
+                <td>{p.nome}</td>
+                <td className="n">{percentuale(p.quotaPercentuale, 1)}</td>
+                <td>{p.ultimoBilancio ?? "non indicato"}</td>
+                <td>{p.inLiquidazione ? "in liquidazione" : "attiva"}</td>
+              </tr>
+            ))}
+          </tbody>
+          <caption>
+            Fonte: <a href={r.fonti.revisori.url}>{r.fonti.revisori.nome}</a>, paragrafo sul fondo perdite delle società partecipate. Verificato il {data(r.verificatoIl)}.
           </caption>
         </table>
       </div>

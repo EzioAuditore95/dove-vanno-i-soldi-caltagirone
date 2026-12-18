@@ -9,6 +9,8 @@ import { data, euro, euroMln, nomeMese, numero, percentuale, percentualeConSegno
 import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
 import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO, type RegistroDebiti } from "./debiti-fuori-bilancio.ts";
+import { parametriDeficitari, recuperoEvasione, type VerificaRendiconto } from "./rendiconto.ts";
+import { cigLegali, legaliPerAnno, legaliPubblicati, SOGLIA_LEGALI_ANNO, type RegistroLegali } from "./incarichi-legali.ts";
 import { cassaTesoreria, debitoNonComunicato, REGOLE_CONTI, speseSenzaVoce } from "./controlli-conti.ts";
 import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
 
@@ -110,6 +112,10 @@ export type DatiSegnali = {
   trasparenza?: VerificaTrasparenza;
   /** Debiti fuori bilancio riconosciuti, dal registro curato a mano. */
   debitiFuoriBilancio?: RegistroDebiti;
+  /** Rendiconto dell'ultimo anno chiuso, letto negli allegati. */
+  rendiconto?: VerificaRendiconto;
+  /** Incarichi ad avvocati, dal registro degli atti. */
+  incarichiLegali?: RegistroLegali;
   /** Data del calcolo (AAAA-MM-GG): serve per le scadenze già passate rispetto alla data della fonte. */
   oggi?: string;
   /** Incarichi pubblicati in Amministrazione trasparente e totali di PerlaPA. */
@@ -447,6 +453,59 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       domanda: "Quante cause ha in corso il Comune, quanto è accantonato per perderle, e perché alcune sentenze sono state eseguite solo da un commissario?",
       fonte: "Delibere del Consiglio comunale, Amministrazione trasparente",
       link: "/comune#debiti-fuori-bilancio",
+    });
+  }
+
+  // Rendiconto: parametri di deficitarietà strutturale vicini alla soglia.
+  const pd = d.rendiconto ? parametriDeficitari(d.rendiconto) : undefined;
+  if (pd && d.rendiconto && pd.fuori.length > 0 && pd.mancano <= 1) {
+    out.push({
+      id: "parametri-deficitari",
+      area: "Debiti",
+      titolo: pd.deficitario ? "Il Comune è strutturalmente deficitario" : "Il Comune è a un passo dall'essere «strutturalmente deficitario»",
+      dato: `${numero(pd.fuori.length)} parametri su ${numero(pd.totale)} fuori soglia nel rendiconto ${d.rendiconto.anno}: ${pd.fuori.map((p) => p.codice).join(", ")}`,
+      confronto: `con ${numero(pd.soglia)} parametri fuori soglia un Comune è strutturalmente deficitario (art. 242 TUEL)`,
+      spiegazione:
+        "La legge fissa 8 parametri per riconoscere un Comune con i conti in crisi strutturale; con almeno la metà fuori soglia scattano controlli più stretti. I parametri fuori soglia qui riguardano la riscossione e la cassa: il Comune incassa poco di quello che dovrebbe.",
+      domanda: "Cosa fa il Comune per riportare incassi e cassa sopra le soglie già nel prossimo rendiconto?",
+      fonte: "Rendiconto, allegato dei parametri di deficitarietà",
+      link: "/comune#rendiconto",
+    });
+  }
+
+  // Rendiconto: recupero dell'evasione fermo (niente accertato) mentre restano crediti vecchi da incassare.
+  const re = d.rendiconto ? recuperoEvasione(d.rendiconto) : undefined;
+  if (re && d.rendiconto && re.accertamentiCentesimi === 0 && (re.previsioneCentesimi > 0 || re.fondoCreditiCentesimi > 0)) {
+    out.push({
+      id: "recupero-evasione",
+      area: "Entrate",
+      titolo: "Nessun accertamento contro l'evasione dei tributi",
+      dato: `0 € accertati nel ${d.rendiconto.anno} per il recupero dell'evasione di ${d.rendiconto.recuperoEvasione.map((r) => r.tributo).join(" e ")}${re.previsioneCentesimi > 0 ? `, su ${euro(re.previsioneCentesimi / 100)} previsti` : ""}`,
+      confronto: `${euroMln(re.fondoCreditiCentesimi / 100)} accantonati per vecchi crediti da evasione che il Comune rischia di non incassare`,
+      spiegazione:
+        "Recuperare l'evasione vuol dire mandare gli avvisi a chi non ha pagato IMU o TARI. Se il Comune non lo fa, paga di più chi è in regola e il bilancio resta senza soldi. Lo scrivono gli stessi revisori: i risultati attesi non sono stati raggiunti.",
+      domanda: "Perché nell'anno non è partito nessun avviso di accertamento per IMU e TARI, e quando partirà la riscossione?",
+      fonte: "Relazione dei revisori sul rendiconto",
+      link: "/comune#rendiconto",
+    });
+  }
+
+  // Incarichi ad avvocati: molti negli atti, nessuno nell'elenco dei consulenti e pochi CIG per servizi legali.
+  const legali = d.incarichiLegali ? legaliPerAnno(d.incarichiLegali).filter((x) => x.atti >= SOGLIA_LEGALI_ANNO).at(-1) : undefined;
+  if (legali && d.incarichiLegali && d.incarichi && legaliPubblicati(d.incarichi.incarichi).length === 0) {
+    const totale = d.incarichiLegali.atti.length;
+    const cig = cigLegali(d.appalti?.aggiudicazioni ?? [], d.incarichiLegali.dal).length;
+    out.push({
+      id: "incarichi-legali",
+      area: "Incarichi",
+      titolo: "Molti incarichi agli avvocati, ma non si trova quanto costano",
+      dato: `${numero(legali.atti)} incarichi ad avvocati negli atti del ${legali.anno} (${numero(totale)} dal ${data(d.incarichiLegali.dal)}): nessuno è nell'elenco di consulenti e collaboratori, e la banca dati ANAC ha ${numero(cig)} CIG per servizi legali nello stesso periodo`,
+      confronto: `soglia: ${SOGLIA_LEGALI_ANNO} incarichi in un anno · registro verificato il ${data(d.incarichiLegali.verificatoIl)}`,
+      spiegazione:
+        "Il Comune affida ad avvocati esterni la difesa nelle cause, dalle multe ai ricorsi al TAR. Un incarico legale è un contratto: ha un CIG e il suo compenso va pubblicato in Amministrazione trasparente, tra i consulenti o tra i contratti. Qui non si trova né l'uno né l'altro, quindi non si sa quanto costa il contenzioso.",
+      domanda: "Dove sono pubblicati compensi e CIG degli incarichi agli avvocati, e quanto ha speso il Comune in spese legali nell'anno?",
+      fonte: "Provvedimenti degli organi di indirizzo politico, Amministrazione trasparente · ANAC",
+      link: "/incarichi#legali",
     });
   }
 
