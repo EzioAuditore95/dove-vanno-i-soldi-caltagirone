@@ -11,7 +11,7 @@ import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { cassaTesoreria, REGOLE_CONTI, speseSenzaVoce } from "@/lib/controlli-conti";
 import { rendiconto } from "@/lib/dati";
-import { parametriDeficitari, recuperoEvasione, variazioneSpesa } from "@/lib/rendiconto";
+import { parametriDeficitari, recuperoEvasione, riscossioneFerma, variazioneSpesa } from "@/lib/rendiconto";
 
 export const metadata: Metadata = {
   title: "Il Comune: entrate e uscite",
@@ -99,7 +99,9 @@ export default function ComunePage() {
           ["dissesto", "Il dissesto"],
           ["debiti-fuori-bilancio", "Debiti fuori bilancio"],
           ["rendiconto", `Il rendiconto ${rendiconto.anno}`],
+          ["riscossione", "Riscossione e TARI"],
           ["partecipate", "Le società partecipate"],
+          ["concessioni", "Concessioni di lunga durata"],
           ["corte-conti", "Corte dei conti"],
           ["pagamenti", "Pagamenti ai fornitori"],
         ]}
@@ -180,7 +182,11 @@ export default function ComunePage() {
 
       <Rendiconto />
 
+      <Riscossione />
+
       <Partecipate />
+
+      <Concessioni />
 
       <CorteConti />
 
@@ -810,6 +816,98 @@ function Partecipate() {
           </caption>
         </table>
       </div>
+    </section>
+  );
+}
+
+/** Riscossione esterna decisa e non ancora affidata, e come si paga la TARI, dagli atti e dal parere dei revisori. */
+function Riscossione() {
+  const r = rendiconto;
+  const rf = riscossioneFerma(r);
+  const atti = [...r.riscossioneEsterna.atti].sort((a, b) => a.data.localeCompare(b.data));
+  return (
+    <section className="section" id="riscossione">
+      <div className="section-head">
+        <h2>Riscossione e TARI</h2>
+        <p>
+          Il Comune fatica a incassare tasse e multe: per questo ha deciso di affidare all&apos;esterno la riscossione coattiva.
+          {rf ? ` Dalla prima decisione sono passati ${numero(rf.mesi)} mesi e l'affidamento non è ancora fatto.` : " L'affidamento è stato fatto."} I revisori, nel parere sul bilancio{" "}
+          {r.tari.anno}, chiedono di «{r.riscossioneEsterna.revisori.charAt(0).toLowerCase() + r.riscossioneEsterna.revisori.slice(1)}».
+        </p>
+      </div>
+      <div className="grid-2">
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Atto</th>
+                <th scope="col">Cosa decide</th>
+              </tr>
+            </thead>
+            <tbody>
+              {atti.map((a) => (
+                <tr key={`${a.data}-${a.numero}`}>
+                  <td>
+                    {a.organo} n. {a.numero} del {data(a.data)}
+                  </td>
+                  <td>{a.descrizione}</td>
+                </tr>
+              ))}
+            </tbody>
+            <caption>
+              Fonte: <a href={r.fonti.registro.url}>{r.fonti.registro.nome}</a>. Verificato il {data(r.verificatoIl)}.
+            </caption>
+          </table>
+        </div>
+        <div className="panel">
+          <div className="figure">
+            <span className="label">TARI prevista nel {r.tari.anno}</span>
+            <span className="value">{euroMln(r.tari.gettitoPrevistoCentesimi / 100)}</span>
+            <span className="exact">
+              pagoPA: {r.tari.pagoPA ? "sì" : "no"} · piano economico finanziario approvato a inizio anno: {r.tari.pianoFinanziarioApprovato ? "sì" : "no"}
+            </span>
+          </div>
+          <p className="note">
+            {r.tari.nota} Fonte: <a href={r.fonti.bilancio.url}>{r.fonti.bilancio.nome}</a>. Il costo del servizio rifiuti è nella pagina <Link href="/rifiuti">Rifiuti</Link>.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Concessioni e partenariati di lunga durata, con i fatti trovati negli atti. */
+function Concessioni() {
+  const r = rendiconto;
+  return (
+    <section className="section" id="concessioni">
+      <div className="section-head">
+        <h2>Concessioni di lunga durata</h2>
+        <p>
+          Alcuni servizi sono affidati per molti anni a privati, che investono e si ripagano con canoni o tariffe. Sono contratti che pesano sul bilancio per anni: questi sono
+          quelli in cui gli atti mostrano proroghe, cause o richieste di chiarimento. Non abbiamo trovato pubblicati i contratti né i piani economici.
+        </p>
+      </div>
+      <div className="grid-3">
+        {r.concessioni.map((c) => (
+          <div className="panel" key={c.nome}>
+            <strong>{c.nome}</strong>
+            <small className="muted">
+              {c.tipo}
+              {c.dal ? ` dal ${c.dal}` : ""} · {c.cosa}
+            </small>
+            <ul>
+              {c.fatti.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="note" style={{ marginTop: 8 }}>
+        Fonte: <a href={r.fonti.registro.url}>{r.fonti.registro.nome}</a>. Verificato il {data(r.verificatoIl)}. La sezione «Finanza di progetto» di Amministrazione trasparente è
+        in <Link href="/trasparenza#sezioni">Cosa manca in Amministrazione trasparente</Link>.
+      </p>
     </section>
   );
 }

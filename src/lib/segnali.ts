@@ -9,7 +9,7 @@ import { data, euro, euroMln, nomeMese, numero, percentuale, percentualeConSegno
 import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
 import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO, type RegistroDebiti } from "./debiti-fuori-bilancio.ts";
-import { parametriDeficitari, recuperoEvasione, type VerificaRendiconto } from "./rendiconto.ts";
+import { MESI_RISCOSSIONE, parametriDeficitari, recuperoEvasione, riscossioneFerma, type VerificaRendiconto } from "./rendiconto.ts";
 import { cigLegali, legaliPerAnno, legaliPubblicati, SOGLIA_LEGALI_ANNO, type RegistroLegali } from "./incarichi-legali.ts";
 import { cassaTesoreria, debitoNonComunicato, REGOLE_CONTI, speseSenzaVoce } from "./controlli-conti.ts";
 import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
@@ -487,6 +487,41 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       domanda: "Perché nell'anno non è partito nessun avviso di accertamento per IMU e TARI, e quando partirà la riscossione?",
       fonte: "Relazione dei revisori sul rendiconto",
       link: "/comune#rendiconto",
+    });
+  }
+
+  // Riscossione: affidamento all'esterno deciso e non ancora fatto.
+  const risc = d.rendiconto ? riscossioneFerma(d.rendiconto) : null;
+  if (risc && risc.mesi >= MESI_RISCOSSIONE) {
+    out.push({
+      id: "riscossione-esterna",
+      area: "Entrate",
+      titolo: "La riscossione esterna è decisa ma non ancora affidata",
+      dato: `${numero(risc.mesi)} mesi dalla prima decisione della Giunta (n. ${risc.prima.numero} del ${data(risc.prima.data)}); l'ultimo atto (n. ${risc.ultima.numero} del ${data(risc.ultima.data)}) prepara ancora la gara`,
+      confronto: `soglia: ${MESI_RISCOSSIONE} mesi senza affidamento · atti verificati il ${data(d.rendiconto!.verificatoIl)}`,
+      spiegazione:
+        "La riscossione coattiva è il recupero di tasse e multe non pagate. Il Comune ha deciso di affidarla a una società esterna perché da solo non ci riesce, ma la gara non è ancora fatta. Ogni mese di ritardo avvicina la prescrizione dei crediti più vecchi, che poi non si possono più incassare.",
+      domanda: "Quanti crediti rischiano la prescrizione, e quando sarà affidata la riscossione?",
+      fonte: "Delibere della Giunta e parere dei revisori sul bilancio di previsione",
+      link: "/comune#riscossione",
+    });
+  }
+
+  // TARI: pagamento senza pagoPA o piano finanziario non approvato a inizio anno.
+  const tari = d.rendiconto?.tari;
+  if (tari && (!tari.pagoPA || !tari.pianoFinanziarioApprovato)) {
+    const manca = [!tari.pagoPA && "non si paga con pagoPA", !tari.pianoFinanziarioApprovato && "il piano economico finanziario non era approvato"].filter(Boolean).join(" e ");
+    out.push({
+      id: "tari-pagopa",
+      area: "Entrate",
+      titolo: !tari.pagoPA ? "La TARI non si paga con pagoPA" : "Il piano finanziario della TARI non era approvato",
+      dato: `Per il ${tari.anno}, secondo i revisori, la TARI ${manca} quando è stato fatto il bilancio`,
+      confronto: `gettito previsto ${euroMln(tari.gettitoPrevistoCentesimi / 100)} · pagoPA obbligatorio per i pagamenti alla pubblica amministrazione`,
+      spiegazione:
+        "pagoPA è il sistema nazionale con cui si pagano tasse e servizi pubblici: dice subito al Comune chi ha pagato e rende più facile riscuotere. Il piano economico finanziario stabilisce quanto costa il servizio rifiuti e quindi quanto si paga di TARI: va approvato prima delle tariffe.",
+      domanda: "Da quando la TARI si può pagare con pagoPA, e quando è stato approvato il piano finanziario dell'anno?",
+      fonte: "Parere dei revisori sul bilancio di previsione",
+      link: "/comune#riscossione",
     });
   }
 

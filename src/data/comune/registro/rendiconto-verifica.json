@@ -1,5 +1,5 @@
 {
-  "titolo": "Rendiconto 2025: dati letti negli allegati",
+  "titolo": "Rendiconto 2025 e bilancio 2026: dati letti negli atti",
   "anno": 2025,
   "verificatoIl": "2026-12-18",
   "prossimoControllo": "2027-06-30",
@@ -9,6 +9,7 @@
     "parametri": { "nome": "Allegato 007 al rendiconto 2025: parametri di deficitarietà strutturale", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C58952%7C2026-10-02T12:19:44%7Cfile" },
     "equilibri": { "nome": "Allegato 004 al rendiconto 2025: quadro generale riassuntivo ed equilibri", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C58948%7C2026-10-02T12:19:39%7Cfile" },
     "osservazioni": { "nome": "Osservazioni di due consiglieri alla proposta di rendiconto (C.C. n. 69/2026)", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C58967%7C2026-10-02T12:19:55%7Cfile" },
+    "bilancio": { "nome": "Parere dell'organo di revisione sul bilancio di previsione 2026-2028 (31/03/2026)", "url": "https://servizi.comune.caltagirone.ct.it/openweb/portal/doc.php?id=pallegato%7Cid%7C56512%7C2026-06-24T11:44:49%7Cfile" },
     "registro": { "nome": "Amministrazione trasparente, provvedimenti degli organi di indirizzo politico", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvOrgani" }
   },
   "nota": "Numeri copiati a mano dagli allegati del rendiconto 2025. Il segno Sì o No dei parametri è letto dalla posizione della crocetta nel PDF dell'allegato 007.",
@@ -56,6 +57,63 @@
       "a": { "valore": "3 su 8 (P2, P3, P8)", "fonte": "parametri" },
       "b": { "valore": "5 su 8 (P1, P4, P5, P6, P7)", "fonte": "osservazioni" },
       "nota": "Le osservazioni di due consiglieri leggono la tabella al contrario: la crocetta dei parametri P1, P4, P5, P6 e P7 è sul No. Vale il dato dell'allegato, confermato dai revisori."
+    },
+    {
+      "tema": "Abitanti al 1° gennaio 2025",
+      "a": { "valore": "38.827", "fonte": "revisori" },
+      "b": { "valore": "35.439", "fonte": "bilancio" },
+      "nota": "Due pareri dello stesso collegio danno due popolazioni diverse alla stessa data. Il sito usa il dato ISTAT; la differenza cambia ogni conto per abitante."
+    },
+    {
+      "tema": "Bilanci delle società partecipate",
+      "a": { "valore": "«tutti gli organismi partecipati hanno approvato i bilanci» 2024", "fonte": "bilancio" },
+      "b": { "valore": "ultimo bilancio di Kalat Ambiente S.p.A. in liquidazione «n.d.»", "fonte": "revisori" },
+      "nota": "Il parere sul bilancio 2026 e la relazione sul rendiconto 2025 non dicono la stessa cosa sulla società in liquidazione."
+    },
+    {
+      "tema": "Progetti PNRR",
+      "a": { "valore": "«producono effetti negativi sull'equilibrio di cassa» e ritardi nei pagamenti", "fonte": "bilancio" },
+      "b": { "valore": "«tutti i progetti del PNRR sono in linea con gli obiettivi attesi»", "fonte": "bilancio" },
+      "nota": "Le due frasi sono nello stesso paragrafo del parere. Al 13/06/2026 Italia Domani dava 16 progetti del Comune con la data di fine già passata."
+    }
+  ],
+  "riscossioneEsterna": {
+    "atti": [
+      { "numero": 37, "data": "2025-03-17", "organo": "Giunta", "descrizione": "Decide di affidare all'esterno, in concessione, la riscossione coattiva delle entrate" },
+      { "numero": 47, "data": "2025-06-13", "organo": "Giunta", "descrizione": "Torna sulla stessa decisione" },
+      { "numero": 80, "data": "2026-12-09", "organo": "Giunta", "descrizione": "Approva la convenzione con una centrale di committenza per la gara (concessione di 7 anni)" }
+    ],
+    "affidata": false,
+    "revisori": "Attuare una più attenta ed efficace attività di riscossione accelerando l'emissione dei ruoli (soprattutto quelli a rischio prescrizione)"
+  },
+  "tari": {
+    "anno": 2026,
+    "pagoPA": false,
+    "pianoFinanziarioApprovato": false,
+    "gettitoPrevistoCentesimi": 773910400,
+    "nota": "Situazione descritta dai revisori nel parere sul bilancio 2026 (31/03/2026): il pagamento della TARI non avviene con pagoPA e il Piano economico finanziario 2026-2028 non è approvato secondo le regole ARERA."
+  },
+  "concessioni": [
+    {
+      "nome": "Illuminazione pubblica",
+      "tipo": "partenariato pubblico-privato",
+      "dal": 2016,
+      "cosa": "Progettazione, ammodernamento e gestione degli impianti",
+      "fatti": ["Convenzione del 08/03/2016", "Spese della convenzione individuate dalla Giunta nel 2023 e nel 2024 sul bilancio 2020-2022", "Parere legale sul project financing chiesto a dicembre 2025"]
+    },
+    {
+      "nome": "Cimitero comunale e nuovo cimitero di Granieri",
+      "tipo": "project financing",
+      "dal": 2008,
+      "cosa": "Costruzione e gestione dell'ampliamento del cimitero e del nuovo cimitero",
+      "fatti": ["Convenzione del 01/02/2008", "Atto aggiuntivo nel 2021", "Proroga della gestione e dei lavori (Giunta n. 8 del 31/01/2025)", "Ordinanza urgente per pericolo di crollo dei loculi (n. 41 del 10/04/2026)"]
+    },
+    {
+      "nome": "Sosta a pagamento e parcheggio Santo Stefano",
+      "tipo": "concessione",
+      "dal": null,
+      "cosa": "Gestione delle strisce blu e del parcheggio",
+      "fatti": ["Transazione con il concessionario (Giunta n. 22 del 21/02/2025)", "Ricorso straordinario contro la concessione (incarico legale n. 67 del 08/07/2025)", "Nuove tariffe dopo la transazione (Giunta n. 175 del 17/11/2025)", "Richiesta di Consiglio comunale straordinario sulle «criticità» della concessione (01/12/2025)"]
     }
   ],
   "partecipate": [
