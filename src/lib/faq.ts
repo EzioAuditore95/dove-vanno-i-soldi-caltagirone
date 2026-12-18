@@ -224,6 +224,14 @@ export const FAQ: Gruppo[] = [
         ],
       },
       {
+        id: "debito-fuori-bilancio",
+        domanda: "Cos'è un «debito fuori bilancio»?",
+        risposta: [
+          "Una spesa che il Comune deve pagare senza averla prevista e impegnata nel bilancio: per esempio una condanna in tribunale (art. 194, comma 1, lettera a, del TUEL) o un servizio ricevuto senza un impegno di spesa (lettera e).",
+          "Il Consiglio comunale deve riconoscerlo con una delibera e trovare i soldi per pagarlo. Pochi casi sono normali; molti ogni anno indicano un contenzioso pesante o una spesa gestita fuori dalle regole.",
+        ],
+      },
+      {
         id: "debiti-accertati",
         domanda: "Cosa sono i «debiti accertati» (o «massa passiva»)?",
         risposta: [
@@ -531,7 +539,7 @@ export const FAQ: Gruppo[] = [
 /** Le parole da capire per ogni area dei punti critici («Cosa non va»): [id della domanda, termine]. */
 export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Spesa: [["voce-economica", "voce economica"], ["cassa", "pagamenti di cassa"], ["mediana", "mediana"], ["comuni-simili", "Comuni simili"], ["fabbisogno-standard", "fabbisogno standard"], ["nac", "n.a.c."]],
-  Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"], ["anticipazione-tesoreria", "anticipazione di tesoreria"]],
+  Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"], ["anticipazione-tesoreria", "anticipazione di tesoreria"], ["debito-fuori-bilancio", "debito fuori bilancio"]],
   Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"], ["da-regolarizzare", "da regolarizzare"]],
   PNRR: [["pnrr", "PNRR e ReGiS"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
   Appalti: [["affidamento-diretto", "affidamento diretto"], ["frazionamento", "frazionamento"], ["aggiudicazione", "aggiudicazione e CIG"], ["cup", "CUP"], ["mediana", "mediana"]],

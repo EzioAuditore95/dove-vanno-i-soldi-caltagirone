@@ -14,7 +14,7 @@
     "Il Comune era già stato in dissesto nel 2013: quella gestione aveva un conto SIOPE separato, chiuso a marzo 2023, che qui non è contato."
   ],
   "curato": {
-    "aggiornato": "2026-12-12",
+    "aggiornato": "2026-12-18",
     "prossimoControllo": "2027-06-30"
   },
   "tappe": [
@@ -59,6 +59,18 @@
       "titolo": "Approvato il bilancio di previsione 2021-2025",
       "descrizione": "Il Consiglio comunale approva il bilancio di previsione, la prima delle prescrizioni del Ministero dopo il riequilibrio.",
       "fonte": { "nome": "Comunicato del Comune, 04/12/2024", "url": "https://www.comune.caltagirone.ct.it/it/novita/page/consiglio-comunale-approvato-il-bilancio-di-previsione-2021-2025" }
+    },
+    {
+      "data": "2026-09-28",
+      "titolo": "Il Consiglio respinge il rendiconto 2025",
+      "descrizione": "Il Consiglio comunale non approva il rendiconto 2025 (delibera n. 57), che chiude con un disavanzo di 20,5 milioni.",
+      "fonte": { "nome": "Amministrazione trasparente, delibere del Consiglio, n. 57/2026", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvOrgani" }
+    },
+    {
+      "data": "2026-10-02",
+      "titolo": "Il commissario ad acta approva il rendiconto 2025 e ripiana il disavanzo in dieci anni",
+      "descrizione": "Con i poteri del Consiglio, il commissario ad acta approva il rendiconto 2025 (delibera n. 1) e il ripiano del disavanzo di 20.492.629,85 euro dal 2026 al 2035, con 2.049.262,99 euro l'anno (delibera n. 2). Secondo l'atto il disavanzo nasce dall'obbligo di accantonare il Fondo anticipazione di liquidità (22,47 milioni), che l'ente in dissesto aveva eliminato, e si ripiana in dieci anni come prevede l'art. 16, comma 6-ter, del d.l. 115/2022. I revisori danno parere favorevole, ma con margini di manovra «particolarmente contenuti».",
+      "fonte": { "nome": "Delibera del commissario ad acta n. 2 del 02/10/2026 e verbale dei revisori n. 37 del 14/09/2026", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvOrgani" }
     }
   ],
   "cifre": {
@@ -66,7 +78,12 @@
     "debitiAccertatiCentesimi": 3200000000,
     "debitiAccertatiAl": "2020-12-31",
     "debitiAccertatiDichiaratiIl": "2024-05-08",
-    "recuperoEvasioneTrasferitoCentesimi": 600000000
+    "recuperoEvasioneTrasferitoCentesimi": 600000000,
+    "disavanzoRendiconto2025Centesimi": 2049262985,
+    "fondoAnticipazioneLiquiditaCentesimi": 2246833170,
+    "ripianoAnnuoCentesimi": 204926299,
+    "ripianoDal": 2026,
+    "ripianoAl": 2035
   },
   "pagamentiGestione": {
     "codiceSiope": "800000968",

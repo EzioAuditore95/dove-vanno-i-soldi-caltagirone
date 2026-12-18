@@ -8,6 +8,7 @@ import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type 
 import { data, euro, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "./format.ts";
 import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
 import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
+import { debitiPerAnno, SOGLIA_DEBITI_ANNO, type RegistroDebiti } from "./debiti-fuori-bilancio.ts";
 import { cassaTesoreria, debitoNonComunicato, REGOLE_CONTI, speseSenzaVoce } from "./controlli-conti.ts";
 import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
 
@@ -107,6 +108,8 @@ export type DatiSegnali = {
   appalti?: { procedure?: { anno: string; enti: EnteProcedure[] }; aggiudicazioni?: AggiudicazioneControllo[] };
   /** Amministrazione trasparente e date dei bilanci, verificate a mano. */
   trasparenza?: VerificaTrasparenza;
+  /** Debiti fuori bilancio riconosciuti, dal registro curato a mano. */
+  debitiFuoriBilancio?: RegistroDebiti;
   /** Data del calcolo (AAAA-MM-GG): serve per le scadenze già passate rispetto alla data della fonte. */
   oggi?: string;
   /** Incarichi pubblicati in Amministrazione trasparente e totali di PerlaPA. */
@@ -428,6 +431,23 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         link: "/comune#pagamenti",
       });
     }
+  }
+
+  // Debiti fuori bilancio: spese arrivate senza passare dal bilancio (sentenze, servizi senza impegno).
+  const dfb = d.debitiFuoriBilancio ? debitiPerAnno(d.debitiFuoriBilancio).filter((x) => x.atti >= SOGLIA_DEBITI_ANNO).at(-1) : undefined;
+  if (dfb && d.debitiFuoriBilancio) {
+    out.push({
+      id: "debiti-fuori-bilancio",
+      area: "Debiti",
+      titolo: "Molti debiti fuori bilancio, quasi tutti per cause perse",
+      dato: `${numero(dfb.atti)} debiti fuori bilancio riconosciuti dal Consiglio nel ${dfb.anno}: ${numero(dfb.sentenze)} da sentenze o spese legali${dfb.commissari ? `, di cui ${numero(dfb.commissari)} per pagare un commissario ad acta nominato dal giudice` : ""}`,
+      confronto: `soglia: ${SOGLIA_DEBITI_ANNO} atti in un anno · registro verificato il ${data(d.debitiFuoriBilancio.verificatoIl)}`,
+      spiegazione:
+        "Un debito fuori bilancio è una spesa che il Comune deve pagare senza averla prevista: una condanna in tribunale, un servizio ricevuto senza impegno di spesa. Il Consiglio deve riconoscerlo con una delibera. Quando il giudice nomina un commissario ad acta, vuol dire che il Comune non aveva eseguito la sentenza da solo.",
+      domanda: "Quante cause ha in corso il Comune, quanto è accantonato per perderle, e perché alcune sentenze sono state eseguite solo da un commissario?",
+      fonte: "Delibere del Consiglio comunale, Amministrazione trasparente",
+      link: "/comune#debiti-fuori-bilancio",
+    });
   }
 
   // Stock di debito al 31 dicembre non comunicato dal Comune (lo calcola la piattaforma).

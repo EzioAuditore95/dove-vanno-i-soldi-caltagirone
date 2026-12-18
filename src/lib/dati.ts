@@ -21,6 +21,8 @@ import statoFontiJson from "@/data/comune/registro/stato-fonti.json";
 import amministratoriVerificaJson from "@/data/comune/registro/amministratori-verifica.json";
 import trasparenzaVerificaJson from "@/data/comune/registro/trasparenza-verifica.json";
 import type { VerificaTrasparenza } from "./trasparenza";
+import debitiFuoriBilancioJson from "@/data/comune/registro/debiti-fuori-bilancio.json";
+import type { RegistroDebiti } from "./debiti-fuori-bilancio";
 import type { Verifica } from "./amministratori";
 import type { AnnoPerlapa, Incarico } from "./incarichi";
 
@@ -297,7 +299,19 @@ export const rifiuti = rifiutiJson as unknown as Dataset & {
 export const dissesto = dissestoJson as unknown as Dataset & {
   curato: { aggiornato: string; prossimoControllo: string };
   tappe: { data: string; titolo: string; descrizione: string; fonte: { nome: string; url: string } }[];
-  cifre: { disavanzoRendiconto2020Centesimi: number; debitiAccertatiCentesimi: number; debitiAccertatiAl: string; debitiAccertatiDichiaratiIl: string; recuperoEvasioneTrasferitoCentesimi: number };
+  cifre: {
+    disavanzoRendiconto2020Centesimi: number;
+    debitiAccertatiCentesimi: number;
+    debitiAccertatiAl: string;
+    debitiAccertatiDichiaratiIl: string;
+    recuperoEvasioneTrasferitoCentesimi: number;
+    /** Disavanzo del rendiconto 2025 e suo ripiano (delibera del commissario ad acta n. 2 del 02/10/2026). */
+    disavanzoRendiconto2025Centesimi?: number;
+    fondoAnticipazioneLiquiditaCentesimi?: number;
+    ripianoAnnuoCentesimi?: number;
+    ripianoDal?: number;
+    ripianoAl?: number;
+  };
   pagamentiGestione: { codiceSiope: string; dal: string; anni: { anno: number; centesimi: number; completo: boolean; pubblicato?: string }[] };
 };
 
@@ -324,6 +338,10 @@ export const incarichi = incarichiJson as unknown as Dataset & {
 /** Obblighi di pubblicazione e date dei bilanci, verificati a mano sul sito del Comune. */
 export const trasparenza = trasparenzaVerificaJson as unknown as VerificaTrasparenza;
 
+// ------------------------------------------------------------------ Debiti fuori bilancio (curato a mano)
+/** Debiti fuori bilancio riconosciuti dal Consiglio, letti a mano negli atti. */
+export const debitiFuoriBilancio = debitiFuoriBilancioJson as unknown as RegistroDebiti;
+
 export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
@@ -336,7 +354,7 @@ export const ultimoAggiornamento: string | null =
 
 // ------------------------------------------------------------------ Cosa non va (e cosa va)
 import { calcolaCoseCheVanno, calcolaSegnali, type DatiSegnali } from "./segnali";
-const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza,
+const datiSegnali = { citta: { nome: CITTA.nome, ipa: CITTA.ipa }, voci, siope, personale, patrimonio, pnrr, irpef, pagamenti, opencoesione, rifiuti, incarichi, trasparenza, debitiFuoriBilancio,
   // La data dell'ultimo aggiornamento dei dati, non l'orologio: lo specchietto resta uguale a ogni build con gli stessi dati.
   oggi: [ultimoAggiornamento?.slice(0, 10), trasparenza.verificatoIl].filter((x): x is string => !!x).sort().at(-1),
   appalti: { procedure: ordinaProcedure(appalti.procedure), aggiudicazioni: appalti.aggiudicazioni } } as unknown as DatiSegnali;

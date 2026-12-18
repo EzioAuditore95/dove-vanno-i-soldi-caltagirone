@@ -1,0 +1,28 @@
+{
+  "titolo": "Debiti fuori bilancio riconosciuti dal Consiglio comunale",
+  "verificatoIl": "2026-12-18",
+  "prossimoControllo": "2027-03-31",
+  "fonte": {
+    "nome": "Amministrazione trasparente, provvedimenti degli organi di indirizzo politico (ricerca «fuori bilancio»)",
+    "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvOrgani"
+  },
+  "nota": "Delibere del Consiglio comunale (o del commissario ad acta) che riconoscono un debito fuori bilancio ai sensi dell'art. 194 del TUEL, lette nel registro degli atti. Niente nomi di persone: solo il tipo di debito. L'importo c'è solo quando l'atto lo dice in modo chiaro.",
+  "atti": [
+    { "numero": 85, "data": "2025-10-13", "lettera": "a", "tipo": "commissario ad acta", "causa": "Compenso del commissario ad acta nominato dal TAR di Catania per eseguire una sentenza", "importoCentesimi": null },
+    { "numero": 116, "data": "2025-12-23", "lettera": "a", "tipo": "sentenza", "causa": "Sentenza del Giudice di pace di Caltagirone n. 166/2025", "importoCentesimi": null },
+    { "numero": 117, "data": "2025-12-23", "lettera": "a", "tipo": "sentenza", "causa": "Decreto di liquidazione del Tribunale di Catania per un consulente tecnico d'ufficio", "importoCentesimi": 624994 },
+    { "numero": 118, "data": "2025-12-23", "lettera": "a", "tipo": "spese legali", "causa": "Spese di lite dopo la sentenza del TAR di Catania n. 337/2025", "importoCentesimi": null },
+    { "numero": 6, "data": "2026-03-09", "lettera": "a", "tipo": "commissario ad acta", "causa": "Compenso del commissario ad acta nominato dal TAR di Catania per eseguire la sentenza n. 3631/2021", "importoCentesimi": null },
+    { "numero": 7, "data": "2026-03-09", "lettera": "a", "tipo": "sentenza", "causa": "Sentenza del TAR di Catania n. 3331/2025 su ricorso di una società", "importoCentesimi": null },
+    { "numero": 30, "data": "2026-06-09", "lettera": "a", "tipo": "sentenza", "causa": "Restituzione di somme dopo una sentenza del Tribunale di Caltagirone (n. 709/2023) e un atto di precetto", "importoCentesimi": null },
+    { "numero": 31, "data": "2026-06-09", "lettera": "a", "tipo": "sentenza", "causa": "Decreto ingiuntivo n. 34/2025 provvisoriamente esecutivo a favore di una società", "importoCentesimi": 2367000 },
+    { "numero": 32, "data": "2026-06-09", "lettera": "a", "tipo": "spese legali", "causa": "Rimborso delle spese legali dopo la sentenza del CGA n. 1024/2025", "importoCentesimi": null },
+    { "numero": 34, "data": "2026-06-09", "lettera": "a", "tipo": "sentenza", "causa": "Sentenza del Giudice di pace n. 187/2025", "importoCentesimi": null },
+    { "numero": 40, "data": "2026-06-22", "lettera": "e", "tipo": "servizi senza impegno", "causa": "Prestazioni di un avvocato acquisite senza un impegno di spesa", "importoCentesimi": null },
+    { "numero": 54, "data": "2026-08-11", "lettera": "a", "tipo": "sentenza", "causa": "Sentenza del Giudice di pace di Caltagirone n. 320/2024", "importoCentesimi": null },
+    { "numero": 55, "data": "2026-08-11", "lettera": "a", "tipo": "sentenza", "causa": "Cartella per le spese di registrazione della sentenza del Giudice di pace n. 187/2025 (la stessa dell'atto 34)", "importoCentesimi": null },
+    { "numero": 60, "data": "2026-10-05", "lettera": "e", "tipo": "servizi senza impegno", "causa": "Progetto «Nuova pescheria» (bando ANCI Giovani), insieme a una variazione di bilancio", "importoCentesimi": null },
+    { "numero": 63, "data": "2026-10-12", "lettera": "a", "tipo": "sentenza", "causa": "Sentenza del Giudice di pace di Caltagirone n. 16/2026", "importoCentesimi": 48074 },
+    { "numero": 64, "data": "2026-10-12", "lettera": "a", "tipo": "sentenza", "causa": "Sentenza del Giudice di pace di Messina n. 1421/2025", "importoCentesimi": 24581 }
+  ]
+}
