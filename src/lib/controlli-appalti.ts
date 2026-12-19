@@ -15,6 +15,13 @@ export type AggiudicazioneControllo = {
   procedura?: string;
   contratto?: string;
   cup?: string[];
+  /** CIG «padre» della convenzione o dell'accordo quadro da cui discende il contratto (per esempio Consip). */
+  accordoQuadro?: string;
+  /** Dalla scheda ANAC dell'aggiudicazione, quando c'è: offerte ammesse, imprese offerenti, ribasso in %, criterio. */
+  offerte?: number;
+  offerenti?: number;
+  ribasso?: number;
+  criterio?: string;
 };
 
 /**
@@ -33,11 +40,25 @@ export const REGOLE_CONTROLLI = {
   minimo: 3,
   /** Stesso operatore e stesso importo entro questi giorni: possibile CIG doppio. */
   giorniDoppio: 40,
+  /** Oggetti «simili»: quota minima di parole in comune (indice di Jaccard). */
+  somiglianza: 0.5,
+  /** Gare da guardare per la concorrenza: almeno questo importo, in centesimi. */
+  garaGrande: 100_000_000,
 } as const;
 
 const DIRETTO = /^AFFIDAMENTO DIRETTO/i;
-/** Adesioni a convenzioni e accordi di centrali di acquisto: il fornitore lo sceglie la centrale con una gara. */
+/** Adesioni a convenzioni e accordi di centrali di acquisto dichiarate nell'oggetto. */
 const CONVENZIONE = /CONVENZION|CONSIP|ADESION/i;
+
+/**
+ * Adesione a una convenzione o a un accordo quadro (per esempio Consip): la gara
+ * l'ha fatta la centrale di acquisto e il Comune fa solo l'ordine, anche se ad
+ * ANAC risulta un affidamento diretto. Lo dice il CIG «padre» registrato in
+ * ANAC; senza, l'oggetto che lo dichiara.
+ */
+export const adesione = (a: Pick<AggiudicazioneControllo, "accordoQuadro" | "oggetto">) => !!a.accordoQuadro || CONVENZIONE.test(a.oggetto ?? "");
+/** Affidamento diretto «puro»: registrato come diretto e non discendente da una convenzione o da un accordo quadro. */
+export const direttoPuro = (a: AggiudicazioneControllo) => DIRETTO.test(a.procedura ?? "") && !adesione(a);
 const SENZA_NOME = /^denominazione non disponibile/i;
 
 export const sogliaDi = (contratto: string | undefined) => (/^LAVORI/i.test(contratto ?? "") ? SOGLIE_DIRETTI.lavori : SOGLIE_DIRETTI.altri);
@@ -110,7 +131,7 @@ export type GruppoDiretti = {
 /** Affidamenti diretti sotto soglia, senza adesioni a convenzioni e senza i possibili doppi. */
 function direttiSottoSoglia(aggiudicazioni: AggiudicazioneControllo[]) {
   return senzaDoppi(aggiudicazioni).filter(
-    (a) => a.data && DIRETTO.test(a.procedura ?? "") && !CONVENZIONE.test(a.oggetto ?? "") && importo(a) > 0 && importo(a) < sogliaDi(a.contratto),
+    (a) => a.data && direttoPuro(a) && importo(a) > 0 && importo(a) < sogliaDi(a.contratto),
   );
 }
 
@@ -145,6 +166,60 @@ function gruppiSopraSoglia(lista: AggiudicazioneControllo[], chiavi: (a: Aggiudi
   return out.sort((a, b) => b.totaleCentesimi - a.totaleCentesimi);
 }
 
+// Parole che non dicono quale prestazione è: restano le altre per confrontare gli oggetti.
+const PAROLE_VUOTE = new Set(
+  "AFFIDAMENTO AFFIDAMENTI SERVIZIO SERVIZI FORNITURA FORNITURE LAVORI INCARICO PRESTAZIONE PRESTAZIONI PROGETTO INTERVENTO INTERVENTI REALIZZAZIONE RELATIVO RELATIVI RELATIVA DELLA DELLE DEGLI DELLO NELLA NELLE PER CON TRA FRA COMUNE".split(" "),
+);
+const parole = (s: string | undefined) =>
+  new Set(
+    (s ?? "")
+      .toUpperCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .split(/[^A-Z0-9]+/)
+      .filter((p) => p.length >= 4 && !PAROLE_VUOTE.has(p) && !/^[A-Z]\d{2}[A-Z]\d+/.test(p)),
+  );
+
+/** Due oggetti descrivono la stessa prestazione: abbastanza parole in comune ({@link REGOLE_CONTROLLI.somiglianza}). */
+export function oggettiSimili(a: string | undefined, b: string | undefined): boolean {
+  const pa = parole(a);
+  const pb = parole(b);
+  if (pa.size === 0 || pb.size === 0) return false;
+  const comuni = [...pa].filter((p) => pb.has(p)).length;
+  return comuni / (pa.size + pb.size - comuni) >= REGOLE_CONTROLLI.somiglianza;
+}
+
+/** Il più grande insieme di affidamenti con oggetti simili fra loro (anche a catena). */
+function stessaPrestazione(lista: AggiudicazioneControllo[]): AggiudicazioneControllo[] {
+  const visti = new Set<number>();
+  let migliore: AggiudicazioneControllo[] = [];
+  for (let i = 0; i < lista.length; i++) {
+    if (visti.has(i)) continue;
+    const gruppo = [i];
+    visti.add(i);
+    for (let k = 0; k < gruppo.length; k++) {
+      for (let j = 0; j < lista.length; j++) {
+        if (!visti.has(j) && oggettiSimili(lista[gruppo[k]].oggetto, lista[j].oggetto)) {
+          visti.add(j);
+          gruppo.push(j);
+        }
+      }
+    }
+    const g = gruppo.map((x) => lista[x]);
+    if (g.length > migliore.length || (g.length === migliore.length && g.reduce((t, a) => t + importo(a), 0) > migliore.reduce((t, a) => t + importo(a), 0))) migliore = g;
+  }
+  return migliore.sort(perData);
+}
+
+export type GruppoCup = GruppoDiretti & {
+  /**
+   * Gli affidamenti del gruppo con oggetti simili, se sono almeno
+   * {@link REGOLE_CONTROLLI.minimo} e insieme superano la soglia: la stessa
+   * prestazione divisa in parti. null se gli oggetti sono diversi.
+   */
+  simili: GruppoDiretti | null;
+};
+
 /**
  * Lo stesso progetto (stesso CUP) affidato in più parti senza gara: almeno
  * {@link REGOLE_CONTROLLI.minimo} affidamenti diretti, ognuno sotto soglia, in
@@ -152,8 +227,30 @@ function gruppiSopraSoglia(lista: AggiudicazioneControllo[], chiavi: (a: Aggiudi
  * vieta di dividere un appalto per stare sotto le soglie (D.Lgs. 36/2023, art. 14, comma 6),
  * ma un progetto può avere parti davvero diverse: va letto negli atti.
  */
-export function direttiStessoCup(aggiudicazioni: AggiudicazioneControllo[]): GruppoDiretti[] {
-  return gruppiSopraSoglia(direttiSottoSoglia(aggiudicazioni), (a) => a.cup ?? [], REGOLE_CONTROLLI.giorniCup);
+export function direttiStessoCup(aggiudicazioni: AggiudicazioneControllo[]): GruppoCup[] {
+  return gruppiSopraSoglia(direttiSottoSoglia(aggiudicazioni), (a) => a.cup ?? [], REGOLE_CONTROLLI.giorniCup).map((g) => {
+    const simili = stessaPrestazione(g.aggiudicazioni);
+    const totale = simili.reduce((t, a) => t + importo(a), 0);
+    if (simili.length < REGOLE_CONTROLLI.minimo || totale < g.sogliaCentesimi) return { ...g, simili: null };
+    const dal = simili[0].data!;
+    const al = simili.at(-1)!.data!;
+    return { ...g, simili: { ...g, aggiudicazioni: simili, totaleCentesimi: totale, dal, al, giorni: giorno(al) - giorno(dal) } };
+  });
+}
+
+/** Quante offerte ha avuto la gara: le offerte ammesse, o le imprese offerenti se ANAC non le dà (o scrive 0). */
+export const offerteDi = (a: AggiudicazioneControllo) => (a.offerte ? a.offerte : a.offerenti);
+
+/**
+ * Gare vere e proprie (non affidamenti diretti né adesioni) da almeno
+ * {@link REGOLE_CONTROLLI.garaGrande} con una sola offerta, secondo la
+ * scheda ANAC dell'aggiudicazione. Con un solo concorrente il prezzo non lo fa
+ * la concorrenza: contano i requisiti chiesti per partecipare.
+ */
+export function gareConUnaOfferta(aggiudicazioni: AggiudicazioneControllo[]): AggiudicazioneControllo[] {
+  return aggiudicazioni
+    .filter((a) => !DIRETTO.test(a.procedura ?? "") && !adesione(a) && importo(a) >= REGOLE_CONTROLLI.garaGrande && offerteDi(a) === 1)
+    .sort((a, b) => importo(b) - importo(a));
 }
 
 /**
@@ -168,13 +265,12 @@ export function direttiStessoOperatore(aggiudicazioni: AggiudicazioneControllo[]
 
 /**
  * Affidamenti diretti registrati con un importo pari o sopra la soglia, escluse
- * le adesioni dichiarate a convenzioni e i possibili doppi. Spesso è
- * un'adesione a una convenzione o a un accordo quadro registrata come
- * affidamento diretto: il dato pubblico non permette di distinguerla.
+ * le adesioni a convenzioni e accordi quadro (CIG «padre» in ANAC o oggetto che
+ * lo dichiara) e i possibili doppi.
  */
 export function direttiSopraSoglia(aggiudicazioni: AggiudicazioneControllo[]): AggiudicazioneControllo[] {
   return senzaDoppi(aggiudicazioni)
-    .filter((a) => DIRETTO.test(a.procedura ?? "") && !CONVENZIONE.test(a.oggetto ?? "") && importo(a) >= sogliaDi(a.contratto))
+    .filter((a) => direttoPuro(a) && importo(a) >= sogliaDi(a.contratto))
     .sort((a, b) => importo(b) - importo(a));
 }
 

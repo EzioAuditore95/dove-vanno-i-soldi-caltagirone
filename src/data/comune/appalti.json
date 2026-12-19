@@ -138,7 +138,7 @@
       }
     ]
   },
-  "generato": "2026-12-15T12:12:47.240Z",
+  "generato": "2026-12-19T13:01:11.790Z",
   "riepilogo": {
     "attributedAwardValue": "21091014.83",
     "awardCount": 237,
@@ -1238,6 +1238,7 @@
         "VESPO MARIO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "STRATEGIA NAZIONALE AREE INTERNE SNAI AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PADRI CARMELITANI CUP B29G19000440006 STRATEGIA NAZIONALE AREE INTERNE MODALITA DI SCELTA DEL CONTRAENTE PER INDIVIDUAZIONE COLLAUDATORE STATICO",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1254,6 +1255,7 @@
         "D'ANTONI BENEDETTO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AICA 46 RECUPERO E RIFUNZIONALIZZAZIONE DEL PLESSO CARMINE EX CONVENTO DEI PDRI CAMELITANI CUP B29G19000440006 MODALITA DI SCELTA DEL CONTRAENTE PER INDIVIDUAZIONE COLLAUDATORE TECNICO AMMINISTRATIVO",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1270,6 +1272,7 @@
         "MERCURIO SERVICE - SOCIETA' PER AZIONI"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "STAMPA IMBUSTAMENTO E NOTIFICA AVVISI DI ACCERTAMENTO IMU E TARI 2021",
       "procedura": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
       "contratto": "SERVIZI"
@@ -1283,6 +1286,7 @@
         "DEDA NEXT S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "MISURA 2.2.3 DIGITALIZZAZIONE DELLE PROCEDURE (SUAP E SUE) - SUAP - COMUNI - APPROVED02",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1300,6 +1304,7 @@
         "GECO S.R.L.S. SOCIETA' UNIPERSONALE"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AICA 7 SCUOLA SICURA COMUNE DI CALTAGIRONE INTERVENTO DI MESSA IN SICUREZZA E RIDISEGNO FUNZIONALE GIORGIO ARCOLEO VIA MADONNA DELLA VIA - FORNITURA ATTREZZATURE TECNOLOGICHE E INSTALLAZIONE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -1316,6 +1321,7 @@
         "CO.RA. S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "LAVORI DI MANUTENZIONE DI STRADE URBANE CON INTERVENTI DI RIPRISTINO (SMONTAGGIO E RIMONTAGGIO) DI COPERTURE LAVICHE E BASOLATO, PAVIMENTAZIONE STRADALE CON MATTONELLE IN CEMENTO FORNITURA E COLLOCAZIONE DI RINGHIERE IN FERRO PIENO",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI"
@@ -1329,6 +1335,7 @@
         "EDIL GIULIANO S.R.L. SEMPLIFICATA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PROGETTO DI MANUTENZIONE STRAORDINARIA PER LA COPERTURA DELLA SCUOLA MATERNA LAGO BALLONE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI"
@@ -1342,6 +1349,7 @@
         "GANDOLFO S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO _ MIGLIORAMENTO DELLA QUALITA DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO, FINANZIATO NELL AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA _ AFFIDAMENTO INCARICO REALIZZAZIONE ARREDI PER FIORIERE IN LAMIERA CORTEN",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -1358,9 +1366,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ADESIONE A CONVENZIONE",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "SERVIZI"
+      "contratto": "SERVIZI",
+      "accordoQuadro": "B762D9A179"
     },
     {
       "cig": "BD07816E7F",
@@ -1371,6 +1381,7 @@
         "IMPRESA EDILE GIULIANO SALVATORE"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "SVILUPPO E RIGENERAZIONE DEL VERDE URBANO ED EXTRAURBANO INTERVENTO DI RIQUALIFICAZIONE PRESSO IL GIARDINO PUBBLICO VITTORIO EMANUELE DI CALTAGIRONE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI",
@@ -1387,6 +1398,7 @@
         "INTELISANO MAICOL"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO DIRETTO LAVORI MANUTENZIONE ORDINARIA NIDI D'INFANZIA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI"
@@ -1400,6 +1412,7 @@
         "FARMA SANT'ANNA SOCIETA' A RESPONSABILITA' LIMITATA SEMPLIFICATA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA PRODOTTI PARAFARMACEUTICI NIDI D'INFANZIA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE"
@@ -1413,6 +1426,7 @@
         "FRATELLI ARENA SRL"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA ALIMENTARE NIDI D'INFANZIA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE"
@@ -1426,9 +1440,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ADESIONE A CONVENZIONE GAS",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "SERVIZI"
+      "contratto": "SERVIZI",
+      "accordoQuadro": "B62075003F"
     },
     {
       "cig": "BCEE49966D",
@@ -1439,9 +1455,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ADESIONE CONVENZIONE",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "SERVIZI"
+      "contratto": "SERVIZI",
+      "accordoQuadro": "B762D9A179"
     },
     {
       "cig": "BCEE075BAE",
@@ -1452,9 +1470,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ADESIONE A CONVENZIONE",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "SERVIZI"
+      "contratto": "SERVIZI",
+      "accordoQuadro": "B62075003F"
     },
     {
       "cig": "BCEDBDC067",
@@ -1465,6 +1485,7 @@
         "SICURTEL ITALIA S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "SISTEMAZIONE E SOSTITUZIONE DEGLI IMPIANTI DI PROTEZIONE CIVILE SITI SUL COMANDO DI POLIZIA LOCALE DI CALTAGIRONE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE"
@@ -1478,9 +1499,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA GAS PER STRUTTURE SCOLASTICHE E UFFICI COMUNALI",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "SERVIZI"
+      "contratto": "SERVIZI",
+      "accordoQuadro": "B62075003F"
     },
     {
       "cig": "BCDE172A72",
@@ -1491,9 +1514,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA ENERGIA ELETTRICA NUOVE CONCESSIONI",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B762D9A179"
     },
     {
       "cig": "BCDDE64520",
@@ -1504,9 +1529,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMULALI E LA PUBBLICA ILLUMINAZIONE",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B762D9A179"
     },
     {
       "cig": "BCDB30BF94",
@@ -1517,9 +1544,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "NUOVA FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMUNALI",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B762D9A179"
     },
     {
       "cig": "BCDAA7F200",
@@ -1530,9 +1559,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMULALI E LA PUBBLICA ILLUMINAZIONE",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B762D9A179"
     },
     {
       "cig": "BCD40B011A",
@@ -1543,6 +1574,7 @@
         "SICULA TRASPORTI S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO SERVIZIO CONFERIMENTO RIFIUTI INDIFFERENZIATI.",
       "procedura": "ALTRA PROCEDURA A FASE UNICA",
       "contratto": "SERVIZI"
@@ -1556,6 +1588,7 @@
         "AVV. ALBERTO SPITALERI"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "SERVIZI LEGALI",
       "procedura": "ALTRA PROCEDURA A FASE UNICA",
       "contratto": "SERVIZI"
@@ -1569,6 +1602,7 @@
         "M.C.N. EDIZIONI S.A.S. DI AZZURRA GUGLIELMINO & C. S.A.S."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "RICHIESTA OFFERTA PER SPETTACOLO MUSICALE LELLO ANALFINO & T ORKESTAR",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1582,6 +1616,7 @@
         "SIKUEL S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA SERVIZI INFORMATICI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1595,9 +1630,11 @@
         "HERA COMM S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ADESIONE CONVENZIONE CONSIP ENERGIA",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B762D9A179"
     },
     {
       "cig": "BC7580FE4E",
@@ -1608,9 +1645,11 @@
         "ENILIVE S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA BUONI",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B5B5D35403"
     },
     {
       "cig": "BC7210420F",
@@ -1621,9 +1660,11 @@
         "ENILIVE S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACQUSITO BUONI CARBURANTI",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B5B5D35403"
     },
     {
       "cig": "BC6E414886",
@@ -1634,6 +1675,7 @@
         "DOG VILLAGE S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO SERVIZIO CANILE RIFUGIO DAL 1/7 AL 30/09/2026 MESI TRE.",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1649,6 +1691,10 @@
         "LA PINETA"
       ],
       "origine": "ANAC, file mensile",
+      "criterio": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: COMPETIZIONE SOLO IN BASE A CRITERI QUALITATIVI",
+      "offerte": 0,
+      "offerenti": 1,
+      "ribasso": 0.0,
       "oggetto": "CALTAGIRONE - SERVIZI SAI MSNA - PROG. 701",
       "procedura": "PROCEDURA APERTA",
       "contratto": "SERVIZI",
@@ -1667,6 +1713,10 @@
         "SOCIETA' COOPERATIVA SOCIALE IL GERANIO A RESPONSABILITA' LIMITATA ONLUS"
       ],
       "origine": "ANAC, file mensile",
+      "criterio": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: COMPETIZIONE SOLO IN BASE A CRITERI QUALITATIVI",
+      "offerte": 0,
+      "offerenti": 1,
+      "ribasso": 0.0,
       "oggetto": "CALTAGIRONE - SERVIZI SAI ORD - PROG. N. 700",
       "procedura": "PROCEDURA APERTA",
       "contratto": "SERVIZI",
@@ -1683,6 +1733,7 @@
         "MARINO MARIA GIACOMA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI. - AFFIDAMENTO ASSISTENZA AL RUP",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1699,6 +1750,7 @@
         "GAETA GIUSEPPE"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI - AFFIDAMENTO INCARICO CONSULENZA STRUTTURE MONUMENTALI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1715,6 +1767,7 @@
         "DISMAT SRL"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR - M1C3 - INVESTIMENTO 2.4 - LINEA D'AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO, TORRI/CAMPANILI -- CHIESA DELL'ANNUNZIATA (DEL CARMINE) - CALTAGIRONE (CT) - CUP B29C25000000001 - 1° STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI. AFFIDAMENTO INCARICO INDAGINI STRUTTURALI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1731,6 +1784,7 @@
         "Non identificato"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT AGOSTINO - REALIZZAZIONE COMPOSIZIONE ARTISTICA CON BASSORILIEVO IN CERAMICA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -1747,6 +1801,7 @@
         "HYA SRL"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACCONTO E SALDO TARI 2026",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1760,6 +1815,7 @@
         "POLIZZI SIMONA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACCERTAMENTI IMU E TARI 2020",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1773,6 +1829,7 @@
         "SICULA TRASPORTI S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "CONFERIMENTO RIFIUTI INDIFFERENZIATI CER 200301",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1786,6 +1843,7 @@
         "CASAMENTO TRAVEL S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO DIRETTO REALIZZAZIONE SERVIZI TURISTICI, RICETTIVI E ORGANIZZAZIONE VIAGGI PREVISTI DAL PROGETTO SICILIACHEPIACE2026 - SICILY HANDS IN LANDS",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1802,6 +1860,7 @@
         "MIGI PRESS DI MICHELE FERRARO E GIORGIO VAIANA S.N.C."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "SERVIZI SPECIALISTICI DI ORGANIZZAZIONE EVENTO, NOLEGGIO SPAZI E ALLESTIMENTI ESPOSITIVI, SEGRETERIA ORGANIZZATIVA, UFFICIO STAMPA, LOGISTICA, COPERTURE ASSICURATIVE E SERVIZI GRAFICI NELL'AMBITO DEL PROGETTO SICILY LANDS IN HANDS FINANZIATO A VALERE SULL'AVVISO SICILIA CHE PIACE 2026 ENTI LOCALI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1818,6 +1877,7 @@
         "VONA COSTRUZIONI DI VONA GIOVANNI"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "LAVORI DI ADEGUAMENTO ABITATIVO DELL'IMMOBILE SITO A CALTAGIRONE IN VIA G. VERGA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI"
@@ -1831,6 +1891,7 @@
         "DEDA NEXT S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA SERVIZI PROFESSIONALI A CONSUMO CIVILIA NEXT AREA TRIBUTI E CONTABILITA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1844,6 +1905,7 @@
         "MARCOPOLO S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "RESIDUI PULIZIA STADALE CER 20.03.03",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -1857,6 +1919,7 @@
         "VERBATEL S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACQUISTO SOFTWARE PER CENTRALE OPERATIVA",
       "procedura": "ALTRA PROCEDURA A FASE UNICA",
       "contratto": "FORNITURE"
@@ -1870,6 +1933,7 @@
         "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1886,6 +1950,7 @@
         "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1902,6 +1967,7 @@
         "STUDIO TECNICO ASSOCIATO ALPARONE/CARNEBELLA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 - AFFIDAMENTO PER ACCATASTAMENTO IMMOBILE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1918,6 +1984,7 @@
         "SPAZIO DI GAETANO GROSSO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 - FORNITURA ARREDI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -1934,6 +2001,7 @@
         "TK HOME SOLUTIONS S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR 1.1.2 AUTONOMIA DEGLI ANZIANI NON AUTOSUFFICIENTI. LAVORI DI MANUTENZIONE STRAORDINARIA EDIFICIO SITO IN VIA SANT'AGATA - CUP: B94H22000220006 FORNITURA SERVOSCALA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -1950,6 +2018,7 @@
         "SPAZIO DI GAETANO GROSSO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - FORNITURA ARREDI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -1967,6 +2036,7 @@
         "MARTINA MARIA GRAZIOSO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR -MISSIONE 5 -COMPONENTE 2-SOTTOCOMPONENTE 1 - PROGETTO 1.2 PERCORSI DI AUTONOMIA PER PERSONE CON DISABILITÀ - LAVORI DI MANUTENZIONE STRAORDINARIA UNITÀ EDILIZIA FRAZIONE DI SANTO PIETRO -- CUP B94H22000200006 - AFFIDAMENTO SERVIZIO PROFESSIONALE ARREDI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -1983,6 +2053,7 @@
         "SPAZIO DI GAETANO GROSSO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO PER ARREDI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -2000,6 +2071,7 @@
         "ARROGANTE"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR -MISSIONE 5 - COMPONENTE 2 INFRASTRUTTURE SOCIALI, FAMIGLIE, COMUNITÀ E TERZO SETTORE PROGETTO 1.3.1 HOUSING FIRST - INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO, DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE - CUP B94H22000240006 - AFFIDAMENTO SERVIZIO PROFESSIONALE PER ARREDI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -2017,6 +2089,7 @@
         "DEDA NEXT S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "SERVIZIO DI GESTIONE IMPOSTA DI SOGGIORNO",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2030,6 +2103,7 @@
         "TRIMETA S.R.L. SEMPLIFICATA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO DIRETTO DEL SERVIZIO INTEGRATO DI ORGANIZZAZIONE GIORNATE DI LANCIO, N. 2 COMITATI DI PILOTAGGIO E ATTIVITÀ DI COMUNICAZIONE E PROMOZIONE PER LA DURATA DEL PROGETTO",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -2046,9 +2120,11 @@
         "GIAL S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACCORDO QUADRO - CALTAGIRONE",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "SERVIZI"
+      "contratto": "SERVIZI",
+      "accordoQuadro": "B6219F4239"
     },
     {
       "cig": "BBAE206E3B",
@@ -2059,6 +2135,7 @@
         "NICASTRO EMANUELE"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR - M1C3 - INVESTIMENTO 2 4 - LINEA DI AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO TORRI CAMPANILI -- CHIESA DELLA ANNUNZIATA DEL CARMINE- CALTAGIRONE - CUP B29C25000000001 - 1 STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2072,6 +2149,7 @@
         "AMOROSO DOMENICO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "PNRR - M1C3 - INVESTIMENTO 2 4 - LINEA DI AZIONE 1 SICUREZZA SISMICA NEI LUOGHI DI CULTO TORRI CAMPANILI -- CHIESA DELLA ANNUNZIATA DEL CARMINE- CALTAGIRONE - CUP B29C25000000001 - 1 STRALCIO FUNZIONALE MESSA IN SICUREZZA DEI PARAMENTI MURARI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2085,6 +2163,7 @@
         "Non identificato"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "RIGENERAZIONE URBANA ATTRAVERSO IL RECUPERO LA RISTRUTTURAZIONE E LA RIFUNZIONALIZZAZIONE ECOSOSTENIBILE DELLE STRUTTURE EDILIZIE E DELLE AREE PUBBLICHE _SISTEMAZIONE PIAZZA RINASCITA_SCELTA E MODALITA DI AFFIDAMENTO PER LA INDIVIDUAZIONE DEL CONTRAENTE PER LA FORNITURA DI UNA PENSILINA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE",
@@ -2101,6 +2180,7 @@
         "CAFICI SALVATORE"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AICA 43B - AREE INTERNE PER EFFICIENTAMENTO ENERGETICO EX CONVENTO PADRI CARMELITANI CUP B29J21004770002 - COORDINAMENTO DELLA SICUREZZA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -2117,6 +2197,7 @@
         "CASTELLINO ANGELO"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AICA 43B - AREE INTERNE PER EFFICIENTAMENTO ENERGETICO EX CONVENTO PADRI CARMELITANI CUP B29J21004770002 - DIREZIONE DEI LAVORI MISURA E CONTABILITA'",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -2133,6 +2214,7 @@
         "RUSSO EDIL CRISE SOCIETA' A RESPONSABILITA' LIMITATA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "COPIA DI PNRR -MISSIONE 5 PROGETTO 1 3 1 HOUSING FIRST INTERVENTO DI RESTAURO E DI RISANAMENTO CONSERVATIVO CON RIFUNZIONALIZZAZIONE DELL'UNITÀ ABITATIVA POSTA A PIANO PRIMO DELL'EDIFICIO DELLE POSTE SITO IN CALTAGIRONE IN VIA VITTORIO EMANUELE CUP B94H22000240006",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI"
@@ -2146,6 +2228,7 @@
         "VI.RO SRL"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEI PLESSI SCOLASTICI DELLE SCUOLE PRIMARIE E SECONDARIE DI PRIMO GRADO DI PROPRIETÀ COMUNALE (ART.59 DEL D.LGS. N.36/2023)",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI"
@@ -2159,9 +2242,11 @@
         "ENILIVE S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACQUISTO",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B5B5D35403"
     },
     {
       "cig": "BB0023DDAC",
@@ -2172,6 +2257,7 @@
         "POSTE ITALIANE SPA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "RINNOVO DEL SERVIZIO POSTE EASY 30026049-029 A PAGAMENTO ANTICIPATO",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2185,9 +2271,11 @@
         "ENILIVE S.P.A."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACQUISTO",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B5B5D35403"
     },
     {
       "cig": "BAE4B798FB",
@@ -2198,6 +2286,7 @@
         "DOG VILLAGE S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "SERVIZIO CANILE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2211,6 +2300,7 @@
         "MDM S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "LAVORI DI MESSA IN SICUREZZA E CONSOLIDAMENTO DELLA SCARPATA IN LOCALITÀ POGGIO SAN FRANCESCO ( CIRC. PONENTE ) PER PREVENZIONE DA RISCHIO IDROGEOLOGICO. (ART. 2, COMMA 2. LETT. A DECRETO DI FINANZA LOCALE 02/08/2019). MODALITA' DI SCELTA DEL CONTRAENTE - CUP: B23H19000920001 - AFFIDAMENTO LAVORI",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI",
@@ -2227,6 +2317,7 @@
         "Denominazione non disponibile nei dati ANAC"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AICA 43A CODICE CARONTE: SI 1 28269 PER EFFICIENTEMENTE ENERGETICO DI TORRE SAN GREGORIO CUP B29J21004780002 AFFIDAMENTO CSE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -2243,6 +2334,7 @@
         "Denominazione non disponibile nei dati ANAC"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AICA 43A - CODICE CARONTE: SI_1_28269 PER EFFICIENTEMENTE ENERGETICO DI TORRE SAN GREGORIO CUP: B29J21004780002 - AFFIDAMENTO DIREZIONE DEI LAVORI E CRE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -2259,6 +2351,7 @@
         "CAPEZZI"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO INCARICO DI REDAZIONE PIANO SICUREZZA E COORDINATORE PER LA SICUREZZA ED IMPEGNO SOMME PER IL PROGETTO DI RIGENERAZIONE E RIQUALIFICAZIONE DEL QUARTIERE MATRICE SANT AGOSTINO_ AREA UNESCO DEL CENTRO URBANO DEL COMUNE DI CALTAGIRONE _PROGETTI DI VALORE INVESTIMENTI PER LA CRESCITA SOSTENIBILE DEI COMUNI SICILIANI DDG N 2937 DEL 18_12_2025",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2272,6 +2365,7 @@
         "AZ.LU.CE. S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO PER LAVORI DI ILLUMINAZIONE PER IL PROGETTO DI RECUPERO E RIQUALIFICAZIONE DI AREE DEGRADATE DEI COMUNI DEL CALATINO - MIGLIORAMENTO DELLA QUALITÀ DEL DECORO URBANO E RIFUNZIONALIZZAZIONE ECO SOSTENIBILE DELL'AREA UNESCO QUARTIERE MATRICE E SANT'AGOSTINO, FINANZIATO NELL'AMBITO DEL PIANO NAZIONALE DI RIPRESA E RESILIENZA - ARTICOLO 21 DEL DECRETO-LEGGE 6 NOVEMBRE 2021 N. 152 - MISSIONE 5 - COMPONENTE 2 - INVESTIMENTO/SUBINVESTIMENTO 2.2",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI",
@@ -2288,6 +2382,7 @@
         "Denominazione non disponibile nei dati ANAC"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "INTERVENTI DI MANUTENZIONE STRAORDINARIA PER LA MESSA IN SICUREZZA DEL PALAZZETTO DELLO SPORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE.",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI",
@@ -2304,6 +2399,7 @@
         "SPEHA FRESIA SOCIETA' COOPERATIVA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO DEI SERVIZI RELATIVI AL PROGETTO DEL COMUNE DI CALTAGIRONE INNOVAZIONE DIGITALE E TRASPARENZA AMMINISTRATIVA.",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI",
@@ -2321,6 +2417,7 @@
         "Denominazione non disponibile nei dati ANAC"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "INTERVENTI DI MANUTENZIONE S TRAORDINARIA PER LA MES S A IN S ICUREZZA DEL P ALAZZETTO DELLO S PORT DI VIALE AUTONOMIA NEL COMUNE DI CALTAGIRONE.",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI",
@@ -2337,6 +2434,7 @@
         "CRISTINA S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "MANUTENZIONE E RIPARAZIONI VEICOLI IN CAPO ALL'AUTOPARCO COMUNALE",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2350,6 +2448,7 @@
         "ECOH MEDIA S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO DIRETTO RINNOVO CANONE ANNUALE ECOH MEDIA",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2363,6 +2462,7 @@
         "MORGAN'S S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "SERVIZIO CONFERIMENTO CER 200138",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2376,6 +2476,7 @@
         "Denominazione non disponibile nei dati ANAC"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO SERVIZIO CONFERIMENTO R.D. 200307",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2389,6 +2490,7 @@
         "CONTINO LUCIO MARIA"
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "AFFIDAMENTO SERVIZIO ASSISTENZA SOFTWARE GESTIONE PRESENZE 2026",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "SERVIZI"
@@ -2403,7 +2505,8 @@
       ],
       "oggetto": "FORNITURA BUONI",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B9873912B6"
     },
     {
       "cig": "B97C4F8D91",
@@ -2414,6 +2517,10 @@
         "ALBANI GAETANO"
       ],
       "origine": "ANAC, file mensile",
+      "criterio": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
+      "offerte": 3,
+      "offerenti": 3,
+      "ribasso": 8.45,
       "oggetto": "LAVORI MANUTENZIONE STRAORDINARIA EDIFICIO VIA SANT'AGATA",
       "procedura": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
       "contratto": "LAVORI",
@@ -2443,6 +2550,10 @@
         "COMITEL S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "criterio": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
+      "offerte": 2,
+      "offerenti": 2,
+      "ribasso": 27.321,
       "oggetto": "PALAZZO COMUNALE CALTAGIRONE",
       "procedura": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
       "contratto": "LAVORI",
@@ -2712,7 +2823,8 @@
       ],
       "oggetto": "BUONI CARBURANTI",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "B5B5D35403"
     },
     {
       "cig": "B98709C204",
@@ -3050,6 +3162,10 @@
         "SAITE S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "criterio": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
+      "offerte": 273,
+      "offerenti": 178,
+      "ribasso": 31.98,
       "oggetto": "LAVORI DI AMMODERNAMENTO C.P.I. IN VIA SCILLAMÀ",
       "procedura": "PROCEDURA APERTA",
       "contratto": "LAVORI",
@@ -3552,7 +3668,8 @@
       ],
       "oggetto": "ADESIONE CONSIP ENERGIA ELETTRICA",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "SERVIZI"
+      "contratto": "SERVIZI",
+      "accordoQuadro": "B2B781A4D3"
     },
     {
       "cig": "B717658EBA",
@@ -4013,7 +4130,8 @@
       ],
       "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMUNALI E P.I.",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "98526686D7"
     },
     {
       "cig": "B5BFF4D797",
@@ -4049,7 +4167,8 @@
       ],
       "oggetto": "FORNITURA ENERGIA ELETTRICA PER GLI EDIFICI COMUNALI E P.I.",
       "procedura": "AFFIDAMENTO DIRETTO",
-      "contratto": "FORNITURE"
+      "contratto": "FORNITURE",
+      "accordoQuadro": "98526686D7"
     },
     {
       "cig": "B5B6BF0BEE",
@@ -4376,6 +4495,7 @@
         "RINNOVAPA S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "FORNITURA DISPOSITIVO PER LA VELOCITA'",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "FORNITURE"
@@ -4401,6 +4521,7 @@
         "DELTA G & I S.R.L."
       ],
       "origine": "ANAC, file mensile",
+      "ribasso": 0.0,
       "oggetto": "ACCORDO QUADRO PER LAVORI DI MANUTENZIONE E MESSA IN SICUREZZA DEGLI EDIFICI E PLESSI SCOLASTICI DI PROPRIETA' COMUNALE, ANNI 2024/2026 (ART.59 DEL D.LGS. N.36/2023)",
       "procedura": "AFFIDAMENTO DIRETTO",
       "contratto": "LAVORI"
@@ -5236,79 +5357,95 @@
   },
   "procedure": {
     "anno": "2025",
-    "nota": "CIG pubblicati nell'anno dal Comune e dai Comuni di confronto (file annuali ANAC dei CIG, esclusi i cancellati): quanti e per quale importo a base di gara con affidamento diretto.",
+    "nota": "CIG pubblicati nell'anno dal Comune e dai Comuni di confronto (file annuali ANAC dei CIG, esclusi i cancellati): quanti e per quale importo a base di gara con affidamento diretto, senza le adesioni a convenzioni e accordi quadro (CIG con un CIG «padre»), contate a parte.",
     "enti": [
       {
         "nome": "Caltagirone",
         "codiceFiscale": "82000230878",
         "popolazione": 35610,
         "cig": 187,
-        "diretti": 150,
+        "diretti": 145,
         "importoCentesimi": 1545121474,
-        "importoDirettiCentesimi": 1011944502
+        "importoDirettiCentesimi": 623546476,
+        "adesioni": 5,
+        "importoAdesioniCentesimi": 388398026
       },
       {
         "nome": "Acireale",
         "codiceFiscale": "81000970871",
         "popolazione": 50505,
         "cig": 273,
-        "diretti": 215,
+        "diretti": 183,
         "importoCentesimi": 2930917600,
-        "importoDirettiCentesimi": 1170999086
+        "importoDirettiCentesimi": 559471647,
+        "adesioni": 32,
+        "importoAdesioniCentesimi": 611527439
       },
       {
         "nome": "Paternò",
         "codiceFiscale": "00243770872",
         "popolazione": 44954,
         "cig": 147,
-        "diretti": 120,
+        "diretti": 110,
         "importoCentesimi": 2338697111,
-        "importoDirettiCentesimi": 1006228299
+        "importoDirettiCentesimi": 324190303,
+        "adesioni": 10,
+        "importoAdesioniCentesimi": 682037996
       },
       {
         "nome": "Misterbianco",
         "codiceFiscale": "80006270872",
         "popolazione": 48878,
         "cig": 204,
-        "diretti": 170,
+        "diretti": 148,
         "importoCentesimi": 2025199354,
-        "importoDirettiCentesimi": 908623054
+        "importoDirettiCentesimi": 410460450,
+        "adesioni": 22,
+        "importoAdesioniCentesimi": 498162604
       },
       {
         "nome": "Adrano",
         "codiceFiscale": "80001490871",
         "popolazione": 33781,
         "cig": 175,
-        "diretti": 157,
+        "diretti": 156,
         "importoCentesimi": 4702867237,
-        "importoDirettiCentesimi": 650390413
+        "importoDirettiCentesimi": 620185006,
+        "adesioni": 1,
+        "importoAdesioniCentesimi": 30205407
       },
       {
         "nome": "Belpasso",
         "codiceFiscale": "80008430870",
         "popolazione": 28177,
         "cig": 132,
-        "diretti": 105,
+        "diretti": 99,
         "importoCentesimi": 601522062,
-        "importoDirettiCentesimi": 370975851
+        "importoDirettiCentesimi": 288144651,
+        "adesioni": 6,
+        "importoAdesioniCentesimi": 82831200
       },
       {
         "nome": "Gela",
         "codiceFiscale": "82000890853",
         "popolazione": 70856,
         "cig": 197,
-        "diretti": 103,
+        "diretti": 98,
         "importoCentesimi": 1618131837,
-        "importoDirettiCentesimi": 574528677
+        "importoDirettiCentesimi": 461590997,
+        "adesioni": 5,
+        "importoAdesioniCentesimi": 112937680
       },
       {
         "nome": "Caltanissetta",
         "codiceFiscale": "80001130857",
         "popolazione": 58343,
         "cig": 175,
-        "diretti": 151,
+        "diretti": 140,
         "importoCentesimi": 3526823650,
-        "importoDirettiCentesimi": 1110884432
+        "importoDirettiCentesimi": 945137138,
+        "adesioni": 11,
+        "importoAdesioniCentesimi": 165747294
       },
       {
         "nome": "Niscemi",
@@ -5317,52 +5454,64 @@
         "cig": 49,
         "diretti": 46,
         "importoCentesimi": 290058467,
-        "importoDirettiCentesimi": 169190425
+        "importoDirettiCentesimi": 169190425,
+        "adesioni": 0,
+        "importoAdesioniCentesimi": 0
       },
       {
         "nome": "Enna",
         "codiceFiscale": "00100490861",
         "popolazione": 25332,
         "cig": 184,
-        "diretti": 156,
+        "diretti": 152,
         "importoCentesimi": 11093058739,
-        "importoDirettiCentesimi": 559212696
+        "importoDirettiCentesimi": 379877371,
+        "adesioni": 4,
+        "importoAdesioniCentesimi": 179335325
       },
       {
         "nome": "Piazza Armerina",
         "codiceFiscale": "00046540860",
         "popolazione": 20619,
         "cig": 155,
-        "diretti": 118,
+        "diretti": 117,
         "importoCentesimi": 1270118538,
-        "importoDirettiCentesimi": 356886113
+        "importoDirettiCentesimi": 356650913,
+        "adesioni": 1,
+        "importoAdesioniCentesimi": 235200
       },
       {
         "nome": "Vittoria",
         "codiceFiscale": "82000830883",
         "popolazione": 64649,
         "cig": 227,
-        "diretti": 208,
+        "diretti": 188,
         "importoCentesimi": 675825667,
-        "importoDirettiCentesimi": 446168520
+        "importoDirettiCentesimi": 394743908,
+        "adesioni": 21,
+        "importoAdesioniCentesimi": 53424612
       },
       {
         "nome": "Modica",
         "codiceFiscale": "00175500883",
         "popolazione": 53485,
         "cig": 101,
-        "diretti": 82,
+        "diretti": 81,
         "importoCentesimi": 917805411,
-        "importoDirettiCentesimi": 267928215
+        "importoDirettiCentesimi": 266428215,
+        "adesioni": 1,
+        "importoAdesioniCentesimi": 1500000
       },
       {
         "nome": "Augusta",
         "codiceFiscale": "81002050896",
         "popolazione": 34703,
         "cig": 256,
-        "diretti": 220,
+        "diretti": 204,
         "importoCentesimi": 2624712260,
-        "importoDirettiCentesimi": 1333223395
+        "importoDirettiCentesimi": 819909480,
+        "adesioni": 17,
+        "importoAdesioniCentesimi": 673392159
       }
     ]
   }
