@@ -54,6 +54,8 @@ ORIGINE = "ANAC, file mensile"
 # Come nella base: ANAC a volte lascia vuota la denominazione (ma non il codice fiscale).
 SENZA_NOME = "Denominazione non disponibile nei dati ANAC"
 LICENZA = "CC BY-SA 4.0"
+# Modalità di realizzazione ANAC di un contratto che discende da una convenzione o da un accordo quadro.
+DISCENDENTE = re.compile(r"ACCORDO QUADRO|CONVENZIONE", re.I)
 
 
 def _contesto_ssl():
@@ -168,6 +170,41 @@ def dettaglio_cig(r: dict) -> dict:
         "contratto": (r.get("oggetto_principale_contratto") or "").strip() or None,
         "cpv": (r.get("descrizione_cpv") or "").strip() or None,
         "pnrr": (r.get("FLAG_PNRR_PNC") or "").strip() == "1",
+        # Adesione a una convenzione o a un accordo quadro: ANAC dà il CIG «padre» e la
+        # modalità di realizzazione (per esempio «contratto discendente da accordo quadro/convenzione»).
+        "accordoQuadro": (r.get("cig_accordo_quadro") or "").strip() or None,
+        "realizzazione": (r.get("modalita_realizzazione") or "").strip() or None,
+    }
+
+
+def numero(v: str):
+    v = (v or "").strip()
+    try:
+        return int(float(v)) if v else None
+    except ValueError:
+        return None
+
+
+def percentuale(v: str):
+    v = (v or "").strip().replace(",", ".")
+    try:
+        return round(float(v), 3) if v else None
+    except ValueError:
+        return None
+
+
+def dettaglio_aggiudicazione(r: dict) -> dict:
+    """Le colonne di una riga del dataset ANAC delle aggiudicazioni che servono al sito."""
+    return {
+        "cig": r["cig"],
+        "id": r["id_aggiudicazione"],
+        "data": (r.get("data_aggiudicazione_definitiva") or "")[:10] or None,
+        "esito": (r.get("esito") or "").strip(),
+        "importoCentesimi": euro_in_centesimi(r.get("importo_aggiudicazione")),
+        "criterio": (r.get("criterio_aggiudicazione") or "").strip() or None,
+        "offerte": numero(r.get("numero_offerte_ammesse")),
+        "offerenti": numero(r.get("num_imprese_offerenti")),
+        "ribasso": percentuale(r.get("ribasso_aggiudicazione")),
     }
 
 
@@ -195,13 +232,7 @@ def estrai_mese(mese: str, versioni: dict[str, str], cig_noti: set[str]):
     aggiudicazioni = []
     for r in righe_zip(percorsi["aggiudicazioni"]):
         if r["cig"] in noti:
-            aggiudicazioni.append({
-                "cig": r["cig"],
-                "id": r["id_aggiudicazione"],
-                "data": (r.get("data_aggiudicazione_definitiva") or "")[:10] or None,
-                "esito": (r.get("esito") or "").strip(),
-                "importoCentesimi": euro_in_centesimi(r.get("importo_aggiudicazione")),
-            })
+            aggiudicazioni.append(dettaglio_aggiudicazione(r))
     aggiudicatari = []
     for r in righe_zip(percorsi["aggiudicatari"]):
         if r["cig"] in noti:
@@ -220,20 +251,29 @@ def estrai_mese(mese: str, versioni: dict[str, str], cig_noti: set[str]):
 
 
 def rileggi_cig_mese(m: dict) -> None:
-    """Mesi salvati prima che lo script tenesse procedura e contratto: rilegge solo il file dei CIG."""
-    if all("procedura" in v for v in m["cig"].values()):
-        return
-    url = next(f["url"] for f in m["file"] if "/cig/" in f["url"])
-    p = CACHE / url.rsplit("/", 1)[1]
-    if not p.exists():
-        print(f"↓ {p.name} (per la procedura)", flush=True)
-        scarica(url, p)
-    cig = {}
-    for r in righe_zip(p):
-        if del_comune(r) and (r["cig"] not in cig or (r.get("flag_prevalente") or "").strip() == "1"):
-            cig[r["cig"]] = dettaglio_cig(r)
-    m["cig"] = cig
-    print(f"✓ ANAC {m['mese']}: riletti {len(cig)} CIG del Comune", flush=True)
+    """Mesi salvati prima che lo script tenesse tutte le colonne che servono (procedura,
+    contratto, accordo quadro; offerte e ribasso): rilegge solo i file che mancano."""
+    if not all("realizzazione" in v for v in m["cig"].values()):
+        url = next(f["url"] for f in m["file"] if "/cig/" in f["url"])
+        p = CACHE / url.rsplit("/", 1)[1]
+        if not p.exists():
+            print(f"↓ {p.name} (colonne nuove)", flush=True)
+            scarica(url, p)
+        cig = {}
+        for r in righe_zip(p):
+            if del_comune(r) and (r["cig"] not in cig or (r.get("flag_prevalente") or "").strip() == "1"):
+                cig[r["cig"]] = dettaglio_cig(r)
+        m["cig"] = cig
+        print(f"✓ ANAC {m['mese']}: riletti {len(cig)} CIG del Comune", flush=True)
+    if not all("criterio" in a for a in m["aggiudicazioni"]):
+        url = next(f["url"] for f in m["file"] if "/aggiudicazioni/" in f["url"])
+        p = CACHE / url.rsplit("/", 1)[1]
+        if not p.exists():
+            print(f"↓ {p.name} (colonne nuove)", flush=True)
+            scarica(url, p)
+        noti = {a["cig"] for a in m["aggiudicazioni"]}
+        m["aggiudicazioni"] = [dettaglio_aggiudicazione(r) for r in righe_zip(p) if r["cig"] in noti]
+        print(f"✓ ANAC {m['mese']}: rilette {len(m['aggiudicazioni'])} aggiudicazioni", flush=True)
 
 
 def mesi_indietro(da: str, n: int) -> list[str]:
@@ -259,7 +299,11 @@ def completa_storico(salvati: dict, cig_servono: set[str], date: list[str], oggi
     trova procedura e oggetto di tutti i CIG che servono. Un mese già letto si rilegge
     solo se allora non era chiuso da almeno due mesi (ANAC lo completa nel tempo)."""
     storico = salvati.get("storico") or {"letti": {}, "cig": {}}
-    mancano = {c for c in cig_servono if not dettagli_noti(dict(salvati, storico=storico)).get(c, {}).get("procedura")}
+    # Mesi letti prima che lo script tenesse l'accordo quadro: si rileggono.
+    vecchi = {v.get("pubblicazione", "")[:7] for v in storico["cig"].values() if "realizzazione" not in v}
+    for mese in sorted(m for m in vecchi if m in storico["letti"]):
+        del storico["letti"][mese]
+    mancano = {c for c in cig_servono if "realizzazione" not in dettagli_noti(dict(salvati, storico=storico)).get(c, {})}
     if not mancano:
         return storico
     print(f"… {len(mancano)} CIG senza procedura: li cerco nei file annuali ANAC", flush=True)
@@ -287,7 +331,7 @@ def completa_storico(salvati: dict, cig_servono: set[str], date: list[str], oggi
                 storico["cig"][r["cig"]] = dettaglio_cig(r)
                 trovati += 1
         storico["letti"][mese] = oggi
-        mancano -= {c for c in mancano if storico["cig"].get(c, {}).get("procedura")}
+        mancano -= {c for c in mancano if "realizzazione" in storico["cig"].get(c, {})}
         print(f"✓ CIG {mese}: {trovati} righe del Comune, ne mancano {len(mancano)}", flush=True)
     if mancano:
         print(f"! {len(mancano)} CIG non trovati nei file annuali: {', '.join(sorted(mancano)[:10])}", flush=True)
@@ -336,10 +380,11 @@ def confronta_procedure(salvati: dict, oggi: str) -> dict | None:
     volta per anno: servono tutti e dodici i file annuali ANAC dei CIG."""
     anno = str(int(oggi[:4]) - 1)
     vecchio = salvati.get("confrontoProcedure")
-    if vecchio and vecchio.get("anno") == anno:
+    # Calcolato prima che lo script separasse le adesioni a convenzioni: si rifà.
+    if vecchio and vecchio.get("anno") == anno and all("adesioni" in e for e in vecchio["enti"]):
         return vecchio
     enti = enti_confronto()
-    per_cf = {e["codiceFiscale"]: dict(e, cig=0, diretti=0, importoCentesimi=0, importoDirettiCentesimi=0) for e in enti}
+    per_cf = {e["codiceFiscale"]: dict(e, cig=0, diretti=0, importoCentesimi=0, importoDirettiCentesimi=0, adesioni=0, importoAdesioniCentesimi=0) for e in enti}
     visti: set[str] = set()
     for m in range(12, 0, -1):  # dal più recente: un CIG ripubblicato conta una volta sola
         url = f"{BASE_URL}/cig-{anno}/filesystem/cig_csv_{anno}_{m:02d}.zip"
@@ -359,10 +404,16 @@ def confronta_procedure(salvati: dict, oggi: str) -> dict | None:
                 continue
             visti.add(r["cig"])
             importo = euro_in_centesimi(r.get("importo_lotto")) or 0
-            diretto = (r.get("cod_tipo_scelta_contraente") or "").strip() == "24"
+            # Un contratto che discende da una convenzione o da un accordo quadro (per esempio
+            # Consip) ha un CIG «padre»: la gara l'ha fatta chi ha stipulato l'accordo.
+            adesione = bool((r.get("cig_accordo_quadro") or "").strip()) and bool(DISCENDENTE.search(r.get("modalita_realizzazione") or ""))
+            diretto = (r.get("cod_tipo_scelta_contraente") or "").strip() == "24" and not adesione
             e["cig"] += 1
             e["importoCentesimi"] += importo
-            if diretto:
+            if adesione:
+                e["adesioni"] += 1
+                e["importoAdesioniCentesimi"] += importo
+            elif diretto:
                 e["diretti"] += 1
                 e["importoDirettiCentesimi"] += importo
     print(f"✓ Procedure {anno}: {sum(e['cig'] for e in per_cf.values())} CIG del Comune e dei Comuni di confronto", flush=True)
@@ -372,7 +423,8 @@ def confronta_procedure(salvati: dict, oggi: str) -> dict | None:
 # ---------------------------------------------------------------- unione con la base
 
 
-CAMPI_DETTAGLIO = ("oggetto", "procedura", "contratto", "pnrr", "cup")
+CAMPI_DETTAGLIO = ("oggetto", "procedura", "contratto", "pnrr", "cup", "accordoQuadro")
+CAMPI_GARA = ("criterio", "offerte", "offerenti", "ribasso")
 
 
 def descrivi(a: dict, noti: dict[str, dict], cup_per_cig: dict[str, list[str]]) -> dict:
@@ -387,6 +439,10 @@ def descrivi(a: dict, noti: dict[str, dict], cup_per_cig: dict[str, list[str]]) 
         out["contratto"] = d["contratto"]
     if d.get("pnrr"):
         out["pnrr"] = True
+    # Contratto che discende da una convenzione o da un accordo quadro (per esempio Consip):
+    # la gara l'ha fatta chi ha stipulato l'accordo, il Comune fa solo l'ordine.
+    if d.get("accordoQuadro") and DISCENDENTE.search(d.get("realizzazione") or ""):
+        out["accordoQuadro"] = d["accordoQuadro"]
     if cup := cup_per_cig.get(a["cig"]):
         out["cup"] = cup
     return out
@@ -438,6 +494,7 @@ def unisci(base: dict, salvati: dict) -> dict:
             "attribuzione": "single-operator" if len(nomi) == 1 else ("multi-operator" if nomi else "unresolved"),
             "fornitori": nomi or ["Non identificato"],
             "origine": ORIGINE,
+            **{k: a[k] for k in CAMPI_GARA if a.get(k) is not None},
         })
         gia.add((cig, a["data"]))
 
@@ -512,7 +569,8 @@ def unisci(base: dict, salvati: dict) -> dict:
         out["procedure"] = {
             "anno": cp["anno"],
             "nota": "CIG pubblicati nell'anno dal Comune e dai Comuni di confronto (file annuali ANAC dei CIG, esclusi i cancellati): "
-            "quanti e per quale importo a base di gara con affidamento diretto.",
+            "quanti e per quale importo a base di gara con affidamento diretto, senza le adesioni a convenzioni e accordi quadro "
+            "(CIG con un CIG «padre»), contate a parte.",
             "enti": cp["enti"],
         }
     out["generato"] = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")

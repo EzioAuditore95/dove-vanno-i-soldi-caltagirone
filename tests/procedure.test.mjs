@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { contrattoBreve, PROCEDURE, proceduraBreve } from "../src/lib/procedure.ts";
+import { contrattoBreve, PROCEDURE, proceduraBreve, proceduraDi } from "../src/lib/procedure.ts";
 
 test("le procedure ANAC diventano poche voci leggibili", () => {
   assert.equal(proceduraBreve("AFFIDAMENTO DIRETTO"), PROCEDURE.diretto);
@@ -19,4 +19,11 @@ test("tipo di contratto", () => {
   assert.equal(contrattoBreve("LAVORI"), "Lavori");
   assert.equal(contrattoBreve("FORNITURE"), "Forniture");
   assert.equal(contrattoBreve(""), "Non indicato");
+});
+
+test("adesioni: un affidamento diretto con CIG «padre» o dichiarato nell'oggetto è un'adesione", () => {
+  assert.equal(proceduraDi({ procedura: "AFFIDAMENTO DIRETTO", accordoQuadro: "B762D9A179" }), PROCEDURE.convenzione);
+  assert.equal(proceduraDi({ procedura: "AFFIDAMENTO DIRETTO", oggetto: "ADESIONE CONVENZIONE CONSIP ENERGIA" }), PROCEDURE.convenzione);
+  assert.equal(proceduraDi({ procedura: "AFFIDAMENTO DIRETTO", oggetto: "SERVIZIO CANILE" }), PROCEDURE.diretto);
+  assert.equal(proceduraDi({ procedura: "PROCEDURA APERTA" }), PROCEDURE.aperta);
 });

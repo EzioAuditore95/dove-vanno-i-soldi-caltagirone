@@ -9,6 +9,7 @@ import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPP
 import { data, euro, euroCompatto, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "@/lib/format";
 import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
+import { adesione } from "@/lib/controlli-appalti";
 import { cassaTesoreria, OGGETTO_ENERGIA, REGOLE_CONTI, speseSenzaVoce, VOCE_ENERGIA } from "@/lib/controlli-conti";
 import { VoceConfrontata } from "@/components/voce-confrontata";
 import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE } from "@/lib/controlli-entrate";
@@ -1020,11 +1021,12 @@ function VociConfrontate() {
 
 function Energia() {
   const cig = appalti.aggiudicazioni.filter((a) => OGGETTO_ENERGIA.test(a.oggetto ?? "")).sort((a, b) => (a.data ?? "").localeCompare(b.data ?? ""));
-  const perAnno = new Map<string, { n: number; centesimi: number }>();
+  const perAnno = new Map<string, { n: number; centesimi: number; adesioni: number }>();
   for (const a of cig) {
     const k = (a.data ?? "").slice(0, 4) || "senza data";
-    const g = perAnno.get(k) ?? { n: 0, centesimi: 0 };
+    const g = perAnno.get(k) ?? { n: 0, centesimi: 0, adesioni: 0 };
     g.n += 1;
+    if (adesione(a)) g.adesioni += 1;
     g.centesimi += a.importoCentesimi ?? 0;
     perAnno.set(k, g);
   }
@@ -1045,11 +1047,14 @@ function Energia() {
             {[...perAnno].map(([anno, g]) => (
               <li key={anno}>
                 {anno}: {numero(g.n)} CIG di fornitura per {euro(g.centesimi / 100)}
+                {g.adesioni > 0 && (g.adesioni === g.n ? ", tutti in adesione a convenzioni Consip" : `, ${numero(g.adesioni)} in adesione a convenzioni Consip`)}
               </li>
             ))}
           </ul>
           <p className="note">
-            Importi dei CIG, cioè il valore massimo dei contratti, non quanto è stato pagato. Alcuni possono essere registrati due volte: vedi i{" "}
+            Importi dei CIG, cioè il valore massimo dei contratti, non quanto è stato pagato. In ANAC risultano come affidamenti diretti, ma
+            un&apos;adesione a una convenzione Consip è la strada prevista dalla legge: la gara e il prezzo li ha fatti Consip, il Comune fa
+            l&apos;ordine. Alcuni possono essere registrati due volte: vedi i{" "}
             <Link href="/appalti#doppi">possibili CIG doppi</Link>. Il Comune sta valutando una finanza di progetto per l&apos;illuminazione pubblica: vedi le{" "}
             <Link href="#concessioni">concessioni di lunga durata</Link>.
           </p>

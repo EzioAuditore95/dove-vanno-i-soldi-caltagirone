@@ -33,3 +33,15 @@ export function contrattoBreve(anac: string | null | undefined): string {
   if (c === "FORNITURE") return "Forniture";
   return "Non indicato";
 }
+
+/**
+ * Voce leggibile per un'aggiudicazione: un contratto che discende da una
+ * convenzione o da un accordo quadro (CIG «padre» in ANAC, o adesione dichiarata
+ * nell'oggetto) è un'adesione anche se ad ANAC risulta un affidamento diretto,
+ * perché la gara l'ha fatta la centrale di acquisto (per esempio Consip).
+ */
+export function proceduraDi(a: { procedura?: string | null; accordoQuadro?: string | null; oggetto?: string | null }): string {
+  const breve = proceduraBreve(a.procedura);
+  if (a.accordoQuadro || (breve === PROCEDURE.diretto && /CONVENZION|CONSIP|ADESION/i.test(a.oggetto ?? ""))) return PROCEDURE.convenzione;
+  return breve;
+}
