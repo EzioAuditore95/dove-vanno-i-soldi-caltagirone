@@ -197,6 +197,13 @@ export type Aggiudicazione = {
   contratto?: string;
   pnrr?: boolean;
   cup?: string[];
+  /** CIG «padre» della convenzione o dell'accordo quadro (per esempio Consip) da cui discende il contratto. */
+  accordoQuadro?: string;
+  /** Dalla scheda ANAC dell'aggiudicazione (solo file mensili): criterio, offerte ammesse, imprese offerenti, ribasso in %. */
+  criterio?: string;
+  offerte?: number;
+  offerenti?: number;
+  ribasso?: number;
 };
 
 export type EnteProcedure = {
@@ -207,6 +214,9 @@ export type EnteProcedure = {
   diretti: number;
   importoCentesimi: number;
   importoDirettiCentesimi: number;
+  /** Adesioni a convenzioni e accordi quadro (CIG con un CIG «padre»), fuori dagli affidamenti diretti. */
+  adesioni?: number;
+  importoAdesioniCentesimi?: number;
 };
 
 /** Operatori degli appalti con le righe dello stesso operatore unite (vedi operatori.ts). */

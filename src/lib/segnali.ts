@@ -7,7 +7,7 @@
 import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type EnteVoci, type IdGruppo } from "./conti.ts";
 import { data, euro, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "./format.ts";
 import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
-import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
+import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, gareConUnaOfferta, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO, type RegistroDebiti } from "./debiti-fuori-bilancio.ts";
 import { MESI_RISCOSSIONE, parametriDeficitari, recuperoEvasione, riscossioneFerma, type VerificaRendiconto } from "./rendiconto.ts";
 import { cigLegali, legaliPerAnno, legaliPubblicati, SOGLIA_LEGALI_ANNO, type RegistroLegali } from "./incarichi-legali.ts";
@@ -812,7 +812,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       dato: `${percentuale(ad.q)} dell'importo dei CIG del ${ad.anno} con affidamento diretto`,
       confronto: `mediana di ${ad.n} Comuni di confronto ${percentuale(ad.med)} (${Math.round(ad.scarto)} punti in più)`,
       spiegazione:
-        "L'affidamento diretto è legale sotto 150.000 euro per i lavori e 140.000 per servizi e forniture, ma non mette in concorrenza più operatori. La quota è calcolata sull'importo a base di gara di tutti i CIG pubblicati nell'anno.",
+        "L'affidamento diretto è legale sotto 150.000 euro per i lavori e 140.000 per servizi e forniture, ma non mette in concorrenza più operatori. La quota è calcolata sull'importo a base di gara di tutti i CIG pubblicati nell'anno, senza le adesioni a convenzioni e accordi quadro (per esempio Consip per luce e gas), dove la gara l'ha fatta la centrale di acquisto.",
       domanda: "Con quali criteri il Comune sceglie gli operatori negli affidamenti diretti, e come applica la rotazione prevista dal Codice dei contratti?",
       fonte: fonteProcedure(ad.anno),
       link: "/appalti#procedure",
@@ -825,18 +825,20 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   const periodo = (g: GruppoDiretti) => (g.dal === g.al ? `il ${data(g.dal)}` : `tra il ${data(g.dal)} e il ${data(g.al)}`);
   const altri = (n: number, cosa: [string, string]) => (n > 1 ? ` · ${n === 2 ? `c'è un altro ${cosa[0]}` : `ci sono altri ${n - 1} ${cosa[1]}`}` : "");
 
-  const cup = direttiStessoCup(agg);
+  // Solo i gruppi con oggetti simili: parti diverse di un progetto (direzione lavori,
+  // un servizio, uno studio) si possono affidare separatamente.
+  const cup = direttiStessoCup(agg).flatMap((g) => (g.simili ? [g.simili] : []));
   if (cup.length > 0) {
     const g = cup[0];
     out.push({
       id: "appalti-stesso-cup",
       area: "Appalti",
-      titolo: "Un progetto affidato in più parti senza gara, ognuna sotto la soglia",
-      dato: `${numero(g.aggiudicazioni.length)} affidamenti diretti con lo stesso CUP ${g.chiave} ${periodo(g)}, per ${euro(g.totaleCentesimi / 100)} in tutto`,
+      titolo: "La stessa prestazione divisa in più affidamenti diretti, ognuno sotto la soglia",
+      dato: `${numero(g.aggiudicazioni.length)} affidamenti diretti con lo stesso CUP ${g.chiave} e oggetti simili ${periodo(g)}, per ${euro(g.totaleCentesimi / 100)} in tutto`,
       confronto: `ognuno sotto la soglia di ${euro(g.sogliaCentesimi / 100)} oltre la quale serve una procedura; insieme la superano${altri(cup.length, ["progetto", "progetti"])}`,
       spiegazione:
-        `Il Codice dei contratti vieta di dividere un appalto per restare sotto le soglie dell'affidamento diretto (D.Lgs. 36/2023, art. 14, comma 6). La regola guarda gli affidamenti diretti con lo stesso CUP registrati in ${REGOLE_CONTROLLI.giorniCup} giorni: le parti di un progetto possono essere davvero diverse, ma va spiegato perché non si è fatta una gara.`,
-      domanda: `Perché il progetto con CUP ${g.chiave} è stato affidato in ${g.aggiudicazioni.length} parti senza gara, e quali atti spiegano che sono prestazioni diverse?`,
+        `Il Codice dei contratti vieta di dividere un appalto per restare sotto le soglie dell'affidamento diretto (D.Lgs. 36/2023, art. 14, comma 6). La regola guarda gli affidamenti diretti con lo stesso CUP registrati in ${REGOLE_CONTROLLI.giorniCup} giorni e con oggetti simili: se gli oggetti sono diversi (per esempio direzione lavori e un servizio) non conta.`,
+      domanda: `Perché la stessa prestazione del progetto con CUP ${g.chiave} è stata affidata in ${g.aggiudicazioni.length} parti senza gara?`,
       fonte: "ANAC · banca dati dei contratti pubblici",
       link: "/appalti#controlli",
     });
@@ -870,10 +872,29 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       dato: `${numero(sopra.length)} ${sopra.length === 1 ? "affidamento diretto" : "affidamenti diretti"} per ${euroMln(tot / 100)}; il più alto ${euro((top.importoCentesimi ?? 0) / 100)} (${top.fornitori.join(", ")})`,
       confronto: "soglie dell'affidamento diretto: 150.000 € per i lavori, 140.000 € per servizi e forniture",
       spiegazione:
-        "Sopra soglia l'affidamento diretto non è ammesso. Spesso è un'adesione a una convenzione o a un accordo quadro di una centrale di acquisto (che ha già fatto la gara) registrata come affidamento diretto: la regola esclude le adesioni dichiarate nell'oggetto, ma per le altre il dato pubblico non permette di distinguerla.",
+        "Sopra soglia l'affidamento diretto non è ammesso. La regola esclude le adesioni a convenzioni e accordi quadro (per esempio Consip), che in ANAC hanno un CIG «padre» o sono dichiarate nell'oggetto: per questi CIG non c'è né l'uno né l'altro. Può essere un dato registrato male, ma va chiarito.",
       domanda: `Con quale procedura è stato scelto ${top.fornitori.join(", ")} per ${euro((top.importoCentesimi ?? 0) / 100)} (CIG ${top.cig}), e perché all'ANAC risulta un affidamento diretto?`,
       fonte: "ANAC · banca dati dei contratti pubblici",
       link: "/appalti#controlli",
+    });
+  }
+
+  const sola = gareConUnaOfferta(agg);
+  if (sola.length > 0) {
+    const top = sola[0];
+    const tot = sola.reduce((t, a) => t + (a.importoCentesimi ?? 0), 0);
+    const senzaRibasso = sola.filter((a) => a.ribasso === 0).length;
+    out.push({
+      id: "appalti-una-offerta",
+      area: "Appalti",
+      titolo: sola.length === 1 ? "Una gara grande con una sola offerta" : "Gare grandi con una sola offerta",
+      dato: `${numero(sola.length)} ${sola.length === 1 ? "gara" : "gare"} per ${euroMln(tot / 100)} con una sola offerta${senzaRibasso ? `, ${senzaRibasso === sola.length ? (sola.length === 1 ? "senza" : "tutte senza") : `${numero(senzaRibasso)} senza`} ribasso` : ""}`,
+      confronto: `la più grande: ${euroMln((top.importoCentesimi ?? 0) / 100)} (CIG ${top.cig})`,
+      spiegazione:
+        "Con un solo concorrente il prezzo non lo fa la concorrenza. Se la gara si aggiudica sulla qualità dell'offerta tecnica e il prezzo è fisso, il ribasso è zero: allora conta ancora di più chi poteva partecipare. I requisiti chiesti dal bando (fatturato, esperienza, sede) possono restringere la platea. Non è un'irregolarità, ma la contendibilità della gara va verificata.",
+      domanda: `Quali requisiti di partecipazione chiedeva il bando del CIG ${top.cig}, quanti operatori hanno chiesto i documenti, e perché è arrivata una sola offerta?`,
+      fonte: "ANAC · banca dati dei contratti pubblici, aggiudicazioni",
+      link: "/appalti#una-offerta",
     });
   }
 

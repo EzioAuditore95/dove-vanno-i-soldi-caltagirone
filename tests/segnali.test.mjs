@@ -186,12 +186,17 @@ test("rifiuti: senza dati ISPRA nessuna regola sui rifiuti", () => {
 });
 
 test("appalti: quota dell'importo affidata direttamente contro la mediana dei Comuni di confronto", () => {
+  // Senza le adesioni a convenzioni (Consip) il Comune è 12 punti sopra la mediana: sotto la soglia, nessun punto.
+  assert.equal(byId(calcolaSegnali(dati()), "affidamenti-diretti"), undefined);
+  assert.equal(byId(calcolaCoseCheVanno(dati()), "affidamenti-diretti-pochi"), undefined);
   const d = dati();
+  const c = d.appalti.procedure.enti[0];
+  c.importoDirettiCentesimi = Math.round(c.importoCentesimi * 0.65);
   const s = byId(calcolaSegnali(d), "affidamenti-diretti");
   assert.ok(s);
   assert.equal(s.dato, "65% dell'importo dei CIG del 2025 con affidamento diretto");
-  assert.equal(s.confronto, "mediana di 13 Comuni di confronto 40% (26 punti in più)");
-  assert.equal(byId(calcolaCoseCheVanno(d), "affidamenti-diretti-pochi"), undefined);
+  assert.match(s.confronto, /^mediana di 13 Comuni di confronto 28% \(37 punti in più\)$/);
+  assert.match(s.spiegazione, /senza le adesioni a convenzioni/);
   // Senza abbastanza Comuni di confronto il punto non compare.
   d.appalti.procedure.enti = d.appalti.procedure.enti.slice(0, 5);
   assert.equal(byId(calcolaSegnali(d), "affidamenti-diretti"), undefined);
@@ -213,10 +218,19 @@ test("incarichi: se il Comune li comunica a PerlaPA il punto sparisce", () => {
   assert.equal(byId(calcolaSegnali({ ...dati(), incarichi: undefined }), "incarichi-non-comunicati"), undefined);
 });
 
-test("appalti: un progetto (stesso CUP) affidato in più parti senza gara", () => {
-  const s = byId(calcolaSegnali(dati()), "appalti-stesso-cup");
+test("appalti: lo stesso CUP conta solo se gli oggetti sono simili", () => {
+  // I 7 affidamenti del CUP B97J19000090002 hanno oggetti diversi (direzione tecnica, bike, itinerari, sito web...): nessun punto.
+  assert.equal(byId(calcolaSegnali(dati()), "appalti-stesso-cup"), undefined);
+  const d = dati();
+  const cup = { cup: ["CUP1"], procedura: "AFFIDAMENTO DIRETTO", contratto: "SERVIZI" };
+  d.appalti.aggiudicazioni = [
+    { cig: "A", data: "2025-12-01", importoCentesimi: 6000000, fornitori: ["X"], oggetto: "MANUTENZIONE STRADE COMUNALI LOTTO 1", ...cup },
+    { cig: "B", data: "2025-12-05", importoCentesimi: 5000000, fornitori: ["Y"], oggetto: "MANUTENZIONE STRADE COMUNALI LOTTO 2", ...cup },
+    { cig: "C", data: "2025-12-09", importoCentesimi: 4000000, fornitori: ["Z"], oggetto: "MANUTENZIONE STRADE COMUNALI LOTTO 3", ...cup },
+  ];
+  const s = byId(calcolaSegnali(d), "appalti-stesso-cup");
   assert.ok(s);
-  assert.match(s.dato, /^7 affidamenti diretti con lo stesso CUP B97J19000090002 tra il 19 dicembre 2025 e il 22 dicembre 2025, per 743\.373/);
+  assert.match(s.dato, /^3 affidamenti diretti con lo stesso CUP CUP1 e oggetti simili/);
   assert.equal(s.link, "/appalti#controlli");
 });
 
@@ -230,14 +244,24 @@ test("appalti: lo stesso operatore scelto più volte senza gara", () => {
 test("appalti: affidamenti diretti sopra soglia, il più alto per primo", () => {
   const s = byId(calcolaSegnali(dati()), "appalti-diretti-sopra-soglia");
   assert.ok(s);
-  assert.match(s.dato, /il più alto 4\.156\.447\s€ \(GIAL S\.R\.L\.\)/);
+  // GIAL (4,16 mln €) non c'è più: in ANAC discende dalla gara della SRR per i rifiuti (CIG «padre»).
+  assert.match(s.dato, /^2 affidamenti diretti per 0,9\smln\s€; il più alto 750\.000\s€ \(IMPIANTI S\.R\.R\. ATO 4/);
+  assert.doesNotMatch(s.dato, /GIAL/);
+});
+
+test("appalti: gare grandi con una sola offerta (le due gare SAI)", () => {
+  const s = byId(calcolaSegnali(dati()), "appalti-una-offerta");
+  assert.ok(s);
+  assert.match(s.dato, /^2 gare per 14,3\smln\s€ con una sola offerta, tutte senza ribasso$/);
+  assert.match(s.domanda, /requisiti di partecipazione/);
+  assert.equal(s.link, "/appalti#una-offerta");
 });
 
 test("appalti: senza aggiudicazioni nessuna regola sulle singole aggiudicazioni", () => {
   const d = dati();
   d.appalti = { procedure: d.appalti.procedure };
   const ids = calcolaSegnali(d).map((s) => s.id);
-  for (const id of ["appalti-stesso-cup", "appalti-stesso-operatore", "appalti-diretti-sopra-soglia"]) assert.ok(!ids.includes(id), id);
+  for (const id of ["appalti-stesso-cup", "appalti-stesso-operatore", "appalti-diretti-sopra-soglia", "appalti-una-offerta"]) assert.ok(!ids.includes(id), id);
 });
 
 test("trasparenza: bilanci approvati in ritardo e sezioni non in regola", () => {

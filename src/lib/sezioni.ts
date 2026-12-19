@@ -34,6 +34,7 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/incarichi#perlapa", titolo: "Incarichi comunicati alla banca dati nazionale", parole: "perlapa funzione pubblica anagrafe prestazioni comunicazione" },
   { url: "/incarichi#elenco", titolo: "Tutti gli incarichi di consulenza", parole: "elenco consulenti compenso atto di conferimento commissioni concorso pnrr" },
   { url: "/appalti#controlli", titolo: "Affidamenti diretti da controllare", parole: "frazionamento soglia stesso cup stesso operatore rotazione proroghe cig doppi" },
+  { url: "/appalti#una-offerta", titolo: "Gare con una sola offerta", parole: "gara una sola offerta concorrenza requisiti partecipazione ribasso sai accoglienza" },
   { url: "/trasparenza", titolo: "Cosa manca in Amministrazione trasparente", parole: "trasparenza obblighi pubblicazione sezioni vuote accesso civico d.lgs 33" },
   { url: "/trasparenza#bilanci", titolo: "Quando sono stati approvati i bilanci", parole: "rendiconto bilancio di previsione ritardo approvazione commissario ad acta" },
   { url: "/trasparenza#dissesto", titolo: "Le spese approvate in regime di dissesto", parole: "articolo 250 tuel variazioni di bilancio urgenza ratifica consiglio giunta" },

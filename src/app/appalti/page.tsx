@@ -4,7 +4,7 @@ import { Fonte } from "@/components/fonte";
 import Link from "next/link";
 import { aggiudicazioniOperatore, appalti, attiVerifica, trasparenza, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, schedaOperatore, slugAppalti, type Aggiudicazione } from "@/lib/dati";
 import { data, euro, euroCompatto, euroMln, frase, leggibile, numero, percentuale } from "@/lib/format";
-import { contrattoBreve, PROCEDURE, proceduraBreve } from "@/lib/procedure";
+import { contrattoBreve, PROCEDURE, proceduraDi } from "@/lib/procedure";
 import { progettiPerCup } from "@/lib/collegamenti";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
@@ -12,7 +12,7 @@ import { IndicePagina } from "@/components/indice-pagina";
 import { TabellaCercabile } from "@/components/tabella-cercabile";
 import { dataOrdinabile } from "@/lib/tabella";
 import { storiaServizio } from "@/lib/atti-verifica";
-import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, possibiliDoppi, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "@/lib/controlli-appalti";
+import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, gareConUnaOfferta, offerteDi, possibiliDoppi, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "@/lib/controlli-appalti";
 
 export const metadata: Metadata = {
   title: "Appalti del Comune",
@@ -31,7 +31,7 @@ export default function AppaltiPage() {
   const attribuito = operatoriAppalti.reduce((t, o) => t + o.importoAttribuitoCentesimi, 0);
   const primiCinque = top.slice(0, 5).reduce((t, o) => t + o.importoAttribuitoCentesimi, 0);
   const descritte = appalti.aggiudicazioni.filter((a) => a.procedura).length;
-  const perProcedura = raggruppa(appalti.aggiudicazioni, (a) => (a.procedura ? proceduraBreve(a.procedura) : null));
+  const perProcedura = raggruppa(appalti.aggiudicazioni, (a) => (a.procedura ? proceduraDi(a) : null));
   const perContratto = raggruppa(appalti.aggiudicazioni, (a) => (a.contratto ? contrattoBreve(a.contratto) : null));
   const proc = appalti.procedure;
   const quote = (proc?.enti ?? [])
@@ -42,19 +42,22 @@ export default function AppaltiPage() {
   const proroghe = attiVerifica.serviziInProroga.map((sv) => storiaServizio(sv, appalti.aggiudicazioni)).filter((st) => st.affidamenti.length > 0 || st.servizio.atti.length > 0);
   // Il primo operatore: quota dell'importo e con quali procedure l'ha ottenuto.
   const primo = top[0];
-  const garePrimo = primo ? raggruppa(aggiudicazioniOperatore(primo.nome), (a) => (a.procedura ? proceduraBreve(a.procedura) : null)) : [];
+  const garePrimo = primo ? raggruppa(aggiudicazioniOperatore(primo.nome), (a) => (a.procedura ? proceduraDi(a) : null)) : [];
   const commissioni = trasparenza.obblighi.find((o) => o.id === "commissioni");
   // Le gare (non affidamenti diretti né adesioni) da almeno un milione, le tre più grandi.
   const GARE = new Set<string>([PROCEDURE.aperta, PROCEDURE.ristretta, PROCEDURE.negoziata]);
   const gareGrandi = appalti.aggiudicazioni
-    .filter((a) => GARE.has(proceduraBreve(a.procedura)) && (a.importoCentesimi ?? 0) >= 100_000_000)
+    .filter((a) => GARE.has(proceduraDi(a)) && (a.importoCentesimi ?? 0) >= REGOLE_CONTROLLI.garaGrande)
     .sort((a, b) => (b.importoCentesimi ?? 0) - (a.importoCentesimi ?? 0))
     .slice(0, 3);
   const perOperatore = direttiStessoOperatore(appalti.aggiudicazioni);
+  const unaOfferta = gareConUnaOfferta(appalti.aggiudicazioni);
+  const cupSimili = perCup.flatMap((g) => (g.simili ? [g.simili] : []));
+  const cupDiversi = perCup.filter((g) => !g.simili);
   const sopraSoglia = direttiSopraSoglia(appalti.aggiudicazioni);
   const doppi = possibiliDoppi(appalti.aggiudicazioni);
   const eccedenza = doppi.reduce((t, g) => t + g.eccedenzaCentesimi, 0) / 100;
-  const controlli = perCup.length + perOperatore.length + proroghe.length + sopraSoglia.length + doppi.length > 0;
+  const controlli = perCup.length + perOperatore.length + proroghe.length + sopraSoglia.length + doppi.length + unaOfferta.length > 0;
   const collegati = appalti.aggiudicazioni.flatMap((a) => (a.cup ?? []).flatMap((c) => {
     const p = progettiPerCup.get(c);
     return p ? [{ a, p }] : [];
@@ -120,10 +123,11 @@ export default function AppaltiPage() {
               {gareGrandi.map((a, i) => (
                 <span key={a.cig}>
                   {i > 0 && "; "}
-                  {frase(leggibile(a.oggetto ?? a.cig))}, {euroMln((a.importoCentesimi ?? 0) / 100)} a {a.fornitori.map((f) => leggibile(f)).join(" + ")} ({proceduraBreve(a.procedura).toLowerCase()}, {data(a.data)})
+                  {frase(leggibile(a.oggetto ?? a.cig))}, {euroMln((a.importoCentesimi ?? 0) / 100)} a {a.fornitori.map((f) => leggibile(f)).join(" + ")} ({proceduraDi(a).toLowerCase()}, {data(a.data)}
+                  {esitoGara(a) && `; ${esitoGara(a)}`})
                 </span>
               ))}
-              . Per gare di questa taglia conta sapere quante offerte sono arrivate e chi le ha valutate
+              . Per gare di questa taglia conta sapere quante offerte sono arrivate, con quali requisiti si poteva partecipare e chi le ha valutate
               {commissioni && commissioni.stato !== "in regola" ? (
                 <>
                   : la sezione sulle commissioni giudicatrici di Amministrazione trasparente è {commissioni.stato} (<Link href="/trasparenza#sezioni">vedi Trasparenza</Link>).
@@ -199,7 +203,9 @@ export default function AppaltiPage() {
             <h2>Affidamenti diretti: il confronto con i Comuni simili</h2>
             <p>
               Quota dell&apos;importo affidata senza gara, su tutti i <Spiega id="aggiudicazione">CIG</Spiega> pubblicati nel {proc.anno} da ogni
-              Comune (importo a base di gara, esclusi i CIG cancellati). L&apos;
+              Comune (importo a base di gara, esclusi i CIG cancellati). Non contano come affidamenti diretti le adesioni a convenzioni e
+              accordi quadro, per esempio quelli Consip per luce e gas: lì la gara l&apos;ha fatta la centrale di acquisto e il Comune fa solo
+              l&apos;ordine, come chiede la legge. L&apos;
               <Spiega id="affidamento-diretto">affidamento diretto</Spiega> è legale sotto le soglie di legge: una quota alta dice dove guardare,
               non che ci siano irregolarità.
             </p>
@@ -213,7 +219,7 @@ export default function AppaltiPage() {
                 label: e.citta ? <strong>{e.nome}</strong> : e.nome,
                 value: e.quota,
                 display: percentuale(e.quota),
-                sub: `${numero(e.diretti)} affidamenti diretti su ${numero(e.cig)} CIG, ${euroMln(e.importoCentesimi / 100)} in tutto`,
+                sub: `${numero(e.diretti)} affidamenti diretti su ${numero(e.cig)} CIG, ${euroMln(e.importoCentesimi / 100)} in tutto${e.adesioni ? `; ${numero(e.adesioni)} adesioni a convenzioni per ${euroMln((e.importoAdesioniCentesimi ?? 0) / 100)}` : ""}`,
                 alt: !e.citta,
               }))}
             />
@@ -227,21 +233,41 @@ export default function AppaltiPage() {
             <h2>Affidamenti da controllare</h2>
             <p>
               Regole fisse sulle singole aggiudicazioni: affidamenti diretti che, presi insieme, superano la soglia oltre la quale serve una
-              procedura (150.000 € per i lavori, 140.000 € per servizi e forniture). Sono esclusi le adesioni a convenzioni dichiarate
-              nell&apos;oggetto e i possibili doppioni. Ogni caso indica quali atti leggere, non un&apos;irregolarità:{" "}
+              procedura (150.000 € per i lavori, 140.000 € per servizi e forniture), e gare con una sola offerta. Sono escluse le adesioni a
+              convenzioni e accordi quadro (per esempio Consip), riconosciute dal CIG «padre» registrato in ANAC o dall&apos;oggetto, e i
+              possibili doppioni. Ogni caso indica quali atti leggere, non un&apos;irregolarità:{" "}
               <Spiega id="frazionamento">cosa vuol dire frazionare</Spiega>.
             </p>
           </div>
 
-          {perCup.length > 0 && (
+          {cupSimili.length > 0 && (
             <>
-              <h3>Lo stesso progetto in più affidamenti diretti</h3>
+              <h3>La stessa prestazione divisa in più affidamenti diretti</h3>
               <p className="note">
-                Almeno {REGOLE_CONTROLLI.minimo} affidamenti diretti con lo stesso <Spiega id="cup">CUP</Spiega> in {REGOLE_CONTROLLI.giorniCup} giorni,
-                ognuno sotto la soglia e insieme sopra.
+                Almeno {REGOLE_CONTROLLI.minimo} affidamenti diretti con lo stesso <Spiega id="cup">CUP</Spiega> e oggetti simili in{" "}
+                {REGOLE_CONTROLLI.giorniCup} giorni, ognuno sotto la soglia e insieme sopra.
               </p>
-              {perCup.map((g) => (
+              {cupSimili.map((g) => (
                 <Gruppo key={g.chiave} g={g} titolo={<>CUP <Link href={`/appalti?q=${g.chiave}#elenco`}>{g.chiave}</Link></>} />
+              ))}
+            </>
+          )}
+
+          {cupDiversi.length > 0 && (
+            <>
+              <h3>Progetti con più affidamenti diretti per prestazioni diverse</h3>
+              <p className="note">
+                Qui gli affidamenti con lo stesso <Spiega id="cup">CUP</Spiega> hanno oggetti diversi (per esempio direzione dei lavori, un
+                servizio e uno studio): parti diverse di un progetto si possono affidare separatamente, quindi non è un segnale di
+                frazionamento. Li mostriamo solo perché insieme superano la soglia.
+              </p>
+              {cupDiversi.map((g) => (
+                <details key={g.chiave}>
+                  <summary>
+                    CUP {g.chiave}: {numero(g.aggiudicazioni.length)} affidamenti diretti per {euro(g.totaleCentesimi / 100)}
+                  </summary>
+                  <Gruppo g={g} titolo={<>CUP <Link href={`/appalti?q=${g.chiave}#elenco`}>{g.chiave}</Link></>} />
+                </details>
               ))}
             </>
           )}
@@ -297,10 +323,31 @@ export default function AppaltiPage() {
             <>
               <h3>Affidamenti diretti registrati sopra soglia</h3>
               <p className="note">
-                Sopra soglia l&apos;affidamento diretto non è ammesso. Spesso è un&apos;adesione a una convenzione o a un accordo quadro di una
-                centrale di acquisto registrata così: il dato ANAC non permette di distinguerla, lo dicono gli atti.
+                Sopra soglia l&apos;affidamento diretto non è ammesso. Le adesioni a convenzioni e accordi quadro sono già escluse: per questi
+                CIG in ANAC non c&apos;è un CIG «padre» e l&apos;oggetto non la dichiara. Può trattarsi di un dato registrato male: lo dicono gli atti.
               </p>
               <Righe righe={sopraSoglia} />
+            </>
+          )}
+
+          {unaOfferta.length > 0 && (
+            <>
+              <h3 id="una-offerta">Gare con una sola offerta</h3>
+              <p className="note">
+                Gare da almeno {euroMln(REGOLE_CONTROLLI.garaGrande / 100)} in cui, secondo la scheda ANAC, ha presentato un&apos;offerta una sola impresa (o un solo raggruppamento).
+                Con un solo concorrente il prezzo non lo fa la concorrenza: conta sapere quali requisiti si chiedevano per partecipare (fatturato,
+                esperienza, sede) e se hanno escluso altri operatori. Non è un&apos;irregolarità: può succedere anche in una gara aperta a tutti.
+              </p>
+              <Righe righe={unaOfferta} />
+              <p className="note">
+                {unaOfferta.map((a, i) => (
+                  <span key={a.cig}>
+                    {i > 0 && " "}
+                    {frase(leggibile(a.oggetto ?? a.cig))}: {esitoGara(a)}.
+                  </span>
+                ))}{" "}
+                Domanda per il Comune: quali requisiti di partecipazione chiedeva il bando, e perché è arrivata una sola offerta?
+              </p>
             </>
           )}
 
@@ -375,7 +422,7 @@ export default function AppaltiPage() {
               importo,
               filtri: {
                 anno: a.data?.slice(0, 4) ?? "Non indicato",
-                procedura: proceduraBreve(a.procedura),
+                procedura: proceduraDi(a),
                 contratto: contrattoBreve(a.contratto),
                 operatori: a.attribuzione === "single-operator" ? "Un solo operatore" : a.attribuzione === "multi-operator" ? "Più operatori" : "Non identificato",
               },
@@ -384,7 +431,7 @@ export default function AppaltiPage() {
                 {
                   t: a.oggetto ? frase(a.oggetto) : "Oggetto non indicato",
                   tag: a.pnrr ? "PNRR" : undefined,
-                  nota: [a.procedura && proceduraBreve(a.procedura), a.contratto && contrattoBreve(a.contratto), ...(a.cup ?? []).map((c) => `CUP ${c}`)].filter(Boolean).join(" · ") || undefined,
+                  nota: [a.procedura && proceduraDi(a), a.contratto && contrattoBreve(a.contratto), ...(a.cup ?? []).map((c) => `CUP ${c}`)].filter(Boolean).join(" · ") || undefined,
                 },
                 { t: a.cig, href: `https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=${a.cig}&standalone=2` },
                 {
@@ -508,4 +555,18 @@ function raggruppa(aggiudicazioni: Aggiudicazione[], voce: (a: Aggiudicazione) =
     m.set(v, g);
   }
   return [...m.values()].sort((a, b) => b.importo - a.importo);
+}
+
+/** Offerte, ribasso e criterio dalla scheda ANAC dell'aggiudicazione, quando ci sono. */
+function esitoGara(a: AggiudicazioneControllo): string | null {
+  const parti: string[] = [];
+  const n = offerteDi(a);
+  if (n) parti.push(n === 1 ? "una sola offerta" : `${numero(n)} offerte`);
+  if (a.ribasso !== undefined) parti.push(a.ribasso === 0 ? "nessun ribasso" : `ribasso del ${percentuale(a.ribasso)}`);
+  if (a.criterio) {
+    if (/SOLO IN BASE A CRITERI QUALITATIVI/i.test(a.criterio)) parti.push("a prezzo fisso, con la gara solo sulla qualità dell'offerta tecnica");
+    else if (/MINOR PREZZO/i.test(a.criterio)) parti.push("al prezzo più basso");
+    else if (/VANTAGGIOSA/i.test(a.criterio)) parti.push("sull'offerta economicamente più vantaggiosa");
+  }
+  return parti.length ? parti.join(", ") : null;
 }

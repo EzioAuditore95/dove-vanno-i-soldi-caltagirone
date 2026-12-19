@@ -6,7 +6,7 @@ import { Fonte } from "@/components/fonte";
 import { Spiega } from "@/components/spiega";
 import { aggiudicazioniOperatore, appalti, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, slugAppalti } from "@/lib/dati";
 import { data, euro, euroCompatto, frase, leggibile, numero } from "@/lib/format";
-import { contrattoBreve, proceduraBreve } from "@/lib/procedure";
+import { contrattoBreve, proceduraDi } from "@/lib/procedure";
 import { CITTA } from "@/lib/comune";
 
 const perSlug = new Map([...slugAppalti].map(([nome, slug]) => [slug, nome]));
@@ -49,7 +49,7 @@ async function Operatore({ params }: { params: Promise<{ slug: string }> }) {
     .findIndex((x) => x.nome === nome) + 1;
   const condivise = lista.filter((a) => a.attribuzione !== "single-operator").length;
   const perProcedura = new Map<string, number>();
-  for (const a of lista) if (a.procedura) perProcedura.set(proceduraBreve(a.procedura), (perProcedura.get(proceduraBreve(a.procedura)) ?? 0) + 1);
+  for (const a of lista) if (a.procedura) perProcedura.set(proceduraDi(a), (perProcedura.get(proceduraDi(a)) ?? 0) + 1);
 
   return (
     <div className="wrap">
@@ -117,7 +117,7 @@ async function Operatore({ params }: { params: Promise<{ slug: string }> }) {
                     {a.oggetto ? frase(a.oggetto) : "Oggetto non indicato"}
                     <div className="note">
                       {a.pnrr && <span className="tag up">PNRR</span>}
-                      {[a.procedura && proceduraBreve(a.procedura), a.contratto && contrattoBreve(a.contratto)].filter(Boolean).join(" · ")}
+                      {[a.procedura && proceduraDi(a), a.contratto && contrattoBreve(a.contratto)].filter(Boolean).join(" · ")}
                       {a.fornitori.length > 1 &&
                         ` · con ${a.fornitori
                           .filter((f) => nomeOperatoreAppalti(f) !== nome)

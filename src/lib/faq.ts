@@ -355,6 +355,7 @@ export const FAQ: Gruppo[] = [
         risposta: [
           "Nell'affidamento diretto il Comune sceglie l'operatore senza una gara, anche senza confrontare più preventivi. Il Codice dei contratti pubblici (decreto legislativo 36/2023, articolo 50) lo ammette sotto 150.000 euro per i lavori e sotto 140.000 euro per servizi e forniture: è una procedura legale e molto usata.",
           "Nelle altre procedure (aperta, ristretta, negoziata) più operatori presentano un'offerta. Se una quota molto alta degli appalti passa per affidamento diretto, conta meno la concorrenza: vale la pena chiedere come il Comune sceglie a chi affidare e se ruota gli operatori, come chiede il Codice.",
+          "Non va confuso con l'adesione a una convenzione o a un accordo quadro, per esempio quelli Consip per luce, gas o carburanti: ad ANAC a volte risulta come affidamento diretto, ma la gara l'ha già fatta la centrale di acquisto e il Comune fa solo l'ordine alle condizioni fissate. Per molti acquisti la legge obbliga a passare da lì. Su questo sito le adesioni si riconoscono dal CIG «padre» registrato in ANAC e non contano come affidamenti diretti.",
         ],
         vedi: { href: "/appalti", testo: "Appalti del Comune" },
       },
