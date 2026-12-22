@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { calcolaCoseCheVanno, calcolaSegnali } from "../src/lib/segnali.ts";
+import { cassaTesoreria } from "../src/lib/controlli-conti.ts";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/comune/${name}.json`, import.meta.url), "utf8"));
 const CITTA = JSON.parse(readFileSync(new URL("../scripts/comune.config.json", import.meta.url), "utf8")).citta;
@@ -290,8 +291,12 @@ test("conti: spese senza voce, anticipazioni di cassa, incassi da regolarizzare,
   const s = calcolaSegnali(dati());
   assert.match(byId(s, "spese-senza-voce").dato, /^3,4\smln\s€ nel 2025 in «altre spese in conto capitale», 95\s€ per abitante, quasi tutti «non altrimenti classificati»/);
   assert.match(byId(s, "spese-senza-voce").confronto, /1° su 14$/);
-  assert.match(byId(s, "anticipazioni-tesoreria").dato, /restituite nel 2025 e nel 2026 \(fino a settembre\)$/);
-  assert.match(byId(s, "incassi-da-regolarizzare").dato, /il 17,6% degli incassi$/);
+  assert.match(byId(s, "anticipazioni-tesoreria").dato, /restituite nel 2025 e nel 2026( \((fino a [a-z]+|anno in corso)\))?$/);
+  // La quota cambia a ogni aggiornamento: il punto c'è solo finché l'ultimo anno supera la soglia.
+  const cassa = cassaTesoreria(load("siope").anni).at(-1);
+  const daReg = byId(s, "incassi-da-regolarizzare");
+  assert.equal(Boolean(daReg), cassa.regolarizzareSopraSoglia);
+  if (daReg) assert.match(daReg.dato, /il \d+(,\d)?% degli incassi$/);
   assert.match(byId(s, "debito-non-comunicato").dato, /^stock al 31\/12\/2024 calcolato dalla piattaforma/);
   // Se il Comune comunica lo stock, il punto sparisce.
   const d = dati();

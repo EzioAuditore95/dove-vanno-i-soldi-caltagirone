@@ -14,7 +14,7 @@
   ],
   "estratto": {
     "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
-    "commit": "d357b48b3795f64a4df4d4558af9e798ae9a7fca",
+    "commit": "b1e2f653daf995bd7991104085a123d4a134c96f",
     "file": [
       {
         "percorso": "src/data/generated/siope-municipal-detail-2024.json",
@@ -26,7 +26,7 @@
       },
       {
         "percorso": "src/data/generated/siope-municipal-detail.json",
-        "sha256": "ce96472766c2fd974060f029417c784732028c0065f36c8d8d5d45a09991a955"
+        "sha256": "a167063b981a76dfb70ceb0a6b2fb1eac164704687dc84589cd3ba4847371a6e"
       },
       {
         "percorso": "src/data/generated/siope-municipal-receipts-detail-2024.json",
@@ -38,11 +38,11 @@
       },
       {
         "percorso": "src/data/generated/siope-municipal-receipts-detail-2026.json",
-        "sha256": "b89c087266e4f8ad12b28117a322651770efed20abefc0097513e92f37fcffea"
+        "sha256": "c338298c58e7a1d8d7cf376ada92663f2c334e6daf581487a340024c7038142f"
       }
     ]
   },
-  "generato": "2026-12-14T22:16:35.253Z",
+  "generato": "2026-12-22T13:07:53.971Z",
   "anni": [
     {
       "anno": 2024,
@@ -1294,7 +1294,7 @@
     },
     {
       "anno": 2026,
-      "ultimoMese": 9,
+      "ultimoMese": 12,
       "completo": false,
       "tipo": "pagamenti",
       "citta": {
@@ -1302,22 +1302,22 @@
         "codiceFiscale": "82000230878",
         "ipa": "c_b428",
         "popolazione": 35610,
-        "totaleCentesimi": 3828216370,
+        "totaleCentesimi": 5654288859,
         "perTitolo": [
           {
             "codice": "0",
             "voce": "Pagamenti da regolarizzare",
-            "centesimi": 493565
+            "centesimi": 428995
           },
           {
             "codice": "1",
             "voce": "Spese correnti",
-            "centesimi": 2338598059
+            "centesimi": 3580535579
           },
           {
             "codice": "2",
             "voce": "Spese in conto capitale",
-            "centesimi": 787977686
+            "centesimi": 1111088259
           },
           {
             "codice": "3",
@@ -1327,7 +1327,7 @@
           {
             "codice": "4",
             "voce": "Rimborso prestiti",
-            "centesimi": 239035109
+            "centesimi": 343341340
           },
           {
             "codice": "5",
@@ -1337,7 +1337,7 @@
           {
             "codice": "7",
             "voce": "Uscite per conto terzi e partite di giro",
-            "centesimi": 344010445
+            "centesimi": 500793180
           }
         ]
       },
@@ -1347,27 +1347,27 @@
           "codiceFiscale": "81000970871",
           "ipa": "c_a028",
           "popolazione": 50505,
-          "totaleCentesimi": 6534784252,
+          "totaleCentesimi": 9272665006,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 10247958
+              "centesimi": 14814279
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 4098678665
+              "centesimi": 5832292791
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 1315303161
+              "centesimi": 1694162084
             },
             {
               "codice": "3",
               "voce": "Spese per incremento di attività finanziarie",
-              "centesimi": 49199117
+              "centesimi": 248675055
             },
             {
               "codice": "4",
@@ -1382,7 +1382,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 915570096
+              "centesimi": 1336935542
             }
           ]
         },
@@ -1391,22 +1391,22 @@
           "codiceFiscale": "00243770872",
           "ipa": "c_g371",
           "popolazione": 44954,
-          "totaleCentesimi": 3483612348,
+          "totaleCentesimi": 5192265146,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 113723161
+              "centesimi": 114391086
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 1926530516
+              "centesimi": 2893578270
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 1087930690
+              "centesimi": 1623228882
             },
             {
               "codice": "3",
@@ -1426,7 +1426,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 337360755
+              "centesimi": 542999682
             }
           ]
         },
@@ -1435,7 +1435,7 @@
           "codiceFiscale": "80006270872",
           "ipa": "c_f250",
           "popolazione": 48878,
-          "totaleCentesimi": 3946741065,
+          "totaleCentesimi": 5433676799,
           "perTitolo": [
             {
               "codice": "0",
@@ -1445,12 +1445,12 @@
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 2449274949
+              "centesimi": 3302741715
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 976052003
+              "centesimi": 1442438626
             },
             {
               "codice": "3",
@@ -1470,7 +1470,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 432114558
+              "centesimi": 599196903
             }
           ]
         },
@@ -1479,22 +1479,22 @@
           "codiceFiscale": "80001490871",
           "ipa": "c_a056",
           "popolazione": 33781,
-          "totaleCentesimi": 3005178344,
+          "totaleCentesimi": 4117910742,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 34004242
+              "centesimi": 0
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 1497993419
+              "centesimi": 2059485598
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 1081001137
+              "centesimi": 1462125219
             },
             {
               "codice": "3",
@@ -1504,7 +1504,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 91113690
+              "centesimi": 158013242
             },
             {
               "codice": "5",
@@ -1514,7 +1514,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 301065856
+              "centesimi": 438286683
             }
           ]
         },
@@ -1523,22 +1523,22 @@
           "codiceFiscale": "80008430870",
           "ipa": "c_a766",
           "popolazione": 28177,
-          "totaleCentesimi": 1728996438,
+          "totaleCentesimi": 2447541745,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 90664809
+              "centesimi": 38378943
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 1167406469
+              "centesimi": 1561987290
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 364330393
+              "centesimi": 639324561
             },
             {
               "codice": "3",
@@ -1548,7 +1548,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 11168865
+              "centesimi": 13704726
             },
             {
               "codice": "5",
@@ -1558,7 +1558,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 95425902
+              "centesimi": 194146225
             }
           ]
         },
@@ -1567,22 +1567,22 @@
           "codiceFiscale": "82000890853",
           "ipa": "c_d960",
           "popolazione": 70856,
-          "totaleCentesimi": 5570703649,
+          "totaleCentesimi": 7616262946,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 241161664
+              "centesimi": 125352077
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 2746555806
+              "centesimi": 3907520746
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 1068260580
+              "centesimi": 1565838960
             },
             {
               "codice": "3",
@@ -1592,7 +1592,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 20100432
+              "centesimi": 166140398
             },
             {
               "codice": "5",
@@ -1602,7 +1602,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 1494625167
+              "centesimi": 1851410765
             }
           ]
         },
@@ -1611,22 +1611,22 @@
           "codiceFiscale": "80001130857",
           "ipa": "c_b429",
           "popolazione": 58343,
-          "totaleCentesimi": 4768339966,
+          "totaleCentesimi": 6610876260,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 3979185
+              "centesimi": 29361279
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 3768443545
+              "centesimi": 5294353261
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 563057692
+              "centesimi": 677143457
             },
             {
               "codice": "3",
@@ -1636,7 +1636,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 19215435
+              "centesimi": 50691761
             },
             {
               "codice": "5",
@@ -1646,7 +1646,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 413644109
+              "centesimi": 559326502
             }
           ]
         },
@@ -1655,22 +1655,22 @@
           "codiceFiscale": "82002100855",
           "ipa": "c_f899",
           "popolazione": 24885,
-          "totaleCentesimi": 1699232476,
+          "totaleCentesimi": 2589714390,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 31960
+              "centesimi": 52835
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 1117529634
+              "centesimi": 1626282769
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 317210401
+              "centesimi": 598177296
             },
             {
               "codice": "3",
@@ -1680,7 +1680,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 28796186
+              "centesimi": 51229992
             },
             {
               "codice": "5",
@@ -1690,7 +1690,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 235664295
+              "centesimi": 313971498
             }
           ]
         },
@@ -1699,22 +1699,22 @@
           "codiceFiscale": "00100490861",
           "ipa": "c_c342",
           "popolazione": 25332,
-          "totaleCentesimi": 3212764232,
+          "totaleCentesimi": 4288411705,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 22736123
+              "centesimi": 1690305
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 1916736008
+              "centesimi": 2630153396
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 858333515
+              "centesimi": 1110721304
             },
             {
               "codice": "3",
@@ -1734,7 +1734,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 406077684
+              "centesimi": 536965798
             }
           ]
         },
@@ -1743,7 +1743,7 @@
           "codiceFiscale": "00046540860",
           "ipa": "c_g580",
           "popolazione": 20619,
-          "totaleCentesimi": 2118041633,
+          "totaleCentesimi": 2864217118,
           "perTitolo": [
             {
               "codice": "0",
@@ -1753,12 +1753,12 @@
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 1108015317
+              "centesimi": 1513629170
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 488348628
+              "centesimi": 683432387
             },
             {
               "codice": "3",
@@ -1768,7 +1768,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 3840924
+              "centesimi": 6970921
             },
             {
               "codice": "5",
@@ -1778,7 +1778,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 517836764
+              "centesimi": 660184640
             }
           ]
         },
@@ -1787,22 +1787,22 @@
           "codiceFiscale": "82000830883",
           "ipa": "c_m088",
           "popolazione": 64649,
-          "totaleCentesimi": 5781203491,
+          "totaleCentesimi": 8126101142,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 90884
+              "centesimi": 31090
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 3394386659
+              "centesimi": 4496339448
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 1447299719
+              "centesimi": 2449727440
             },
             {
               "codice": "3",
@@ -1812,7 +1812,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 259800423
+              "centesimi": 283976172
             },
             {
               "codice": "5",
@@ -1822,7 +1822,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 623146006
+              "centesimi": 839547192
             }
           ]
         },
@@ -1831,22 +1831,22 @@
           "codiceFiscale": "00175500883",
           "ipa": "c_f258",
           "popolazione": 53485,
-          "totaleCentesimi": 7051139326,
+          "totaleCentesimi": 9479233730,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Pagamenti da regolarizzare",
-              "centesimi": 85738044
+              "centesimi": 39297448
             },
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 2899922814
+              "centesimi": 3937423762
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 669135413
+              "centesimi": 912276940
             },
             {
               "codice": "3",
@@ -1856,17 +1856,17 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 255069391
+              "centesimi": 452081361
             },
             {
               "codice": "5",
               "voce": "Chiusura anticipazioni da tesoriere/cassiere",
-              "centesimi": 2619938929
+              "centesimi": 3313376473
             },
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 521334735
+              "centesimi": 824777746
             }
           ]
         },
@@ -1875,7 +1875,7 @@
           "codiceFiscale": "81002050896",
           "ipa": "c_a494",
           "popolazione": 34703,
-          "totaleCentesimi": 4912619485,
+          "totaleCentesimi": 6582596303,
           "perTitolo": [
             {
               "codice": "0",
@@ -1885,12 +1885,12 @@
             {
               "codice": "1",
               "voce": "Spese correnti",
-              "centesimi": 2719875416
+              "centesimi": 3697231036
             },
             {
               "codice": "2",
               "voce": "Spese in conto capitale",
-              "centesimi": 1375445242
+              "centesimi": 1845042777
             },
             {
               "codice": "3",
@@ -1900,7 +1900,7 @@
             {
               "codice": "4",
               "voce": "Rimborso prestiti",
-              "centesimi": 80827472
+              "centesimi": 123870651
             },
             {
               "codice": "5",
@@ -1910,7 +1910,7 @@
             {
               "codice": "7",
               "voce": "Uscite per conto terzi e partite di giro",
-              "centesimi": 736471355
+              "centesimi": 916451839
             }
           ]
         }
@@ -3446,7 +3446,7 @@
     },
     {
       "anno": 2026,
-      "ultimoMese": 9,
+      "ultimoMese": 12,
       "completo": false,
       "tipo": "incassi",
       "citta": {
@@ -3454,32 +3454,32 @@
         "codiceFiscale": "82000230878",
         "ipa": "c_b428",
         "popolazione": 35610,
-        "totaleCentesimi": 4830032999,
+        "totaleCentesimi": 6617352598,
         "perTitolo": [
           {
             "codice": "0",
             "voce": "Incassi da regolarizzare",
-            "centesimi": 851484785
+            "centesimi": 879599049
           },
           {
             "codice": "1",
             "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-            "centesimi": 2073764537
+            "centesimi": 2347728121
           },
           {
             "codice": "2",
             "voce": "Trasferimenti correnti",
-            "centesimi": 929831069
+            "centesimi": 1392110917
           },
           {
             "codice": "3",
             "voce": "Entrate extratributarie",
-            "centesimi": 212977850
+            "centesimi": 544947537
           },
           {
             "codice": "4",
             "voce": "Entrate in conto capitale",
-            "centesimi": 303392526
+            "centesimi": 717056331
           },
           {
             "codice": "5",
@@ -3499,7 +3499,7 @@
           {
             "codice": "9",
             "voce": "Entrate per conto terzi e partite di giro",
-            "centesimi": 426289872
+            "centesimi": 703618283
           }
         ]
       },
@@ -3509,32 +3509,32 @@
           "codiceFiscale": "81000970871",
           "ipa": "c_a028",
           "popolazione": 50505,
-          "totaleCentesimi": 6486971625,
+          "totaleCentesimi": 9065886888,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 191641662
+              "centesimi": 350007177
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 2087382617
+              "centesimi": 3101374076
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 1819836635
+              "centesimi": 2322142777
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 420019571
+              "centesimi": 644331815
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 996157230
+              "centesimi": 1260621256
             },
             {
               "codice": "5",
@@ -3554,7 +3554,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 966933910
+              "centesimi": 1382409787
             }
           ]
         },
@@ -3563,32 +3563,32 @@
           "codiceFiscale": "00243770872",
           "ipa": "c_g371",
           "popolazione": 44954,
-          "totaleCentesimi": 2971257486,
+          "totaleCentesimi": 4743546996,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 810424326
+              "centesimi": 992271894
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 881866913
+              "centesimi": 1655964931
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 479885800
+              "centesimi": 771549785
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 65126734
+              "centesimi": 106695525
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 388586516
+              "centesimi": 685677684
             },
             {
               "codice": "5",
@@ -3608,7 +3608,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 345367197
+              "centesimi": 531387177
             }
           ]
         },
@@ -3617,32 +3617,32 @@
           "codiceFiscale": "80006270872",
           "ipa": "c_f250",
           "popolazione": 48878,
-          "totaleCentesimi": 4554489236,
+          "totaleCentesimi": 5790493753,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 175623609
+              "centesimi": 161228655
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 1740684879
+              "centesimi": 2149526062
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 521067393
+              "centesimi": 716660830
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 345081085
+              "centesimi": 548283153
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 1333446793
+              "centesimi": 1551542224
             },
             {
               "codice": "5",
@@ -3652,7 +3652,7 @@
             {
               "codice": "6",
               "voce": "Accensione prestiti",
-              "centesimi": 22649536
+              "centesimi": 77603844
             },
             {
               "codice": "7",
@@ -3662,7 +3662,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 415935941
+              "centesimi": 585648985
             }
           ]
         },
@@ -3671,32 +3671,32 @@
           "codiceFiscale": "80001490871",
           "ipa": "c_a056",
           "popolazione": 33781,
-          "totaleCentesimi": 3392225121,
+          "totaleCentesimi": 3977053076,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 88269013
+              "centesimi": 4383314
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 993381168
+              "centesimi": 1146806734
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 657045915
+              "centesimi": 837656700
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 110951787
+              "centesimi": 208546120
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 1273299483
+              "centesimi": 1403134279
             },
             {
               "codice": "5",
@@ -3716,7 +3716,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 269277755
+              "centesimi": 376525929
             }
           ]
         },
@@ -3725,32 +3725,32 @@
           "codiceFiscale": "80008430870",
           "ipa": "c_a766",
           "popolazione": 28177,
-          "totaleCentesimi": 1782758116,
+          "totaleCentesimi": 2230430018,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 204787365
+              "centesimi": 161892365
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 873815269
+              "centesimi": 1015922467
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 219982932
+              "centesimi": 413672864
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 89489070
+              "centesimi": 118964020
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 212432461
+              "centesimi": 260981435
             },
             {
               "codice": "5",
@@ -3770,7 +3770,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 182251019
+              "centesimi": 258996867
             }
           ]
         },
@@ -3779,32 +3779,32 @@
           "codiceFiscale": "82000890853",
           "ipa": "c_d960",
           "popolazione": 70856,
-          "totaleCentesimi": 6473418482,
+          "totaleCentesimi": 7858217157,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 1366987126
+              "centesimi": 722334623
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 2334500291
+              "centesimi": 2610250215
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 767117397
+              "centesimi": 1476652547
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 639398262
+              "centesimi": 783274510
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 518185058
+              "centesimi": 1030024259
             },
             {
               "codice": "5",
@@ -3824,7 +3824,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 847230348
+              "centesimi": 1235681003
             }
           ]
         },
@@ -3833,32 +3833,32 @@
           "codiceFiscale": "80001130857",
           "ipa": "c_b429",
           "popolazione": 58343,
-          "totaleCentesimi": 5374926648,
+          "totaleCentesimi": 7023894566,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 596535841
+              "centesimi": 700870957
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 2695304118
+              "centesimi": 3269640812
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 959186296
+              "centesimi": 1253905658
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 258280597
+              "centesimi": 520729104
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 413491853
+              "centesimi": 635154475
             },
             {
               "codice": "5",
@@ -3878,7 +3878,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 452127943
+              "centesimi": 643593560
             }
           ]
         },
@@ -3887,32 +3887,32 @@
           "codiceFiscale": "82002100855",
           "ipa": "c_f899",
           "popolazione": 24885,
-          "totaleCentesimi": 2227372160,
+          "totaleCentesimi": 3376706838,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 41803292
+              "centesimi": 8662576
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 615403018
+              "centesimi": 801428667
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 859099119
+              "centesimi": 1560186982
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 108667013
+              "centesimi": 169973480
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 379625879
+              "centesimi": 483666517
             },
             {
               "codice": "5",
@@ -3932,7 +3932,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 222773839
+              "centesimi": 352788616
             }
           ]
         },
@@ -3941,37 +3941,37 @@
           "codiceFiscale": "00100490861",
           "ipa": "c_c342",
           "popolazione": 25332,
-          "totaleCentesimi": 3433800358,
+          "totaleCentesimi": 4507351132,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 184116537
+              "centesimi": 557671281
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 1341184485
+              "centesimi": 1503703371
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 588554584
+              "centesimi": 788288626
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 203947582
+              "centesimi": 308314856
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 703442719
+              "centesimi": 810587141
             },
             {
               "codice": "5",
               "voce": "Entrate da riduzione di attività finanziarie",
-              "centesimi": 0
+              "centesimi": 607208
             },
             {
               "codice": "6",
@@ -3986,7 +3986,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 412554451
+              "centesimi": 538178649
             }
           ]
         },
@@ -3995,32 +3995,32 @@
           "codiceFiscale": "00046540860",
           "ipa": "c_g580",
           "popolazione": 20619,
-          "totaleCentesimi": 2253469684,
+          "totaleCentesimi": 2852293587,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 586226038
+              "centesimi": 313639577
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 481153848
+              "centesimi": 830441243
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 296250077
+              "centesimi": 387365578
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 76018362
+              "centesimi": 102816404
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 426920460
+              "centesimi": 637244059
             },
             {
               "codice": "5",
@@ -4040,7 +4040,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 386900899
+              "centesimi": 580786726
             }
           ]
         },
@@ -4049,42 +4049,42 @@
           "codiceFiscale": "82000830883",
           "ipa": "c_m088",
           "popolazione": 64649,
-          "totaleCentesimi": 5816930117,
+          "totaleCentesimi": 8126984656,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 5481249
+              "centesimi": 51501633
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 2204524481
+              "centesimi": 2663760417
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 1036105694
+              "centesimi": 1411611501
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 646471815
+              "centesimi": 954417607
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 1163610911
+              "centesimi": 1976842920
             },
             {
               "codice": "5",
               "voce": "Entrate da riduzione di attività finanziarie",
-              "centesimi": 89562542
+              "centesimi": 89872353
             },
             {
               "codice": "6",
               "voce": "Accensione prestiti",
-              "centesimi": 26575000
+              "centesimi": 45987872
             },
             {
               "codice": "7",
@@ -4094,7 +4094,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 644598425
+              "centesimi": 932990353
             }
           ]
         },
@@ -4103,32 +4103,32 @@
           "codiceFiscale": "00175500883",
           "ipa": "c_f258",
           "popolazione": 53485,
-          "totaleCentesimi": 7003760206,
+          "totaleCentesimi": 9529305383,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 126298084
+              "centesimi": 134501525
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 2158630041
+              "centesimi": 2484848829
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 687236466
+              "centesimi": 1206486601
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 134664447
+              "centesimi": 198193689
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 581113444
+              "centesimi": 882552406
             },
             {
               "codice": "5",
@@ -4143,12 +4143,12 @@
             {
               "codice": "7",
               "voce": "Anticipazioni da istituto tesoriere/cassiere",
-              "centesimi": 2754363672
+              "centesimi": 3781258564
             },
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 561454052
+              "centesimi": 841463769
             }
           ]
         },
@@ -4157,32 +4157,32 @@
           "codiceFiscale": "81002050896",
           "ipa": "c_a494",
           "popolazione": 34703,
-          "totaleCentesimi": 4446985909,
+          "totaleCentesimi": 5903987450,
           "perTitolo": [
             {
               "codice": "0",
               "voce": "Incassi da regolarizzare",
-              "centesimi": 71811394
+              "centesimi": 181611361
             },
             {
               "codice": "1",
               "voce": "Entrate correnti di natura tributaria, contributiva e perequativa",
-              "centesimi": 1822084374
+              "centesimi": 2221078707
             },
             {
               "codice": "2",
               "voce": "Trasferimenti correnti",
-              "centesimi": 641018004
+              "centesimi": 917820778
             },
             {
               "codice": "3",
               "voce": "Entrate extratributarie",
-              "centesimi": 296358452
+              "centesimi": 451480862
             },
             {
               "codice": "4",
               "voce": "Entrate in conto capitale",
-              "centesimi": 829032200
+              "centesimi": 1188078205
             },
             {
               "codice": "5",
@@ -4202,7 +4202,7 @@
             {
               "codice": "9",
               "voce": "Entrate per conto terzi e partite di giro",
-              "centesimi": 786681485
+              "centesimi": 943917537
             }
           ]
         }

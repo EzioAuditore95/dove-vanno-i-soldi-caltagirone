@@ -53,6 +53,12 @@ export function percentuale(n: number, decimali = 0): string {
 const mesi = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 export const nomeMese = (m: number) => mesi[m - 1] ?? "";
 
+/** Per un anno non ancora chiuso: " (fino a settembre)", o " (anno in corso)" quando dicembre è iniziato ma non finito. */
+export function finoAlMese(a: { completo: boolean; ultimoMese: number | null }): string {
+  if (a.completo || !a.ultimoMese) return "";
+  return a.ultimoMese === 12 ? " (anno in corso)" : ` (fino a ${nomeMese(a.ultimoMese)})`;
+}
+
 /** "2025-05-30" → "30 maggio 2025"; "13/02/2025" → "13 febbraio 2025". */
 export function data(d: string | null | undefined): string {
   if (!d) return NON_DISPONIBILE;

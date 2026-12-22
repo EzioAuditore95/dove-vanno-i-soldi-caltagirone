@@ -1,6 +1,6 @@
 import { voceConfrontata } from "@/lib/controlli-conti";
 import { voci } from "@/lib/dati";
-import { euro, nomeMese, percentualeConSegno } from "@/lib/format";
+import { euro, finoAlMese, percentualeConSegno } from "@/lib/format";
 
 /** Una voce SIOPE del Comune anno per anno, per abitante, contro la mediana dei Comuni di confronto. */
 export function VoceConfrontata({ codice }: { codice: string }) {
@@ -25,7 +25,7 @@ export function VoceConfrontata({ codice }: { codice: string }) {
             <tr key={r.anno}>
               <td>
                 {r.anno}
-                {!r.completo && parziale && ` (fino a ${nomeMese(parziale.ultimoMese)})`}
+                {!r.completo && parziale && finoAlMese(parziale)}
               </td>
               <td className="n">{euro(r.euro)}</td>
               <td className="n">{euro(r.perAbitante, true)}</td>

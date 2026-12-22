@@ -6,7 +6,7 @@
     "url": "https://www.siope.it/Siope/",
     "fileUfficiale": "https://www.siope.it/documenti/siope2/open/last/",
     "licenza": "IODL 2.0 / CC BY",
-    "periodo": "2024, 2025, 2026 (anno in corso, dati pubblicati il 10/12/2026)"
+    "periodo": "2024, 2025, 2026 (anno in corso, dati pubblicati il 19/12/2026)"
   },
   "avvertenze": [
     "Sono incassi di cassa: soldi entrati nell'anno, anche per tributi o contributi di anni precedenti.",
@@ -80,27 +80,27 @@
   },
   "estratto": {
     "repository": "https://www.siope.it/documenti/siope2/open/last",
-    "scaricato": "2026-12-18",
+    "scaricato": "2026-12-22",
     "file": [
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ANAGRAFICHE.zip",
-        "sha256": "a330cfef79d078bdadce0f4cb01555809f94b2ee61b9b3dba3cec44669c0fee7"
+        "sha256": "ac7414515c169b1b757e8235f1fcd25490af60d10b6b3e9d266c29ce0bb62b1f"
       },
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2024.zip",
-        "sha256": "df327648df5577a42758a4e691cd5013d008170483baf31d24f38130f5c7c745"
+        "sha256": "d3edd523cf4ffee5b8ae1a6803ef1211af1ce0da7b5a0a2f0bf2036cd723c01b"
       },
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2025.zip",
-        "sha256": "5aaa8939ee971dea9f9d2ad538ca8773d3dd205cf1d41d7d6011bf46167b5501"
+        "sha256": "89c635a564fd9de59aa24b7d84c5030ee8f4bdd7a88355f6a0ea44b38bb0766f"
       },
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2026.zip",
-        "sha256": "fca701273c04142d0b27c859b48e31cdf37fc30ebe9d5b196a8dcaa2e9b4606b"
+        "sha256": "0e4e2ede5e7a16ca7c84449897a716ce4612f10b8c11abc9724db2ed072e8a8c"
       }
     ]
   },
-  "generato": "2026-12-18T16:20:53.960213+00:00",
+  "generato": "2026-12-22T13:04:33.384716+00:00",
   "anni": [
     {
       "anno": 2024,
@@ -1338,47 +1338,47 @@
       "anno": 2026,
       "ultimoMese": 12,
       "completo": false,
-      "pubblicato": "2026-12-10",
+      "pubblicato": "2026-12-19",
       "citta": {
         "nome": "Caltagirone",
         "istat": "087011",
         "popolazione": 35610,
-        "totaleCentesimi": 6353191266,
-        "propriCentesimi": 4934985152,
-        "recuperoEvasioneCentesimi": 2324431,
+        "totaleCentesimi": 6617352598,
+        "propriCentesimi": 5001842906,
+        "recuperoEvasioneCentesimi": 2675631,
         "gruppi": {
-          "imu": 388418935,
-          "tari": 499639071,
+          "imu": 392151512,
+          "tari": 515530910,
           "irpef": 267076387,
-          "altriTributi": 9996348,
+          "altriTributi": 9998748,
           "perequativi": 1162970564,
-          "stato": 816561462,
-          "regione": 525348294,
+          "stato": 824211007,
+          "regione": 556555897,
           "altriTrasferimenti": 11344013,
-          "extratributarie": 536658903,
-          "capitale": 716971175,
+          "extratributarie": 544947537,
+          "capitale": 717056331,
           "debito": 0
         },
         "vociConfronto": {
           "sanzioni": 365732589,
           "sanzioni-strada": 0,
           "canone": 0,
-          "recupero-imu": 2324431,
+          "recupero-imu": 2675631,
           "recupero-tari": 0
         },
         "mesiCentesimi": [
           81534497,
-          199319909,
-          846947935,
-          310667347,
+          206988354,
+          846953935,
+          311088325,
           1028337892,
-          718631886,
+          718651190,
           559094311,
-          349175661,
-          141826909,
-          208346100,
-          486243863,
-          4858842
+          349227261,
+          141874687,
+          230177821,
+          494399995,
+          33514638
         ],
         "voci": [
           {
@@ -1389,17 +1389,17 @@
           {
             "codice": "2.01.01.01.001",
             "voce": "Trasferimenti correnti da Ministeri",
-            "centesimi": 684960123
+            "centesimi": 692609668
           },
           {
             "codice": "2.01.01.02.001",
             "voce": "Trasferimenti correnti da Regioni e province autonome",
-            "centesimi": 519348294
+            "centesimi": 550555897
           },
           {
             "codice": "1.01.01.51.001",
             "voce": "Tassa smaltimento rifiuti solidi urbani riscossa a seguito dell'attivita' ordinaria di gestione",
-            "centesimi": 499639071
+            "centesimi": 515530910
           },
           {
             "codice": "4.02.01.01.001",
@@ -1409,7 +1409,7 @@
           {
             "codice": "1.01.01.06.001",
             "voce": "Imposta municipale propria riscossa a seguito dell'attivita' ordinaria di gestione",
-            "centesimi": 386094504
+            "centesimi": 389475881
           },
           {
             "codice": "3.02.02.01.999",
@@ -1439,7 +1439,7 @@
           {
             "codice": "3.01.02.01.999",
             "voce": "Proventi da servizi n.a.c.",
-            "centesimi": 51830363
+            "centesimi": 51850363
           },
           {
             "codice": "4.02.01.01.999",
@@ -1454,12 +1454,12 @@
           {
             "codice": "3.01.01.01.004",
             "voce": "Proventi da energia, acqua, gas e riscaldamento",
-            "centesimi": 32145312
+            "centesimi": 33307213
           },
           {
             "codice": "4.05.01.01.001",
             "voce": "Permessi di costruire",
-            "centesimi": 25878086
+            "centesimi": 25963242
           },
           {
             "codice": "3.05.02.02.003",
@@ -1467,24 +1467,24 @@
             "centesimi": 19960640
           },
           {
+            "codice": "3.05.99.02.001",
+            "voce": "Fondi incentivanti il personale (art. 113 del d.lgs. 50/2016)",
+            "centesimi": 17502438
+          },
+          {
             "codice": "3.02.02.01.003",
             "voce": "Proventi da multe e sanzioni per violazioni delle norme urbanistiche a carico delle famiglie",
             "centesimi": 13509448
           },
           {
-            "codice": "3.05.99.02.001",
-            "voce": "Fondi incentivanti il personale (art. 113 del d.lgs. 50/2016)",
-            "centesimi": 12777414
-          },
-          {
             "codice": "3.01.02.01.033",
             "voce": "Proventi da rilascio documenti e diritti di cancelleria",
-            "centesimi": 12218115
+            "centesimi": 12777441
           },
           {
             "codice": "3.01.02.01.002",
             "voce": "Proventi da asili nido",
-            "centesimi": 11571580
+            "centesimi": 11705280
           },
           {
             "codice": "2.01.01.04.001",
@@ -1494,17 +1494,17 @@
           {
             "codice": "1.01.01.41.001",
             "voce": "Imposta di soggiorno riscossa a seguito dell'attivita' ordinaria di gestione",
-            "centesimi": 9996348
+            "centesimi": 9998748
           },
           {
             "codice": "3.05.99.99.999",
             "voce": "Altre entrate correnti n.a.c.",
-            "centesimi": 9942608
+            "centesimi": 9961924
           },
           {
             "codice": "3.01.03.02.002",
             "voce": "Locazioni di altri beni immobili",
-            "centesimi": 7141921
+            "centesimi": 7185307
           },
           {
             "codice": "2.01.01.02.999",
@@ -1517,14 +1517,19 @@
             "centesimi": 3693620
           },
           {
-            "codice": "3.01.02.01.032",
-            "voce": "Proventi da diritti di segreteria e rogito",
-            "centesimi": 2544996
+            "codice": "3.03.02.02.001",
+            "voce": "Interessi attivi da finanziamenti a medio lungo termine concessi a Amministrazioni Centrali",
+            "centesimi": 3129338
           },
           {
             "codice": "1.01.01.06.002",
             "voce": "Imposte municipale propria riscosse a seguito di attivita' di verifica e controllo",
-            "centesimi": 2324431
+            "centesimi": 2675631
+          },
+          {
+            "codice": "3.01.02.01.032",
+            "voce": "Proventi da diritti di segreteria e rogito",
+            "centesimi": 2584555
           },
           {
             "codice": "3.01.02.01.029",
@@ -1540,11 +1545,6 @@
             "codice": "3.01.03.01.003",
             "voce": "Proventi da concessioni su beni",
             "centesimi": 1805200
-          },
-          {
-            "codice": "3.03.02.02.001",
-            "voce": "Interessi attivi da finanziamenti a medio lungo termine concessi a Amministrazioni Centrali",
-            "centesimi": 1542916
           },
           {
             "codice": "3.01.02.01.013",
@@ -1578,36 +1578,36 @@
           "nome": "Acireale",
           "istat": "087004",
           "popolazione": 50505,
-          "totaleCentesimi": 8876854730,
-          "propriCentesimi": 7094648395,
-          "recuperoEvasioneCentesimi": 295450573,
+          "totaleCentesimi": 9065886888,
+          "propriCentesimi": 7333469924,
+          "recuperoEvasioneCentesimi": 301834885,
           "gruppi": {
-            "imu": 789097470,
-            "tari": 1072708269,
-            "irpef": 402202204,
-            "altriTributi": 56534772,
+            "imu": 792362870,
+            "tari": 1203035690,
+            "irpef": 438498818,
+            "altriTributi": 56582372,
             "perequativi": 610894326,
-            "stato": 1068270013,
+            "stato": 1125679900,
             "regione": 1175287587,
             "altriTrasferimenti": 21175290,
-            "extratributarie": 641326832,
-            "capitale": 1252151632,
+            "extratributarie": 644331815,
+            "capitale": 1260621256,
             "debito": 5000000
           },
           "vociConfronto": {
-            "sanzioni": 146279838,
-            "sanzioni-strada": 145708619,
-            "canone": 49989767,
-            "recupero-imu": 136008351,
-            "recupero-tari": 153851942
+            "sanzioni": 146610806,
+            "sanzioni-strada": 146039587,
+            "canone": 50001767,
+            "recupero-imu": 138149787,
+            "recupero-tari": 158094818
           }
         },
         {
           "nome": "Paternò",
           "istat": "087033",
           "popolazione": 44954,
-          "totaleCentesimi": 4642775965,
-          "propriCentesimi": 3159043476,
+          "totaleCentesimi": 4743546996,
+          "propriCentesimi": 3219887925,
           "recuperoEvasioneCentesimi": 542389442,
           "gruppi": {
             "imu": 382734988,
@@ -1615,10 +1615,10 @@
             "irpef": 143206442,
             "altriTributi": 34534065,
             "perequativi": 582271568,
-            "stato": 422007688,
-            "regione": 291071891,
+            "stato": 436007688,
+            "regione": 335542097,
             "altriTrasferimenti": 0,
-            "extratributarie": 102093237,
+            "extratributarie": 104467480,
             "capitale": 685677684,
             "debito": 0
           },
@@ -1634,54 +1634,54 @@
           "nome": "Misterbianco",
           "istat": "087029",
           "popolazione": 48878,
-          "totaleCentesimi": 5716622473,
-          "propriCentesimi": 4920579739,
-          "recuperoEvasioneCentesimi": 332976359,
+          "totaleCentesimi": 5790493753,
+          "propriCentesimi": 5043616113,
+          "recuperoEvasioneCentesimi": 339961400,
           "gruppi": {
-            "imu": 579240627,
-            "tari": 590845488,
-            "irpef": 282383385,
-            "altriTributi": 10062681,
+            "imu": 583112582,
+            "tari": 610209401,
+            "irpef": 283369386,
+            "altriTributi": 10242434,
             "perequativi": 662592259,
             "stato": 356494901,
-            "regione": 332721951,
+            "regione": 347006379,
             "altriTrasferimenti": 13159550,
-            "extratributarie": 518914881,
-            "capitale": 1551140832,
-            "debito": 23023184
+            "extratributarie": 548283153,
+            "capitale": 1551542224,
+            "debito": 77603844
           },
           "vociConfronto": {
-            "sanzioni": 47047872,
-            "sanzioni-strada": 29205055,
-            "canone": 88546040,
-            "recupero-imu": 210470328,
-            "recupero-tari": 100630259
+            "sanzioni": 47452110,
+            "sanzioni-strada": 29609293,
+            "canone": 92773912,
+            "recupero-imu": 214252328,
+            "recupero-tari": 103536849
           }
         },
         {
           "nome": "Adrano",
           "istat": "087006",
           "popolazione": 33781,
-          "totaleCentesimi": 3954454804,
-          "propriCentesimi": 3581433640,
+          "totaleCentesimi": 3977053076,
+          "propriCentesimi": 3596143833,
           "recuperoEvasioneCentesimi": 20649803,
           "gruppi": {
-            "imu": 331035073,
-            "tari": 263375698,
-            "irpef": 160400914,
+            "imu": 331495425,
+            "tari": 267273048,
+            "irpef": 160841818,
             "altriTributi": 28271491,
             "perequativi": 358924952,
             "stato": 429804445,
-            "regione": 405700626,
+            "regione": 407852255,
             "altriTrasferimenti": 0,
-            "extratributarie": 201773617,
-            "capitale": 1402146824,
+            "extratributarie": 208546120,
+            "capitale": 1403134279,
             "debito": 0
           },
           "vociConfronto": {
-            "sanzioni": 9632141,
-            "sanzioni-strada": 9351928,
-            "canone": 12479397,
+            "sanzioni": 9997662,
+            "sanzioni-strada": 9717449,
+            "canone": 12814097,
             "recupero-imu": 20642186,
             "recupero-tari": 0
           }
@@ -1690,19 +1690,19 @@
           "nome": "Belpasso",
           "istat": "087007",
           "popolazione": 28177,
-          "totaleCentesimi": 2207732390,
-          "propriCentesimi": 1796748040,
-          "recuperoEvasioneCentesimi": 196945224,
+          "totaleCentesimi": 2230430018,
+          "propriCentesimi": 1809540786,
+          "recuperoEvasioneCentesimi": 199684478,
           "gruppi": {
-            "imu": 434937831,
-            "tari": 271370186,
+            "imu": 437485464,
+            "tari": 279937469,
             "irpef": 112488413,
-            "altriTributi": 14855060,
+            "altriTributi": 15029397,
             "perequativi": 170981724,
             "stato": 202576147,
             "regione": 211096717,
             "altriTrasferimenti": 0,
-            "extratributarie": 117460527,
+            "extratributarie": 118964020,
             "capitale": 260981435,
             "debito": 0
           },
@@ -1718,27 +1718,27 @@
           "nome": "Gela",
           "istat": "085007",
           "popolazione": 70856,
-          "totaleCentesimi": 7619556209,
-          "propriCentesimi": 5668625531,
-          "recuperoEvasioneCentesimi": 54636153,
+          "totaleCentesimi": 7858217157,
+          "propriCentesimi": 5900201531,
+          "recuperoEvasioneCentesimi": 55602793,
           "gruppi": {
-            "imu": 753714085,
-            "tari": 637364492,
-            "irpef": 484058891,
-            "altriTributi": 59118901,
+            "imu": 762385247,
+            "tari": 644452824,
+            "irpef": 538046293,
+            "altriTributi": 59135486,
             "perequativi": 606230365,
-            "stato": 396947741,
-            "regione": 929255619,
+            "stato": 461480260,
+            "regione": 967150323,
             "altriTrasferimenti": 48021964,
-            "extratributarie": 763665877,
-            "capitale": 990247596,
+            "extratributarie": 783274510,
+            "capitale": 1030024259,
             "debito": 0
           },
           "vociConfronto": {
-            "sanzioni": 85754038,
-            "sanzioni-strada": 85603300,
+            "sanzioni": 94241143,
+            "sanzioni-strada": 93602270,
             "canone": 88647372,
-            "recupero-imu": 29936231,
+            "recupero-imu": 30902871,
             "recupero-tari": 17628076
           }
         },
@@ -1746,53 +1746,53 @@
           "nome": "Caltanissetta",
           "istat": "085004",
           "popolazione": 58343,
-          "totaleCentesimi": 6868815123,
-          "propriCentesimi": 5576354488,
-          "recuperoEvasioneCentesimi": 261472922,
+          "totaleCentesimi": 7023894566,
+          "propriCentesimi": 5679430049,
+          "recuperoEvasioneCentesimi": 271543063,
           "gruppi": {
-            "imu": 894885832,
-            "tari": 882540056,
-            "irpef": 492946760,
-            "altriTributi": 40407672,
+            "imu": 901583882,
+            "tari": 925357082,
+            "irpef": 493456624,
+            "altriTributi": 40481770,
             "perequativi": 908761454,
             "stato": 296794643,
-            "regione": 927449980,
+            "regione": 957111015,
             "altriTrasferimenti": 0,
-            "extratributarie": 500682932,
-            "capitale": 631885159,
+            "extratributarie": 520729104,
+            "capitale": 635154475,
             "debito": 0
           },
           "vociConfronto": {
-            "sanzioni": 53416472,
+            "sanzioni": 53418842,
             "sanzioni-strada": 0,
-            "canone": 87361204,
+            "canone": 87365263,
             "recupero-imu": 0,
-            "recupero-tari": 94603399
+            "recupero-tari": 100720649
           }
         },
         {
           "nome": "Niscemi",
           "istat": "085013",
           "popolazione": 24885,
-          "totaleCentesimi": 3337539660,
-          "propriCentesimi": 2994967616,
+          "totaleCentesimi": 3376706838,
+          "propriCentesimi": 3015255646,
           "recuperoEvasioneCentesimi": 0,
           "gruppi": {
-            "imu": 151243455,
-            "tari": 183081301,
-            "irpef": 129831487,
+            "imu": 151254255,
+            "tari": 183227403,
+            "irpef": 130094286,
             "altriTributi": 0,
             "perequativi": 336852723,
-            "stato": 540655220,
-            "regione": 1009510486,
+            "stato": 548355000,
+            "regione": 1011481982,
             "altriTrasferimenti": 350000,
-            "extratributarie": 163908843,
-            "capitale": 479534101,
+            "extratributarie": 169973480,
+            "capitale": 483666517,
             "debito": 0
           },
           "vociConfronto": {
-            "sanzioni": 4686114,
-            "sanzioni-strada": 2546794,
+            "sanzioni": 4691994,
+            "sanzioni-strada": 2552674,
             "canone": 28195845,
             "recupero-imu": 0,
             "recupero-tari": 0
@@ -1802,48 +1802,48 @@
           "nome": "Enna",
           "istat": "086009",
           "popolazione": 25332,
-          "totaleCentesimi": 4396758226,
-          "propriCentesimi": 3385627423,
-          "recuperoEvasioneCentesimi": 79755747,
+          "totaleCentesimi": 4507351132,
+          "propriCentesimi": 3411501202,
+          "recuperoEvasioneCentesimi": 79813490,
           "gruppi": {
             "imu": 425928547,
-            "tari": 384230620,
-            "irpef": 173649586,
-            "altriTributi": 23142953,
+            "tari": 387152302,
+            "irpef": 174612732,
+            "altriTributi": 25296153,
             "perequativi": 490713637,
-            "stato": 320207347,
-            "regione": 447704459,
+            "stato": 328547827,
+            "regione": 453167799,
             "altriTrasferimenti": 6573000,
-            "extratributarie": 302292603,
-            "capitale": 810577463,
+            "extratributarie": 308314856,
+            "capitale": 810587141,
             "debito": 607208
           },
           "vociConfronto": {
-            "sanzioni": 61462520,
+            "sanzioni": 61845121,
             "sanzioni-strada": 0,
-            "canone": 53142583,
+            "canone": 53696467,
             "recupero-imu": 40875684,
-            "recupero-tari": 30555359
+            "recupero-tari": 30613102
           }
         },
         {
           "nome": "Piazza Armerina",
           "istat": "086014",
           "popolazione": 20619,
-          "totaleCentesimi": 2823414553,
-          "propriCentesimi": 1840257901,
+          "totaleCentesimi": 2852293587,
+          "propriCentesimi": 1957867284,
           "recuperoEvasioneCentesimi": 32580327,
           "gruppi": {
-            "imu": 224407421,
-            "tari": 168421196,
-            "irpef": 165142637,
-            "altriTributi": 7330426,
+            "imu": 224436221,
+            "tari": 193463609,
+            "irpef": 165814324,
+            "altriTributi": 7394326,
             "perequativi": 239332763,
             "stato": 91370440,
-            "regione": 291359622,
+            "regione": 295995138,
             "altriTrasferimenti": 0,
-            "extratributarie": 101134106,
-            "capitale": 551759290,
+            "extratributarie": 102816404,
+            "capitale": 637244059,
             "debito": 0
           },
           "vociConfronto": {
@@ -1858,27 +1858,27 @@
           "nome": "Vittoria",
           "istat": "088012",
           "popolazione": 64649,
-          "totaleCentesimi": 8027156552,
-          "propriCentesimi": 6953950163,
-          "recuperoEvasioneCentesimi": 199095352,
+          "totaleCentesimi": 8126984656,
+          "propriCentesimi": 7142492670,
+          "recuperoEvasioneCentesimi": 200518646,
           "gruppi": {
-            "imu": 781035178,
-            "tari": 734410581,
-            "irpef": 369642428,
+            "imu": 782542672,
+            "tari": 734459589,
+            "irpef": 370185782,
             "altriTributi": 0,
             "perequativi": 776572374,
-            "stato": 690855970,
-            "regione": 622728872,
+            "stato": 696173470,
+            "regione": 715438031,
             "altriTrasferimenti": 0,
-            "extratributarie": 946001615,
-            "capitale": 1896842920,
+            "extratributarie": 954417607,
+            "capitale": 1976842920,
             "debito": 135860225
           },
           "vociConfronto": {
             "sanzioni": 124931722,
             "sanzioni-strada": 118095000,
-            "canone": 125909554,
-            "recupero-imu": 160129064,
+            "canone": 130531576,
+            "recupero-imu": 161552358,
             "recupero-tari": 38966288
           }
         },
@@ -1886,25 +1886,25 @@
           "nome": "Modica",
           "istat": "088006",
           "popolazione": 53485,
-          "totaleCentesimi": 9386087856,
-          "propriCentesimi": 4738688168,
+          "totaleCentesimi": 9529305383,
+          "propriCentesimi": 4772081525,
           "recuperoEvasioneCentesimi": 2170878,
           "gruppi": {
-            "imu": 636384367,
-            "tari": 585809706,
-            "irpef": 448206262,
+            "imu": 636499192,
+            "tari": 587577337,
+            "irpef": 448981913,
             "altriTributi": 69514800,
             "perequativi": 742275587,
-            "stato": 461020594,
-            "regione": 714107376,
+            "stato": 471930411,
+            "regione": 723448110,
             "altriTrasferimenti": 11108080,
-            "extratributarie": 193733455,
-            "capitale": 876527941,
+            "extratributarie": 198193689,
+            "capitale": 882552406,
             "debito": 0
           },
           "vociConfronto": {
-            "sanzioni": 38761157,
-            "sanzioni-strada": 25014506,
+            "sanzioni": 39532615,
+            "sanzioni-strada": 25255024,
             "canone": 4675800,
             "recupero-imu": 2170878,
             "recupero-tari": 0
@@ -1914,28 +1914,28 @@
           "nome": "Augusta",
           "istat": "089001",
           "popolazione": 34703,
-          "totaleCentesimi": 5762925921,
-          "propriCentesimi": 4737403108,
-          "recuperoEvasioneCentesimi": 135564482,
+          "totaleCentesimi": 5903987450,
+          "propriCentesimi": 4778458552,
+          "recuperoEvasioneCentesimi": 142916881,
           "gruppi": {
-            "imu": 743539919,
-            "tari": 674995955,
-            "irpef": 363071540,
-            "altriTributi": 414712167,
+            "imu": 750847718,
+            "tari": 691727605,
+            "irpef": 363759017,
+            "altriTributi": 414744367,
             "perequativi": 0,
             "stato": 246645091,
             "regione": 671175687,
             "altriTrasferimenti": 0,
-            "extratributarie": 436784672,
-            "capitale": 1186478077,
+            "extratributarie": 451480862,
+            "capitale": 1188078205,
             "debito": 0
           },
           "vociConfronto": {
-            "sanzioni": 49008599,
-            "sanzioni-strada": 27477654,
-            "canone": 47405011,
-            "recupero-imu": 111311960,
-            "recupero-tari": 20037289
+            "sanzioni": 50611479,
+            "sanzioni-strada": 28117463,
+            "canone": 47773769,
+            "recupero-imu": 118406086,
+            "recupero-tari": 20295562
           }
         }
       ]
