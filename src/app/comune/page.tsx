@@ -6,7 +6,7 @@ import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
-import { data, euro, euroCompatto, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "@/lib/format";
+import { data, euro, euroCompatto, euroMln, finoAlMese, nomeMese, numero, percentuale, percentualeConSegno } from "@/lib/format";
 import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { adesione } from "@/lib/controlli-appalti";
@@ -422,7 +422,6 @@ function Cassa() {
   const sv = voci.anni
     .map((a) => speseSenzaVoce(a as unknown as Parameters<typeof speseSenzaVoce>[0]))
     .filter((x): x is NonNullable<typeof x> => x !== null);
-  const fino = (a: { completo: boolean; ultimoMese: number | null }) => (a.completo || !a.ultimoMese ? "" : ` (gen-${nomeMese(a.ultimoMese).slice(0, 3)})`);
   return (
     <section className="section" id="cassa">
       <div className="section-head">
@@ -449,7 +448,7 @@ function Cassa() {
               <tr key={a.anno}>
                 <td>
                   {a.anno}
-                  {fino(a)}
+                  {finoAlMese(a)}
                 </td>
                 <td className="n">{euro(a.anticipazioniRicevute)}</td>
                 <td className="n">{euro(a.anticipazioniRestituite)}</td>
@@ -923,7 +922,7 @@ function Sanzioni() {
               <tr key={r.anno}>
                 <td>
                   {r.anno}
-                  {!r.completo && ` (fino a ${nomeMese(r.ultimoMese)})`}
+                  {finoAlMese(r)}
                 </td>
                 <td className="n">{euro(r.euro)}</td>
                 <td className="n">{euro(r.perAbitante, true)}</td>
@@ -974,7 +973,7 @@ function EntrateSparite() {
               {sp.successivo && (
                 <th scope="col" className="n">
                   {sp.successivo.anno}
-                  {!sp.successivo.completo && ` (fino a ${nomeMese(sp.successivo.ultimoMese)})`}
+                  {finoAlMese(sp.successivo)}
                 </th>
               )}
             </tr>

@@ -210,7 +210,8 @@ function siopeYear(kind, rel) {
     file: f,
     anno: d.year,
     ultimoMese: d.latestMonth,
-    completo: d.latestMonth === 12,
+    // L'anno in corso non è mai completo, anche se ci sono già movimenti di dicembre.
+    completo: d.latestMonth === 12 && d.year < Number(generatedAt.slice(0, 4)),
     tipo: kind,
     citta: decode(pick(CITTA.nome), CITTA.nome),
     confronto: CONFRONTO.map((c) => decode(pick(c.nome), c.nome)),

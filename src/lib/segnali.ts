@@ -5,7 +5,7 @@
 // Funzione pura: riceve i dati già caricati, così i test la eseguono con Node.
 
 import { calcolaScontrino, mediana, titolo, totaleProprio, type EnteSiope, type EnteVoci, type IdGruppo } from "./conti.ts";
-import { data, euro, euroMln, nomeMese, numero, percentuale, percentualeConSegno } from "./format.ts";
+import { data, euro, euroMln, finoAlMese, numero, percentuale, percentualeConSegno } from "./format.ts";
 import { nonComunicati, type DatiIncarichi } from "./incarichi.ts";
 import { direttiSopraSoglia, direttiStessoCup, direttiStessoOperatore, gareConUnaOfferta, REGOLE_CONTROLLI, type AggiudicazioneControllo, type GruppoDiretti } from "./controlli-appalti.ts";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO, type RegistroDebiti } from "./debiti-fuori-bilancio.ts";
@@ -297,8 +297,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
     const ricevute = conAnticipazioni.reduce((a, c) => a + c.anticipazioniRicevute, 0);
     const restituite = conAnticipazioni.reduce((a, c) => a + c.anticipazioniRestituite, 0);
     const ult = conAnticipazioni.at(-1)!;
-    const fino = (c: (typeof cassa)[number]) => (c.completo || !c.ultimoMese ? "" : ` (fino a ${nomeMese(c.ultimoMese)})`);
-    const anniTesto = conAnticipazioni.map((c) => `${c.anno}${fino(c)}`).join(" e nel ");
+    const anniTesto = conAnticipazioni.map((c) => `${c.anno}${finoAlMese(c)}`).join(" e nel ");
     out.push({
       id: "anticipazioni-tesoreria",
       area: "Debiti",
@@ -320,7 +319,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
       id: "incassi-da-regolarizzare",
       area: "Entrate",
       titolo: "Molti incassi non sono ancora attribuiti a una voce di bilancio",
-      dato: `${euroMln(reg.daRegolarizzare)} da regolarizzare nel ${reg.anno}${reg.completo || !reg.ultimoMese ? "" : ` (fino a ${nomeMese(reg.ultimoMese)})`}, il ${percentuale(reg.quotaRegolarizzare, 1)} degli incassi`,
+      dato: `${euroMln(reg.daRegolarizzare)} da regolarizzare nel ${reg.anno}${finoAlMese(reg)}, il ${percentuale(reg.quotaRegolarizzare, 1)} degli incassi`,
       confronto: `mediana dei Comuni di confronto ${percentuale(reg.medianaRegolarizzare, 1)} (soglia: ${REGOLE_CONTI.quotaRegolarizzare}% e ${REGOLE_CONTI.multiploRegolarizzare} volte la mediana)`,
       spiegazione:
         "Quando arriva un incasso, il Comune deve dire a quale entrata corrisponde (tributi, trasferimenti, multe...). Finché non lo fa non si sa da dove vengono quei soldi, e anche i conti di questo sito sono meno completi.",
@@ -508,7 +507,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
     const sanz = entrataConfrontata(d.entrate.anni, "sanzioni").at(-1);
     if (sanz && sanz.multiplo >= REGOLE_ENTRATE.multiploSanzioni) {
       const strada = entrataConfrontata(d.entrate.anni, "sanzioni-strada").find((x) => x.anno === sanz.anno);
-      const periodo = sanz.completo ? `nel ${sanz.anno}` : `nel ${sanz.anno} (fino a ${nomeMese(sanz.ultimoMese)})`;
+      const periodo = `nel ${sanz.anno}${finoAlMese(sanz)}`;
       out.push({
         id: "sanzioni-alte",
         area: "Entrate",

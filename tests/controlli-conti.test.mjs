@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cassaTesoreria, debitoNonComunicato, speseSenzaVoce } from "../src/lib/controlli-conti.ts";
+import { finoAlMese } from "../src/lib/format.ts";
 import { terreniNonUtilizzati } from "../src/lib/patrimonio.ts";
 import { progettiSenzaAppalto } from "../src/lib/controlli-appalti.ts";
 
@@ -39,11 +40,13 @@ test("cassa: anticipazioni ricevute e restituite, incassi da regolarizzare sui d
   const a25 = c.find((x) => x.anno === 2025);
   const a26 = c.find((x) => x.anno === 2026);
   assert.equal(a25.anticipazioniRicevute, 858091.46);
-  assert.equal(a26.anticipazioniRicevute, 322923.6);
-  assert.equal(a26.anticipazioniRestituite, 1181015.06);
-  assert.equal(Math.round(a26.quotaRegolarizzare * 10) / 10, 17.6);
-  assert.equal(Math.round(a26.medianaRegolarizzare * 10) / 10, 3.9);
-  assert.equal(a26.regolarizzareSopraSoglia, true);
+  // Il 2026 cresce a ogni aggiornamento: si controlla il calcolo, non il numero del giorno.
+  assert.ok(a26.anticipazioniRicevute >= 322923.6);
+  assert.ok(a26.anticipazioniRestituite >= 1181015.06);
+  const inc26 = load("siope").anni.find((a) => a.anno === 2026 && a.tipo === "incassi").citta;
+  const daReg = inc26.perTitolo.find((t) => t.codice === "0").centesimi;
+  assert.equal(a26.daRegolarizzare, daReg / 100);
+  assert.ok(Math.abs(a26.quotaRegolarizzare - (daReg * 100) / inc26.totaleCentesimi) < 1e-6);
   assert.equal(a25.regolarizzareSopraSoglia, false);
 });
 
@@ -76,4 +79,15 @@ test("PNRR: progetti del Comune in corso senza aggiudicazioni con il loro CUP", 
   const reali = progettiSenzaAppalto(load("pnrr").progetti, load("appalti").aggiudicazioni, (s) => s.toUpperCase().startsWith(`COMUNE DI ${CITTA.nome.toUpperCase()}`));
   assert.equal(reali.length, 5);
   assert.ok(reali.some((x) => x.cup === "B25F21000560001"));
+});
+
+test("siope.json: un anno è completo solo quando è finito", () => {
+  const { anni, generato } = load("siope");
+  for (const a of anni) if (a.completo) assert.ok(a.anno < Number(generato.slice(0, 4)), `${a.anno} non è ancora chiuso`);
+});
+
+test("finoAlMese: a dicembre l'anno è ancora in corso", () => {
+  assert.equal(finoAlMese({ completo: false, ultimoMese: 9 }), " (fino a settembre)");
+  assert.equal(finoAlMese({ completo: false, ultimoMese: 12 }), " (anno in corso)");
+  assert.equal(finoAlMese({ completo: true, ultimoMese: 12 }), "");
 });
