@@ -8,8 +8,38 @@
       "cambiamenti": [
         {
           "area": "Dati",
+          "testo": "Da dove arrivano i soldi: incassi per voce: ora il periodo è «2024, 2025, 2026 (anno in corso, dati pubblicati il 19/12/2026)».",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
           "testo": "Rifiuti: raccolta differenziata e costo del servizio: ora il periodo è «2023, 2024, 2025».",
           "link": "/dati"
+        },
+        {
+          "area": "Dati",
+          "testo": "Per cosa paga il Comune: pagamenti per voce economica: ora il periodo è «2024, 2025, 2026 (anno in corso, dati pubblicati il 19/12/2026)».",
+          "link": "/dati"
+        },
+        {
+          "area": "Il Comune",
+          "testo": "Pagamenti 2026: +18,3 mln €, ora 56,5 mln €.",
+          "link": "/comune"
+        },
+        {
+          "area": "Il Comune",
+          "testo": "Incassi 2026: +17,9 mln €, ora 66,2 mln €.",
+          "link": "/comune"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Il Comune è ricorso all'anticipazione di cassa del tesoriere: ora 1,2 mln € di anticipazioni ricevute e 1,2 mln € restituite nel 2025 e nel 2026 (anno in corso) (prima 1,2 mln € di anticipazioni ricevute e 1,2 mln € restituite nel 2025 e nel 2026 (fino a settembre)).",
+          "link": "/cosa-non-va/anticipazioni-tesoreria"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Molti incassi non sono ancora attribuiti a una voce di bilancio: ora 8,8 mln € da regolarizzare nel 2026 (anno in corso), il 13,3% degli incassi (prima 8,5 mln € da regolarizzare nel 2026 (fino a settembre), il 17,6% degli incassi).",
+          "link": "/cosa-non-va/incassi-da-regolarizzare"
         }
       ]
     },
