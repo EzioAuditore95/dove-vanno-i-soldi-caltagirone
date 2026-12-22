@@ -13,6 +13,18 @@
     "pagamenti": {
       "esito": "ok",
       "dal": "2026-12-14"
+    },
+    "anac": {
+      "esito": "non-aggiornato",
+      "dal": "2026-12-22"
+    },
+    "amministratori": {
+      "esito": "ok",
+      "dal": "2026-12-22"
+    },
+    "perlapa": {
+      "esito": "ok",
+      "dal": "2026-12-22"
     }
   }
 }

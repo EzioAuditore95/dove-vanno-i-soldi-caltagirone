@@ -12,14 +12,14 @@
   ],
   "estratto": {
     "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
-    "commit": "b1e2f653daf995bd7991104085a123d4a134c96f",
+    "commit": "0f589cef6f91e40a17f617b78b74447098c2bb42",
     "file": [
       {
         "percorso": "src/data/generated/integrated/rows/mim-scuole-statali-comuni.part-*.jsonl.gz"
       }
     ]
   },
-  "generato": "2026-12-22T13:00:18.114Z",
+  "generato": "2026-12-22T13:32:55.368Z",
   "annoScolastico": "2026/27",
   "sedi": 40
 }
