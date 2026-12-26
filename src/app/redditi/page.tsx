@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { FASCE_REDDITO, FONTI_REDDITO, irpef, redditoMedio } from "@/lib/dati";
+import { LineChart } from "@/components/line-chart";
+import { fasceEta } from "@/lib/eta";
+import { eta, FASCE_REDDITO, FONTI_REDDITO, irpef, redditoMedio } from "@/lib/dati";
 import { euro, euroCompatto, numero, percentuale } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
 import { Spiega } from "@/components/spiega";
@@ -88,6 +90,68 @@ export default function RedditiPage() {
         </div>
         <Fonte dataset={irpef} />
       </section>
+
+      <Eta />
     </div>
+  );
+}
+
+/** L'età di chi vive in città: spiega una parte dei bisogni e della spesa. */
+function Eta() {
+  const i = eta.anni.length - 1;
+  const oggi = fasceEta(eta.citta, i);
+  const allora = fasceEta(eta.citta, 0);
+  const primo = eta.anni[0];
+  const ultimo = eta.anni[i];
+  const enti = [eta.citta, ...eta.confronto].sort((a, b) => b.vecchiaia[i] - a.vecchiaia[i]);
+  return (
+    <section className="section" id="eta">
+      <div className="section-head">
+        <h2>L&apos;età della popolazione</h2>
+        <p>
+          Alla fine del {ultimo} a {CITTA.nome} c&apos;erano <strong>{numero(Math.round(eta.citta.vecchiaia[i]))} persone di 65 anni e più ogni 100 ragazzi</strong> fino a 14 anni. Nel {primo} erano{" "}
+          {numero(Math.round(eta.citta.vecchiaia[0]))}. È l&apos;<Spiega id="indice-vecchiaia">indice di vecchiaia</Spiega>: aiuta a capire di quali servizi c&apos;è più bisogno.
+        </p>
+      </div>
+      <div className="grid-2">
+        <div className="panel">
+          <p className="panel-title">Anziani ogni 100 ragazzi, {primo}-{ultimo}</p>
+          <LineChart
+            label={`Indice di vecchiaia a ${CITTA.nome} dal ${primo} al ${ultimo}`}
+            punti={eta.anni.map((a, k) => ({ x: a, y: eta.citta.vecchiaia[k], display: `${numero(Math.round(eta.citta.vecchiaia[k]))} ogni 100` }))}
+          />
+          <p className="panel-title" style={{ marginTop: 28 }}>Ogni 100 abitanti, {ultimo}</p>
+          <BarList
+            label={`Abitanti per fascia di età, ${ultimo}`}
+            max={100}
+            items={(
+              [
+                ["ragazzi", "Fino a 14 anni"],
+                ["adulti", "Da 15 a 64 anni"],
+                ["anziani", "65 anni e più"],
+              ] as const
+            ).map(([k, nome]) => ({ id: k, label: nome, value: oggi[k], display: numero(Math.round(oggi[k])), sub: `nel ${primo}: ${numero(Math.round(allora[k]))}` }))}
+          />
+        </div>
+        <div className="panel">
+          <p className="panel-title">Il confronto, {ultimo}</p>
+          <BarList
+            label={`Indice di vecchiaia nei Comuni di confronto, ${ultimo}`}
+            items={[
+              ...enti.map((e) => ({
+                id: e.istat,
+                label: e.istat === CITTA.istat ? <strong>{e.nome}</strong> : e.nome,
+                value: e.vecchiaia[i],
+                display: numero(Math.round(e.vecchiaia[i])),
+                alt: e.istat !== CITTA.istat,
+              })),
+              { id: "regione", label: `Comune mediano, ${CITTA.regione}`, value: eta.regione.vecchiaia[i], display: numero(Math.round(eta.regione.vecchiaia[i])), alt: true },
+              { id: "italia", label: "Comune mediano, Italia", value: eta.italia.vecchiaia[i], display: numero(Math.round(eta.italia.vecchiaia[i])), alt: true },
+            ]}
+          />
+        </div>
+      </div>
+      <Fonte dataset={eta} />
+    </section>
   );
 }

@@ -3,7 +3,7 @@
 // ([{chiave, titolo, corpo}]). Il workflow promemoria.yml apre una issue per
 // ognuno, se non ne esiste già una con la stessa etichetta.
 //
-// Uso:  node scripts/promemoria.mjs [--data AAAA-MM-GG] [--senza-rete]
+// Uso:  node scripts/promemoria.mjs [--data AAAA-MM-GG]
 import { readFileSync, readdirSync } from "node:fs";
 import { calcolaPromemoria } from "../src/lib/promemoria.ts";
 import { ANNO_FISCALE } from "../src/lib/regole-fiscali.ts";
@@ -30,15 +30,5 @@ for (const f of ["rendiconto-verifica", "incarichi-legali", "atti-verifica"]) {
   curati.push({ id: `registro/${f}`, titolo: r.titolo, prossimoControllo: r.prossimoControllo });
 }
 
-async function openBdap() {
-  if (process.argv.includes("--senza-rete")) return null;
-  try {
-    const r = await fetch("https://openbdap.rgs.mef.gov.it/", { signal: AbortSignal.timeout(30_000), headers: { "user-agent": "Mozilla/5.0" } });
-    return r.ok ? await r.text() : null;
-  } catch {
-    return null;
-  }
-}
-
-const promemoria = calcolaPromemoria({ oggi, annoFiscale: ANNO_FISCALE, curati, openBdap: await openBdap() });
+const promemoria = calcolaPromemoria({ oggi, annoFiscale: ANNO_FISCALE, curati });
 process.stdout.write(JSON.stringify(promemoria, null, 2) + "\n");

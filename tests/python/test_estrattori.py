@@ -30,6 +30,8 @@ pagamenti = carica("estrai-pagamenti")
 anac = carica("estrai-appalti-anac")
 amm = carica("estrai-amministratori")
 inc = carica("estrai-incarichi")
+rend = carica("estrai-rendiconti")
+mappa = carica("estrai-mappa-comuni")
 
 
 class SiopeTest(unittest.TestCase):
@@ -227,6 +229,69 @@ class AnacTest(unittest.TestCase):
 
     def test_mesi_indietro(self):
         self.assertEqual(anac.mesi_indietro("2026-02", 3), ["2026-02", "2026-01", "2025-12", "2025-11"])
+
+
+class MappaComuniTest(unittest.TestCase):
+    def contratti(self, top, rest):
+        return {"n": 5, "abroad": 1, "unknown": 2, "several": 3, "top": top, "rest": rest}
+
+    def test_sede_in_citta(self):
+        r = mappa.riepilogo_contratti(self.contratti([[7, 100, 2], [4, 50, 1]], [3, 25, 2]), 4)
+        self.assertEqual((r["localizzatoEuro"], r["inCittaEuro"], r["inCittaContratti"]), (175, 50, 1))
+
+    def test_citta_assente(self):
+        self.assertEqual(mappa.riepilogo_contratti(self.contratti([[7, 100, 2]], [0, 0, 0]), 4)["inCittaEuro"], 0)
+        # Con luoghi minori sommati insieme non si può dire che in città sia zero.
+        self.assertIsNone(mappa.riepilogo_contratti(self.contratti([[7, 100, 2]], [3, 25, 2]), 4))
+        self.assertIsNone(mappa.riepilogo_contratti(None, 4))
+
+
+class RendicontiTest(unittest.TestCase):
+    BASE = {"Esercizio Finanziario": "2025", "Codice Tipologia Soggetto": "ELCOMU", "Codice Regione": "19", "Codice Provincia": "87", "Codice Comune": "11"}
+
+    def flusso(self, righe):
+        testa = list(dict.fromkeys(k for r in righe for k in r))
+        out = io.StringIO()
+        w = csv.writer(out, delimiter=";", lineterminator="\n")
+        w.writerow(testa)
+        w.writerows([r.get(k, "") for k in testa] for r in righe)
+        return io.StringIO(out.getvalue())
+
+    def entrata(self, titolo, tipologia, categoria, acc, comp, res="", **altro):
+        return {**self.BASE, "Codice Titolo Entrata Arconet": titolo, "Cod Tipologia Entrata Arconet": tipologia, "Cod Categoria Entrata Arconet": categoria,
+                "Accertamenti": acc, "Riscossioni in C/Residui": res, "Riscossioni in C/Competenza": comp, **altro}
+
+    def test_entrate(self):
+        e = rend.leggi_entrate(self.flusso([
+            self.entrata("01", "0101", "51", "100.10", "50", "7"),
+            self.entrata("01", "0101", "61", "10", "5"),
+            self.entrata("03", "0200", "02", "20", "2"),
+            self.entrata("04", "0200", "02", "999", "999"),  # stesso codice, altro titolo: non sono multe
+            self.entrata("01", "0101", "06", "1", "1", **{"Codice Tipologia Soggetto": "ELPROV"}),
+        ]), 2025)
+        r = rend.riscossione(e["087011"]["voci"])
+        self.assertEqual(r["tari"], {"accertatoCentesimi": 11010, "riscossoCentesimi": 5500, "arretratiCentesimi": 700})
+        self.assertEqual(r["multe"]["accertatoCentesimi"], 2000)
+        self.assertIsNone(r["imu"])  # senza accertato la voce manca, non vale zero
+
+    def test_anno_sbagliato(self):
+        with self.assertRaises(ValueError):
+            rend.leggi_entrate(self.flusso([self.entrata("01", "0101", "06", "1", "1")]), 2024)
+
+    def test_spese(self):
+        def spesa(programma, titolo, impegni):
+            return {**self.BASE, "Codice Missione Arconet": "09", "Desc Missione Arconet": "Ambiente", "Codice Programma Arconet": programma,
+                    "Desc Programma Arconet": "P" + programma, "Codice Titolo Spese Arconet": titolo, "Impegni": impegni}
+        enti, nomi = rend.leggi_spese(self.flusso([spesa("03", "01", "70.5"), spesa("03", "02", "10"), spesa("02", "02", "5"), spesa("04", "01", "")]), 2025, {"087011"})
+        m = enti["087011"][0]
+        self.assertEqual((m["impegniCentesimi"], m["correnteCentesimi"], m["investimentiCentesimi"]), (8550, 7050, 1500))
+        self.assertEqual([p["codice"] for p in m["programmi"]], ["02", "03"])
+        self.assertEqual(nomi, {"09": "Ambiente"})
+
+    def test_nomi_puliti(self):
+        self.assertEqual(rend.pulito("Servizi istituzionali,  generali e di gestione"), "Servizi istituzionali, generali e di gestione")
+        self.assertEqual(rend.pulito("Tutela delle attivita' culturali"), "Tutela delle attività culturali")
+        self.assertEqual(rend.pulito("Tutela dell'ambiente"), "Tutela dell'ambiente")
 
 
 class TestAmministratori(unittest.TestCase):

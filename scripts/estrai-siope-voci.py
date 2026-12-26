@@ -4,8 +4,8 @@
 Scrive src/data/comune/voci.json.
 
 Sostituisce OpenCivitas, che per la Sicilia non esiste (copre solo le Regioni
-a statuto ordinario). Quando il catalogo open data OpenBDAP tornerà
-disponibile si potrà aggiungere la spesa per missione dai rendiconti.
+a statuto ordinario). La spesa per missione
+dei rendiconti la legge scripts/estrai-rendiconti.py.
 
 Uso:  python3 -I scripts/estrai-siope-voci.py
 I file open data SIOPE (circa 80 MB compressi per anno) restano in .cache/siope/.

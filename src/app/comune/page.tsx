@@ -16,6 +16,10 @@ import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE } from "@/lib/contro
 import { attiVerifica } from "@/lib/dati";
 import { appalti } from "@/lib/dati";
 import { rendiconto } from "@/lib/dati";
+import { abitantiPerIstat, rendiconti } from "@/lib/dati";
+import { CHI_PAGA, CHI_VIENE_PAGATO, incassiPerControparte, pagamentiPerControparte, totaleFlussi, type Controparte } from "@/lib/flussi";
+import { FlussoSoldi } from "@/components/flusso-soldi";
+import { quota, quoteIncassate, spesaPerSettore, totaleRiscossione } from "@/lib/rendiconti-bdap";
 import { parametriDeficitari, recuperoEvasione, riscossioneFerma, variazioneSpesa } from "@/lib/rendiconto";
 
 export const metadata: Metadata = {
@@ -102,12 +106,15 @@ export default function ComunePage() {
           ["sanzioni", "Multe e sanzioni"],
           ["entrate-sparite", "Entrate quasi sparite"],
           ["voci", "Spese voce per voce"],
+          ["soldi-in-movimento", "Chi paga il Comune e chi viene pagato"],
+          ["settori", "Spesa per settore"],
           ["cassa", "Cassa e voci da chiarire"],
           ["energia", "Energia elettrica"],
           ["voci-confrontate", "Assistenza in strutture e pulizie"],
           ["dissesto", "Il dissesto"],
           ["debiti-fuori-bilancio", "Debiti fuori bilancio"],
           ["rendiconto", `Il rendiconto ${rendiconto.anno}`],
+          ["quota-incassata", "Quanto si incassa di IMU, TARI e multe"],
           ["riscossione", "Riscossione e TARI"],
           ["partecipate", "Le società partecipate"],
           ["concessioni", "Concessioni di lunga durata"],
@@ -179,6 +186,8 @@ export default function ComunePage() {
         <Fonte dataset={siope} />
       </section>
 
+      <SoldiInMovimento />
+
       <Entrate />
 
       <Sanzioni />
@@ -186,6 +195,8 @@ export default function ComunePage() {
       <EntrateSparite />
 
       <Voci />
+
+      <Settori />
 
       <Cassa />
 
@@ -199,6 +210,8 @@ export default function ComunePage() {
 
       <Rendiconto />
 
+      <QuotaIncassata />
+
       <Riscossione />
 
       <Partecipate />
@@ -211,6 +224,123 @@ export default function ComunePage() {
     </div>
   );
 }
+
+/** Chi paga il Comune e chi viene pagato, nell'ultimo anno intero in cui ci sono sia gli incassi sia i pagamenti. */
+function SoldiInMovimento() {
+  const anni = entrate.anni.flatMap((e) => {
+    const v = voci.anni.find((x) => x.anno === e.anno);
+    return v ? [{ anno: e.anno, completo: e.completo && v.completo, entrano: incassiPerControparte(e), escono: pagamentiPerControparte(v) }] : [];
+  });
+  const ult = anni.filter((a) => a.completo).at(-1);
+  if (!ult) return null;
+  const elenco = (gruppi: readonly Controparte[], flussi: { id: string; centesimi: number }[]) => {
+    const totale = totaleFlussi(flussi);
+    return gruppi
+      .map((g) => ({ ...g, centesimi: flussi.find((f) => f.id === g.id)?.centesimi ?? 0 }))
+      .filter((g) => g.centesimi > 0)
+      .map((g) => ({ ...g, quota: (g.centesimi / totale) * 100 }))
+      .sort((a, b) => Number(a.id === "altro") - Number(b.id === "altro") || b.centesimi - a.centesimi);
+  };
+  const entrano = elenco(CHI_PAGA, ult.entrano);
+  const escono = elenco(CHI_VIENE_PAGATO, ult.escono);
+  // Nel disegno le voci sotto l'1,5% diventano righe illeggibili: stanno insieme in «Altro».
+  const nastri = (righe: typeof entrano, alt: boolean) => {
+    const grandi = righe.filter((r) => r.quota >= 1.5 && r.id !== "altro");
+    const resto = righe.filter((r) => !grandi.includes(r)).reduce((t, r) => t + r.centesimi, 0);
+    return [...grandi.map((r) => ({ id: r.id, nome: BREVI[r.id] ?? r.nome, valore: r.centesimi / 100, alt })), ...(resto > 0 ? [{ id: "altro", nome: "Altro", valore: resto / 100, alt }] : [])];
+  };
+  const barre = (righe: typeof entrano, alt: boolean) =>
+    righe.map((r) => ({ id: r.id, label: r.nome, value: r.centesimi / 100, display: `${euroCompatto(r.centesimi / 100)} · ${percentuale(r.quota)}`, sub: r.spiegazione, alt }));
+  const pubblici = entrano.filter((r) => r.id === "stato" || r.id === "regione").reduce((t, r) => t + r.quota, 0);
+  const fornitori = escono.find((r) => r.id === "fornitori");
+  const righeAnni = (gruppi: readonly Controparte[], lato: "entrano" | "escono", freccia: string) =>
+    gruppi
+      .map((g) => ({ ...g, valori: anni.map((a) => a[lato].find((f) => f.id === g.id)?.centesimi ?? 0) }))
+      .filter((g) => g.valori.some((v) => v > 0))
+      .map((g) => (
+        <tr key={`${lato}-${g.id}`}>
+          <td>
+            {freccia} {g.nome}
+          </td>
+          {g.valori.map((v, i) => (
+            <td key={anni[i].anno} className="n">
+              {euroMln(v / 100)}
+            </td>
+          ))}
+        </tr>
+      ));
+
+  return (
+    <section className="section" id="soldi-in-movimento">
+      <div className="section-head">
+        <h2>Chi paga il Comune e chi viene pagato</h2>
+        <p>
+          Gli stessi soldi delle altre sezioni, letti per chi li dà e chi li riceve. Nel {ult.anno} Stato e Regione hanno messo <strong>{numero(Math.round(pubblici))} euro ogni 100</strong>{" "}
+          incassati dal Comune{fornitori && <>, e {numero(Math.round(fornitori.quota))} euro ogni 100 pagati sono andati ai fornitori</>}. Sono esclusi i{" "}
+          <Spiega id="partite-di-giro">soldi di passaggio</Spiega>.
+        </p>
+      </div>
+      <div className="panel flusso-pannello">
+        <FlussoSoldi centro={`Il Comune, ${ult.anno}`} entrano={nastri(entrano, false)} escono={nastri(escono, true)} />
+      </div>
+      <div className="grid-2" style={{ marginTop: 16 }}>
+        <div className="panel">
+          <p className="panel-title">Chi paga il Comune, {ult.anno}</p>
+          <p className="note">In tutto {euroMln(totaleFlussi(ult.entrano) / 100)}.</p>
+          <BarList label={`Incassi del Comune per chi paga, ${ult.anno}`} items={barre(entrano, true)} />
+        </div>
+        <div className="panel">
+          <p className="panel-title">Chi viene pagato, {ult.anno}</p>
+          <p className="note">In tutto {euroMln(totaleFlussi(ult.escono) / 100)}.</p>
+          <BarList label={`Pagamenti del Comune per chi li riceve, ${ult.anno}`} items={barre(escono, false)} />
+        </div>
+      </div>
+      <details className="more" style={{ marginTop: 16 }}>
+        <summary>Gli stessi numeri anno per anno</summary>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Chi</th>
+                {anni.map((a) => (
+                  <th key={a.anno} scope="col" className="n">
+                    {a.anno}
+                    {!a.completo && " (in corso)"}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {righeAnni(CHI_PAGA, "entrano", "↓")}
+              {righeAnni(CHI_VIENE_PAGATO, "escono", "↑")}
+            </tbody>
+            <caption>↓ paga il Comune · ↑ viene pagato dal Comune.</caption>
+          </table>
+        </div>
+      </details>
+      <p className="note">
+        Incassi e pagamenti di un anno non coincidono: una parte dei soldi arriva o parte l&apos;anno dopo. In «Altro» tra i pagamenti ci sono anche le{" "}
+        <a href="#cassa">spese registrate senza una voce precisa</a>.
+      </p>
+      <Fonte dataset={voci} avvertenze={false} />
+    </section>
+  );
+}
+
+/** Nomi corti per il disegno. */
+const BREVI: Record<string, string> = {
+  stato: "Stato",
+  regione: "Regione",
+  tributi: "Tasse locali",
+  tariffe: "Servizi e multe",
+  patrimonio: "Vendite e permessi",
+  privati: "Privati",
+  ue: "Unione europea",
+  prestiti: "Prestiti",
+  fornitori: "Fornitori",
+  opere: "Opere e acquisti",
+  banche: "Banche",
+};
 
 /** Da dove arrivano i soldi: incassi SIOPE per voce, confronto con i Comuni simili e andamento dell'anno in corso. */
 function Entrate() {
@@ -832,6 +962,178 @@ function Partecipate() {
           </caption>
         </table>
       </div>
+    </section>
+  );
+}
+
+const quotaTesto = (n: number | null) => (n === null ? "—" : percentuale(n, 1));
+
+/** Spesa impegnata per settore (missioni del rendiconto), anno per anno e contro i Comuni simili. */
+function Settori() {
+  const s = spesaPerSettore(rendiconti, abitantiPerIstat);
+  const ultimo = rendiconti.anni.at(-1)!;
+  return (
+    <section className="section" id="settori">
+      <div className="section-head">
+        <h2>Spesa per settore</h2>
+        <p>
+          Quanto il Comune ha destinato a scuola, sociale, ambiente e agli altri settori, che nel bilancio si chiamano{" "}
+          <Spiega id="missioni">missioni</Spiega>. Nel {s.anno} ha impegnato <strong>{euroMln(s.totaleCentesimi / 100)}</strong>, compresi gli investimenti.
+          Un&apos;opera finanziata in un anno può far salire molto un settore solo per quell&apos;anno.
+        </p>
+      </div>
+      <div className="panel">
+        <p className="panel-title">I settori con più spesa, {s.anno}</p>
+        <p className="note">Settori da 100.000 € in su, con i due programmi più grandi.</p>
+        <BarList
+          label={`Spesa impegnata per settore nel ${s.anno}`}
+          items={s.settori
+            .filter((x) => x.centesimi >= 10_000_000)
+            .map((x) => ({
+              id: x.codice,
+              label: x.nome,
+              value: x.centesimi / 100,
+              display: euroCompatto(x.centesimi / 100),
+              sub: x.programmi
+                .slice(0, 2)
+                .map((p) => `${p.nome}: ${euroCompatto(p.impegniCentesimi / 100)}`)
+                .join(" · "),
+              alt: true,
+            }))}
+        />
+      </div>
+      <div className="table-wrap" tabIndex={0} style={{ marginTop: 16 }}>
+        <table>
+          <caption>
+            Spesa impegnata, in totale e per abitante. Comuni simili: <Spiega id="mediana">mediana</Spiega> per abitante di {s.confronto.join(", ")}.
+            {ultimo.senzaRendiconto.length > 0 && ` Senza rendiconto ${s.anno} in OpenBDAP: ${ultimo.senzaRendiconto.join(", ")}.`}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Settore</th>
+              {rendiconti.anni.map((a) => (
+                <th key={a.anno} scope="col" className="n">
+                  {a.anno}
+                </th>
+              ))}
+              <th scope="col" className="n">Per abitante {s.anno}</th>
+              <th scope="col" className="n">Comuni simili {s.anno}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.settori.map((x) => (
+              <tr key={x.codice}>
+                <td>{x.nome}</td>
+                {x.anni.map((a) => (
+                  <td key={a.anno} className="n">
+                    {euroCompatto(a.centesimi / 100)}
+                  </td>
+                ))}
+                <td className="n">{euro(x.perAbitante)}</td>
+                <td className="n">{x.mediana === null ? "—" : euro(x.mediana)}</td>
+              </tr>
+            ))}
+            <tr>
+              <td>
+                <strong>Totale</strong>
+              </td>
+              {s.totaliAnno.map((a) => (
+                <td key={a.anno} className="n">
+                  <strong>{euroMln(a.centesimi / 100)}</strong>
+                </td>
+              ))}
+              <td className="n">{euro(s.totaleCentesimi / 100 / abitantiPerIstat[ultimo.citta.istat])}</td>
+              <td className="n">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <Fonte dataset={rendiconti} />
+    </section>
+  );
+}
+
+/** Quanto il Comune incassa entro l'anno di ciò che accerta di IMU, TARI e multe. */
+function QuotaIncassata() {
+  const righe = quoteIncassate(rendiconti);
+  const ultimo = rendiconti.anni.at(-1)!;
+  const tot = righe.find((r) => r.id === "totale")!;
+  const mancante = tot.ultimo ? tot.ultimo.accertatoCentesimi - tot.ultimo.riscossoCentesimi : 0;
+  const enti = [ultimo.citta, ...ultimo.confronto]
+    .map((e) => ({ nome: e.nome, istat: e.istat, quota: quota(totaleRiscossione(e.riscossione)), complete: Object.values(e.riscossione).every(Boolean) }))
+    .filter((e) => e.quota !== null && e.complete)
+    .sort((a, b) => b.quota! - a.quota!);
+  return (
+    <section className="section" id="quota-incassata">
+      <div className="section-head">
+        <h2>Quanto si incassa di IMU, TARI e multe</h2>
+        <p>
+          Su 100 euro <Spiega id="accertato">accertati</Spiega> di IMU, TARI e multe nel {ultimo.anno}, il Comune ne ha incassati{" "}
+          <strong>{numero(Math.round(tot.anni.at(-1)!.quota ?? 0))}</strong> entro la fine dell&apos;anno. In tutti i Comuni della regione sono {numero(Math.round(tot.regione ?? 0))}, in
+          Italia {numero(Math.round(tot.italia ?? 0))}. Al 31 dicembre mancavano {euroMln(mancante / 100)}: una parte può arrivare negli anni dopo.
+        </p>
+      </div>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <caption>
+            Quota incassata nell&apos;anno. I confronti sono sul {ultimo.anno}. Comuni simili: <Spiega id="mediana">mediana</Spiega> delle quote. {ultimo.regione.nome} e Italia: tutto
+            l&apos;incassato diviso tutto l&apos;accertato di {numero(ultimo.regione.comuni)} e {numero(ultimo.italia.comuni)} Comuni.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Voce</th>
+              <th scope="col" className="n">Accertato {ultimo.anno}</th>
+              <th scope="col" className="n">Incassato nel {ultimo.anno}</th>
+              {rendiconti.anni.map((a) => (
+                <th key={a.anno} scope="col" className="n">
+                  Quota {a.anno}
+                </th>
+              ))}
+              <th scope="col" className="n">Comuni simili</th>
+              <th scope="col" className="n">{ultimo.regione.nome}</th>
+              <th scope="col" className="n">Italia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {righe.map((r) => (
+              <tr key={r.id}>
+                <td>{r.id === "totale" ? <strong>{r.nome}</strong> : r.nome}</td>
+                <td className="n">{r.ultimo ? euroMln(r.ultimo.accertatoCentesimi / 100) : "—"}</td>
+                <td className="n">{r.ultimo ? euroMln(r.ultimo.riscossoCentesimi / 100) : "—"}</td>
+                {r.anni.map((a) => (
+                  <td key={a.anno} className="n">
+                    {quotaTesto(a.quota)}
+                  </td>
+                ))}
+                <td className="n">{quotaTesto(r.mediana)}</td>
+                <td className="n">{quotaTesto(r.regione)}</td>
+                <td className="n">{quotaTesto(r.italia)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="panel" style={{ marginTop: 16 }}>
+        <p className="panel-title">IMU, TARI e multe insieme, {ultimo.anno}</p>
+        <BarList
+          label={`Quota incassata nell'anno di IMU, TARI e multe nel ${ultimo.anno}, ${CITTA.nome} e Comuni di confronto`}
+          max={100}
+          items={enti.map((e) => ({
+            id: e.istat,
+            label: e.istat === ultimo.citta.istat ? <strong>{e.nome}</strong> : e.nome,
+            value: e.quota!,
+            display: quotaTesto(e.quota),
+            alt: e.istat !== ultimo.citta.istat,
+          }))}
+        />
+        {ultimo.senzaRendiconto.length > 0 && (
+          <p className="note">
+            Senza rendiconto {ultimo.anno} in OpenBDAP: {ultimo.senzaRendiconto.join(", ")}.
+          </p>
+        )}
+      </div>
+      <p className="note">Domanda per il Comune: quanto di ciò che manca è ancora esigibile, e con quali azioni si sta recuperando?</p>
+      <Fonte dataset={rendiconti} avvertenze={false} />
     </section>
   );
 }

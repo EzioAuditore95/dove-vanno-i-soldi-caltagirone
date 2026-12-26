@@ -601,3 +601,15 @@ textarea.fb-input { resize: vertical; min-height: 160px; line-height: 1.5; }
 .fb-trappola { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .fb-esito strong { font-size: 18px; }
 .footer-feedback { font-size: 15px; color: var(--on-footer); }
+
+/* Soldi in movimento: nastri da chi paga il Comune a chi viene pagato. Sul telefono bastano gli elenchi. */
+.flusso { display: block; width: 100%; height: auto; }
+.flusso text { font-size: 15px; fill: var(--text-2); }
+.flusso .v { font-weight: 700; fill: var(--text); }
+.flusso .flusso-titolo { font-weight: 700; fill: var(--text); }
+.flusso-nastro { fill: var(--data-2); opacity: 0.28; }
+.flusso-nastro.alt { fill: var(--data); opacity: 0.22; }
+.flusso-nodo { fill: var(--data-2); }
+.flusso-nodo.alt { fill: var(--data); }
+.flusso-centro { fill: var(--text); }
+@media (max-width: 860px) { .flusso-pannello { display: none; } }

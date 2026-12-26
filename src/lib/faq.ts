@@ -180,6 +180,15 @@ export const FAQ: Gruppo[] = [
         ],
       },
       {
+        id: "accertato",
+        domanda: "Cosa vuol dire «accertato», e perché è diverso da «incassato»?",
+        risposta: [
+          "Una somma è accertata quando il Comune ha stabilito chi la deve e quanto: da quel momento è un suo credito e va scritta nel bilancio, anche se i soldi non sono ancora arrivati. È incassata, o riscossa, quando i soldi arrivano davvero.",
+          "La quota incassata nell'anno è il rapporto tra le due. Quello che manca al 31 dicembre diventa un arretrato: una parte arriva negli anni dopo, una parte può andare persa. Nel linguaggio dei bilanci l'accertamento non è l'avviso mandato a chi non ha pagato.",
+        ],
+        vedi: { href: "/comune#quota-incassata", testo: "Quanto si incassa di IMU, TARI e multe" },
+      },
+      {
         id: "recupero-evasione",
         domanda: "Cos'è il «recupero dell'evasione»?",
         risposta: [
@@ -200,6 +209,15 @@ export const FAQ: Gruppo[] = [
           "Da quel momento i debiti nati fino al 31 dicembre dell'anno prima del bilancio riequilibrato passano a un organismo straordinario di liquidazione (articolo 252), mentre il Comune riparte con un bilancio stabilmente riequilibrato. Per cinque anni le imposte e le tariffe locali restano al massimo consentito (articolo 251).",
         ],
         vedi: { href: "/comune#dissesto", testo: "Il dissesto: debiti e pagamenti" },
+      },
+      {
+        id: "missioni",
+        domanda: "Cosa sono le «missioni» e gli «impegni» del bilancio?",
+        risposta: [
+          "Le missioni sono i settori in cui la legge divide la spesa di tutti gli enti locali: istruzione, sociale, ambiente, trasporti e così via. Ogni missione è divisa in programmi, per esempio i rifiuti dentro l'ambiente.",
+          "Un impegno è una spesa decisa e vincolata: il Comune sa a chi deve pagare e quanto. Il pagamento può arrivare l'anno dopo, quindi gli impegni di un anno non coincidono con i pagamenti di cassa dello stesso anno.",
+        ],
+        vedi: { href: "/comune#settori", testo: "Spesa per settore" },
       },
       {
         id: "rendiconto",
@@ -350,6 +368,15 @@ export const FAQ: Gruppo[] = [
         vedi: { href: "/appalti", testo: "Appalti del Comune" },
       },
       {
+        id: "sede-legale",
+        domanda: "Cos'è la sede legale, e perché non dice tutto?",
+        risposta: [
+          "È l'indirizzo ufficiale di un'impresa, scritto nel registro delle imprese. Serve a capire dove si trova chi ha vinto un appalto.",
+          "Non dice dove si svolge il lavoro né chi ci lavora: un'impresa con sede in un'altra regione può assumere persone del posto. E il Comune non può scegliere un'impresa solo perché è della città: le regole sugli appalti vietano di favorirla.",
+        ],
+        vedi: { href: "/appalti#sede", testo: "Quanti appalti restano in città" },
+      },
+      {
         id: "affidamento-diretto",
         domanda: "Cos'è un «affidamento diretto»? È legale?",
         risposta: [
@@ -406,6 +433,15 @@ export const FAQ: Gruppo[] = [
           "L'IRPEF è l'imposta sul reddito delle persone fisiche. Si calcola a scaglioni: ogni fascia di reddito ha la sua aliquota, e quella più alta si applica solo alla parte di reddito che supera la soglia.",
           "Dall'imposta così calcolata (IRPEF lorda) si tolgono le detrazioni: per tipo di reddito (lavoro dipendente, pensione), per familiari a carico, per alcune spese. Gli oneri deducibili invece si tolgono prima, dal reddito.",
         ],
+      },
+      {
+        id: "indice-vecchiaia",
+        domanda: "Cos'è l'indice di vecchiaia?",
+        risposta: [
+          "È il numero di persone di 65 anni e più ogni 100 ragazzi fino a 14 anni. Sopra 100 gli anziani sono più dei ragazzi.",
+          "Conta per i soldi pubblici perché l'età cambia i bisogni: più assistenza e trasporti dove ci sono molti anziani, più nidi e scuole dove ci sono molti bambini.",
+        ],
+        vedi: { href: "/redditi#eta", testo: "L'età della popolazione" },
       },
       {
         id: "redditi-dichiarati",
@@ -558,7 +594,7 @@ export const FAQ: Gruppo[] = [
 export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Spesa: [["voce-economica", "voce economica"], ["cassa", "pagamenti di cassa"], ["mediana", "mediana"], ["comuni-simili", "Comuni simili"], ["fabbisogno-standard", "fabbisogno standard"], ["nac", "n.a.c."]],
   Debiti: [["debito-scaduto", "debito commerciale scaduto"], ["dissesto", "dissesto"], ["organismo-liquidazione", "gestione commissariale"], ["quota-capitale", "quota capitale e interessi"], ["anticipazione-tesoreria", "anticipazione di tesoreria"], ["debito-fuori-bilancio", "debito fuori bilancio"], ["ente-deficitario", "ente strutturalmente deficitario"]],
-  Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"], ["da-regolarizzare", "da regolarizzare"]],
+  Entrate: [["incassi-propri", "incassi propri"], ["partite-di-giro", "partite di giro"], ["cassa", "cassa"], ["recupero-evasione", "recupero dell'evasione"], ["accertato", "accertato e incassato"], ["da-regolarizzare", "da regolarizzare"]],
   PNRR: [["pnrr", "PNRR e ReGiS"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],
   Appalti: [["affidamento-diretto", "affidamento diretto"], ["frazionamento", "frazionamento"], ["aggiudicazione", "aggiudicazione e CIG"], ["cup", "CUP"], ["mediana", "mediana"]],
   "Fondi europei": [["coesione", "politiche di coesione"], ["soggetto-attuatore", "soggetto attuatore"], ["cup", "CUP"]],

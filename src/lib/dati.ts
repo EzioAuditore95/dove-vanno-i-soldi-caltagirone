@@ -10,6 +10,11 @@ import entrateJson from "@/data/comune/entrate.json";
 import pagamentiJson from "@/data/comune/pagamenti.json";
 import patrimonioJson from "@/data/comune/patrimonio.json";
 import rifiutiJson from "@/data/comune/rifiuti.json";
+import rendicontiJson from "@/data/comune/rendiconti.json";
+import sedeAppaltiJson from "@/data/comune/sede-appalti.json";
+import etaJson from "@/data/comune/eta.json";
+import type { Rendiconti } from "./rendiconti-bdap";
+import type { Indicatori } from "./eta";
 import amministratoriJson from "@/data/comune/amministratori.json";
 import incarichiJson from "@/data/comune/incarichi.json";
 import personaleJson from "@/data/comune/personale.json";
@@ -312,6 +317,30 @@ export const rifiuti = rifiutiJson as unknown as Dataset & {
   anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[];
 };
 
+// ------------------------------------------------------------------ Rendiconti (OpenBDAP)
+export const rendiconti = rendicontiJson as unknown as Dataset & Rendiconti;
+/** Abitanti per codice ISTAT, dall'ultimo anno intero degli incassi SIOPE. */
+export const abitantiPerIstat: Record<string, number> = Object.fromEntries([ultimoAnnoEntrate.citta, ...ultimoAnnoEntrate.confronto].map((e) => [e.istat, e.popolazione]));
+
+// ------------------------------------------------------------------ Sede delle imprese che vincono gli appalti (ANAC e Consip)
+export type SedeEnte = { nome: string; istat: string; contratti: number; localizzatoEuro: number; inCittaEuro: number; inCittaContratti: number; esteroEuro: number; sconosciutaEuro: number; piuVincitoriEuro: number };
+export type SedeAnno = {
+  anno: number;
+  citta: SedeEnte & { luoghi: { nome: string; istat: string; euro: number; contratti: number }[]; resto: { comuni: number; euro: number; contratti: number } };
+  confronto: SedeEnte[];
+  senzaDati: string[];
+};
+export const sedeAppalti = sedeAppaltiJson as unknown as Dataset & { anni: SedeAnno[] };
+
+// ------------------------------------------------------------------ Età della popolazione (ISTAT)
+export const eta = etaJson as unknown as Dataset & {
+  anni: number[];
+  citta: Indicatori & { nome: string; istat: string };
+  confronto: (Indicatori & { nome: string; istat: string })[];
+  regione: Indicatori & { comuni: number };
+  italia: Indicatori & { comuni: number };
+};
+
 // ------------------------------------------------------------------ Dissesto (curato a mano)
 export const dissesto = dissestoJson as unknown as Dataset & {
   curato: { aggiornato: string; prossimoControllo: string };
@@ -367,7 +396,7 @@ export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
 /** Proroghe, indennità, atti in regime di dissesto e transazioni, letti nel registro degli atti. */
 export const attiVerifica = attiVerificaJson as unknown as VerificaAtti;
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */

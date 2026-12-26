@@ -1,0 +1,540 @@
+{
+  "id": "sede-appalti",
+  "titolo": "Dove hanno sede le imprese che vincono gli appalti",
+  "fonte": {
+    "ente": "ANAC (contratti) e Consip (sede degli operatori economici), incrociati dal progetto DoveVannoINostriSoldi",
+    "url": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "licenza": "Dati ufficiali rielaborati: uso con citazione della fonte",
+    "periodo": "contratti pubblicati nel 2024 e nel 2025"
+  },
+  "avvertenze": [
+    "Conta la sede legale dell'impresa: chi ha sede fuori può far lavorare persone del posto, e il contrario.",
+    "Sono importi aggiudicati, non pagamenti.",
+    "La sede si trova solo per le imprese iscritte nell'elenco degli operatori economici di Consip. I contratti con sede sconosciuta o con più vincitori restano fuori dalla quota.",
+    "Gli importi incoerenti con la base d'asta o con il bilancio del Comune sono corretti o esclusi dal progetto nazionale, quindi i totali possono differire dall'elenco delle aggiudicazioni.",
+    "Un solo contratto grande può spostare molto la quota di un anno."
+  ],
+  "anni": [
+    {
+      "anno": 2024,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "contratti": 76,
+        "localizzatoEuro": 3143448,
+        "inCittaEuro": 656644,
+        "inCittaContratti": 16,
+        "esteroEuro": 0,
+        "sconosciutaEuro": 573185,
+        "piuVincitoriEuro": 0,
+        "luoghi": [
+          {
+            "nome": "Riesi",
+            "istat": "085015",
+            "euro": 1450000,
+            "contratti": 2
+          },
+          {
+            "nome": "Caltagirone",
+            "istat": "087011",
+            "euro": 656644,
+            "contratti": 16
+          },
+          {
+            "nome": "Paternò",
+            "istat": "087033",
+            "euro": 217521,
+            "contratti": 3
+          },
+          {
+            "nome": "Valguarnera Caropepe",
+            "istat": "086019",
+            "euro": 127273,
+            "contratti": 2
+          },
+          {
+            "nome": "Messina",
+            "istat": "083048",
+            "euro": 112317,
+            "contratti": 1
+          },
+          {
+            "nome": "Grammichele",
+            "istat": "087018",
+            "euro": 100103,
+            "contratti": 3
+          },
+          {
+            "nome": "Ragusa",
+            "istat": "088009",
+            "euro": 69764,
+            "contratti": 2
+          },
+          {
+            "nome": "Misterbianco",
+            "istat": "087029",
+            "euro": 52351,
+            "contratti": 3
+          },
+          {
+            "nome": "San Giorgio Morgeto",
+            "istat": "080071",
+            "euro": 46750,
+            "contratti": 3
+          },
+          {
+            "nome": "San Giovanni Gemini",
+            "istat": "084036",
+            "euro": 45500,
+            "contratti": 1
+          },
+          {
+            "nome": "Palermo",
+            "istat": "082053",
+            "euro": 42450,
+            "contratti": 2
+          },
+          {
+            "nome": "Trento",
+            "istat": "022205",
+            "euro": 41000,
+            "contratti": 1
+          }
+        ],
+        "resto": {
+          "comuni": 12,
+          "euro": 181775,
+          "contratti": 14
+        }
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "contratti": 157,
+          "localizzatoEuro": 11937371,
+          "inCittaEuro": 468164,
+          "inCittaContratti": 19,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 539524,
+          "piuVincitoriEuro": 107810
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "contratti": 99,
+          "localizzatoEuro": 1413375,
+          "inCittaEuro": 233492,
+          "inCittaContratti": 5,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1026452,
+          "piuVincitoriEuro": 666668
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "contratti": 144,
+          "localizzatoEuro": 8335335,
+          "inCittaEuro": 322323,
+          "inCittaContratti": 18,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 974264,
+          "piuVincitoriEuro": 376318
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "contratti": 118,
+          "localizzatoEuro": 9956701,
+          "inCittaEuro": 609453,
+          "inCittaContratti": 32,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 219507,
+          "piuVincitoriEuro": 615027
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "contratti": 67,
+          "localizzatoEuro": 2653805,
+          "inCittaEuro": 1365844,
+          "inCittaContratti": 10,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 613914,
+          "piuVincitoriEuro": 540470
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "contratti": 83,
+          "localizzatoEuro": 3083380,
+          "inCittaEuro": 1007133,
+          "inCittaContratti": 22,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1219042,
+          "piuVincitoriEuro": 0
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "contratti": 148,
+          "localizzatoEuro": 8254488,
+          "inCittaEuro": 1610475,
+          "inCittaContratti": 39,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1188536,
+          "piuVincitoriEuro": 59081
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "contratti": 30,
+          "localizzatoEuro": 1704762,
+          "inCittaEuro": 12000,
+          "inCittaContratti": 1,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 258123,
+          "piuVincitoriEuro": 406575
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "contratti": 103,
+          "localizzatoEuro": 16161550,
+          "inCittaEuro": 10216211,
+          "inCittaContratti": 19,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 528027,
+          "piuVincitoriEuro": 0
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "contratti": 120,
+          "localizzatoEuro": 2569723,
+          "inCittaEuro": 1038499,
+          "inCittaContratti": 52,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 686713,
+          "piuVincitoriEuro": 1801285
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "contratti": 202,
+          "localizzatoEuro": 9574351,
+          "inCittaEuro": 5927227,
+          "inCittaContratti": 29,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1711465,
+          "piuVincitoriEuro": 1351296
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "contratti": 95,
+          "localizzatoEuro": 18196203,
+          "inCittaEuro": 902018,
+          "inCittaContratti": 29,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 695345,
+          "piuVincitoriEuro": 132900
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "contratti": 204,
+          "localizzatoEuro": 13746855,
+          "inCittaEuro": 1390172,
+          "inCittaContratti": 39,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1255031,
+          "piuVincitoriEuro": 95004
+        }
+      ],
+      "senzaDati": []
+    },
+    {
+      "anno": 2025,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "contratti": 148,
+        "localizzatoEuro": 5772719,
+        "inCittaEuro": 1176588,
+        "inCittaContratti": 41,
+        "esteroEuro": 0,
+        "sconosciutaEuro": 1494076,
+        "piuVincitoriEuro": 0,
+        "luoghi": [
+          {
+            "nome": "Milano",
+            "istat": "015146",
+            "euro": 1467197,
+            "contratti": 8
+          },
+          {
+            "nome": "Caltagirone",
+            "istat": "087011",
+            "euro": 1176588,
+            "contratti": 41
+          },
+          {
+            "nome": "Riesi",
+            "istat": "085015",
+            "euro": 750000,
+            "contratti": 1
+          },
+          {
+            "nome": "Grammichele",
+            "istat": "087018",
+            "euro": 368105,
+            "contratti": 7
+          },
+          {
+            "nome": "Catania",
+            "istat": "087015",
+            "euro": 289616,
+            "contratti": 6
+          },
+          {
+            "nome": "Roma",
+            "istat": "058091",
+            "euro": 151930,
+            "contratti": 3
+          },
+          {
+            "nome": "Mondovì",
+            "istat": "004130",
+            "euro": 140000,
+            "contratti": 1
+          },
+          {
+            "nome": "Scordia",
+            "istat": "087049",
+            "euro": 139393,
+            "contratti": 1
+          },
+          {
+            "nome": "Perugia",
+            "istat": "054039",
+            "euro": 136820,
+            "contratti": 1
+          },
+          {
+            "nome": "Sant'Angelo Muxaro",
+            "istat": "084039",
+            "euro": 127049,
+            "contratti": 1
+          },
+          {
+            "nome": "Gela",
+            "istat": "085007",
+            "euro": 115123,
+            "contratti": 1
+          },
+          {
+            "nome": "Terni",
+            "istat": "055032",
+            "euro": 104000,
+            "contratti": 1
+          }
+        ],
+        "resto": {
+          "comuni": 30,
+          "euro": 806898,
+          "contratti": 33
+        }
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "contratti": 215,
+          "localizzatoEuro": 10218767,
+          "inCittaEuro": 403502,
+          "inCittaContratti": 22,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 951581,
+          "piuVincitoriEuro": 891433
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "contratti": 123,
+          "localizzatoEuro": 8801140,
+          "inCittaEuro": 176381,
+          "inCittaContratti": 7,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1281339,
+          "piuVincitoriEuro": 222600
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "contratti": 181,
+          "localizzatoEuro": 9403284,
+          "inCittaEuro": 640900,
+          "inCittaContratti": 23,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1614722,
+          "piuVincitoriEuro": 1320728
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "contratti": 159,
+          "localizzatoEuro": 5194993,
+          "inCittaEuro": 876172,
+          "inCittaContratti": 23,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1372575,
+          "piuVincitoriEuro": 11734829
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "contratti": 119,
+          "localizzatoEuro": 4331071,
+          "inCittaEuro": 856274,
+          "inCittaContratti": 12,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 888749,
+          "piuVincitoriEuro": 0
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "contratti": 111,
+          "localizzatoEuro": 5299868,
+          "inCittaEuro": 1385915,
+          "inCittaContratti": 25,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1694916,
+          "piuVincitoriEuro": 0
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "contratti": 159,
+          "localizzatoEuro": 12932887,
+          "inCittaEuro": 2791712,
+          "inCittaContratti": 38,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1269420,
+          "piuVincitoriEuro": 1213422
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "contratti": 49,
+          "localizzatoEuro": 1795933,
+          "inCittaEuro": 145908,
+          "inCittaContratti": 4,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 341780,
+          "piuVincitoriEuro": 762872
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "contratti": 158,
+          "localizzatoEuro": 5820789,
+          "inCittaEuro": 900965,
+          "inCittaContratti": 40,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1046779,
+          "piuVincitoriEuro": 0
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "contratti": 149,
+          "localizzatoEuro": 4420229,
+          "inCittaEuro": 1873695,
+          "inCittaContratti": 60,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 862095,
+          "piuVincitoriEuro": 0
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "contratti": 212,
+          "localizzatoEuro": 3041980,
+          "inCittaEuro": 555057,
+          "inCittaContratti": 36,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1318218,
+          "piuVincitoriEuro": 355255
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "contratti": 82,
+          "localizzatoEuro": 2257985,
+          "inCittaEuro": 914376,
+          "inCittaContratti": 28,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 421298,
+          "piuVincitoriEuro": 0
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "contratti": 227,
+          "localizzatoEuro": 13797072,
+          "inCittaEuro": 2722277,
+          "inCittaContratti": 52,
+          "esteroEuro": 0,
+          "sconosciutaEuro": 1871149,
+          "piuVincitoriEuro": 30376
+        }
+      ],
+      "senzaDati": []
+    }
+  ],
+  "estratto": {
+    "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "commit": "321ea7e0a0c8f22ba7ac477d95575d68c186eac9",
+    "file": [
+      {
+        "percorso": "src/data/generated/comuni-map-flows.json",
+        "sha256": "8f4fa6966b9221814256ef2170f59e876bcec8737f33d0e75fe2cc23d817d098"
+      },
+      {
+        "percorso": "src/data/generated/comuni-map.json",
+        "sha256": "84f8b4bdc0e0e7025467ddb1ba98fbeeb0461690fa13693b53a28802e24c5446"
+      },
+      {
+        "percorso": "public/mappe/comuni/elenco-0562a6a0915a.json.gz",
+        "sha256": "0562a6a0915a4793a3ce95577092957ac4f70beeeb29ad8b872d305f769aa8ef"
+      },
+      {
+        "percorso": "src/data/generated/comuni-map-geometry.json",
+        "sha256": "e6c60a1474c4c19d795c0eb470f073aa0d2699ab8b55b24882e3834dc7241fb9"
+      },
+      {
+        "percorso": "public/mappe/comuni/flussi/287-1b4e89320a52.json.gz",
+        "sha256": "1b4e89320a5289fb9e03b49a5e8ad1ec24e0dba8368ec47381719435c6146893"
+      },
+      {
+        "percorso": "public/mappe/comuni/flussi/085-b2b5074e5c7d.json.gz",
+        "sha256": "b2b5074e5c7dfc0b4d14ce23e735cf17de387b7c71e711ffb21643b4f7ebea64"
+      },
+      {
+        "percorso": "public/mappe/comuni/flussi/086-085e7198a3c2.json.gz",
+        "sha256": "085e7198a3c2cf32bcdabc3064f7f48a0b663e5fb76c3869d79a6c72a9b7b04f"
+      },
+      {
+        "percorso": "public/mappe/comuni/flussi/088-7a4075d728fc.json.gz",
+        "sha256": "7a4075d728fccc35b5ad908cd64c538581ed9c644775218e5d04598735c5e207"
+      },
+      {
+        "percorso": "public/mappe/comuni/flussi/089-78b759088835.json.gz",
+        "sha256": "78b7590888353b9a5824bd03e05cfe8fa4da06f0a5689433f5fdc2134b3e8226"
+      }
+    ]
+  },
+  "generato": "2026-12-26T19:56:05.653995+00:00"
+}

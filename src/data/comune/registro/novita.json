@@ -4,6 +4,26 @@
   "spiegazione": "Registro settimanale dei cambiamenti nei dati del sito, generato dal confronto con la versione precedente.",
   "voci": [
     {
+      "data": "2026-12-26",
+      "cambiamenti": [
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: L'età della popolazione (31 dicembre di ogni anno, 2014-2024).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Rendiconti: tributi e multe riscossi, spesa per settore (2023, 2024, 2025).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Dove hanno sede le imprese che vincono gli appalti (contratti pubblicati nel 2024 e nel 2025).",
+          "link": "/dati"
+        }
+      ]
+    },
+    {
       "data": "2026-12-22",
       "cambiamenti": [
         {

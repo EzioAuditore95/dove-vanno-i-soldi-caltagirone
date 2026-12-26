@@ -35,6 +35,46 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       righe: d.anni.flatMap((y: J) => [...righe(y, y.citta, "città"), ...y.confronto.flatMap((c: J) => righe(y, c, "confronto"))]),
     };
   },
+  rendiconti: (d) => {
+    // Una riga per ogni voce riscossa e per ogni programma di spesa: le colonne che non c'entrano restano vuote.
+    const quote = (y: J, r: J, ambito: string, nome: string, istat: string | null): Cella[][] =>
+      Object.keys(d.voci)
+        .filter((v) => r[v])
+        .map((v) => [y.anno, ambito, nome, istat, "riscossione", d.voci[v], null, euroCsv(r[v].accertatoCentesimi), euroCsv(r[v].riscossoCentesimi), euroCsv(r[v].arretratiCentesimi), null]);
+    const spese = (y: J, e: J, ambito: string): Cella[][] =>
+      e.missioni.flatMap((m: J) => m.programmi.map((p: J) => [y.anno, ambito, e.nome, e.istat, "spesa per settore", d.missioni[m.codice], p.nome, null, null, null, euroCsv(p.impegniCentesimi)]));
+    const ente = (y: J, e: J, ambito: string) => [...quote(y, e.riscossione, ambito, e.nome, e.istat), ...spese(y, e, ambito)];
+    return {
+      colonne: ["anno", "ente", "nome", "codice ISTAT", "misura", "voce o missione", "programma", "accertato (€)", "riscosso nell'anno (€)", "arretrati riscossi (€)", "impegni (€)"],
+      righe: d.anni.flatMap((y: J) => [
+        ...ente(y, y.citta, "città"),
+        ...y.confronto.flatMap((e: J) => ente(y, e, "confronto")),
+        ...quote(y, y.regione.riscossione, "tutti i Comuni della regione", y.regione.nome, null),
+        ...quote(y, y.italia.riscossione, "tutti i Comuni italiani", "Italia", null),
+      ]),
+    };
+  },
+  "sede-appalti": (d) => {
+    const riga = (y: J, e: J, ambito: string): Cella[] =>
+      [y.anno, ambito, e.nome, e.istat, e.contratti, e.inCittaContratti, ...[e.inCittaEuro, e.localizzatoEuro, e.esteroEuro, e.sconosciutaEuro, e.piuVincitoriEuro].map((x: number) => euroCsv(x * 100))];
+    return {
+      colonne: ["anno", "ente", "nome", "codice ISTAT", "contratti", "contratti a imprese con sede in città", "importo a imprese con sede in città (€)", "importo con sede nota in Italia (€)", "importo con sede all'estero (€)", "importo con sede sconosciuta (€)", "importo con più vincitori (€)"],
+      righe: d.anni.flatMap((y: J) => [riga(y, y.citta, "città"), ...y.confronto.map((e: J) => riga(y, e, "confronto"))]),
+    };
+  },
+  eta: (d) => {
+    const righe = (e: J, ambito: string, nome: string, istat: string | null): Cella[][] =>
+      d.anni.map((a: number, i: number) => [a, ambito, nome, istat, ...[e.vecchiaia[i], e.dipendenza[i], e.anziani[i]].map((x: number | null) => (x === null ? null : String(x).replace(".", ",")))]);
+    return {
+      colonne: ["anno", "ente", "nome", "codice ISTAT", "indice di vecchiaia", "dipendenza strutturale", "dipendenza degli anziani"],
+      righe: [
+        ...righe(d.citta, "città", d.citta.nome, d.citta.istat),
+        ...d.confronto.flatMap((e: J) => righe(e, "confronto", e.nome, e.istat)),
+        ...righe(d.regione, "Comune mediano della regione", "", null),
+        ...righe(d.italia, "Comune mediano italiano", "Italia", null),
+      ],
+    };
+  },
   rifiuti: (d) => {
     const voci = Object.keys(d.vociCosto);
     const riga = (y: J, e: J, ambito: string): Cella[] => [

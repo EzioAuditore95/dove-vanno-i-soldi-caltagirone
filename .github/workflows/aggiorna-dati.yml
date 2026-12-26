@@ -52,6 +52,23 @@ jobs:
         continue-on-error: true
         run: npm run dati:rifiuti
 
+      # Rendiconti dei Comuni: si leggono solo i due file che servono, e solo se sono cambiati.
+      - name: Rendiconti da OpenBDAP
+        id: rendiconti
+        continue-on-error: true
+        run: npm run dati:rendiconti
+
+      # Sede delle imprese ed età della popolazione, dalla mappa dei Comuni del progetto nazionale.
+      - name: Sede delle imprese che vincono gli appalti
+        id: sede
+        continue-on-error: true
+        run: python3 -I scripts/estrai-mappa-comuni.py sede
+
+      - name: Età della popolazione
+        id: eta
+        continue-on-error: true
+        run: python3 -I scripts/estrai-mappa-comuni.py eta
+
       # Amministratori in carica dal Ministero dell'Interno: se non risponde restano i dati precedenti.
       - name: Amministratori dal Ministero dell'Interno
         id: amministratori
@@ -111,6 +128,9 @@ jobs:
           coesione=${{ steps.coesione.outcome == 'failure' && 'skipped' || steps.coesione.outcome }}
           rifiuti=${{ steps.rifiuti.outcome }}
           pagamenti=${{ steps.pagamenti.outcome }}
+          rendiconti=${{ steps.rendiconti.outcome }}
+          sede=${{ steps.sede.outcome }}
+          eta=${{ steps.eta.outcome }}
           anac=${{ steps.anac.outcome }}
           amministratori=${{ steps.amministratori.outcome }}
           perlapa=${{ steps.perlapa.outcome }}
@@ -158,6 +178,18 @@ jobs:
         run: |
           echo "::warning title=ISPRA::Rifiuti non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:rifiuti."
           echo "- ISPRA (rifiuti): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avviso se OpenBDAP non ha risposto
+        if: steps.rendiconti.outcome == 'failure'
+        run: |
+          echo "::warning title=OpenBDAP::Rendiconti non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:rendiconti."
+          echo "- OpenBDAP (rendiconti): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avviso se la mappa dei Comuni non si legge
+        if: steps.sede.outcome == 'failure' || steps.eta.outcome == 'failure'
+        run: |
+          echo "::warning title=Mappa dei Comuni::Sede delle imprese o età della popolazione non aggiornate: restano i dati precedenti. Si aggiornano dal computer con npm run dati:mappa."
+          echo "- Mappa dei Comuni (sede delle imprese, età): non aggiornata, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       # La Ragioneria invece di solito risponde: se fallisce, il workflow va in errore e arriva l'email.
       - name: Errore se la Ragioneria non ha risposto
