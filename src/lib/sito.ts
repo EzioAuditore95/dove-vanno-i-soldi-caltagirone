@@ -6,7 +6,7 @@ import config from "../../scripts/comune.config.json";
 
 export const DOMINIO: string | null = config.sito.dominio;
 
-/** Dove sta il codice: il link a fondo pagina (null: non si mostra). */
+/** Dove sta il codice: il logo di GitHub con il link a fondo pagina (null: non si mostra). */
 export const REPOSITORY: string | null = (config.sito as { repository?: string | null }).repository ?? null;
 
 const produzione = DOMINIO ?? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? null;

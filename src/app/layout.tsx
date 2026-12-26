@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import Link from "next/link";
 import { Statistiche } from "@/components/statistiche";
+import { LogoGitHub } from "@/components/logo-github";
 import { Marchio } from "@/components/marchio";
 import { LinkFeedback } from "@/components/link-feedback";
 import { Nav } from "@/components/nav";
@@ -63,7 +64,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <TornaSu />
         <footer className="site-footer">
           <div className="wrap">
-            <p className="footer-brand">{NOME_SITO}</p>
+            <div className="footer-testa">
+              <p className="footer-brand">{NOME_SITO}</p>
+              {REPOSITORY && (
+                <a className="footer-github" href={REPOSITORY} title="Codice del sito su GitHub">
+                  <LogoGitHub />
+                  <span className="sr-only">Codice del sito su GitHub</span>
+                </a>
+              )}
+            </div>
             <p>
               Progetto civico indipendente, non è il sito del Comune di {CITTA.nome}. Accanto a ogni numero trovi fonte, periodo e limiti. Un dato insolito ti dice dove
               guardare; per accertare sprechi o illeciti servono gli atti.
@@ -78,11 +87,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p className="footer-feedback">
               Hai trovato un dato che non torna o hai un&apos;idea per il sito? <LinkFeedback />: non serve registrarsi.
             </p>
-            {REPOSITORY && (
-              <p className="footer-credits">
-                <a href={REPOSITORY}>Repository su GitHub</a>
-              </p>
-            )}
           </div>
         </footer>
         {/* Statistiche di visita senza cookie: solo nelle build di Vercel, dove lo script esiste (/_vercel/insights). */}
