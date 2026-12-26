@@ -14,7 +14,10 @@ import rendicontiJson from "@/data/comune/rendiconti.json";
 import sedeAppaltiJson from "@/data/comune/sede-appalti.json";
 import etaJson from "@/data/comune/eta.json";
 import type { Rendiconti } from "./rendiconti-bdap";
+import mappaJson from "@/data/comune/mappa.json";
+import confiniJson from "@/data/grezzi/confini-regione.json";
 import type { Indicatori } from "./eta";
+import type { ComuneMappa, Confini, Indicatore } from "./mappa";
 import amministratoriJson from "@/data/comune/amministratori.json";
 import incarichiJson from "@/data/comune/incarichi.json";
 import personaleJson from "@/data/comune/personale.json";
@@ -341,6 +344,10 @@ export const eta = etaJson as unknown as Dataset & {
   italia: Indicatori & { comuni: number };
 };
 
+// ------------------------------------------------------------------ Mappa dei Comuni della regione
+export const mappa = mappaJson as unknown as Dataset & { indicatori: Indicatore[]; comuni: ComuneMappa[] };
+export const confiniRegione: Confini = { larghezza: confiniJson.larghezza, altezza: confiniJson.altezza, riquadri: confiniJson.riquadri, province: confiniJson.province, comuni: confiniJson.comuni };
+
 // ------------------------------------------------------------------ Dissesto (curato a mano)
 export const dissesto = dissestoJson as unknown as Dataset & {
   curato: { aggiornato: string; prossimoControllo: string };
@@ -396,7 +403,7 @@ export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
 /** Proroghe, indennità, atti in regime di dissesto e transazioni, letti nel registro degli atti. */
 export const attiVerifica = attiVerificaJson as unknown as VerificaAtti;
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, mappa, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */

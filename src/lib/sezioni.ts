@@ -60,6 +60,7 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/fondi-europei#vecchi-cicli", titolo: "Progetti dei vecchi cicli ancora aperti", parole: "2000-2006 2007-2013 programmazione chiusa progetti fermi non avviati" },
   { url: "/fondi-europei#elenco", titolo: "Tutti i progetti dei fondi europei", parole: "elenco progetti coesione" },
   { url: "/redditi", titolo: "Quanto dichiarano gli abitanti", parole: "redditi irpef contribuenti reddito medio fasce" },
+  { url: "/mappa", titolo: "La mappa dei Comuni della regione", parole: "mappa cartina regione comuni confronto dissesto pnrr spesa investimenti reddito province" },
   { url: "/confronto", titolo: "Confronto con i Comuni simili", parole: "confronto comuni simili spesa per abitante classifica" },
   { url: "/domande", titolo: "Domande frequenti: cosa vogliono dire le parole", parole: "glossario faq spiegazioni" },
   { url: "/novita", titolo: "Cosa è cambiato nel sito", parole: "novità aggiornamenti cronologia" },

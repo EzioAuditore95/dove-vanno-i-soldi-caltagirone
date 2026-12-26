@@ -1,0 +1,6799 @@
+{
+  "id": "mappa",
+  "titolo": "La mappa dei Comuni della regione",
+  "fonte": {
+    "ente": "SIOPE, Ragioneria dello Stato, Corte dei conti, Italia Domani, ISPRA, MEF e ISTAT, raccolti dal progetto DoveVannoINostriSoldi",
+    "url": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "licenza": "Dati ufficiali rielaborati: uso con citazione della fonte",
+    "periodo": "l'ultimo anno disponibile per ogni indicatore, dal 2023 al 2026"
+  },
+  "avvertenze": [
+    "Gli indicatori sono di anni diversi: accanto a ognuno c'è il suo.",
+    "I colori dividono i Comuni in cinque gruppi di dimensione simile: mostrano chi sta più in alto o più in basso, non chi fa bene o male.",
+    "Nei Comuni molto piccoli un solo pagamento o un solo progetto può spostare molto il valore per abitante.",
+    "Dove la fonte non ha il dato, il Comune resta grigio tratteggiato."
+  ],
+  "indicatori": [
+    {
+      "id": "correnti",
+      "nome": "Spesa corrente per abitante",
+      "unita": "euro",
+      "ente": "SIOPE",
+      "spiegazione": "Stipendi, servizi, acquisti e contributi pagati nell'anno, diviso per gli abitanti.",
+      "anno": 2025,
+      "conDato": 391
+    },
+    {
+      "id": "investimenti",
+      "nome": "Investimenti per abitante",
+      "unita": "euro",
+      "ente": "SIOPE",
+      "spiegazione": "Opere pubbliche e altri beni durevoli pagati nell'anno, diviso per gli abitanti. Un'opera grande può far salire molto un solo anno.",
+      "anno": 2025,
+      "conDato": 391
+    },
+    {
+      "id": "autonomia",
+      "nome": "Quota di entrate proprie",
+      "unita": "percento",
+      "ente": "SIOPE",
+      "spiegazione": "Quanta parte delle entrate correnti incassate viene da tributi, fondo di solidarietà, tariffe e multe, e non da trasferimenti.",
+      "anno": 2025,
+      "conDato": 391
+    },
+    {
+      "id": "ritardo",
+      "nome": "Ritardo nei pagamenti ai fornitori",
+      "unita": "giorni",
+      "ente": "Ragioneria Generale dello Stato",
+      "spiegazione": "Giorni medi di ritardo rispetto alla scadenza delle fatture. Sotto zero il Comune paga in anticipo.",
+      "anno": 2025,
+      "conDato": 384
+    },
+    {
+      "id": "crisi",
+      "nome": "Dissesti e piani di riequilibrio",
+      "unita": "stato",
+      "ente": "Corte dei conti",
+      "spiegazione": "Dissesto: il Comune non riesce più a garantire i servizi essenziali o a pagare i debiti. Riequilibrio: un piano di più anni per evitarlo.",
+      "anno": 2025,
+      "conDato": 391
+    },
+    {
+      "id": "pnrrEuro",
+      "nome": "Fondi PNRR per abitante",
+      "unita": "euro",
+      "ente": "Italia Domani (ReGiS)",
+      "spiegazione": "Finanziamenti PNRR dei progetti che si trovano nel Comune, chiunque li realizzi, diviso per gli abitanti.",
+      "anno": 2026,
+      "conDato": 391
+    },
+    {
+      "id": "differenziata",
+      "nome": "Raccolta differenziata",
+      "unita": "percento",
+      "ente": "ISPRA",
+      "spiegazione": "Parte dei rifiuti urbani raccolta in modo differenziato.",
+      "anno": 2023,
+      "conDato": 389
+    },
+    {
+      "id": "reddito",
+      "nome": "Reddito medio dichiarato",
+      "unita": "euro",
+      "ente": "MEF, Dipartimento delle Finanze",
+      "spiegazione": "Reddito complessivo diviso per le persone che lo dichiarano.",
+      "anno": 2024,
+      "conDato": 391
+    },
+    {
+      "id": "vecchiaia",
+      "nome": "Indice di vecchiaia",
+      "unita": "numero",
+      "ente": "ISTAT",
+      "spiegazione": "Persone di 65 anni e più ogni 100 ragazzi fino a 14 anni.",
+      "anno": 2024,
+      "conDato": 391
+    }
+  ],
+  "comuni": [
+    {
+      "istat": "088001",
+      "nome": "Acate",
+      "provincia": "RG",
+      "abitanti": 10405,
+      "valori": {
+        "correnti": 660,
+        "investimenti": 139.69,
+        "autonomia": 63.34,
+        "ritardo": 57.2,
+        "crisi": 1,
+        "pnrrEuro": 1198.07,
+        "differenziata": 79.9,
+        "reddito": 13954,
+        "vecchiaia": 108
+      }
+    },
+    {
+      "istat": "087001",
+      "nome": "Aci Bonaccorsi",
+      "provincia": "CT",
+      "abitanti": 3574,
+      "valori": {
+        "correnti": 919.32,
+        "investimenti": 383.87,
+        "autonomia": 81.01,
+        "ritardo": -3.1,
+        "crisi": 0,
+        "pnrrEuro": 1491.03,
+        "differenziata": 82,
+        "reddito": 24810,
+        "vecchiaia": 154.4
+      }
+    },
+    {
+      "istat": "087002",
+      "nome": "Aci Castello",
+      "provincia": "CT",
+      "abitanti": 17713,
+      "valori": {
+        "correnti": 946.99,
+        "investimenti": 216.98,
+        "autonomia": 86.77,
+        "ritardo": -3.7,
+        "crisi": 0,
+        "pnrrEuro": 1109.42,
+        "differenziata": 72.2,
+        "reddito": 28709,
+        "vecchiaia": 242.8
+      }
+    },
+    {
+      "istat": "087003",
+      "nome": "Aci Catena",
+      "provincia": "CT",
+      "abitanti": 27507,
+      "valori": {
+        "correnti": 521.23,
+        "investimenti": 237.71,
+        "autonomia": 78.15,
+        "ritardo": -11.9,
+        "crisi": 2,
+        "pnrrEuro": 307.29,
+        "differenziata": 57.6,
+        "reddito": 20595,
+        "vecchiaia": 138
+      }
+    },
+    {
+      "istat": "087005",
+      "nome": "Aci Sant'Antonio",
+      "provincia": "CT",
+      "abitanti": 18076,
+      "valori": {
+        "correnti": 626.37,
+        "investimenti": 689.56,
+        "autonomia": 60.78,
+        "ritardo": 9.4,
+        "crisi": 0,
+        "pnrrEuro": 1956.75,
+        "differenziata": 56.9,
+        "reddito": 21430,
+        "vecchiaia": 130.5
+      }
+    },
+    {
+      "istat": "087004",
+      "nome": "Acireale",
+      "provincia": "CT",
+      "abitanti": 50611,
+      "valori": {
+        "correnti": 1095.92,
+        "investimenti": 376.38,
+        "autonomia": 65.86,
+        "ritardo": -14.4,
+        "crisi": 0,
+        "pnrrEuro": 1142.33,
+        "differenziata": 56.9,
+        "reddito": 21910,
+        "vecchiaia": 192.1
+      }
+    },
+    {
+      "istat": "085001",
+      "nome": "Acquaviva Platani",
+      "provincia": "CL",
+      "abitanti": 838,
+      "valori": {
+        "correnti": 1937.79,
+        "investimenti": 1088.41,
+        "autonomia": 32.66,
+        "ritardo": 5,
+        "crisi": 0,
+        "pnrrEuro": 1197.25,
+        "differenziata": 68.4,
+        "reddito": 13486,
+        "vecchiaia": 316.7
+      }
+    },
+    {
+      "istat": "083107",
+      "nome": "Acquedolci",
+      "provincia": "ME",
+      "abitanti": 5511,
+      "valori": {
+        "correnti": 926.08,
+        "investimenti": 458.26,
+        "autonomia": 60,
+        "ritardo": 42.2,
+        "crisi": 1,
+        "pnrrEuro": 649.89,
+        "differenziata": 83,
+        "reddito": 18486,
+        "vecchiaia": 201.2
+      }
+    },
+    {
+      "istat": "087006",
+      "nome": "Adrano",
+      "provincia": "CT",
+      "abitanti": 33667,
+      "valori": {
+        "correnti": 634.65,
+        "investimenti": 337.82,
+        "autonomia": 67.74,
+        "ritardo": -5,
+        "crisi": 1,
+        "pnrrEuro": 1894.63,
+        "differenziata": 70.6,
+        "reddito": 14826,
+        "vecchiaia": 132.3
+      }
+    },
+    {
+      "istat": "086001",
+      "nome": "Agira",
+      "provincia": "EN",
+      "abitanti": 7567,
+      "valori": {
+        "correnti": 1068.13,
+        "investimenti": 614.42,
+        "autonomia": 59.14,
+        "ritardo": 0,
+        "crisi": 0,
+        "pnrrEuro": 1211.34,
+        "differenziata": 70,
+        "reddito": 17616,
+        "vecchiaia": 180.8
+      }
+    },
+    {
+      "istat": "084001",
+      "nome": "Agrigento",
+      "provincia": "AG",
+      "abitanti": 55252,
+      "valori": {
+        "correnti": 1127.2,
+        "investimenti": 298.73,
+        "autonomia": 63.27,
+        "ritardo": 14.4,
+        "crisi": 0,
+        "pnrrEuro": 1757.03,
+        "differenziata": 69.7,
+        "reddito": 24034,
+        "vecchiaia": 211.4
+      }
+    },
+    {
+      "istat": "086002",
+      "nome": "Aidone",
+      "provincia": "EN",
+      "abitanti": 4165,
+      "valori": {
+        "correnti": 927.27,
+        "investimenti": 360.6,
+        "autonomia": 32.42,
+        "ritardo": 84.5,
+        "crisi": 2,
+        "pnrrEuro": 7941.71,
+        "differenziata": 71.7,
+        "reddito": 16934,
+        "vecchiaia": 302.9
+      }
+    },
+    {
+      "istat": "081001",
+      "nome": "Alcamo",
+      "provincia": "TP",
+      "abitanti": 44597,
+      "valori": {
+        "correnti": 936.53,
+        "investimenti": 192.42,
+        "autonomia": 68.49,
+        "ritardo": -13.2,
+        "crisi": 0,
+        "pnrrEuro": 706.47,
+        "differenziata": 69.8,
+        "reddito": 19258,
+        "vecchiaia": 192.9
+      }
+    },
+    {
+      "istat": "083001",
+      "nome": "Alcara li Fusi",
+      "provincia": "ME",
+      "abitanti": 1625,
+      "valori": {
+        "correnti": 1416.51,
+        "investimenti": 2285.19,
+        "autonomia": 48.79,
+        "ritardo": -24.1,
+        "crisi": 0,
+        "pnrrEuro": 4514.91,
+        "differenziata": 80.3,
+        "reddito": 15904,
+        "vecchiaia": 462.9
+      }
+    },
+    {
+      "istat": "084002",
+      "nome": "Alessandria della Rocca",
+      "provincia": "AG",
+      "abitanti": 2338,
+      "valori": {
+        "correnti": 1321.49,
+        "investimenti": 169.44,
+        "autonomia": 51.11,
+        "ritardo": -8.8,
+        "crisi": 0,
+        "pnrrEuro": 1420.62,
+        "differenziata": 61.8,
+        "reddito": 16185,
+        "vecchiaia": 346.3
+      }
+    },
+    {
+      "istat": "082001",
+      "nome": "Alia",
+      "provincia": "PA",
+      "abitanti": 3182,
+      "valori": {
+        "correnti": 922.5,
+        "investimenti": 242.88,
+        "autonomia": 54.93,
+        "ritardo": null,
+        "crisi": 1,
+        "pnrrEuro": 1303.74,
+        "differenziata": 69.8,
+        "reddito": 15712,
+        "vecchiaia": 270.3
+      }
+    },
+    {
+      "istat": "082002",
+      "nome": "Alimena",
+      "provincia": "PA",
+      "abitanti": 1875,
+      "valori": {
+        "correnti": 1295.53,
+        "investimenti": 311.49,
+        "autonomia": 59.07,
+        "ritardo": -11.2,
+        "crisi": 0,
+        "pnrrEuro": 999.54,
+        "differenziata": 67.2,
+        "reddito": 14933,
+        "vecchiaia": 297.9
+      }
+    },
+    {
+      "istat": "082003",
+      "nome": "Aliminusa",
+      "provincia": "PA",
+      "abitanti": 1017,
+      "valori": {
+        "correnti": 1208.45,
+        "investimenti": 0,
+        "autonomia": 50.94,
+        "ritardo": 108,
+        "crisi": 2,
+        "pnrrEuro": 1660.66,
+        "differenziata": 68.8,
+        "reddito": 15124,
+        "vecchiaia": 341.8
+      }
+    },
+    {
+      "istat": "082004",
+      "nome": "Altavilla Milicia",
+      "provincia": "PA",
+      "abitanti": 8935,
+      "valori": {
+        "correnti": 780.17,
+        "investimenti": 379.94,
+        "autonomia": 79.22,
+        "ritardo": -12,
+        "crisi": 0,
+        "pnrrEuro": 2232.42,
+        "differenziata": 53.2,
+        "reddito": 22969,
+        "vecchiaia": 142.9
+      }
+    },
+    {
+      "istat": "082005",
+      "nome": "Altofonte",
+      "provincia": "PA",
+      "abitanti": 9701,
+      "valori": {
+        "correnti": 589.66,
+        "investimenti": 617.78,
+        "autonomia": 65.02,
+        "ritardo": -5.1,
+        "crisi": 0,
+        "pnrrEuro": 1278.28,
+        "differenziata": 74.1,
+        "reddito": 20482,
+        "vecchiaia": 157
+      }
+    },
+    {
+      "istat": "083002",
+      "nome": "Alì",
+      "provincia": "ME",
+      "abitanti": 615,
+      "valori": {
+        "correnti": 2615.88,
+        "investimenti": 3312.74,
+        "autonomia": 43.97,
+        "ritardo": 14.9,
+        "crisi": 0,
+        "pnrrEuro": 6287.83,
+        "differenziata": 70.3,
+        "reddito": 16939,
+        "vecchiaia": 210.1
+      }
+    },
+    {
+      "istat": "083003",
+      "nome": "Alì Terme",
+      "provincia": "ME",
+      "abitanti": 2305,
+      "valori": {
+        "correnti": 1829.49,
+        "investimenti": 703.49,
+        "autonomia": 60.67,
+        "ritardo": -4.8,
+        "crisi": 0,
+        "pnrrEuro": 1225.2,
+        "differenziata": 75.3,
+        "reddito": 21056,
+        "vecchiaia": 223.8
+      }
+    },
+    {
+      "istat": "083004",
+      "nome": "Antillo",
+      "provincia": "ME",
+      "abitanti": 782,
+      "valori": {
+        "correnti": 1410.24,
+        "investimenti": 1017.89,
+        "autonomia": 49.11,
+        "ritardo": -8.2,
+        "crisi": 0,
+        "pnrrEuro": 4467.03,
+        "differenziata": 81.3,
+        "reddito": 16259,
+        "vecchiaia": 244
+      }
+    },
+    {
+      "istat": "084003",
+      "nome": "Aragona",
+      "provincia": "AG",
+      "abitanti": 8700,
+      "valori": {
+        "correnti": 897.09,
+        "investimenti": 227.57,
+        "autonomia": 49.16,
+        "ritardo": 39.6,
+        "crisi": 2,
+        "pnrrEuro": 933.66,
+        "differenziata": 70.2,
+        "reddito": 19348,
+        "vecchiaia": 231.7
+      }
+    },
+    {
+      "istat": "086003",
+      "nome": "Assoro",
+      "provincia": "EN",
+      "abitanti": 4763,
+      "valori": {
+        "correnti": 955.94,
+        "investimenti": 606.7,
+        "autonomia": 55.26,
+        "ritardo": -14.1,
+        "crisi": 0,
+        "pnrrEuro": 1293.16,
+        "differenziata": 69.9,
+        "reddito": 17223,
+        "vecchiaia": 265.2
+      }
+    },
+    {
+      "istat": "089001",
+      "nome": "Augusta",
+      "provincia": "SR",
+      "abitanti": 34717,
+      "valori": {
+        "correnti": 1069.08,
+        "investimenti": 419.87,
+        "autonomia": 79.73,
+        "ritardo": -21.6,
+        "crisi": 0,
+        "pnrrEuro": 9151.09,
+        "differenziata": 33.9,
+        "reddito": 23520,
+        "vecchiaia": 224.5
+      }
+    },
+    {
+      "istat": "089002",
+      "nome": "Avola",
+      "provincia": "SR",
+      "abitanti": 30710,
+      "valori": {
+        "correnti": 1118.45,
+        "investimenti": 240.25,
+        "autonomia": 64.59,
+        "ritardo": 69.4,
+        "crisi": 0,
+        "pnrrEuro": 593.03,
+        "differenziata": 68,
+        "reddito": 20006,
+        "vecchiaia": 175.4
+      }
+    },
+    {
+      "istat": "082006",
+      "nome": "Bagheria",
+      "provincia": "PA",
+      "abitanti": 53100,
+      "valori": {
+        "correnti": 692.26,
+        "investimenti": 169.23,
+        "autonomia": 76.7,
+        "ritardo": -9.2,
+        "crisi": 0,
+        "pnrrEuro": 1115.19,
+        "differenziata": 68.5,
+        "reddito": 19694,
+        "vecchiaia": 151.1
+      }
+    },
+    {
+      "istat": "082007",
+      "nome": "Balestrate",
+      "provincia": "PA",
+      "abitanti": 6375,
+      "valori": {
+        "correnti": 841.51,
+        "investimenti": 280.47,
+        "autonomia": 47.1,
+        "ritardo": 44.6,
+        "crisi": 2,
+        "pnrrEuro": 716.54,
+        "differenziata": 87,
+        "reddito": 16815,
+        "vecchiaia": 229.1
+      }
+    },
+    {
+      "istat": "083005",
+      "nome": "Barcellona Pozzo di Gotto",
+      "provincia": "ME",
+      "abitanti": 39763,
+      "valori": {
+        "correnti": 718.47,
+        "investimenti": 103.88,
+        "autonomia": 70.11,
+        "ritardo": 17.1,
+        "crisi": 2,
+        "pnrrEuro": 971.77,
+        "differenziata": 69,
+        "reddito": 19706,
+        "vecchiaia": 174.2
+      }
+    },
+    {
+      "istat": "086004",
+      "nome": "Barrafranca",
+      "provincia": "EN",
+      "abitanti": 11568,
+      "valori": {
+        "correnti": 718.7,
+        "investimenti": 460.83,
+        "autonomia": 57.97,
+        "ritardo": 17.1,
+        "crisi": 2,
+        "pnrrEuro": 880.02,
+        "differenziata": 65.4,
+        "reddito": 15884,
+        "vecchiaia": 200.8
+      }
+    },
+    {
+      "istat": "083006",
+      "nome": "Basicò",
+      "provincia": "ME",
+      "abitanti": 643,
+      "valori": {
+        "correnti": 1830.21,
+        "investimenti": 1456.92,
+        "autonomia": 56.77,
+        "ritardo": 1.9,
+        "crisi": 0,
+        "pnrrEuro": 1018.3,
+        "differenziata": 57.1,
+        "reddito": 14488,
+        "vecchiaia": 497.3
+      }
+    },
+    {
+      "istat": "082008",
+      "nome": "Baucina",
+      "provincia": "PA",
+      "abitanti": 1838,
+      "valori": {
+        "correnti": 1073.12,
+        "investimenti": 563.87,
+        "autonomia": 64.89,
+        "ritardo": -9.1,
+        "crisi": 1,
+        "pnrrEuro": 559.09,
+        "differenziata": 73.7,
+        "reddito": 15368,
+        "vecchiaia": 206.3
+      }
+    },
+    {
+      "istat": "082009",
+      "nome": "Belmonte Mezzagno",
+      "provincia": "PA",
+      "abitanti": 10788,
+      "valori": {
+        "correnti": 619.58,
+        "investimenti": 247.05,
+        "autonomia": 72.73,
+        "ritardo": 23.2,
+        "crisi": 2,
+        "pnrrEuro": 869.16,
+        "differenziata": 79.4,
+        "reddito": 17098,
+        "vecchiaia": 121.3
+      }
+    },
+    {
+      "istat": "087007",
+      "nome": "Belpasso",
+      "provincia": "CT",
+      "abitanti": 28242,
+      "valori": {
+        "correnti": 566.45,
+        "investimenti": 185,
+        "autonomia": 81.78,
+        "ritardo": 3.7,
+        "crisi": 0,
+        "pnrrEuro": 1473.12,
+        "differenziata": 70.9,
+        "reddito": 18722,
+        "vecchiaia": 110.2
+      }
+    },
+    {
+      "istat": "087008",
+      "nome": "Biancavilla",
+      "provincia": "CT",
+      "abitanti": 22942,
+      "valori": {
+        "correnti": 708.99,
+        "investimenti": 212.44,
+        "autonomia": 76.52,
+        "ritardo": 54.1,
+        "crisi": 0,
+        "pnrrEuro": 1148.18,
+        "differenziata": 77,
+        "reddito": 16255,
+        "vecchiaia": 128.3
+      }
+    },
+    {
+      "istat": "082010",
+      "nome": "Bisacquino",
+      "provincia": "PA",
+      "abitanti": 4009,
+      "valori": {
+        "correnti": 1385.84,
+        "investimenti": 537.17,
+        "autonomia": 60.42,
+        "ritardo": 5.7,
+        "crisi": 0,
+        "pnrrEuro": 1688.16,
+        "differenziata": 70.4,
+        "reddito": 15463,
+        "vecchiaia": 258.9
+      }
+    },
+    {
+      "istat": "084004",
+      "nome": "Bivona",
+      "provincia": "AG",
+      "abitanti": 3066,
+      "valori": {
+        "correnti": 1491.72,
+        "investimenti": 513.65,
+        "autonomia": 41.48,
+        "ritardo": 16.7,
+        "crisi": 1,
+        "pnrrEuro": 5889.26,
+        "differenziata": 67.4,
+        "reddito": 18094,
+        "vecchiaia": 338.5
+      }
+    },
+    {
+      "istat": "082082",
+      "nome": "Blufi",
+      "provincia": "PA",
+      "abitanti": 860,
+      "valori": {
+        "correnti": 1314.02,
+        "investimenti": 977.95,
+        "autonomia": 81.74,
+        "ritardo": -19.1,
+        "crisi": 0,
+        "pnrrEuro": 477.03,
+        "differenziata": 65.9,
+        "reddito": 17957,
+        "vecchiaia": 406.9
+      }
+    },
+    {
+      "istat": "082011",
+      "nome": "Bolognetta",
+      "provincia": "PA",
+      "abitanti": 4102,
+      "valori": {
+        "correnti": 689.11,
+        "investimenti": 226.95,
+        "autonomia": 62.79,
+        "ritardo": 0.6,
+        "crisi": 0,
+        "pnrrEuro": 3128.3,
+        "differenziata": 80.6,
+        "reddito": 17784,
+        "vecchiaia": 165.1
+      }
+    },
+    {
+      "istat": "085002",
+      "nome": "Bompensiere",
+      "provincia": "CL",
+      "abitanti": 470,
+      "valori": {
+        "correnti": 1905.57,
+        "investimenti": 324.54,
+        "autonomia": 23.84,
+        "ritardo": 63.7,
+        "crisi": 0,
+        "pnrrEuro": 6546.96,
+        "differenziata": 74.3,
+        "reddito": 14668,
+        "vecchiaia": 434.3
+      }
+    },
+    {
+      "istat": "082012",
+      "nome": "Bompietro",
+      "provincia": "PA",
+      "abitanti": 1143,
+      "valori": {
+        "correnti": 1376.76,
+        "investimenti": 463.6,
+        "autonomia": 59.49,
+        "ritardo": -10,
+        "crisi": 0,
+        "pnrrEuro": 327.62,
+        "differenziata": 67.4,
+        "reddito": 17948,
+        "vecchiaia": 492.8
+      }
+    },
+    {
+      "istat": "082013",
+      "nome": "Borgetto",
+      "provincia": "PA",
+      "abitanti": 7184,
+      "valori": {
+        "correnti": 682.08,
+        "investimenti": 104.8,
+        "autonomia": 58.65,
+        "ritardo": 73.9,
+        "crisi": 0,
+        "pnrrEuro": 297.79,
+        "differenziata": 72.1,
+        "reddito": 17372,
+        "vecchiaia": 128.3
+      }
+    },
+    {
+      "istat": "083007",
+      "nome": "Brolo",
+      "provincia": "ME",
+      "abitanti": 5731,
+      "valori": {
+        "correnti": 1420.53,
+        "investimenti": 889.24,
+        "autonomia": 63.26,
+        "ritardo": -2.9,
+        "crisi": 0,
+        "pnrrEuro": 768.64,
+        "differenziata": 73.8,
+        "reddito": 19868,
+        "vecchiaia": 189.5
+      }
+    },
+    {
+      "istat": "087009",
+      "nome": "Bronte",
+      "provincia": "CT",
+      "abitanti": 18218,
+      "valori": {
+        "correnti": 1369.53,
+        "investimenti": 405.25,
+        "autonomia": 60.52,
+        "ritardo": -2.7,
+        "crisi": 0,
+        "pnrrEuro": 963.41,
+        "differenziata": 63.6,
+        "reddito": 16873,
+        "vecchiaia": 182.8
+      }
+    },
+    {
+      "istat": "089003",
+      "nome": "Buccheri",
+      "provincia": "SR",
+      "abitanti": 1705,
+      "valori": {
+        "correnti": 1925.55,
+        "investimenti": 559.44,
+        "autonomia": 69.41,
+        "ritardo": 75.7,
+        "crisi": 0,
+        "pnrrEuro": 506.96,
+        "differenziata": 72.4,
+        "reddito": 17702,
+        "vecchiaia": 412.2
+      }
+    },
+    {
+      "istat": "084005",
+      "nome": "Burgio",
+      "provincia": "AG",
+      "abitanti": 2452,
+      "valori": {
+        "correnti": 843.41,
+        "investimenti": 619.01,
+        "autonomia": 52.54,
+        "ritardo": 54.8,
+        "crisi": 0,
+        "pnrrEuro": 3001.45,
+        "differenziata": 76.8,
+        "reddito": 15955,
+        "vecchiaia": 239.8
+      }
+    },
+    {
+      "istat": "089004",
+      "nome": "Buscemi",
+      "provincia": "SR",
+      "abitanti": 936,
+      "valori": {
+        "correnti": 2347.97,
+        "investimenti": 324.36,
+        "autonomia": 25.18,
+        "ritardo": 0,
+        "crisi": 2,
+        "pnrrEuro": 2217.12,
+        "differenziata": 67.7,
+        "reddito": 17254,
+        "vecchiaia": 341.8
+      }
+    },
+    {
+      "istat": "081002",
+      "nome": "Buseto Palizzolo",
+      "provincia": "TP",
+      "abitanti": 2750,
+      "valori": {
+        "correnti": 1244.43,
+        "investimenti": 427.61,
+        "autonomia": 89.75,
+        "ritardo": -16.5,
+        "crisi": 0,
+        "pnrrEuro": 5384.77,
+        "differenziata": 85.1,
+        "reddito": 18054,
+        "vecchiaia": 231.4
+      }
+    },
+    {
+      "istat": "085003",
+      "nome": "Butera",
+      "provincia": "CL",
+      "abitanti": 4079,
+      "valori": {
+        "correnti": 1513.15,
+        "investimenti": 218.65,
+        "autonomia": 78.28,
+        "ritardo": -17.8,
+        "crisi": 0,
+        "pnrrEuro": 1724.54,
+        "differenziata": 81.6,
+        "reddito": 18037,
+        "vecchiaia": 248.7
+      }
+    },
+    {
+      "istat": "082014",
+      "nome": "Caccamo",
+      "provincia": "PA",
+      "abitanti": 7588,
+      "valori": {
+        "correnti": 724,
+        "investimenti": 195.94,
+        "autonomia": 63.22,
+        "ritardo": 3.4,
+        "crisi": 2,
+        "pnrrEuro": 1444.17,
+        "differenziata": 74.2,
+        "reddito": 16462,
+        "vecchiaia": 222.9
+      }
+    },
+    {
+      "istat": "084006",
+      "nome": "Calamonaci",
+      "provincia": "AG",
+      "abitanti": 1125,
+      "valori": {
+        "correnti": 1337.06,
+        "investimenti": 399.41,
+        "autonomia": 52.35,
+        "ritardo": 43.7,
+        "crisi": 0,
+        "pnrrEuro": 993.88,
+        "differenziata": 85.8,
+        "reddito": 15118,
+        "vecchiaia": 290.8
+      }
+    },
+    {
+      "istat": "086005",
+      "nome": "Calascibetta",
+      "provincia": "EN",
+      "abitanti": 3988,
+      "valori": {
+        "correnti": 1343.41,
+        "investimenti": 292.93,
+        "autonomia": 37.61,
+        "ritardo": 26.3,
+        "crisi": 0,
+        "pnrrEuro": 425.36,
+        "differenziata": 51.2,
+        "reddito": 19373,
+        "vecchiaia": 241.9
+      }
+    },
+    {
+      "istat": "087010",
+      "nome": "Calatabiano",
+      "provincia": "CT",
+      "abitanti": 5127,
+      "valori": {
+        "correnti": 756.51,
+        "investimenti": 363.04,
+        "autonomia": 66.88,
+        "ritardo": 44.8,
+        "crisi": 2,
+        "pnrrEuro": 1125.18,
+        "differenziata": 47.2,
+        "reddito": 16693,
+        "vecchiaia": 213
+      }
+    },
+    {
+      "istat": "081003",
+      "nome": "Calatafimi-Segesta",
+      "provincia": "TP",
+      "abitanti": 6019,
+      "valori": {
+        "correnti": 1171.38,
+        "investimenti": 242.87,
+        "autonomia": 67.11,
+        "ritardo": -12.8,
+        "crisi": 0,
+        "pnrrEuro": 1573.49,
+        "differenziata": 84.2,
+        "reddito": 17692,
+        "vecchiaia": 266.7
+      }
+    },
+    {
+      "istat": "084007",
+      "nome": "Caltabellotta",
+      "provincia": "AG",
+      "abitanti": 3096,
+      "valori": {
+        "correnti": 1001.86,
+        "investimenti": 492.43,
+        "autonomia": 51.45,
+        "ritardo": -5.4,
+        "crisi": 0,
+        "pnrrEuro": 977.27,
+        "differenziata": 68.9,
+        "reddito": 15322,
+        "vecchiaia": 327.6
+      }
+    },
+    {
+      "istat": "087011",
+      "nome": "Caltagirone",
+      "provincia": "CT",
+      "abitanti": 35475,
+      "valori": {
+        "correnti": 980.06,
+        "investimenti": 239.78,
+        "autonomia": 47.88,
+        "ritardo": 16.2,
+        "crisi": 2,
+        "pnrrEuro": 2557.9,
+        "differenziata": 66.9,
+        "reddito": 19640,
+        "vecchiaia": 197.8
+      }
+    },
+    {
+      "istat": "085004",
+      "nome": "Caltanissetta",
+      "provincia": "CL",
+      "abitanti": 58182,
+      "valori": {
+        "correnti": 923.3,
+        "investimenti": 135.53,
+        "autonomia": 75.6,
+        "ritardo": -8.7,
+        "crisi": 0,
+        "pnrrEuro": 1953.37,
+        "differenziata": 61.8,
+        "reddito": 22076,
+        "vecchiaia": 205.5
+      }
+    },
+    {
+      "istat": "082015",
+      "nome": "Caltavuturo",
+      "provincia": "PA",
+      "abitanti": 3376,
+      "valori": {
+        "correnti": 1286.76,
+        "investimenti": 392.27,
+        "autonomia": 47.66,
+        "ritardo": -9.3,
+        "crisi": 0,
+        "pnrrEuro": 2382.46,
+        "differenziata": 59.6,
+        "reddito": 16950,
+        "vecchiaia": 334.5
+      }
+    },
+    {
+      "istat": "084008",
+      "nome": "Camastra",
+      "provincia": "AG",
+      "abitanti": 1955,
+      "valori": {
+        "correnti": 1622.56,
+        "investimenti": 596.35,
+        "autonomia": 35.09,
+        "ritardo": 55,
+        "crisi": 2,
+        "pnrrEuro": 271.8,
+        "differenziata": 56.3,
+        "reddito": 16263,
+        "vecchiaia": 250
+      }
+    },
+    {
+      "istat": "084009",
+      "nome": "Cammarata",
+      "provincia": "AG",
+      "abitanti": 5841,
+      "valori": {
+        "correnti": 1354.41,
+        "investimenti": 388.98,
+        "autonomia": 53.59,
+        "ritardo": 62.9,
+        "crisi": 0,
+        "pnrrEuro": 2442.25,
+        "differenziata": 74.9,
+        "reddito": 18101,
+        "vecchiaia": 195.8
+      }
+    },
+    {
+      "istat": "084010",
+      "nome": "Campobello di Licata",
+      "provincia": "AG",
+      "abitanti": 8946,
+      "valori": {
+        "correnti": 970.62,
+        "investimenti": 103.52,
+        "autonomia": 70.7,
+        "ritardo": -3,
+        "crisi": 0,
+        "pnrrEuro": 868.17,
+        "differenziata": 65,
+        "reddito": 17152,
+        "vecchiaia": 204.3
+      }
+    },
+    {
+      "istat": "081004",
+      "nome": "Campobello di Mazara",
+      "provincia": "TP",
+      "abitanti": 11232,
+      "valori": {
+        "correnti": 1018.95,
+        "investimenti": 278.33,
+        "autonomia": 64.97,
+        "ritardo": null,
+        "crisi": 2,
+        "pnrrEuro": 2286.76,
+        "differenziata": 71.8,
+        "reddito": 16025,
+        "vecchiaia": 215.9
+      }
+    },
+    {
+      "istat": "082016",
+      "nome": "Campofelice di Fitalia",
+      "provincia": "PA",
+      "abitanti": 424,
+      "valori": {
+        "correnti": 1847.97,
+        "investimenti": 812.98,
+        "autonomia": 33.82,
+        "ritardo": -9,
+        "crisi": 0,
+        "pnrrEuro": 2669.5,
+        "differenziata": 67.8,
+        "reddito": 16156,
+        "vecchiaia": 285.4
+      }
+    },
+    {
+      "istat": "082017",
+      "nome": "Campofelice di Roccella",
+      "provincia": "PA",
+      "abitanti": 7805,
+      "valori": {
+        "correnti": 900.96,
+        "investimenti": 219.35,
+        "autonomia": 82.29,
+        "ritardo": 5.1,
+        "crisi": 2,
+        "pnrrEuro": 381.51,
+        "differenziata": 49.8,
+        "reddito": 20301,
+        "vecchiaia": 203.9
+      }
+    },
+    {
+      "istat": "082018",
+      "nome": "Campofiorito",
+      "provincia": "PA",
+      "abitanti": 1119,
+      "valori": {
+        "correnti": 1633.09,
+        "investimenti": 812.78,
+        "autonomia": 46.91,
+        "ritardo": 9.4,
+        "crisi": 0,
+        "pnrrEuro": 380.7,
+        "differenziata": 81.7,
+        "reddito": 15742,
+        "vecchiaia": 313.6
+      }
+    },
+    {
+      "istat": "085005",
+      "nome": "Campofranco",
+      "provincia": "CL",
+      "abitanti": 2550,
+      "valori": {
+        "correnti": 1246.32,
+        "investimenti": 255.18,
+        "autonomia": 56.98,
+        "ritardo": 10,
+        "crisi": 0,
+        "pnrrEuro": 195.16,
+        "differenziata": 73,
+        "reddito": 17424,
+        "vecchiaia": 420
+      }
+    },
+    {
+      "istat": "082019",
+      "nome": "Camporeale",
+      "provincia": "PA",
+      "abitanti": 2882,
+      "valori": {
+        "correnti": 1545.26,
+        "investimenti": 752.61,
+        "autonomia": 45.71,
+        "ritardo": -10.6,
+        "crisi": 0,
+        "pnrrEuro": 847.45,
+        "differenziata": 90.9,
+        "reddito": 16203,
+        "vecchiaia": 173.3
+      }
+    },
+    {
+      "istat": "087012",
+      "nome": "Camporotondo Etneo",
+      "provincia": "CT",
+      "abitanti": 5220,
+      "valori": {
+        "correnti": 519.52,
+        "investimenti": 283.85,
+        "autonomia": 70.21,
+        "ritardo": -1,
+        "crisi": 0,
+        "pnrrEuro": 1011.41,
+        "differenziata": 80.9,
+        "reddito": 19458,
+        "vecchiaia": 73
+      }
+    },
+    {
+      "istat": "089005",
+      "nome": "Canicattini Bagni",
+      "provincia": "SR",
+      "abitanti": 6507,
+      "valori": {
+        "correnti": 1130.69,
+        "investimenti": 168.64,
+        "autonomia": 53.42,
+        "ritardo": 25.6,
+        "crisi": 1,
+        "pnrrEuro": 228.4,
+        "differenziata": 76,
+        "reddito": 18624,
+        "vecchiaia": 219.3
+      }
+    },
+    {
+      "istat": "084011",
+      "nome": "Canicattì",
+      "provincia": "AG",
+      "abitanti": 34281,
+      "valori": {
+        "correnti": 670.31,
+        "investimenti": 108.61,
+        "autonomia": 53.66,
+        "ritardo": -22.5,
+        "crisi": 2,
+        "pnrrEuro": 915.34,
+        "differenziata": 57.5,
+        "reddito": 17107,
+        "vecchiaia": 147.2
+      }
+    },
+    {
+      "istat": "082020",
+      "nome": "Capaci",
+      "provincia": "PA",
+      "abitanti": 11369,
+      "valori": {
+        "correnti": 848.77,
+        "investimenti": 140.1,
+        "autonomia": 69.11,
+        "ritardo": 33,
+        "crisi": 0,
+        "pnrrEuro": 363.12,
+        "differenziata": 68.1,
+        "reddito": 19638,
+        "vecchiaia": 142.4
+      }
+    },
+    {
+      "istat": "083008",
+      "nome": "Capizzi",
+      "provincia": "ME",
+      "abitanti": 2771,
+      "valori": {
+        "correnti": 862.55,
+        "investimenti": 437.19,
+        "autonomia": 48.06,
+        "ritardo": 19.1,
+        "crisi": 2,
+        "pnrrEuro": 625.22,
+        "differenziata": 60.8,
+        "reddito": 14247,
+        "vecchiaia": 186
+      }
+    },
+    {
+      "istat": "083009",
+      "nome": "Capo d'Orlando",
+      "provincia": "ME",
+      "abitanti": 13053,
+      "valori": {
+        "correnti": 1389.81,
+        "investimenti": 224.58,
+        "autonomia": 65.71,
+        "ritardo": 54.9,
+        "crisi": 1,
+        "pnrrEuro": 928.05,
+        "differenziata": 85.9,
+        "reddito": 21445,
+        "vecchiaia": 228.4
+      }
+    },
+    {
+      "istat": "083010",
+      "nome": "Capri Leone",
+      "provincia": "ME",
+      "abitanti": 4397,
+      "valori": {
+        "correnti": 1174.75,
+        "investimenti": 922.62,
+        "autonomia": 56.94,
+        "ritardo": 54.3,
+        "crisi": 0,
+        "pnrrEuro": 323.98,
+        "differenziata": 89.4,
+        "reddito": 16198,
+        "vecchiaia": 171
+      }
+    },
+    {
+      "istat": "082021",
+      "nome": "Carini",
+      "provincia": "PA",
+      "abitanti": 40766,
+      "valori": {
+        "correnti": 700.42,
+        "investimenti": 160.51,
+        "autonomia": 69.65,
+        "ritardo": 7.5,
+        "crisi": 0,
+        "pnrrEuro": 575.9,
+        "differenziata": 76.2,
+        "reddito": 20207,
+        "vecchiaia": 108
+      }
+    },
+    {
+      "istat": "089006",
+      "nome": "Carlentini",
+      "provincia": "SR",
+      "abitanti": 17016,
+      "valori": {
+        "correnti": 935.34,
+        "investimenti": 268.36,
+        "autonomia": 59.57,
+        "ritardo": 46.1,
+        "crisi": 0,
+        "pnrrEuro": 991.23,
+        "differenziata": 59.3,
+        "reddito": 21043,
+        "vecchiaia": 217.1
+      }
+    },
+    {
+      "istat": "083011",
+      "nome": "Caronia",
+      "provincia": "ME",
+      "abitanti": 2954,
+      "valori": {
+        "correnti": 1117.92,
+        "investimenti": 199.22,
+        "autonomia": 55.94,
+        "ritardo": 21.6,
+        "crisi": 0,
+        "pnrrEuro": 551.05,
+        "differenziata": 66,
+        "reddito": 17353,
+        "vecchiaia": 235.1
+      }
+    },
+    {
+      "istat": "083012",
+      "nome": "Casalvecchio Siculo",
+      "provincia": "ME",
+      "abitanti": 699,
+      "valori": {
+        "correnti": 2133.58,
+        "investimenti": 1653.41,
+        "autonomia": 47.44,
+        "ritardo": 19.8,
+        "crisi": 0,
+        "pnrrEuro": 2129.01,
+        "differenziata": 74.5,
+        "reddito": 16660,
+        "vecchiaia": 273.3
+      }
+    },
+    {
+      "istat": "089007",
+      "nome": "Cassaro",
+      "provincia": "SR",
+      "abitanti": 731,
+      "valori": {
+        "correnti": 2189.23,
+        "investimenti": 2859.79,
+        "autonomia": 57.23,
+        "ritardo": -4.3,
+        "crisi": 0,
+        "pnrrEuro": 6689.61,
+        "differenziata": 53.1,
+        "reddito": 19300,
+        "vecchiaia": 291.5
+      }
+    },
+    {
+      "istat": "087013",
+      "nome": "Castel di Iudica",
+      "provincia": "CT",
+      "abitanti": 4234,
+      "valori": {
+        "correnti": 1363.85,
+        "investimenti": 813.11,
+        "autonomia": 57.89,
+        "ritardo": -2.9,
+        "crisi": 0,
+        "pnrrEuro": 1092.56,
+        "differenziata": 76.4,
+        "reddito": 16826,
+        "vecchiaia": 198.1
+      }
+    },
+    {
+      "istat": "083013",
+      "nome": "Castel di Lucio",
+      "provincia": "ME",
+      "abitanti": 1407,
+      "valori": {
+        "correnti": 1609.84,
+        "investimenti": 2050.23,
+        "autonomia": 42.35,
+        "ritardo": 19.4,
+        "crisi": 0,
+        "pnrrEuro": 2492.42,
+        "differenziata": 89,
+        "reddito": 15495,
+        "vecchiaia": 276.6
+      }
+    },
+    {
+      "istat": "082022",
+      "nome": "Castelbuono",
+      "provincia": "PA",
+      "abitanti": 7926,
+      "valori": {
+        "correnti": 1104.22,
+        "investimenti": 551.14,
+        "autonomia": 71.72,
+        "ritardo": -8.7,
+        "crisi": 0,
+        "pnrrEuro": 713.16,
+        "differenziata": 70.9,
+        "reddito": 18403,
+        "vecchiaia": 291.9
+      }
+    },
+    {
+      "istat": "082023",
+      "nome": "Casteldaccia",
+      "provincia": "PA",
+      "abitanti": 11758,
+      "valori": {
+        "correnti": 915.77,
+        "investimenti": 277.11,
+        "autonomia": 74.4,
+        "ritardo": 7.2,
+        "crisi": 0,
+        "pnrrEuro": 945.37,
+        "differenziata": 63.2,
+        "reddito": 19845,
+        "vecchiaia": 138
+      }
+    },
+    {
+      "istat": "083014",
+      "nome": "Castell'Umberto",
+      "provincia": "ME",
+      "abitanti": 2784,
+      "valori": {
+        "correnti": 1567.58,
+        "investimenti": 1109.45,
+        "autonomia": 49.3,
+        "ritardo": 27.9,
+        "crisi": 0,
+        "pnrrEuro": 2446.32,
+        "differenziata": 77,
+        "reddito": 16702,
+        "vecchiaia": 264.9
+      }
+    },
+    {
+      "istat": "081005",
+      "nome": "Castellammare del Golfo",
+      "provincia": "TP",
+      "abitanti": 14598,
+      "valori": {
+        "correnti": 1140.23,
+        "investimenti": 280.36,
+        "autonomia": 71.58,
+        "ritardo": 13.3,
+        "crisi": 0,
+        "pnrrEuro": 785.78,
+        "differenziata": 81.8,
+        "reddito": 19257,
+        "vecchiaia": 200.3
+      }
+    },
+    {
+      "istat": "082024",
+      "nome": "Castellana Sicula",
+      "provincia": "PA",
+      "abitanti": 2926,
+      "valori": {
+        "correnti": 1130.49,
+        "investimenti": 379.6,
+        "autonomia": 68.5,
+        "ritardo": -7.2,
+        "crisi": 0,
+        "pnrrEuro": 2375.41,
+        "differenziata": 65.3,
+        "reddito": 17730,
+        "vecchiaia": 325.7
+      }
+    },
+    {
+      "istat": "083015",
+      "nome": "Castelmola",
+      "provincia": "ME",
+      "abitanti": 1076,
+      "valori": {
+        "correnti": 1390.15,
+        "investimenti": 760.01,
+        "autonomia": 59.64,
+        "ritardo": 87,
+        "crisi": 0,
+        "pnrrEuro": 4108.77,
+        "differenziata": 68,
+        "reddito": 18720,
+        "vecchiaia": 249.2
+      }
+    },
+    {
+      "istat": "084012",
+      "nome": "Casteltermini",
+      "provincia": "AG",
+      "abitanti": 7126,
+      "valori": {
+        "correnti": 1235.24,
+        "investimenti": 21.88,
+        "autonomia": 38.85,
+        "ritardo": 5.5,
+        "crisi": 0,
+        "pnrrEuro": 377.16,
+        "differenziata": 80.9,
+        "reddito": 17847,
+        "vecchiaia": 289.7
+      }
+    },
+    {
+      "istat": "081006",
+      "nome": "Castelvetrano",
+      "provincia": "TP",
+      "abitanti": 29297,
+      "valori": {
+        "correnti": 1122.05,
+        "investimenti": 64.48,
+        "autonomia": 64.5,
+        "ritardo": 35.6,
+        "crisi": 2,
+        "pnrrEuro": 1402.59,
+        "differenziata": 84.3,
+        "reddito": 18534,
+        "vecchiaia": 211.1
+      }
+    },
+    {
+      "istat": "087014",
+      "nome": "Castiglione di Sicilia",
+      "provincia": "CT",
+      "abitanti": 2859,
+      "valori": {
+        "correnti": 1368.19,
+        "investimenti": 237.45,
+        "autonomia": 60.24,
+        "ritardo": 56,
+        "crisi": 2,
+        "pnrrEuro": 2878.6,
+        "differenziata": 75.3,
+        "reddito": 16159,
+        "vecchiaia": 227
+      }
+    },
+    {
+      "istat": "084013",
+      "nome": "Castrofilippo",
+      "provincia": "AG",
+      "abitanti": 2566,
+      "valori": {
+        "correnti": 1161.51,
+        "investimenti": 568.76,
+        "autonomia": 66.03,
+        "ritardo": -10.8,
+        "crisi": 0,
+        "pnrrEuro": 492.31,
+        "differenziata": 65.5,
+        "reddito": 13652,
+        "vecchiaia": 180
+      }
+    },
+    {
+      "istat": "082025",
+      "nome": "Castronovo di Sicilia",
+      "provincia": "PA",
+      "abitanti": 2774,
+      "valori": {
+        "correnti": 1347.18,
+        "investimenti": 731.57,
+        "autonomia": 49.4,
+        "ritardo": 11.4,
+        "crisi": 0,
+        "pnrrEuro": 1344.01,
+        "differenziata": 65.1,
+        "reddito": 16594,
+        "vecchiaia": 306.3
+      }
+    },
+    {
+      "istat": "083016",
+      "nome": "Castroreale",
+      "provincia": "ME",
+      "abitanti": 2255,
+      "valori": {
+        "correnti": 1441.18,
+        "investimenti": 1083.8,
+        "autonomia": 31.22,
+        "ritardo": 13.2,
+        "crisi": 0,
+        "pnrrEuro": 1475.36,
+        "differenziata": 75.9,
+        "reddito": 18492,
+        "vecchiaia": 272.1
+      }
+    },
+    {
+      "istat": "087015",
+      "nome": "Catania",
+      "provincia": "CT",
+      "abitanti": 298054,
+      "valori": {
+        "correnti": 1453.49,
+        "investimenti": 382.05,
+        "autonomia": 62.81,
+        "ritardo": -16.4,
+        "crisi": 0,
+        "pnrrEuro": 4108.58,
+        "differenziata": 34.7,
+        "reddito": 23698,
+        "vecchiaia": 174.5
+      }
+    },
+    {
+      "istat": "086006",
+      "nome": "Catenanuova",
+      "provincia": "EN",
+      "abitanti": 4475,
+      "valori": {
+        "correnti": 1266.91,
+        "investimenti": 381.42,
+        "autonomia": 35.76,
+        "ritardo": 3.7,
+        "crisi": 0,
+        "pnrrEuro": 323.27,
+        "differenziata": 71.7,
+        "reddito": 17869,
+        "vecchiaia": 166
+      }
+    },
+    {
+      "istat": "084014",
+      "nome": "Cattolica Eraclea",
+      "provincia": "AG",
+      "abitanti": 3272,
+      "valori": {
+        "correnti": 1096.51,
+        "investimenti": 224.63,
+        "autonomia": 79.3,
+        "ritardo": -7.4,
+        "crisi": 0,
+        "pnrrEuro": 163.8,
+        "differenziata": 64.8,
+        "reddito": 15585,
+        "vecchiaia": 242.7
+      }
+    },
+    {
+      "istat": "082026",
+      "nome": "Cefalà Diana",
+      "provincia": "PA",
+      "abitanti": 974,
+      "valori": {
+        "correnti": 1927.2,
+        "investimenti": 247.83,
+        "autonomia": 54.94,
+        "ritardo": -8.1,
+        "crisi": 1,
+        "pnrrEuro": 488.92,
+        "differenziata": 66.9,
+        "reddito": 19707,
+        "vecchiaia": 171.9
+      }
+    },
+    {
+      "istat": "082027",
+      "nome": "Cefalù",
+      "provincia": "PA",
+      "abitanti": 13874,
+      "valori": {
+        "correnti": 1469.03,
+        "investimenti": 419.43,
+        "autonomia": 82.47,
+        "ritardo": -14.3,
+        "crisi": 0,
+        "pnrrEuro": 2426.11,
+        "differenziata": 65.6,
+        "reddito": 22873,
+        "vecchiaia": 272.9
+      }
+    },
+    {
+      "istat": "086007",
+      "nome": "Centuripe",
+      "provincia": "EN",
+      "abitanti": 4976,
+      "valori": {
+        "correnti": 1448.68,
+        "investimenti": 412.03,
+        "autonomia": 58.02,
+        "ritardo": 9,
+        "crisi": 1,
+        "pnrrEuro": 793.13,
+        "differenziata": 56.3,
+        "reddito": 16561,
+        "vecchiaia": 221.5
+      }
+    },
+    {
+      "istat": "086008",
+      "nome": "Cerami",
+      "provincia": "EN",
+      "abitanti": 1890,
+      "valori": {
+        "correnti": 1267.61,
+        "investimenti": 957.03,
+        "autonomia": 57.95,
+        "ritardo": -15.2,
+        "crisi": 0,
+        "pnrrEuro": 539.33,
+        "differenziata": 88.4,
+        "reddito": 14952,
+        "vecchiaia": 294.5
+      }
+    },
+    {
+      "istat": "082028",
+      "nome": "Cerda",
+      "provincia": "PA",
+      "abitanti": 4817,
+      "valori": {
+        "correnti": 997.57,
+        "investimenti": 642.47,
+        "autonomia": 55.95,
+        "ritardo": 7.7,
+        "crisi": 0,
+        "pnrrEuro": 657.51,
+        "differenziata": 74.2,
+        "reddito": 16049,
+        "vecchiaia": 193.3
+      }
+    },
+    {
+      "istat": "083017",
+      "nome": "Cesarò",
+      "provincia": "ME",
+      "abitanti": 2084,
+      "valori": {
+        "correnti": 1463.58,
+        "investimenti": 479.36,
+        "autonomia": 67.08,
+        "ritardo": 4.4,
+        "crisi": 0,
+        "pnrrEuro": 1011.53,
+        "differenziata": 57.6,
+        "reddito": 17012,
+        "vecchiaia": 307.4
+      }
+    },
+    {
+      "istat": "088002",
+      "nome": "Chiaramonte Gulfi",
+      "provincia": "RG",
+      "abitanti": 7968,
+      "valori": {
+        "correnti": 1014.13,
+        "investimenti": 86.83,
+        "autonomia": 59.75,
+        "ritardo": 4.2,
+        "crisi": 2,
+        "pnrrEuro": 1366.61,
+        "differenziata": 71.6,
+        "reddito": 15728,
+        "vecchiaia": 216.5
+      }
+    },
+    {
+      "istat": "082029",
+      "nome": "Chiusa Sclafani",
+      "provincia": "PA",
+      "abitanti": 2440,
+      "valori": {
+        "correnti": 1293.05,
+        "investimenti": 285.69,
+        "autonomia": 51.92,
+        "ritardo": -23.1,
+        "crisi": 0,
+        "pnrrEuro": 347.01,
+        "differenziata": 71.8,
+        "reddito": 16029,
+        "vecchiaia": 313.9
+      }
+    },
+    {
+      "istat": "084015",
+      "nome": "Cianciana",
+      "provincia": "AG",
+      "abitanti": 3010,
+      "valori": {
+        "correnti": 1434.76,
+        "investimenti": 304.97,
+        "autonomia": 51.99,
+        "ritardo": 3,
+        "crisi": 0,
+        "pnrrEuro": 497.19,
+        "differenziata": 59.5,
+        "reddito": 16829,
+        "vecchiaia": 300.7
+      }
+    },
+    {
+      "istat": "082030",
+      "nome": "Ciminna",
+      "provincia": "PA",
+      "abitanti": 3346,
+      "valori": {
+        "correnti": 1271.71,
+        "investimenti": 606.83,
+        "autonomia": 51.92,
+        "ritardo": -5.3,
+        "crisi": 0,
+        "pnrrEuro": 51120.02,
+        "differenziata": 71.8,
+        "reddito": 15579,
+        "vecchiaia": 243.4
+      }
+    },
+    {
+      "istat": "082031",
+      "nome": "Cinisi",
+      "provincia": "PA",
+      "abitanti": 12156,
+      "valori": {
+        "correnti": 969.48,
+        "investimenti": 185.67,
+        "autonomia": 71.26,
+        "ritardo": -5,
+        "crisi": 0,
+        "pnrrEuro": 238.91,
+        "differenziata": 90.9,
+        "reddito": 20493,
+        "vecchiaia": 157.8
+      }
+    },
+    {
+      "istat": "082032",
+      "nome": "Collesano",
+      "provincia": "PA",
+      "abitanti": 3614,
+      "valori": {
+        "correnti": 1218.78,
+        "investimenti": 669.63,
+        "autonomia": 59.75,
+        "ritardo": -10.3,
+        "crisi": 0,
+        "pnrrEuro": 1047.52,
+        "differenziata": 67.7,
+        "reddito": 16878,
+        "vecchiaia": 281.3
+      }
+    },
+    {
+      "istat": "088003",
+      "nome": "Comiso",
+      "provincia": "RG",
+      "abitanti": 30214,
+      "valori": {
+        "correnti": 942.27,
+        "investimenti": 206.08,
+        "autonomia": 77.52,
+        "ritardo": 21.3,
+        "crisi": 0,
+        "pnrrEuro": 1049.38,
+        "differenziata": 72.1,
+        "reddito": 16367,
+        "vecchiaia": 152.2
+      }
+    },
+    {
+      "istat": "084016",
+      "nome": "Comitini",
+      "provincia": "AG",
+      "abitanti": 869,
+      "valori": {
+        "correnti": 2355.5,
+        "investimenti": 1109.56,
+        "autonomia": 35.12,
+        "ritardo": 9.1,
+        "crisi": 0,
+        "pnrrEuro": 568.26,
+        "differenziata": 66.3,
+        "reddito": 18240,
+        "vecchiaia": 196.9
+      }
+    },
+    {
+      "istat": "083018",
+      "nome": "Condrò",
+      "provincia": "ME",
+      "abitanti": 491,
+      "valori": {
+        "correnti": 1945.64,
+        "investimenti": 3109.43,
+        "autonomia": 39.77,
+        "ritardo": 50.4,
+        "crisi": 0,
+        "pnrrEuro": 944.26,
+        "differenziata": 56.5,
+        "reddito": 18110,
+        "vecchiaia": 238.6
+      }
+    },
+    {
+      "istat": "082033",
+      "nome": "Contessa Entellina",
+      "provincia": "PA",
+      "abitanti": 1462,
+      "valori": {
+        "correnti": 1828.61,
+        "investimenti": 967.22,
+        "autonomia": 67.17,
+        "ritardo": 18.9,
+        "crisi": 0,
+        "pnrrEuro": 3774.68,
+        "differenziata": 66.4,
+        "reddito": 15966,
+        "vecchiaia": 354.5
+      }
+    },
+    {
+      "istat": "082034",
+      "nome": "Corleone",
+      "provincia": "PA",
+      "abitanti": 10231,
+      "valori": {
+        "correnti": 910.31,
+        "investimenti": 170,
+        "autonomia": 56.4,
+        "ritardo": 7.3,
+        "crisi": 1,
+        "pnrrEuro": 4117.21,
+        "differenziata": 71.4,
+        "reddito": 17378,
+        "vecchiaia": 183.4
+      }
+    },
+    {
+      "istat": "081007",
+      "nome": "Custonaci",
+      "provincia": "TP",
+      "abitanti": 5260,
+      "valori": {
+        "correnti": 987.26,
+        "investimenti": 177.45,
+        "autonomia": 74.33,
+        "ritardo": 10.5,
+        "crisi": 0,
+        "pnrrEuro": 1201.26,
+        "differenziata": 74.7,
+        "reddito": 18040,
+        "vecchiaia": 181.1
+      }
+    },
+    {
+      "istat": "085006",
+      "nome": "Delia",
+      "provincia": "CL",
+      "abitanti": 3849,
+      "valori": {
+        "correnti": 838.59,
+        "investimenti": 552.67,
+        "autonomia": 51.06,
+        "ritardo": -1.9,
+        "crisi": 0,
+        "pnrrEuro": 1417.77,
+        "differenziata": 71.8,
+        "reddito": 14393,
+        "vecchiaia": 193
+      }
+    },
+    {
+      "istat": "086009",
+      "nome": "Enna",
+      "provincia": "EN",
+      "abitanti": 25102,
+      "valori": {
+        "correnti": 1171.39,
+        "investimenti": 516.88,
+        "autonomia": 69.59,
+        "ritardo": -11.9,
+        "crisi": 0,
+        "pnrrEuro": 3772.05,
+        "differenziata": 69,
+        "reddito": 23805,
+        "vecchiaia": 261.5
+      }
+    },
+    {
+      "istat": "081008",
+      "nome": "Erice",
+      "provincia": "TP",
+      "abitanti": 25770,
+      "valori": {
+        "correnti": 804.04,
+        "investimenti": 278.6,
+        "autonomia": 78.53,
+        "ritardo": -12,
+        "crisi": 0,
+        "pnrrEuro": 1090.91,
+        "differenziata": 70.2,
+        "reddito": 23100,
+        "vecchiaia": 214.8
+      }
+    },
+    {
+      "istat": "083019",
+      "nome": "Falcone",
+      "provincia": "ME",
+      "abitanti": 2817,
+      "valori": {
+        "correnti": 1068.14,
+        "investimenti": 389.54,
+        "autonomia": 53.07,
+        "ritardo": 7.3,
+        "crisi": 1,
+        "pnrrEuro": 839.53,
+        "differenziata": 66.7,
+        "reddito": 16036,
+        "vecchiaia": 206.3
+      }
+    },
+    {
+      "istat": "084017",
+      "nome": "Favara",
+      "provincia": "AG",
+      "abitanti": 31315,
+      "valori": {
+        "correnti": 1041.84,
+        "investimenti": 134.16,
+        "autonomia": 56.13,
+        "ritardo": 2.3,
+        "crisi": 0,
+        "pnrrEuro": 882.64,
+        "differenziata": 46.6,
+        "reddito": 18965,
+        "vecchiaia": 162
+      }
+    },
+    {
+      "istat": "081009",
+      "nome": "Favignana",
+      "provincia": "TP",
+      "abitanti": 4531,
+      "valori": {
+        "correnti": 2052.28,
+        "investimenti": 327.98,
+        "autonomia": 64.38,
+        "ritardo": -7.2,
+        "crisi": 0,
+        "pnrrEuro": 4402.95,
+        "differenziata": 85,
+        "reddito": 21786,
+        "vecchiaia": 262.8
+      }
+    },
+    {
+      "istat": "089008",
+      "nome": "Ferla",
+      "provincia": "SR",
+      "abitanti": 2235,
+      "valori": {
+        "correnti": 1393.79,
+        "investimenti": 617.31,
+        "autonomia": 53.76,
+        "ritardo": 6.4,
+        "crisi": 0,
+        "pnrrEuro": 831.75,
+        "differenziata": 76,
+        "reddito": 17102,
+        "vecchiaia": 259.9
+      }
+    },
+    {
+      "istat": "082035",
+      "nome": "Ficarazzi",
+      "provincia": "PA",
+      "abitanti": 12874,
+      "valori": {
+        "correnti": 517.22,
+        "investimenti": 222.26,
+        "autonomia": 68.54,
+        "ritardo": 32.4,
+        "crisi": 2,
+        "pnrrEuro": 399.82,
+        "differenziata": 54.1,
+        "reddito": 19276,
+        "vecchiaia": 94.1
+      }
+    },
+    {
+      "istat": "083020",
+      "nome": "Ficarra",
+      "provincia": "ME",
+      "abitanti": 1273,
+      "valori": {
+        "correnti": 1726.24,
+        "investimenti": 2275.68,
+        "autonomia": 57.3,
+        "ritardo": 33.3,
+        "crisi": 1,
+        "pnrrEuro": 1022.83,
+        "differenziata": 82.1,
+        "reddito": 17650,
+        "vecchiaia": 452.1
+      }
+    },
+    {
+      "istat": "083021",
+      "nome": "Fiumedinisi",
+      "provincia": "ME",
+      "abitanti": 1256,
+      "valori": {
+        "correnti": 1586.99,
+        "investimenti": 2267.31,
+        "autonomia": 58.33,
+        "ritardo": 12.1,
+        "crisi": 0,
+        "pnrrEuro": 2091.02,
+        "differenziata": 75.9,
+        "reddito": 15245,
+        "vecchiaia": 172.5
+      }
+    },
+    {
+      "istat": "087016",
+      "nome": "Fiumefreddo di Sicilia",
+      "provincia": "CT",
+      "abitanti": 8967,
+      "valori": {
+        "correnti": 638.08,
+        "investimenti": 87.93,
+        "autonomia": 79.39,
+        "ritardo": 18.9,
+        "crisi": 2,
+        "pnrrEuro": 594.14,
+        "differenziata": 54.2,
+        "reddito": 17745,
+        "vecchiaia": 195.7
+      }
+    },
+    {
+      "istat": "083022",
+      "nome": "Floresta",
+      "provincia": "ME",
+      "abitanti": 459,
+      "valori": {
+        "correnti": 2752.22,
+        "investimenti": 2665.69,
+        "autonomia": 51.93,
+        "ritardo": 64.8,
+        "crisi": 0,
+        "pnrrEuro": 6797.97,
+        "differenziata": 66,
+        "reddito": 17368,
+        "vecchiaia": 456.2
+      }
+    },
+    {
+      "istat": "089009",
+      "nome": "Floridia",
+      "provincia": "SR",
+      "abitanti": 21141,
+      "valori": {
+        "correnti": 821.37,
+        "investimenti": 120.21,
+        "autonomia": 80.38,
+        "ritardo": 53.5,
+        "crisi": 0,
+        "pnrrEuro": 399.54,
+        "differenziata": 70.5,
+        "reddito": 19100,
+        "vecchiaia": 151.1
+      }
+    },
+    {
+      "istat": "083023",
+      "nome": "Fondachelli-Fantina",
+      "provincia": "ME",
+      "abitanti": 1078,
+      "valori": {
+        "correnti": 2564.98,
+        "investimenti": 501.35,
+        "autonomia": 14.08,
+        "ritardo": -0.3,
+        "crisi": 0,
+        "pnrrEuro": 333.48,
+        "differenziata": 39.7,
+        "reddito": 15895,
+        "vecchiaia": 312.2
+      }
+    },
+    {
+      "istat": "083024",
+      "nome": "Forza d'Agrò",
+      "provincia": "ME",
+      "abitanti": 930,
+      "valori": {
+        "correnti": 1940.83,
+        "investimenti": 2953.78,
+        "autonomia": 64.87,
+        "ritardo": 67,
+        "crisi": 1,
+        "pnrrEuro": 1950.03,
+        "differenziata": 72.6,
+        "reddito": 16632,
+        "vecchiaia": 237.4
+      }
+    },
+    {
+      "istat": "083025",
+      "nome": "Francavilla di Sicilia",
+      "provincia": "ME",
+      "abitanti": 3524,
+      "valori": {
+        "correnti": 834,
+        "investimenti": 316.35,
+        "autonomia": 65.89,
+        "ritardo": 30.4,
+        "crisi": 2,
+        "pnrrEuro": 1058.69,
+        "differenziata": 78.9,
+        "reddito": 17075,
+        "vecchiaia": 272
+      }
+    },
+    {
+      "istat": "089010",
+      "nome": "Francofonte",
+      "provincia": "SR",
+      "abitanti": 11541,
+      "valori": {
+        "correnti": 1242.61,
+        "investimenti": 251.63,
+        "autonomia": 80.84,
+        "ritardo": -9.3,
+        "crisi": 0,
+        "pnrrEuro": 959.63,
+        "differenziata": 39.9,
+        "reddito": 14956,
+        "vecchiaia": 173.3
+      }
+    },
+    {
+      "istat": "083026",
+      "nome": "Frazzanò",
+      "provincia": "ME",
+      "abitanti": 536,
+      "valori": {
+        "correnti": 2144.93,
+        "investimenti": 2157.45,
+        "autonomia": 50.3,
+        "ritardo": -5.3,
+        "crisi": 0,
+        "pnrrEuro": 1731.6,
+        "differenziata": 67.1,
+        "reddito": 16141,
+        "vecchiaia": 422.7
+      }
+    },
+    {
+      "istat": "083027",
+      "nome": "Furci Siculo",
+      "provincia": "ME",
+      "abitanti": 3254,
+      "valori": {
+        "correnti": 1386.06,
+        "investimenti": 626.25,
+        "autonomia": 53.91,
+        "ritardo": 49.4,
+        "crisi": 0,
+        "pnrrEuro": 492.19,
+        "differenziata": 76.9,
+        "reddito": 21947,
+        "vecchiaia": 209.2
+      }
+    },
+    {
+      "istat": "083028",
+      "nome": "Furnari",
+      "provincia": "ME",
+      "abitanti": 4147,
+      "valori": {
+        "correnti": 840.62,
+        "investimenti": 340.31,
+        "autonomia": 70.51,
+        "ritardo": 25.5,
+        "crisi": 0,
+        "pnrrEuro": 380.74,
+        "differenziata": 84.1,
+        "reddito": 17876,
+        "vecchiaia": 200.8
+      }
+    },
+    {
+      "istat": "083029",
+      "nome": "Gaggi",
+      "provincia": "ME",
+      "abitanti": 3084,
+      "valori": {
+        "correnti": 1221.32,
+        "investimenti": 305.86,
+        "autonomia": 64.76,
+        "ritardo": 8.2,
+        "crisi": 0,
+        "pnrrEuro": 863.57,
+        "differenziata": 58.6,
+        "reddito": 17957,
+        "vecchiaia": 147.8
+      }
+    },
+    {
+      "istat": "086010",
+      "nome": "Gagliano Castelferrato",
+      "provincia": "EN",
+      "abitanti": 3148,
+      "valori": {
+        "correnti": 1220.94,
+        "investimenti": 471.81,
+        "autonomia": 71.29,
+        "ritardo": -0.9,
+        "crisi": 0,
+        "pnrrEuro": 248.5,
+        "differenziata": 59.8,
+        "reddito": 19671,
+        "vecchiaia": 277
+      }
+    },
+    {
+      "istat": "083030",
+      "nome": "Galati Mamertino",
+      "provincia": "ME",
+      "abitanti": 2155,
+      "valori": {
+        "correnti": 1734.28,
+        "investimenti": 356.04,
+        "autonomia": 38.5,
+        "ritardo": 2.8,
+        "crisi": 1,
+        "pnrrEuro": 518.4,
+        "differenziata": 81.7,
+        "reddito": 17275,
+        "vecchiaia": 405.3
+      }
+    },
+    {
+      "istat": "083031",
+      "nome": "Gallodoro",
+      "provincia": "ME",
+      "abitanti": 323,
+      "valori": {
+        "correnti": 2703.63,
+        "investimenti": 4132.66,
+        "autonomia": 35.35,
+        "ritardo": 55.3,
+        "crisi": 0,
+        "pnrrEuro": 765.43,
+        "differenziata": 66,
+        "reddito": 15992,
+        "vecchiaia": 383.3
+      }
+    },
+    {
+      "istat": "082036",
+      "nome": "Gangi",
+      "provincia": "PA",
+      "abitanti": 6006,
+      "valori": {
+        "correnti": 1006.79,
+        "investimenti": 671.6,
+        "autonomia": 68.72,
+        "ritardo": 0.3,
+        "crisi": 0,
+        "pnrrEuro": 1263.96,
+        "differenziata": 69.9,
+        "reddito": 17507,
+        "vecchiaia": 313.8
+      }
+    },
+    {
+      "istat": "085007",
+      "nome": "Gela",
+      "provincia": "CL",
+      "abitanti": 70451,
+      "valori": {
+        "correnti": 848.16,
+        "investimenti": 217.39,
+        "autonomia": 75.08,
+        "ritardo": 19.3,
+        "crisi": 2,
+        "pnrrEuro": 1702.14,
+        "differenziata": 58.1,
+        "reddito": 20573,
+        "vecchiaia": 162
+      }
+    },
+    {
+      "istat": "082037",
+      "nome": "Geraci Siculo",
+      "provincia": "PA",
+      "abitanti": 1664,
+      "valori": {
+        "correnti": 1705.18,
+        "investimenti": 1740.12,
+        "autonomia": 61.15,
+        "ritardo": 8.7,
+        "crisi": 0,
+        "pnrrEuro": 2254.18,
+        "differenziata": 62.4,
+        "reddito": 17493,
+        "vecchiaia": 340.7
+      }
+    },
+    {
+      "istat": "082038",
+      "nome": "Giardinello",
+      "provincia": "PA",
+      "abitanti": 2239,
+      "valori": {
+        "correnti": 800.09,
+        "investimenti": 156.71,
+        "autonomia": 75.16,
+        "ritardo": 30.5,
+        "crisi": 0,
+        "pnrrEuro": 196.31,
+        "differenziata": 87.5,
+        "reddito": 18414,
+        "vecchiaia": 149.5
+      }
+    },
+    {
+      "istat": "083032",
+      "nome": "Giardini-Naxos",
+      "provincia": "ME",
+      "abitanti": 9367,
+      "valori": {
+        "correnti": 1814.77,
+        "investimenti": 174.17,
+        "autonomia": 84.56,
+        "ritardo": -6,
+        "crisi": 0,
+        "pnrrEuro": 733.67,
+        "differenziata": 67.9,
+        "reddito": 19860,
+        "vecchiaia": 231.7
+      }
+    },
+    {
+      "istat": "088004",
+      "nome": "Giarratana",
+      "provincia": "RG",
+      "abitanti": 3017,
+      "valori": {
+        "correnti": 1238.95,
+        "investimenti": 293.31,
+        "autonomia": 70.34,
+        "ritardo": 47.2,
+        "crisi": 1,
+        "pnrrEuro": 1273.96,
+        "differenziata": 77.7,
+        "reddito": 18299,
+        "vecchiaia": 295
+      }
+    },
+    {
+      "istat": "087017",
+      "nome": "Giarre",
+      "provincia": "CT",
+      "abitanti": 26557,
+      "valori": {
+        "correnti": 1029.74,
+        "investimenti": 48.92,
+        "autonomia": 77.61,
+        "ritardo": 27.5,
+        "crisi": 0,
+        "pnrrEuro": 1267.03,
+        "differenziata": 55.5,
+        "reddito": 21487,
+        "vecchiaia": 201.7
+      }
+    },
+    {
+      "istat": "081010",
+      "nome": "Gibellina",
+      "provincia": "TP",
+      "abitanti": 3661,
+      "valori": {
+        "correnti": 1278.75,
+        "investimenti": 303.08,
+        "autonomia": 50.44,
+        "ritardo": -9.4,
+        "crisi": 0,
+        "pnrrEuro": 651.75,
+        "differenziata": 73.7,
+        "reddito": 18819,
+        "vecchiaia": 255.4
+      }
+    },
+    {
+      "istat": "083033",
+      "nome": "Gioiosa Marea",
+      "provincia": "ME",
+      "abitanti": 6721,
+      "valori": {
+        "correnti": 1067.11,
+        "investimenti": 589.86,
+        "autonomia": 71.22,
+        "ritardo": 18.3,
+        "crisi": 0,
+        "pnrrEuro": 644.46,
+        "differenziata": 69.2,
+        "reddito": 18980,
+        "vecchiaia": 247.5
+      }
+    },
+    {
+      "istat": "082039",
+      "nome": "Giuliana",
+      "provincia": "PA",
+      "abitanti": 1655,
+      "valori": {
+        "correnti": 1376.09,
+        "investimenti": 276.86,
+        "autonomia": 74.46,
+        "ritardo": -14.7,
+        "crisi": 0,
+        "pnrrEuro": 291.02,
+        "differenziata": 87.8,
+        "reddito": 17337,
+        "vecchiaia": 363.6
+      }
+    },
+    {
+      "istat": "082040",
+      "nome": "Godrano",
+      "provincia": "PA",
+      "abitanti": 1009,
+      "valori": {
+        "correnti": 2057.36,
+        "investimenti": 1541.91,
+        "autonomia": 34.5,
+        "ritardo": -9.8,
+        "crisi": 0,
+        "pnrrEuro": 1173.6,
+        "differenziata": 66.4,
+        "reddito": 17924,
+        "vecchiaia": 207.8
+      }
+    },
+    {
+      "istat": "087018",
+      "nome": "Grammichele",
+      "provincia": "CT",
+      "abitanti": 12310,
+      "valori": {
+        "correnti": 927.04,
+        "investimenti": 205.23,
+        "autonomia": 58.03,
+        "ritardo": 7.1,
+        "crisi": 0,
+        "pnrrEuro": 748.91,
+        "differenziata": 78,
+        "reddito": 15857,
+        "vecchiaia": 182
+      }
+    },
+    {
+      "istat": "083034",
+      "nome": "Graniti",
+      "provincia": "ME",
+      "abitanti": 1469,
+      "valori": {
+        "correnti": 1457.79,
+        "investimenti": 1203.27,
+        "autonomia": 44.1,
+        "ritardo": 30,
+        "crisi": 2,
+        "pnrrEuro": 1634.85,
+        "differenziata": 22.3,
+        "reddito": 17403,
+        "vecchiaia": 203.8
+      }
+    },
+    {
+      "istat": "082041",
+      "nome": "Gratteri",
+      "provincia": "PA",
+      "abitanti": 837,
+      "valori": {
+        "correnti": 1987.5,
+        "investimenti": 1716.66,
+        "autonomia": 40.64,
+        "ritardo": 29.1,
+        "crisi": 0,
+        "pnrrEuro": 6712.79,
+        "differenziata": 68.8,
+        "reddito": 16314,
+        "vecchiaia": 402.7
+      }
+    },
+    {
+      "istat": "087019",
+      "nome": "Gravina di Catania",
+      "provincia": "CT",
+      "abitanti": 25318,
+      "valori": {
+        "correnti": 845.03,
+        "investimenti": 105.13,
+        "autonomia": 71.51,
+        "ritardo": -19.7,
+        "crisi": 0,
+        "pnrrEuro": 414.89,
+        "differenziata": 63.6,
+        "reddito": 23064,
+        "vecchiaia": 193.5
+      }
+    },
+    {
+      "istat": "084018",
+      "nome": "Grotte",
+      "provincia": "AG",
+      "abitanti": 5081,
+      "valori": {
+        "correnti": 1135.18,
+        "investimenti": 419.51,
+        "autonomia": 51.21,
+        "ritardo": 22.8,
+        "crisi": 0,
+        "pnrrEuro": 671.17,
+        "differenziata": 76.9,
+        "reddito": 18127,
+        "vecchiaia": 228.3
+      }
+    },
+    {
+      "istat": "083035",
+      "nome": "Gualtieri Sicaminò",
+      "provincia": "ME",
+      "abitanti": 1541,
+      "valori": {
+        "correnti": 1317.69,
+        "investimenti": 340.84,
+        "autonomia": 32.25,
+        "ritardo": 14.7,
+        "crisi": 2,
+        "pnrrEuro": 473.89,
+        "differenziata": 79.2,
+        "reddito": 17219,
+        "vecchiaia": 268.6
+      }
+    },
+    {
+      "istat": "082042",
+      "nome": "Isnello",
+      "provincia": "PA",
+      "abitanti": 1352,
+      "valori": {
+        "correnti": 1879.2,
+        "investimenti": 1429,
+        "autonomia": 48.31,
+        "ritardo": 24.8,
+        "crisi": 0,
+        "pnrrEuro": 4126.05,
+        "differenziata": 69.2,
+        "reddito": 15967,
+        "vecchiaia": 494.3
+      }
+    },
+    {
+      "istat": "082043",
+      "nome": "Isola delle Femmine",
+      "provincia": "PA",
+      "abitanti": 6985,
+      "valori": {
+        "correnti": 826.84,
+        "investimenti": 243.81,
+        "autonomia": 68.96,
+        "ritardo": 20.6,
+        "crisi": 2,
+        "pnrrEuro": 631.7,
+        "differenziata": 51.7,
+        "reddito": 21633,
+        "vecchiaia": 156.8
+      }
+    },
+    {
+      "istat": "088005",
+      "nome": "Ispica",
+      "provincia": "RG",
+      "abitanti": 16530,
+      "valori": {
+        "correnti": 716.23,
+        "investimenti": 263.12,
+        "autonomia": 73.14,
+        "ritardo": null,
+        "crisi": 2,
+        "pnrrEuro": 1194.64,
+        "differenziata": 64,
+        "reddito": 17877,
+        "vecchiaia": 166.2
+      }
+    },
+    {
+      "istat": "083036",
+      "nome": "Itala",
+      "provincia": "ME",
+      "abitanti": 1509,
+      "valori": {
+        "correnti": 1503.69,
+        "investimenti": 408.22,
+        "autonomia": 42.56,
+        "ritardo": 41.8,
+        "crisi": 2,
+        "pnrrEuro": 460.04,
+        "differenziata": 65.4,
+        "reddito": 19038,
+        "vecchiaia": 227.1
+      }
+    },
+    {
+      "istat": "084019",
+      "nome": "Joppolo Giancaxio",
+      "provincia": "AG",
+      "abitanti": 1072,
+      "valori": {
+        "correnti": 1419.07,
+        "investimenti": 1174.96,
+        "autonomia": 40.57,
+        "ritardo": 44.5,
+        "crisi": 0,
+        "pnrrEuro": 692.83,
+        "differenziata": 72.7,
+        "reddito": 19406,
+        "vecchiaia": 260.7
+      }
+    },
+    {
+      "istat": "084020",
+      "nome": "Lampedusa e Linosa",
+      "provincia": "AG",
+      "abitanti": 6492,
+      "valori": {
+        "correnti": 1978.97,
+        "investimenti": 1019.32,
+        "autonomia": 50.91,
+        "ritardo": -8.1,
+        "crisi": 0,
+        "pnrrEuro": 7366.27,
+        "differenziata": 36.2,
+        "reddito": 17669,
+        "vecchiaia": 157
+      }
+    },
+    {
+      "istat": "082044",
+      "nome": "Lascari",
+      "provincia": "PA",
+      "abitanti": 3732,
+      "valori": {
+        "correnti": 1049.52,
+        "investimenti": 607.57,
+        "autonomia": 67.61,
+        "ritardo": -14.3,
+        "crisi": 0,
+        "pnrrEuro": 138.38,
+        "differenziata": 75.6,
+        "reddito": 19326,
+        "vecchiaia": 200.9
+      }
+    },
+    {
+      "istat": "083037",
+      "nome": "Leni",
+      "provincia": "ME",
+      "abitanti": 680,
+      "valori": {
+        "correnti": 2233.78,
+        "investimenti": 2202.52,
+        "autonomia": 41.17,
+        "ritardo": 17.1,
+        "crisi": 0,
+        "pnrrEuro": 4385.02,
+        "differenziata": 41.3,
+        "reddito": 19200,
+        "vecchiaia": 304.6
+      }
+    },
+    {
+      "istat": "089011",
+      "nome": "Lentini",
+      "provincia": "SR",
+      "abitanti": 21235,
+      "valori": {
+        "correnti": 822.33,
+        "investimenti": 289.45,
+        "autonomia": 66.84,
+        "ritardo": 40.1,
+        "crisi": 0,
+        "pnrrEuro": 1894.07,
+        "differenziata": 37.5,
+        "reddito": 18362,
+        "vecchiaia": 224.4
+      }
+    },
+    {
+      "istat": "086011",
+      "nome": "Leonforte",
+      "provincia": "EN",
+      "abitanti": 12115,
+      "valori": {
+        "correnti": 850.44,
+        "investimenti": 193.29,
+        "autonomia": 55.86,
+        "ritardo": 19.6,
+        "crisi": 2,
+        "pnrrEuro": 1191.05,
+        "differenziata": 66.7,
+        "reddito": 17642,
+        "vecchiaia": 184.7
+      }
+    },
+    {
+      "istat": "082045",
+      "nome": "Lercara Friddi",
+      "provincia": "PA",
+      "abitanti": 6106,
+      "valori": {
+        "correnti": 1524.18,
+        "investimenti": 372.42,
+        "autonomia": 44.4,
+        "ritardo": -11.3,
+        "crisi": 0,
+        "pnrrEuro": 1324.31,
+        "differenziata": 74.7,
+        "reddito": 17481,
+        "vecchiaia": 235.1
+      }
+    },
+    {
+      "istat": "083038",
+      "nome": "Letojanni",
+      "provincia": "ME",
+      "abitanti": 2936,
+      "valori": {
+        "correnti": 2679.74,
+        "investimenti": 745.04,
+        "autonomia": 77.89,
+        "ritardo": -18.8,
+        "crisi": 0,
+        "pnrrEuro": 387.27,
+        "differenziata": 54.4,
+        "reddito": 20566,
+        "vecchiaia": 201.2
+      }
+    },
+    {
+      "istat": "083039",
+      "nome": "Librizzi",
+      "provincia": "ME",
+      "abitanti": 1554,
+      "valori": {
+        "correnti": 1141.67,
+        "investimenti": 1732.19,
+        "autonomia": 34.15,
+        "ritardo": 48.1,
+        "crisi": 1,
+        "pnrrEuro": 1599.24,
+        "differenziata": 72.5,
+        "reddito": 16146,
+        "vecchiaia": 285.3
+      }
+    },
+    {
+      "istat": "084021",
+      "nome": "Licata",
+      "provincia": "AG",
+      "abitanti": 34173,
+      "valori": {
+        "correnti": 869.57,
+        "investimenti": 244.03,
+        "autonomia": 57.31,
+        "ritardo": 21.3,
+        "crisi": 2,
+        "pnrrEuro": 1064.17,
+        "differenziata": 47.3,
+        "reddito": 16916,
+        "vecchiaia": 189.1
+      }
+    },
+    {
+      "istat": "087020",
+      "nome": "Licodia Eubea",
+      "provincia": "CT",
+      "abitanti": 2783,
+      "valori": {
+        "correnti": 1143.7,
+        "investimenti": 672.92,
+        "autonomia": 31.83,
+        "ritardo": 31.7,
+        "crisi": 0,
+        "pnrrEuro": 7124.29,
+        "differenziata": 79.5,
+        "reddito": 14152,
+        "vecchiaia": 214.5
+      }
+    },
+    {
+      "istat": "083040",
+      "nome": "Limina",
+      "provincia": "ME",
+      "abitanti": 721,
+      "valori": {
+        "correnti": 1375.79,
+        "investimenti": 2699.82,
+        "autonomia": 24.75,
+        "ritardo": 3.7,
+        "crisi": 0,
+        "pnrrEuro": 1696.77,
+        "differenziata": 61.6,
+        "reddito": 14029,
+        "vecchiaia": 450
+      }
+    },
+    {
+      "istat": "087021",
+      "nome": "Linguaglossa",
+      "provincia": "CT",
+      "abitanti": 5035,
+      "valori": {
+        "correnti": 855.12,
+        "investimenti": 648.9,
+        "autonomia": 70.73,
+        "ritardo": -6.3,
+        "crisi": 1,
+        "pnrrEuro": 1830.38,
+        "differenziata": 71,
+        "reddito": 18436,
+        "vecchiaia": 200
+      }
+    },
+    {
+      "istat": "083041",
+      "nome": "Lipari",
+      "provincia": "ME",
+      "abitanti": 12766,
+      "valori": {
+        "correnti": 1331.89,
+        "investimenti": 205.08,
+        "autonomia": 60.49,
+        "ritardo": 33.9,
+        "crisi": 0,
+        "pnrrEuro": 5408.9,
+        "differenziata": 49.3,
+        "reddito": 20273,
+        "vecchiaia": 195.8
+      }
+    },
+    {
+      "istat": "083042",
+      "nome": "Longi",
+      "provincia": "ME",
+      "abitanti": 1275,
+      "valori": {
+        "correnti": 1496.63,
+        "investimenti": 478.96,
+        "autonomia": 45.55,
+        "ritardo": 33.3,
+        "crisi": 0,
+        "pnrrEuro": 859.81,
+        "differenziata": 92.7,
+        "reddito": 18394,
+        "vecchiaia": 281.5
+      }
+    },
+    {
+      "istat": "084022",
+      "nome": "Lucca Sicula",
+      "provincia": "AG",
+      "abitanti": 1690,
+      "valori": {
+        "correnti": 1072.61,
+        "investimenti": 455.76,
+        "autonomia": 50.87,
+        "ritardo": -6.9,
+        "crisi": 0,
+        "pnrrEuro": 717.91,
+        "differenziata": 86.5,
+        "reddito": 15316,
+        "vecchiaia": 169.4
+      }
+    },
+    {
+      "istat": "087022",
+      "nome": "Maletto",
+      "provincia": "CT",
+      "abitanti": 3555,
+      "valori": {
+        "correnti": 1257.82,
+        "investimenti": 1047,
+        "autonomia": 61.57,
+        "ritardo": -4.9,
+        "crisi": 0,
+        "pnrrEuro": 976.15,
+        "differenziata": 68.1,
+        "reddito": 15663,
+        "vecchiaia": 205
+      }
+    },
+    {
+      "istat": "083043",
+      "nome": "Malfa",
+      "provincia": "ME",
+      "abitanti": 981,
+      "valori": {
+        "correnti": 2305.7,
+        "investimenti": 6286.94,
+        "autonomia": 54.05,
+        "ritardo": 11.8,
+        "crisi": 0,
+        "pnrrEuro": 4538.98,
+        "differenziata": 57.6,
+        "reddito": 21178,
+        "vecchiaia": 190.8
+      }
+    },
+    {
+      "istat": "083044",
+      "nome": "Malvagna",
+      "provincia": "ME",
+      "abitanti": 597,
+      "valori": {
+        "correnti": 1432.63,
+        "investimenti": 1019.07,
+        "autonomia": 55.26,
+        "ritardo": 34.2,
+        "crisi": 2,
+        "pnrrEuro": 3729.42,
+        "differenziata": 41.4,
+        "reddito": 15886,
+        "vecchiaia": 429.5
+      }
+    },
+    {
+      "istat": "083045",
+      "nome": "Mandanici",
+      "provincia": "ME",
+      "abitanti": 485,
+      "valori": {
+        "correnti": 1513.21,
+        "investimenti": 754.07,
+        "autonomia": 31.65,
+        "ritardo": 36,
+        "crisi": 0,
+        "pnrrEuro": 879,
+        "differenziata": 83.7,
+        "reddito": 17087,
+        "vecchiaia": 346.7
+      }
+    },
+    {
+      "istat": "087057",
+      "nome": "Maniace",
+      "provincia": "CT",
+      "abitanti": 3746,
+      "valori": {
+        "correnti": 800.86,
+        "investimenti": 246.92,
+        "autonomia": 71.05,
+        "ritardo": 21.2,
+        "crisi": 2,
+        "pnrrEuro": 523.31,
+        "differenziata": 75.8,
+        "reddito": 14861,
+        "vecchiaia": 119.8
+      }
+    },
+    {
+      "istat": "085008",
+      "nome": "Marianopoli",
+      "provincia": "CL",
+      "abitanti": 1539,
+      "valori": {
+        "correnti": 1143.52,
+        "investimenti": 970.78,
+        "autonomia": 55.55,
+        "ritardo": -15.7,
+        "crisi": 0,
+        "pnrrEuro": 1520.58,
+        "differenziata": 85.3,
+        "reddito": 13799,
+        "vecchiaia": 294.6
+      }
+    },
+    {
+      "istat": "082046",
+      "nome": "Marineo",
+      "provincia": "PA",
+      "abitanti": 6025,
+      "valori": {
+        "correnti": 906.16,
+        "investimenti": 471.76,
+        "autonomia": 57.53,
+        "ritardo": 25.7,
+        "crisi": 0,
+        "pnrrEuro": 1631.98,
+        "differenziata": 83.9,
+        "reddito": 18886,
+        "vecchiaia": 195.2
+      }
+    },
+    {
+      "istat": "081011",
+      "nome": "Marsala",
+      "provincia": "TP",
+      "abitanti": 79571,
+      "valori": {
+        "correnti": 926.66,
+        "investimenti": 175.4,
+        "autonomia": 68.61,
+        "ritardo": -14.8,
+        "crisi": 0,
+        "pnrrEuro": 930.82,
+        "differenziata": 78.3,
+        "reddito": 18884,
+        "vecchiaia": 204.7
+      }
+    },
+    {
+      "istat": "087023",
+      "nome": "Mascali",
+      "provincia": "CT",
+      "abitanti": 14397,
+      "valori": {
+        "correnti": 892.71,
+        "investimenti": 94.29,
+        "autonomia": 76.18,
+        "ritardo": 11.7,
+        "crisi": 0,
+        "pnrrEuro": 249.91,
+        "differenziata": 65.6,
+        "reddito": 18742,
+        "vecchiaia": 155.5
+      }
+    },
+    {
+      "istat": "087024",
+      "nome": "Mascalucia",
+      "provincia": "CT",
+      "abitanti": 32130,
+      "valori": {
+        "correnti": 600.06,
+        "investimenti": 206.58,
+        "autonomia": 76.16,
+        "ritardo": -2.5,
+        "crisi": 0,
+        "pnrrEuro": 801.67,
+        "differenziata": 82.9,
+        "reddito": 22871,
+        "vecchiaia": 136.3
+      }
+    },
+    {
+      "istat": "081012",
+      "nome": "Mazara del Vallo",
+      "provincia": "TP",
+      "abitanti": 50011,
+      "valori": {
+        "correnti": 951.9,
+        "investimenti": 201.92,
+        "autonomia": 64.84,
+        "ritardo": 105.6,
+        "crisi": 0,
+        "pnrrEuro": 912.3,
+        "differenziata": 88.9,
+        "reddito": 18702,
+        "vecchiaia": 173.8
+      }
+    },
+    {
+      "istat": "085009",
+      "nome": "Mazzarino",
+      "provincia": "CL",
+      "abitanti": 10681,
+      "valori": {
+        "correnti": 615.54,
+        "investimenti": 204.88,
+        "autonomia": 48.93,
+        "ritardo": 24.1,
+        "crisi": 2,
+        "pnrrEuro": 1425.75,
+        "differenziata": 69.4,
+        "reddito": 18275,
+        "vecchiaia": 207.4
+      }
+    },
+    {
+      "istat": "087056",
+      "nome": "Mazzarrone",
+      "provincia": "CT",
+      "abitanti": 3967,
+      "valori": {
+        "correnti": 996.91,
+        "investimenti": 371.64,
+        "autonomia": 71.3,
+        "ritardo": 48.2,
+        "crisi": 0,
+        "pnrrEuro": 2269.8,
+        "differenziata": 76.8,
+        "reddito": 12123,
+        "vecchiaia": 129.3
+      }
+    },
+    {
+      "istat": "083046",
+      "nome": "Mazzarrà Sant'Andrea",
+      "provincia": "ME",
+      "abitanti": 1424,
+      "valori": {
+        "correnti": 1211.4,
+        "investimenti": 2526.92,
+        "autonomia": 45.99,
+        "ritardo": 87.2,
+        "crisi": 0,
+        "pnrrEuro": 23876.19,
+        "differenziata": 75.7,
+        "reddito": 13547,
+        "vecchiaia": 196.2
+      }
+    },
+    {
+      "istat": "089012",
+      "nome": "Melilli",
+      "provincia": "SR",
+      "abitanti": 13198,
+      "valori": {
+        "correnti": 1754.78,
+        "investimenti": 563.83,
+        "autonomia": 77.05,
+        "ritardo": -15.1,
+        "crisi": 0,
+        "pnrrEuro": 1916.75,
+        "differenziata": 71,
+        "reddito": 21645,
+        "vecchiaia": 164.9
+      }
+    },
+    {
+      "istat": "084023",
+      "nome": "Menfi",
+      "provincia": "AG",
+      "abitanti": 11773,
+      "valori": {
+        "correnti": 879.69,
+        "investimenti": 70.27,
+        "autonomia": 79.15,
+        "ritardo": 7.5,
+        "crisi": 2,
+        "pnrrEuro": 1942.35,
+        "differenziata": 72.5,
+        "reddito": 17141,
+        "vecchiaia": 215.8
+      }
+    },
+    {
+      "istat": "083047",
+      "nome": "Merì",
+      "provincia": "ME",
+      "abitanti": 2366,
+      "valori": {
+        "correnti": 1036.34,
+        "investimenti": 488.78,
+        "autonomia": 54.03,
+        "ritardo": 23.1,
+        "crisi": 0,
+        "pnrrEuro": 171.37,
+        "differenziata": 62.8,
+        "reddito": 16859,
+        "vecchiaia": 132.7
+      }
+    },
+    {
+      "istat": "083048",
+      "nome": "Messina",
+      "provincia": "ME",
+      "abitanti": 217033,
+      "valori": {
+        "correnti": 1249.1,
+        "investimenti": 501.98,
+        "autonomia": 82.4,
+        "ritardo": -4.3,
+        "crisi": 1,
+        "pnrrEuro": 3006.6,
+        "differenziata": 55.4,
+        "reddito": 24492,
+        "vecchiaia": 217.4
+      }
+    },
+    {
+      "istat": "082047",
+      "nome": "Mezzojuso",
+      "provincia": "PA",
+      "abitanti": 2544,
+      "valori": {
+        "correnti": 1193.86,
+        "investimenti": 529.5,
+        "autonomia": 61.17,
+        "ritardo": 5,
+        "crisi": 0,
+        "pnrrEuro": 1229.03,
+        "differenziata": 65.6,
+        "reddito": 16491,
+        "vecchiaia": 218.5
+      }
+    },
+    {
+      "istat": "083049",
+      "nome": "Milazzo",
+      "provincia": "ME",
+      "abitanti": 29830,
+      "valori": {
+        "correnti": 1170.6,
+        "investimenti": 259.15,
+        "autonomia": 73.51,
+        "ritardo": -9.4,
+        "crisi": 2,
+        "pnrrEuro": 830.47,
+        "differenziata": 53.2,
+        "reddito": 23720,
+        "vecchiaia": 240.1
+      }
+    },
+    {
+      "istat": "085010",
+      "nome": "Milena",
+      "provincia": "CL",
+      "abitanti": 2625,
+      "valori": {
+        "correnti": 1430.56,
+        "investimenti": 446.86,
+        "autonomia": 44.55,
+        "ritardo": -11.5,
+        "crisi": 0,
+        "pnrrEuro": 661.98,
+        "differenziata": 77.8,
+        "reddito": 17023,
+        "vecchiaia": 332.2
+      }
+    },
+    {
+      "istat": "083050",
+      "nome": "Militello Rosmarino",
+      "provincia": "ME",
+      "abitanti": 1181,
+      "valori": {
+        "correnti": 1218.37,
+        "investimenti": 593.11,
+        "autonomia": 39.01,
+        "ritardo": 15.5,
+        "crisi": 2,
+        "pnrrEuro": 1757.96,
+        "differenziata": 71.1,
+        "reddito": 16891,
+        "vecchiaia": 285.7
+      }
+    },
+    {
+      "istat": "087025",
+      "nome": "Militello in Val di Catania",
+      "provincia": "CT",
+      "abitanti": 6660,
+      "valori": {
+        "correnti": 843.93,
+        "investimenti": 337.64,
+        "autonomia": 56.8,
+        "ritardo": 58,
+        "crisi": 1,
+        "pnrrEuro": 2413.75,
+        "differenziata": 71.4,
+        "reddito": 16284,
+        "vecchiaia": 230.5
+      }
+    },
+    {
+      "istat": "087026",
+      "nome": "Milo",
+      "provincia": "CT",
+      "abitanti": 1031,
+      "valori": {
+        "correnti": 1451.57,
+        "investimenti": 603.54,
+        "autonomia": 56.19,
+        "ritardo": 22.5,
+        "crisi": 2,
+        "pnrrEuro": 2422.4,
+        "differenziata": 78.3,
+        "reddito": 20592,
+        "vecchiaia": 278.6
+      }
+    },
+    {
+      "istat": "087027",
+      "nome": "Mineo",
+      "provincia": "CT",
+      "abitanti": 4395,
+      "valori": {
+        "correnti": 1163.09,
+        "investimenti": 562.68,
+        "autonomia": 67.3,
+        "ritardo": 29,
+        "crisi": 1,
+        "pnrrEuro": 8390.9,
+        "differenziata": 72.7,
+        "reddito": 14147,
+        "vecchiaia": 277.4
+      }
+    },
+    {
+      "istat": "087028",
+      "nome": "Mirabella Imbaccari",
+      "provincia": "CT",
+      "abitanti": 4170,
+      "valori": {
+        "correnti": 1408.36,
+        "investimenti": 459.46,
+        "autonomia": 51.57,
+        "ritardo": 76.7,
+        "crisi": 0,
+        "pnrrEuro": 1216.5,
+        "differenziata": 75.1,
+        "reddito": 14924,
+        "vecchiaia": 283.7
+      }
+    },
+    {
+      "istat": "083051",
+      "nome": "Mirto",
+      "provincia": "ME",
+      "abitanti": 869,
+      "valori": {
+        "correnti": 1726.08,
+        "investimenti": 958.03,
+        "autonomia": 42.23,
+        "ritardo": 43.8,
+        "crisi": 0,
+        "pnrrEuro": 1104.1,
+        "differenziata": 93.9,
+        "reddito": 15393,
+        "vecchiaia": 355.3
+      }
+    },
+    {
+      "istat": "081025",
+      "nome": "Misiliscemi",
+      "provincia": "TP",
+      "abitanti": 8461,
+      "valori": {
+        "correnti": 705.71,
+        "investimenti": 47.3,
+        "autonomia": 63.09,
+        "ritardo": -6,
+        "crisi": 0,
+        "pnrrEuro": 199.27,
+        "differenziata": null,
+        "reddito": 19718,
+        "vecchiaia": 220.6
+      }
+    },
+    {
+      "istat": "082048",
+      "nome": "Misilmeri",
+      "provincia": "PA",
+      "abitanti": 29095,
+      "valori": {
+        "correnti": 502.21,
+        "investimenti": 317.77,
+        "autonomia": 80.64,
+        "ritardo": -10.6,
+        "crisi": 0,
+        "pnrrEuro": 706.66,
+        "differenziata": 80.9,
+        "reddito": 18251,
+        "vecchiaia": 123
+      }
+    },
+    {
+      "istat": "087029",
+      "nome": "Misterbianco",
+      "provincia": "CT",
+      "abitanti": 48713,
+      "valori": {
+        "correnti": 725.71,
+        "investimenti": 231.93,
+        "autonomia": 81.27,
+        "ritardo": -13.7,
+        "crisi": 0,
+        "pnrrEuro": 887.59,
+        "differenziata": 65.5,
+        "reddito": 18973,
+        "vecchiaia": 115.9
+      }
+    },
+    {
+      "istat": "083052",
+      "nome": "Mistretta",
+      "provincia": "ME",
+      "abitanti": 4229,
+      "valori": {
+        "correnti": 1252.01,
+        "investimenti": 539.48,
+        "autonomia": 56.4,
+        "ritardo": -3.7,
+        "crisi": 0,
+        "pnrrEuro": 2497.36,
+        "differenziata": 73.5,
+        "reddito": 19927,
+        "vecchiaia": 261.1
+      }
+    },
+    {
+      "istat": "088006",
+      "nome": "Modica",
+      "provincia": "RG",
+      "abitanti": 53483,
+      "valori": {
+        "correnti": 881.79,
+        "investimenti": 144.42,
+        "autonomia": 71.4,
+        "ritardo": 50,
+        "crisi": 2,
+        "pnrrEuro": 1217.39,
+        "differenziata": 65.8,
+        "reddito": 19994,
+        "vecchiaia": 171.6
+      }
+    },
+    {
+      "istat": "083053",
+      "nome": "Moio Alcantara",
+      "provincia": "ME",
+      "abitanti": 687,
+      "valori": {
+        "correnti": 1710.71,
+        "investimenti": 1722.18,
+        "autonomia": 45.49,
+        "ritardo": -0.3,
+        "crisi": 2,
+        "pnrrEuro": 608.53,
+        "differenziata": 47.8,
+        "reddito": 16382,
+        "vecchiaia": 263
+      }
+    },
+    {
+      "istat": "083054",
+      "nome": "Monforte San Giorgio",
+      "provincia": "ME",
+      "abitanti": 2438,
+      "valori": {
+        "correnti": 854.84,
+        "investimenti": 430.76,
+        "autonomia": 59.04,
+        "ritardo": 20.9,
+        "crisi": 2,
+        "pnrrEuro": 1210.52,
+        "differenziata": 53.5,
+        "reddito": 17159,
+        "vecchiaia": 285.8
+      }
+    },
+    {
+      "istat": "083055",
+      "nome": "Mongiuffi Melia",
+      "provincia": "ME",
+      "abitanti": 516,
+      "valori": {
+        "correnti": 2126.25,
+        "investimenti": 1834.98,
+        "autonomia": 28.9,
+        "ritardo": 40.7,
+        "crisi": 0,
+        "pnrrEuro": 804.31,
+        "differenziata": 54,
+        "reddito": 17006,
+        "vecchiaia": 370
+      }
+    },
+    {
+      "istat": "082049",
+      "nome": "Monreale",
+      "provincia": "PA",
+      "abitanti": 38759,
+      "valori": {
+        "correnti": 874.35,
+        "investimenti": 267.42,
+        "autonomia": 67.13,
+        "ritardo": -24,
+        "crisi": 0,
+        "pnrrEuro": 691.97,
+        "differenziata": 66.9,
+        "reddito": 20321,
+        "vecchiaia": 135
+      }
+    },
+    {
+      "istat": "083056",
+      "nome": "Montagnareale",
+      "provincia": "ME",
+      "abitanti": 1352,
+      "valori": {
+        "correnti": 1524.27,
+        "investimenti": 1048.39,
+        "autonomia": 46.47,
+        "ritardo": 2.8,
+        "crisi": 0,
+        "pnrrEuro": 643.2,
+        "differenziata": 67.7,
+        "reddito": 18234,
+        "vecchiaia": 271.6
+      }
+    },
+    {
+      "istat": "083057",
+      "nome": "Montalbano Elicona",
+      "provincia": "ME",
+      "abitanti": 2094,
+      "valori": {
+        "correnti": 1549.24,
+        "investimenti": 323.77,
+        "autonomia": 47.99,
+        "ritardo": 30.9,
+        "crisi": 0,
+        "pnrrEuro": 976.74,
+        "differenziata": 62.4,
+        "reddito": 15946,
+        "vecchiaia": 383.1
+      }
+    },
+    {
+      "istat": "084024",
+      "nome": "Montallegro",
+      "provincia": "AG",
+      "abitanti": 2344,
+      "valori": {
+        "correnti": 1018.8,
+        "investimenti": 836.15,
+        "autonomia": 63.84,
+        "ritardo": 8.6,
+        "crisi": 0,
+        "pnrrEuro": 933.4,
+        "differenziata": 56.7,
+        "reddito": 15253,
+        "vecchiaia": 208.2
+      }
+    },
+    {
+      "istat": "085011",
+      "nome": "Montedoro",
+      "provincia": "CL",
+      "abitanti": 1339,
+      "valori": {
+        "correnti": 1189.56,
+        "investimenti": 235.73,
+        "autonomia": 19.62,
+        "ritardo": 5.6,
+        "crisi": 0,
+        "pnrrEuro": 191.11,
+        "differenziata": 79,
+        "reddito": 15405,
+        "vecchiaia": 262.5
+      }
+    },
+    {
+      "istat": "082050",
+      "nome": "Montelepre",
+      "provincia": "PA",
+      "abitanti": 5679,
+      "valori": {
+        "correnti": 947.69,
+        "investimenti": 368.09,
+        "autonomia": 59.37,
+        "ritardo": 18.3,
+        "crisi": 1,
+        "pnrrEuro": 521.95,
+        "differenziata": 88.5,
+        "reddito": 18988,
+        "vecchiaia": 201.4
+      }
+    },
+    {
+      "istat": "082051",
+      "nome": "Montemaggiore Belsito",
+      "provincia": "PA",
+      "abitanti": 2829,
+      "valori": {
+        "correnti": 1279.67,
+        "investimenti": 115.84,
+        "autonomia": 60.28,
+        "ritardo": -19.9,
+        "crisi": 0,
+        "pnrrEuro": 840.25,
+        "differenziata": 65.9,
+        "reddito": 16902,
+        "vecchiaia": 364
+      }
+    },
+    {
+      "istat": "088007",
+      "nome": "Monterosso Almo",
+      "provincia": "RG",
+      "abitanti": 2734,
+      "valori": {
+        "correnti": 1253.41,
+        "investimenti": 178.93,
+        "autonomia": 64.26,
+        "ritardo": 18.8,
+        "crisi": 2,
+        "pnrrEuro": 1626.06,
+        "differenziata": 84.5,
+        "reddito": 17043,
+        "vecchiaia": 328.8
+      }
+    },
+    {
+      "istat": "084025",
+      "nome": "Montevago",
+      "provincia": "AG",
+      "abitanti": 2673,
+      "valori": {
+        "correnti": 1698.42,
+        "investimenti": 1986.41,
+        "autonomia": 37.74,
+        "ritardo": 11,
+        "crisi": 0,
+        "pnrrEuro": 800.79,
+        "differenziata": 77.6,
+        "reddito": 16346,
+        "vecchiaia": 245.2
+      }
+    },
+    {
+      "istat": "083058",
+      "nome": "Motta Camastra",
+      "provincia": "ME",
+      "abitanti": 769,
+      "valori": {
+        "correnti": 2037.45,
+        "investimenti": 2571.89,
+        "autonomia": 50.89,
+        "ritardo": 11.8,
+        "crisi": 0,
+        "pnrrEuro": 3870.75,
+        "differenziata": 18.8,
+        "reddito": 15626,
+        "vecchiaia": 290.2
+      }
+    },
+    {
+      "istat": "087030",
+      "nome": "Motta Sant'Anastasia",
+      "provincia": "CT",
+      "abitanti": 12142,
+      "valori": {
+        "correnti": 698.26,
+        "investimenti": 167.23,
+        "autonomia": 80.08,
+        "ritardo": 10.7,
+        "crisi": 0,
+        "pnrrEuro": 1731.01,
+        "differenziata": 75,
+        "reddito": 21246,
+        "vecchiaia": 115.4
+      }
+    },
+    {
+      "istat": "083059",
+      "nome": "Motta d'Affermo",
+      "provincia": "ME",
+      "abitanti": 646,
+      "valori": {
+        "correnti": 1806.94,
+        "investimenti": 848.73,
+        "autonomia": 57.4,
+        "ritardo": 20,
+        "crisi": 0,
+        "pnrrEuro": 4099.76,
+        "differenziata": 90.5,
+        "reddito": 16827,
+        "vecchiaia": 700
+      }
+    },
+    {
+      "istat": "085012",
+      "nome": "Mussomeli",
+      "provincia": "CL",
+      "abitanti": 9846,
+      "valori": {
+        "correnti": 766.33,
+        "investimenti": 331.13,
+        "autonomia": 67.77,
+        "ritardo": 12.3,
+        "crisi": 0,
+        "pnrrEuro": 1866.32,
+        "differenziata": 73.7,
+        "reddito": 19487,
+        "vecchiaia": 229.1
+      }
+    },
+    {
+      "istat": "084026",
+      "nome": "Naro",
+      "provincia": "AG",
+      "abitanti": 6777,
+      "valori": {
+        "correnti": 992.7,
+        "investimenti": 65.62,
+        "autonomia": 37.56,
+        "ritardo": 23.5,
+        "crisi": 2,
+        "pnrrEuro": 2505.05,
+        "differenziata": 57.2,
+        "reddito": 14789,
+        "vecchiaia": 260.4
+      }
+    },
+    {
+      "istat": "083060",
+      "nome": "Naso",
+      "provincia": "ME",
+      "abitanti": 3385,
+      "valori": {
+        "correnti": 1467.02,
+        "investimenti": 434.57,
+        "autonomia": 63.49,
+        "ritardo": 56.6,
+        "crisi": 0,
+        "pnrrEuro": 598.04,
+        "differenziata": 82.2,
+        "reddito": 17320,
+        "vecchiaia": 355.1
+      }
+    },
+    {
+      "istat": "087031",
+      "nome": "Nicolosi",
+      "provincia": "CT",
+      "abitanti": 7696,
+      "valori": {
+        "correnti": 844.03,
+        "investimenti": 281.48,
+        "autonomia": 76.66,
+        "ritardo": 10.4,
+        "crisi": 0,
+        "pnrrEuro": 2592.01,
+        "differenziata": 74.3,
+        "reddito": 22851,
+        "vecchiaia": 154.5
+      }
+    },
+    {
+      "istat": "086012",
+      "nome": "Nicosia",
+      "provincia": "EN",
+      "abitanti": 12511,
+      "valori": {
+        "correnti": 800.18,
+        "investimenti": 244.07,
+        "autonomia": 61.41,
+        "ritardo": -13.6,
+        "crisi": 0,
+        "pnrrEuro": 1267.06,
+        "differenziata": 65.4,
+        "reddito": 18086,
+        "vecchiaia": 248.6
+      }
+    },
+    {
+      "istat": "085013",
+      "nome": "Niscemi",
+      "provincia": "CL",
+      "abitanti": 24770,
+      "valori": {
+        "correnti": 561.67,
+        "investimenti": 266.44,
+        "autonomia": 59.39,
+        "ritardo": 33.5,
+        "crisi": 2,
+        "pnrrEuro": 448.91,
+        "differenziata": 68.9,
+        "reddito": 15620,
+        "vecchiaia": 160.1
+      }
+    },
+    {
+      "istat": "086013",
+      "nome": "Nissoria",
+      "provincia": "EN",
+      "abitanti": 2799,
+      "valori": {
+        "correnti": 1020.11,
+        "investimenti": 1262.31,
+        "autonomia": 59.31,
+        "ritardo": 6.4,
+        "crisi": 1,
+        "pnrrEuro": 2436.57,
+        "differenziata": 65.3,
+        "reddito": 18380,
+        "vecchiaia": 193.4
+      }
+    },
+    {
+      "istat": "083061",
+      "nome": "Nizza di Sicilia",
+      "provincia": "ME",
+      "abitanti": 3495,
+      "valori": {
+        "correnti": 1413.33,
+        "investimenti": 861.55,
+        "autonomia": 55.56,
+        "ritardo": 35.1,
+        "crisi": 0,
+        "pnrrEuro": 1278.97,
+        "differenziata": 75,
+        "reddito": 20727,
+        "vecchiaia": 236.1
+      }
+    },
+    {
+      "istat": "089013",
+      "nome": "Noto",
+      "provincia": "SR",
+      "abitanti": 24612,
+      "valori": {
+        "correnti": 1644.83,
+        "investimenti": 307.11,
+        "autonomia": 88.01,
+        "ritardo": 87.1,
+        "crisi": 2,
+        "pnrrEuro": 1568.07,
+        "differenziata": 42.6,
+        "reddito": 19556,
+        "vecchiaia": 164.3
+      }
+    },
+    {
+      "istat": "083062",
+      "nome": "Novara di Sicilia",
+      "provincia": "ME",
+      "abitanti": 1078,
+      "valori": {
+        "correnti": 1553.26,
+        "investimenti": 2241.49,
+        "autonomia": 46.61,
+        "ritardo": 54.1,
+        "crisi": 0,
+        "pnrrEuro": 6166.49,
+        "differenziata": 73.9,
+        "reddito": 16127,
+        "vecchiaia": 440
+      }
+    },
+    {
+      "istat": "083063",
+      "nome": "Oliveri",
+      "provincia": "ME",
+      "abitanti": 2197,
+      "valori": {
+        "correnti": 1230.5,
+        "investimenti": 982.26,
+        "autonomia": 50.72,
+        "ritardo": 30.4,
+        "crisi": 2,
+        "pnrrEuro": 1824.34,
+        "differenziata": 69.6,
+        "reddito": 15702,
+        "vecchiaia": 291.7
+      }
+    },
+    {
+      "istat": "083064",
+      "nome": "Pace del Mela",
+      "provincia": "ME",
+      "abitanti": 5974,
+      "valori": {
+        "correnti": 1226.26,
+        "investimenti": 76.23,
+        "autonomia": 65.43,
+        "ritardo": 55.7,
+        "crisi": 2,
+        "pnrrEuro": 1814.45,
+        "differenziata": 64.5,
+        "reddito": 19904,
+        "vecchiaia": 178.5
+      }
+    },
+    {
+      "istat": "081013",
+      "nome": "Paceco",
+      "provincia": "TP",
+      "abitanti": 10587,
+      "valori": {
+        "correnti": 752.53,
+        "investimenti": 280.53,
+        "autonomia": 75.84,
+        "ritardo": -11.2,
+        "crisi": 0,
+        "pnrrEuro": 1717.96,
+        "differenziata": 87.4,
+        "reddito": 19929,
+        "vecchiaia": 208.3
+      }
+    },
+    {
+      "istat": "089014",
+      "nome": "Pachino",
+      "provincia": "SR",
+      "abitanti": 22117,
+      "valori": {
+        "correnti": 621.76,
+        "investimenti": 180.05,
+        "autonomia": 54.1,
+        "ritardo": 41.3,
+        "crisi": 2,
+        "pnrrEuro": 839.56,
+        "differenziata": 53,
+        "reddito": 15582,
+        "vecchiaia": 137.8
+      }
+    },
+    {
+      "istat": "083065",
+      "nome": "Pagliara",
+      "provincia": "ME",
+      "abitanti": 1117,
+      "valori": {
+        "correnti": 1930.57,
+        "investimenti": 736.61,
+        "autonomia": 53.07,
+        "ritardo": 33.7,
+        "crisi": 0,
+        "pnrrEuro": 747.7,
+        "differenziata": 81.6,
+        "reddito": 17878,
+        "vecchiaia": 205.8
+      }
+    },
+    {
+      "istat": "087032",
+      "nome": "Palagonia",
+      "provincia": "CT",
+      "abitanti": 15516,
+      "valori": {
+        "correnti": 643.26,
+        "investimenti": 231.75,
+        "autonomia": 63.3,
+        "ritardo": 56.3,
+        "crisi": 2,
+        "pnrrEuro": 1312.53,
+        "differenziata": 71.4,
+        "reddito": 14417,
+        "vecchiaia": 119
+      }
+    },
+    {
+      "istat": "082052",
+      "nome": "Palazzo Adriano",
+      "provincia": "PA",
+      "abitanti": 1736,
+      "valori": {
+        "correnti": 1770.95,
+        "investimenti": 660.19,
+        "autonomia": 37.7,
+        "ritardo": -12.3,
+        "crisi": 0,
+        "pnrrEuro": 1517.19,
+        "differenziata": 66.6,
+        "reddito": 17049,
+        "vecchiaia": 409.5
+      }
+    },
+    {
+      "istat": "089015",
+      "nome": "Palazzolo Acreide",
+      "provincia": "SR",
+      "abitanti": 7980,
+      "valori": {
+        "correnti": 1270.99,
+        "investimenti": 376.67,
+        "autonomia": 83.03,
+        "ritardo": 53.4,
+        "crisi": 0,
+        "pnrrEuro": 1037.01,
+        "differenziata": 63.2,
+        "reddito": 19532,
+        "vecchiaia": 268.4
+      }
+    },
+    {
+      "istat": "082053",
+      "nome": "Palermo",
+      "provincia": "PA",
+      "abitanti": 628693,
+      "valori": {
+        "correnti": 1058.05,
+        "investimenti": 195.4,
+        "autonomia": 67.83,
+        "ritardo": -18.9,
+        "crisi": 1,
+        "pnrrEuro": 1670.56,
+        "differenziata": 16.9,
+        "reddito": 24846,
+        "vecchiaia": 176.2
+      }
+    },
+    {
+      "istat": "084027",
+      "nome": "Palma di Montechiaro",
+      "provincia": "AG",
+      "abitanti": 21341,
+      "valori": {
+        "correnti": 876.7,
+        "investimenti": 193.8,
+        "autonomia": 64.07,
+        "ritardo": 40.3,
+        "crisi": 0,
+        "pnrrEuro": 1169.13,
+        "differenziata": 9.6,
+        "reddito": 14840,
+        "vecchiaia": 148.9
+      }
+    },
+    {
+      "istat": "081014",
+      "nome": "Pantelleria",
+      "provincia": "TP",
+      "abitanti": 7199,
+      "valori": {
+        "correnti": 2161.11,
+        "investimenti": 2558.68,
+        "autonomia": 65.65,
+        "ritardo": -9.3,
+        "crisi": 0,
+        "pnrrEuro": 5221.63,
+        "differenziata": 81.6,
+        "reddito": 19005,
+        "vecchiaia": 211.8
+      }
+    },
+    {
+      "istat": "081015",
+      "nome": "Partanna",
+      "provincia": "TP",
+      "abitanti": 9791,
+      "valori": {
+        "correnti": 1022.12,
+        "investimenti": 407.6,
+        "autonomia": 65.67,
+        "ritardo": -14.6,
+        "crisi": 0,
+        "pnrrEuro": 1099.82,
+        "differenziata": 86,
+        "reddito": 19585,
+        "vecchiaia": 239.1
+      }
+    },
+    {
+      "istat": "082054",
+      "nome": "Partinico",
+      "provincia": "PA",
+      "abitanti": 30708,
+      "valori": {
+        "correnti": 876.23,
+        "investimenti": 360.55,
+        "autonomia": 60.36,
+        "ritardo": -5.9,
+        "crisi": 2,
+        "pnrrEuro": 2032.71,
+        "differenziata": 80.9,
+        "reddito": 18744,
+        "vecchiaia": 164.7
+      }
+    },
+    {
+      "istat": "087033",
+      "nome": "Paternò",
+      "provincia": "CT",
+      "abitanti": 44744,
+      "valori": {
+        "correnti": 565.19,
+        "investimenti": 215.47,
+        "autonomia": 74.64,
+        "ritardo": 24.2,
+        "crisi": 1,
+        "pnrrEuro": 1562.52,
+        "differenziata": 64.8,
+        "reddito": 16983,
+        "vecchiaia": 147.8
+      }
+    },
+    {
+      "istat": "083066",
+      "nome": "Patti",
+      "provincia": "ME",
+      "abitanti": 12679,
+      "valori": {
+        "correnti": 1231.41,
+        "investimenti": 505.49,
+        "autonomia": 68.69,
+        "ritardo": 1.8,
+        "crisi": 1,
+        "pnrrEuro": 2444.13,
+        "differenziata": 68.9,
+        "reddito": 19886,
+        "vecchiaia": 224.5
+      }
+    },
+    {
+      "istat": "087034",
+      "nome": "Pedara",
+      "provincia": "CT",
+      "abitanti": 15422,
+      "valori": {
+        "correnti": 793.23,
+        "investimenti": 325.76,
+        "autonomia": 66.98,
+        "ritardo": -11.6,
+        "crisi": 2,
+        "pnrrEuro": 606.27,
+        "differenziata": 84.6,
+        "reddito": 22641,
+        "vecchiaia": 123.4
+      }
+    },
+    {
+      "istat": "082055",
+      "nome": "Petralia Soprana",
+      "provincia": "PA",
+      "abitanti": 2866,
+      "valori": {
+        "correnti": 1452.35,
+        "investimenti": 992.92,
+        "autonomia": 50.94,
+        "ritardo": null,
+        "crisi": 0,
+        "pnrrEuro": 1389.36,
+        "differenziata": 68.2,
+        "reddito": 19486,
+        "vecchiaia": 321.3
+      }
+    },
+    {
+      "istat": "082056",
+      "nome": "Petralia Sottana",
+      "provincia": "PA",
+      "abitanti": 2381,
+      "valori": {
+        "correnti": 1580.19,
+        "investimenti": 460.88,
+        "autonomia": 48.27,
+        "ritardo": 36.1,
+        "crisi": 0,
+        "pnrrEuro": 4906.67,
+        "differenziata": 68.8,
+        "reddito": 21501,
+        "vecchiaia": 402.1
+      }
+    },
+    {
+      "istat": "081024",
+      "nome": "Petrosino",
+      "provincia": "TP",
+      "abitanti": 7911,
+      "valori": {
+        "correnti": 695.66,
+        "investimenti": 261.85,
+        "autonomia": 62.11,
+        "ritardo": 42.8,
+        "crisi": 2,
+        "pnrrEuro": 1582.65,
+        "differenziata": 87,
+        "reddito": 15810,
+        "vecchiaia": 157.2
+      }
+    },
+    {
+      "istat": "083067",
+      "nome": "Pettineo",
+      "provincia": "ME",
+      "abitanti": 1239,
+      "valori": {
+        "correnti": 1457.21,
+        "investimenti": 909.79,
+        "autonomia": 53.68,
+        "ritardo": -22.3,
+        "crisi": 0,
+        "pnrrEuro": 1779.4,
+        "differenziata": 85.4,
+        "reddito": 15496,
+        "vecchiaia": 277.1
+      }
+    },
+    {
+      "istat": "082057",
+      "nome": "Piana degli Albanesi",
+      "provincia": "PA",
+      "abitanti": 5245,
+      "valori": {
+        "correnti": 965.34,
+        "investimenti": 326.45,
+        "autonomia": 66.28,
+        "ritardo": 11.7,
+        "crisi": 1,
+        "pnrrEuro": 1657.33,
+        "differenziata": 83.2,
+        "reddito": 19273,
+        "vecchiaia": 271.8
+      }
+    },
+    {
+      "istat": "086014",
+      "nome": "Piazza Armerina",
+      "provincia": "EN",
+      "abitanti": 20554,
+      "valori": {
+        "correnti": 818.45,
+        "investimenti": 180.3,
+        "autonomia": 63.71,
+        "ritardo": -5,
+        "crisi": 2,
+        "pnrrEuro": 2665.21,
+        "differenziata": 61.6,
+        "reddito": 20113,
+        "vecchiaia": 218.7
+      }
+    },
+    {
+      "istat": "087035",
+      "nome": "Piedimonte Etneo",
+      "provincia": "CT",
+      "abitanti": 3879,
+      "valori": {
+        "correnti": 1055.44,
+        "investimenti": 667.64,
+        "autonomia": 54.02,
+        "ritardo": 18.6,
+        "crisi": 0,
+        "pnrrEuro": 1557,
+        "differenziata": 67.9,
+        "reddito": 18263,
+        "vecchiaia": 200.4
+      }
+    },
+    {
+      "istat": "086015",
+      "nome": "Pietraperzia",
+      "provincia": "EN",
+      "abitanti": 6257,
+      "valori": {
+        "correnti": 606.71,
+        "investimenti": 173.78,
+        "autonomia": 60.33,
+        "ritardo": 44.7,
+        "crisi": 1,
+        "pnrrEuro": 842.36,
+        "differenziata": 35.5,
+        "reddito": 15288,
+        "vecchiaia": 214.7
+      }
+    },
+    {
+      "istat": "083068",
+      "nome": "Piraino",
+      "provincia": "ME",
+      "abitanti": 3758,
+      "valori": {
+        "correnti": 1693.73,
+        "investimenti": 633.59,
+        "autonomia": 61.4,
+        "ritardo": -3.3,
+        "crisi": 0,
+        "pnrrEuro": 903.92,
+        "differenziata": 73.3,
+        "reddito": 18907,
+        "vecchiaia": 206.1
+      }
+    },
+    {
+      "istat": "081016",
+      "nome": "Poggioreale",
+      "provincia": "TP",
+      "abitanti": 1281,
+      "valori": {
+        "correnti": 1472.07,
+        "investimenti": 2022.14,
+        "autonomia": 52.71,
+        "ritardo": 13,
+        "crisi": 0,
+        "pnrrEuro": 2160.16,
+        "differenziata": 83.4,
+        "reddito": 16780,
+        "vecchiaia": 362.6
+      }
+    },
+    {
+      "istat": "082058",
+      "nome": "Polizzi Generosa",
+      "provincia": "PA",
+      "abitanti": 2795,
+      "valori": {
+        "correnti": 1417.39,
+        "investimenti": 1456.84,
+        "autonomia": 58.58,
+        "ritardo": 10.4,
+        "crisi": 0,
+        "pnrrEuro": 2674.08,
+        "differenziata": 58,
+        "reddito": 16170,
+        "vecchiaia": 453.8
+      }
+    },
+    {
+      "istat": "082059",
+      "nome": "Pollina",
+      "provincia": "PA",
+      "abitanti": 2827,
+      "valori": {
+        "correnti": 1208.27,
+        "investimenti": 900.37,
+        "autonomia": 84.34,
+        "ritardo": -6.4,
+        "crisi": 0,
+        "pnrrEuro": 1066.58,
+        "differenziata": 70.2,
+        "reddito": 17635,
+        "vecchiaia": 277.8
+      }
+    },
+    {
+      "istat": "084028",
+      "nome": "Porto Empedocle",
+      "provincia": "AG",
+      "abitanti": 15529,
+      "valori": {
+        "correnti": 538.79,
+        "investimenti": 46.2,
+        "autonomia": 70.17,
+        "ritardo": 65.1,
+        "crisi": 0,
+        "pnrrEuro": 651.89,
+        "differenziata": 42.7,
+        "reddito": 19104,
+        "vecchiaia": 181.2
+      }
+    },
+    {
+      "istat": "089020",
+      "nome": "Portopalo di Capo Passero",
+      "provincia": "SR",
+      "abitanti": 3877,
+      "valori": {
+        "correnti": 1211.01,
+        "investimenti": 455.53,
+        "autonomia": 68.12,
+        "ritardo": 68.1,
+        "crisi": 1,
+        "pnrrEuro": 376.1,
+        "differenziata": 70.5,
+        "reddito": 15357,
+        "vecchiaia": 173.8
+      }
+    },
+    {
+      "istat": "088008",
+      "nome": "Pozzallo",
+      "provincia": "RG",
+      "abitanti": 18949,
+      "valori": {
+        "correnti": 853.16,
+        "investimenti": 78.31,
+        "autonomia": 70.26,
+        "ritardo": 16.7,
+        "crisi": 2,
+        "pnrrEuro": 1139.09,
+        "differenziata": 69.4,
+        "reddito": 19530,
+        "vecchiaia": 161.3
+      }
+    },
+    {
+      "istat": "089021",
+      "nome": "Priolo Gargallo",
+      "provincia": "SR",
+      "abitanti": 11132,
+      "valori": {
+        "correnti": 1737.1,
+        "investimenti": 479.79,
+        "autonomia": 70.99,
+        "ritardo": -14.3,
+        "crisi": 0,
+        "pnrrEuro": 1380.26,
+        "differenziata": 38.8,
+        "reddito": 20699,
+        "vecchiaia": 170.4
+      }
+    },
+    {
+      "istat": "082060",
+      "nome": "Prizzi",
+      "provincia": "PA",
+      "abitanti": 4082,
+      "valori": {
+        "correnti": 1398.32,
+        "investimenti": 215.75,
+        "autonomia": 59.48,
+        "ritardo": 7.9,
+        "crisi": 0,
+        "pnrrEuro": 694.41,
+        "differenziata": 81.7,
+        "reddito": 16682,
+        "vecchiaia": 301.3
+      }
+    },
+    {
+      "istat": "084029",
+      "nome": "Racalmuto",
+      "provincia": "AG",
+      "abitanti": 7460,
+      "valori": {
+        "correnti": 1180.29,
+        "investimenti": 311.19,
+        "autonomia": 55.03,
+        "ritardo": 16.7,
+        "crisi": 0,
+        "pnrrEuro": 2675.95,
+        "differenziata": 67.4,
+        "reddito": 17163,
+        "vecchiaia": 196.1
+      }
+    },
+    {
+      "istat": "083069",
+      "nome": "Raccuja",
+      "provincia": "ME",
+      "abitanti": 830,
+      "valori": {
+        "correnti": 2014.72,
+        "investimenti": 2251.88,
+        "autonomia": 53.94,
+        "ritardo": -4.9,
+        "crisi": 0,
+        "pnrrEuro": 3788.6,
+        "differenziata": 76.1,
+        "reddito": 17824,
+        "vecchiaia": 600
+      }
+    },
+    {
+      "istat": "087036",
+      "nome": "Raddusa",
+      "provincia": "CT",
+      "abitanti": 2762,
+      "valori": {
+        "correnti": 1253.01,
+        "investimenti": 492.06,
+        "autonomia": 42.89,
+        "ritardo": 64.6,
+        "crisi": 2,
+        "pnrrEuro": 1282.56,
+        "differenziata": 71.5,
+        "reddito": 15004,
+        "vecchiaia": 180.6
+      }
+    },
+    {
+      "istat": "084030",
+      "nome": "Raffadali",
+      "provincia": "AG",
+      "abitanti": 11783,
+      "valori": {
+        "correnti": 1026.72,
+        "investimenti": 366.95,
+        "autonomia": 62.24,
+        "ritardo": 34.9,
+        "crisi": 0,
+        "pnrrEuro": 924.13,
+        "differenziata": 72,
+        "reddito": 19634,
+        "vecchiaia": 198.5
+      }
+    },
+    {
+      "istat": "087058",
+      "nome": "Ragalna",
+      "provincia": "CT",
+      "abitanti": 4316,
+      "valori": {
+        "correnti": 879.98,
+        "investimenti": 139.72,
+        "autonomia": 57.63,
+        "ritardo": 28.9,
+        "crisi": 0,
+        "pnrrEuro": 928.93,
+        "differenziata": 66.3,
+        "reddito": 21659,
+        "vecchiaia": 151.9
+      }
+    },
+    {
+      "istat": "088009",
+      "nome": "Ragusa",
+      "provincia": "RG",
+      "abitanti": 73878,
+      "valori": {
+        "correnti": 1087.81,
+        "investimenti": 321.24,
+        "autonomia": 77.72,
+        "ritardo": -9,
+        "crisi": 0,
+        "pnrrEuro": 1576.62,
+        "differenziata": 70.8,
+        "reddito": 21515,
+        "vecchiaia": 193.2
+      }
+    },
+    {
+      "istat": "087037",
+      "nome": "Ramacca",
+      "provincia": "CT",
+      "abitanti": 10089,
+      "valori": {
+        "correnti": 904.53,
+        "investimenti": 654.36,
+        "autonomia": 44.51,
+        "ritardo": 3.3,
+        "crisi": 1,
+        "pnrrEuro": 3273.56,
+        "differenziata": 70.6,
+        "reddito": 16036,
+        "vecchiaia": 138.5
+      }
+    },
+    {
+      "istat": "087038",
+      "nome": "Randazzo",
+      "provincia": "CT",
+      "abitanti": 10038,
+      "valori": {
+        "correnti": 910.65,
+        "investimenti": 218.85,
+        "autonomia": 75.68,
+        "ritardo": 25.7,
+        "crisi": 2,
+        "pnrrEuro": 824.36,
+        "differenziata": 78.6,
+        "reddito": 18055,
+        "vecchiaia": 220.5
+      }
+    },
+    {
+      "istat": "084031",
+      "nome": "Ravanusa",
+      "provincia": "AG",
+      "abitanti": 10229,
+      "valori": {
+        "correnti": 936.56,
+        "investimenti": 286.02,
+        "autonomia": 69.9,
+        "ritardo": null,
+        "crisi": 0,
+        "pnrrEuro": 1058.22,
+        "differenziata": 49.4,
+        "reddito": 16634,
+        "vecchiaia": 184.6
+      }
+    },
+    {
+      "istat": "084032",
+      "nome": "Realmonte",
+      "provincia": "AG",
+      "abitanti": 4349,
+      "valori": {
+        "correnti": 967.85,
+        "investimenti": 63.9,
+        "autonomia": 58.35,
+        "ritardo": 39.7,
+        "crisi": 0,
+        "pnrrEuro": 778.11,
+        "differenziata": 51,
+        "reddito": 17971,
+        "vecchiaia": 209.7
+      }
+    },
+    {
+      "istat": "086016",
+      "nome": "Regalbuto",
+      "provincia": "EN",
+      "abitanti": 6600,
+      "valori": {
+        "correnti": 982.06,
+        "investimenti": 496.01,
+        "autonomia": 63.24,
+        "ritardo": -13.7,
+        "crisi": 0,
+        "pnrrEuro": 5556.58,
+        "differenziata": 63.1,
+        "reddito": 17198,
+        "vecchiaia": 206.2
+      }
+    },
+    {
+      "istat": "083070",
+      "nome": "Reitano",
+      "provincia": "ME",
+      "abitanti": 717,
+      "valori": {
+        "correnti": 1485.61,
+        "investimenti": 890.3,
+        "autonomia": 100,
+        "ritardo": 67.1,
+        "crisi": 0,
+        "pnrrEuro": 1453.92,
+        "differenziata": 70.2,
+        "reddito": 17340,
+        "vecchiaia": 314.3
+      }
+    },
+    {
+      "istat": "085014",
+      "nome": "Resuttano",
+      "provincia": "CL",
+      "abitanti": 1709,
+      "valori": {
+        "correnti": 1005.38,
+        "investimenti": 177.35,
+        "autonomia": 43.93,
+        "ritardo": 17.8,
+        "crisi": 0,
+        "pnrrEuro": 684.28,
+        "differenziata": 80.4,
+        "reddito": 17001,
+        "vecchiaia": 327.4
+      }
+    },
+    {
+      "istat": "084033",
+      "nome": "Ribera",
+      "provincia": "AG",
+      "abitanti": 17723,
+      "valori": {
+        "correnti": 905.95,
+        "investimenti": 79.64,
+        "autonomia": 61.77,
+        "ritardo": -17.6,
+        "crisi": 0,
+        "pnrrEuro": 1665.5,
+        "differenziata": 65.9,
+        "reddito": 17545,
+        "vecchiaia": 209.1
+      }
+    },
+    {
+      "istat": "085015",
+      "nome": "Riesi",
+      "provincia": "CL",
+      "abitanti": 10260,
+      "valori": {
+        "correnti": 738.77,
+        "investimenti": 324.28,
+        "autonomia": 72.06,
+        "ritardo": 21.4,
+        "crisi": 0,
+        "pnrrEuro": 1049.18,
+        "differenziata": 55.2,
+        "reddito": 15491,
+        "vecchiaia": 164.1
+      }
+    },
+    {
+      "istat": "087039",
+      "nome": "Riposto",
+      "provincia": "CT",
+      "abitanti": 13947,
+      "valori": {
+        "correnti": 883.77,
+        "investimenti": 590.47,
+        "autonomia": 71.95,
+        "ritardo": 50.1,
+        "crisi": 1,
+        "pnrrEuro": 1494.23,
+        "differenziata": 42.2,
+        "reddito": 20375,
+        "vecchiaia": 211.9
+      }
+    },
+    {
+      "istat": "083071",
+      "nome": "Roccafiorita",
+      "provincia": "ME",
+      "abitanti": 160,
+      "valori": {
+        "correnti": 4318.47,
+        "investimenti": 1510.69,
+        "autonomia": 41.29,
+        "ritardo": -9.9,
+        "crisi": 0,
+        "pnrrEuro": 1702.55,
+        "differenziata": 75.1,
+        "reddito": 19627,
+        "vecchiaia": 577.8
+      }
+    },
+    {
+      "istat": "083072",
+      "nome": "Roccalumera",
+      "provincia": "ME",
+      "abitanti": 4163,
+      "valori": {
+        "correnti": 1007.44,
+        "investimenti": 197.66,
+        "autonomia": 69.17,
+        "ritardo": 50.4,
+        "crisi": 2,
+        "pnrrEuro": 717.17,
+        "differenziata": 71.8,
+        "reddito": 20928,
+        "vecchiaia": 292.7
+      }
+    },
+    {
+      "istat": "082061",
+      "nome": "Roccamena",
+      "provincia": "PA",
+      "abitanti": 1300,
+      "valori": {
+        "correnti": 2294.63,
+        "investimenti": 497.34,
+        "autonomia": 99.96,
+        "ritardo": 25.1,
+        "crisi": 0,
+        "pnrrEuro": 1811.77,
+        "differenziata": 83.9,
+        "reddito": 13423,
+        "vecchiaia": 247
+      }
+    },
+    {
+      "istat": "082062",
+      "nome": "Roccapalumba",
+      "provincia": "PA",
+      "abitanti": 2170,
+      "valori": {
+        "correnti": 1337.29,
+        "investimenti": 133.25,
+        "autonomia": 46.04,
+        "ritardo": 39.5,
+        "crisi": 0,
+        "pnrrEuro": 895.62,
+        "differenziata": 70.8,
+        "reddito": 16475,
+        "vecchiaia": 276.9
+      }
+    },
+    {
+      "istat": "083073",
+      "nome": "Roccavaldina",
+      "provincia": "ME",
+      "abitanti": 987,
+      "valori": {
+        "correnti": 1344.83,
+        "investimenti": 623.96,
+        "autonomia": 60.7,
+        "ritardo": -14.4,
+        "crisi": 0,
+        "pnrrEuro": 2449.4,
+        "differenziata": 51.1,
+        "reddito": 17276,
+        "vecchiaia": 281.6
+      }
+    },
+    {
+      "istat": "083074",
+      "nome": "Roccella Valdemone",
+      "provincia": "ME",
+      "abitanti": 538,
+      "valori": {
+        "correnti": 1361.5,
+        "investimenti": 871.02,
+        "autonomia": 7.32,
+        "ritardo": 18.6,
+        "crisi": 2,
+        "pnrrEuro": 1938.04,
+        "differenziata": 48.5,
+        "reddito": 16522,
+        "vecchiaia": 347.1
+      }
+    },
+    {
+      "istat": "083075",
+      "nome": "Rodì Milici",
+      "provincia": "ME",
+      "abitanti": 1948,
+      "valori": {
+        "correnti": 1153.92,
+        "investimenti": 810.11,
+        "autonomia": 40.29,
+        "ritardo": 37.2,
+        "crisi": 0,
+        "pnrrEuro": 572.72,
+        "differenziata": 75.4,
+        "reddito": 17649,
+        "vecchiaia": 244.5
+      }
+    },
+    {
+      "istat": "083076",
+      "nome": "Rometta",
+      "provincia": "ME",
+      "abitanti": 6563,
+      "valori": {
+        "correnti": 914.14,
+        "investimenti": 456.68,
+        "autonomia": 70.58,
+        "ritardo": -5.5,
+        "crisi": 0,
+        "pnrrEuro": 823.87,
+        "differenziata": 82.2,
+        "reddito": 21784,
+        "vecchiaia": 214.9
+      }
+    },
+    {
+      "istat": "089016",
+      "nome": "Rosolini",
+      "provincia": "SR",
+      "abitanti": 20543,
+      "valori": {
+        "correnti": 733.7,
+        "investimenti": 381.91,
+        "autonomia": 76.82,
+        "ritardo": 40.1,
+        "crisi": 2,
+        "pnrrEuro": 571.8,
+        "differenziata": 69.3,
+        "reddito": 17392,
+        "vecchiaia": 155
+      }
+    },
+    {
+      "istat": "081017",
+      "nome": "Salaparuta",
+      "provincia": "TP",
+      "abitanti": 1566,
+      "valori": {
+        "correnti": 1518.27,
+        "investimenti": 82.93,
+        "autonomia": 52,
+        "ritardo": -15.4,
+        "crisi": 0,
+        "pnrrEuro": 745.41,
+        "differenziata": 81.8,
+        "reddito": 16550,
+        "vecchiaia": 200
+      }
+    },
+    {
+      "istat": "081018",
+      "nome": "Salemi",
+      "provincia": "TP",
+      "abitanti": 9752,
+      "valori": {
+        "correnti": 963.11,
+        "investimenti": 380.79,
+        "autonomia": 66,
+        "ritardo": 17.2,
+        "crisi": 0,
+        "pnrrEuro": 2910.1,
+        "differenziata": 82.7,
+        "reddito": 17148,
+        "vecchiaia": 261.5
+      }
+    },
+    {
+      "istat": "084034",
+      "nome": "Sambuca di Sicilia",
+      "provincia": "AG",
+      "abitanti": 5253,
+      "valori": {
+        "correnti": 1008.92,
+        "investimenti": 566.04,
+        "autonomia": 62.96,
+        "ritardo": 0.1,
+        "crisi": 0,
+        "pnrrEuro": 4045.46,
+        "differenziata": 85.7,
+        "reddito": 17434,
+        "vecchiaia": 241
+      }
+    },
+    {
+      "istat": "084035",
+      "nome": "San Biagio Platani",
+      "provincia": "AG",
+      "abitanti": 2778,
+      "valori": {
+        "correnti": 1443.41,
+        "investimenti": 210.65,
+        "autonomia": 56.55,
+        "ritardo": -11.2,
+        "crisi": 0,
+        "pnrrEuro": 1358.38,
+        "differenziata": 68.3,
+        "reddito": 15928,
+        "vecchiaia": 333.6
+      }
+    },
+    {
+      "istat": "085016",
+      "nome": "San Cataldo",
+      "provincia": "CL",
+      "abitanti": 20477,
+      "valori": {
+        "correnti": 767.35,
+        "investimenti": 50.21,
+        "autonomia": 55.56,
+        "ritardo": -9.4,
+        "crisi": 0,
+        "pnrrEuro": 505.18,
+        "differenziata": 69.5,
+        "reddito": 18996,
+        "vecchiaia": 192.9
+      }
+    },
+    {
+      "istat": "082063",
+      "nome": "San Cipirello",
+      "provincia": "PA",
+      "abitanti": 4854,
+      "valori": {
+        "correnti": 1022.42,
+        "investimenti": 245.46,
+        "autonomia": 54.48,
+        "ritardo": -8.5,
+        "crisi": 0,
+        "pnrrEuro": 3090.96,
+        "differenziata": 92.4,
+        "reddito": 15657,
+        "vecchiaia": 162.8
+      }
+    },
+    {
+      "istat": "087040",
+      "nome": "San Cono",
+      "provincia": "CT",
+      "abitanti": 2378,
+      "valori": {
+        "correnti": 1240.55,
+        "investimenti": 711.46,
+        "autonomia": 45.55,
+        "ritardo": 1.8,
+        "crisi": 0,
+        "pnrrEuro": 2840.47,
+        "differenziata": 77.4,
+        "reddito": 13974,
+        "vecchiaia": 186.8
+      }
+    },
+    {
+      "istat": "083077",
+      "nome": "San Filippo del Mela",
+      "provincia": "ME",
+      "abitanti": 6642,
+      "valori": {
+        "correnti": 858,
+        "investimenti": 348.96,
+        "autonomia": 68.8,
+        "ritardo": -8.4,
+        "crisi": 0,
+        "pnrrEuro": 505.23,
+        "differenziata": 66.8,
+        "reddito": 19935,
+        "vecchiaia": 191.3
+      }
+    },
+    {
+      "istat": "083078",
+      "nome": "San Fratello",
+      "provincia": "ME",
+      "abitanti": 3199,
+      "valori": {
+        "correnti": 1269.4,
+        "investimenti": 904.28,
+        "autonomia": 49.54,
+        "ritardo": -0.3,
+        "crisi": 2,
+        "pnrrEuro": 1404.26,
+        "differenziata": 76.5,
+        "reddito": 14526,
+        "vecchiaia": 251.4
+      }
+    },
+    {
+      "istat": "084036",
+      "nome": "San Giovanni Gemini",
+      "provincia": "AG",
+      "abitanti": 7434,
+      "valori": {
+        "correnti": 789.21,
+        "investimenti": 241.66,
+        "autonomia": 66.69,
+        "ritardo": 8.1,
+        "crisi": 0,
+        "pnrrEuro": 305.67,
+        "differenziata": 75.5,
+        "reddito": 18646,
+        "vecchiaia": 219.3
+      }
+    },
+    {
+      "istat": "087041",
+      "nome": "San Giovanni la Punta",
+      "provincia": "CT",
+      "abitanti": 24231,
+      "valori": {
+        "correnti": 637.38,
+        "investimenti": 86.24,
+        "autonomia": 75.03,
+        "ritardo": 11.2,
+        "crisi": 1,
+        "pnrrEuro": 1088.78,
+        "differenziata": 56.4,
+        "reddito": 25946,
+        "vecchiaia": 155.7
+      }
+    },
+    {
+      "istat": "082064",
+      "nome": "San Giuseppe Jato",
+      "provincia": "PA",
+      "abitanti": 7966,
+      "valori": {
+        "correnti": 942.13,
+        "investimenti": 139.76,
+        "autonomia": 63.89,
+        "ritardo": -14.2,
+        "crisi": 0,
+        "pnrrEuro": 625.56,
+        "differenziata": 93.3,
+        "reddito": 15309,
+        "vecchiaia": 165.6
+      }
+    },
+    {
+      "istat": "087042",
+      "nome": "San Gregorio di Catania",
+      "provincia": "CT",
+      "abitanti": 11470,
+      "valori": {
+        "correnti": 729.45,
+        "investimenti": 190.48,
+        "autonomia": 78.45,
+        "ritardo": -4.5,
+        "crisi": 0,
+        "pnrrEuro": 561.37,
+        "differenziata": 68,
+        "reddito": 32045,
+        "vecchiaia": 194.3
+      }
+    },
+    {
+      "istat": "083079",
+      "nome": "San Marco d'Alunzio",
+      "provincia": "ME",
+      "abitanti": 1799,
+      "valori": {
+        "correnti": 1596.67,
+        "investimenti": 1938.82,
+        "autonomia": 44.44,
+        "ritardo": 15.5,
+        "crisi": 0,
+        "pnrrEuro": 4667.95,
+        "differenziata": 73.2,
+        "reddito": 16762,
+        "vecchiaia": 231.8
+      }
+    },
+    {
+      "istat": "082065",
+      "nome": "San Mauro Castelverde",
+      "provincia": "PA",
+      "abitanti": 1295,
+      "valori": {
+        "correnti": 1473.24,
+        "investimenti": 1440.89,
+        "autonomia": 61.06,
+        "ritardo": 14.7,
+        "crisi": 0,
+        "pnrrEuro": 4906.23,
+        "differenziata": 66.8,
+        "reddito": 14753,
+        "vecchiaia": 343.2
+      }
+    },
+    {
+      "istat": "087043",
+      "nome": "San Michele di Ganzaria",
+      "provincia": "CT",
+      "abitanti": 2820,
+      "valori": {
+        "correnti": 1387.5,
+        "investimenti": 590.18,
+        "autonomia": 71.16,
+        "ritardo": 32.4,
+        "crisi": 0,
+        "pnrrEuro": 2339.21,
+        "differenziata": 80.1,
+        "reddito": 15820,
+        "vecchiaia": 263.7
+      }
+    },
+    {
+      "istat": "083080",
+      "nome": "San Pier Niceto",
+      "provincia": "ME",
+      "abitanti": 2551,
+      "valori": {
+        "correnti": 946.79,
+        "investimenti": 543.73,
+        "autonomia": 50.04,
+        "ritardo": 9.2,
+        "crisi": 0,
+        "pnrrEuro": 993.06,
+        "differenziata": 61.1,
+        "reddito": 16505,
+        "vecchiaia": 314.4
+      }
+    },
+    {
+      "istat": "083081",
+      "nome": "San Piero Patti",
+      "provincia": "ME",
+      "abitanti": 2589,
+      "valori": {
+        "correnti": 1348.52,
+        "investimenti": 569,
+        "autonomia": 50.79,
+        "ritardo": -9,
+        "crisi": 0,
+        "pnrrEuro": 2474.53,
+        "differenziata": 77.8,
+        "reddito": 15503,
+        "vecchiaia": 330.5
+      }
+    },
+    {
+      "istat": "087044",
+      "nome": "San Pietro Clarenza",
+      "provincia": "CT",
+      "abitanti": 8346,
+      "valori": {
+        "correnti": 529.78,
+        "investimenti": 487.25,
+        "autonomia": 74.28,
+        "ritardo": 39.5,
+        "crisi": 0,
+        "pnrrEuro": 572.45,
+        "differenziata": 82.2,
+        "reddito": 21191,
+        "vecchiaia": 91.6
+      }
+    },
+    {
+      "istat": "083082",
+      "nome": "San Salvatore di Fitalia",
+      "provincia": "ME",
+      "abitanti": 1111,
+      "valori": {
+        "correnti": 2628.05,
+        "investimenti": 1133.28,
+        "autonomia": 44.04,
+        "ritardo": -25.6,
+        "crisi": 0,
+        "pnrrEuro": 2026.33,
+        "differenziata": 81.3,
+        "reddito": 14212,
+        "vecchiaia": 299.2
+      }
+    },
+    {
+      "istat": "083090",
+      "nome": "San Teodoro",
+      "provincia": "ME",
+      "abitanti": 1209,
+      "valori": {
+        "correnti": 1451.84,
+        "investimenti": 516.32,
+        "autonomia": 31.81,
+        "ritardo": 20.7,
+        "crisi": 0,
+        "pnrrEuro": 591.7,
+        "differenziata": 72.8,
+        "reddito": 16777,
+        "vecchiaia": 247
+      }
+    },
+    {
+      "istat": "081020",
+      "nome": "San Vito Lo Capo",
+      "provincia": "TP",
+      "abitanti": 4862,
+      "valori": {
+        "correnti": 2046.13,
+        "investimenti": 850.17,
+        "autonomia": 84.33,
+        "ritardo": 11.4,
+        "crisi": 0,
+        "pnrrEuro": 1075.52,
+        "differenziata": 79.2,
+        "reddito": 19540,
+        "vecchiaia": 227.9
+      }
+    },
+    {
+      "istat": "083084",
+      "nome": "Sant'Agata di Militello",
+      "provincia": "ME",
+      "abitanti": 12059,
+      "valori": {
+        "correnti": 1286.21,
+        "investimenti": 1064.71,
+        "autonomia": 59.13,
+        "ritardo": 6.1,
+        "crisi": 1,
+        "pnrrEuro": 3103.28,
+        "differenziata": 75.3,
+        "reddito": 21089,
+        "vecchiaia": 247.9
+      }
+    },
+    {
+      "istat": "087045",
+      "nome": "Sant'Agata li Battiati",
+      "provincia": "CT",
+      "abitanti": 9190,
+      "valori": {
+        "correnti": 878.05,
+        "investimenti": 59.84,
+        "autonomia": 82.94,
+        "ritardo": -16.1,
+        "crisi": 0,
+        "pnrrEuro": 841.59,
+        "differenziata": 68.5,
+        "reddito": 32347,
+        "vecchiaia": 242.4
+      }
+    },
+    {
+      "istat": "083085",
+      "nome": "Sant'Alessio Siculo",
+      "provincia": "ME",
+      "abitanti": 1548,
+      "valori": {
+        "correnti": 2336.62,
+        "investimenti": 339.97,
+        "autonomia": 80.95,
+        "ritardo": 11.6,
+        "crisi": 1,
+        "pnrrEuro": 1597.41,
+        "differenziata": 50.8,
+        "reddito": 22434,
+        "vecchiaia": 259.5
+      }
+    },
+    {
+      "istat": "087046",
+      "nome": "Sant'Alfio",
+      "provincia": "CT",
+      "abitanti": 1516,
+      "valori": {
+        "correnti": 1499.62,
+        "investimenti": 189.08,
+        "autonomia": 46.34,
+        "ritardo": 24.9,
+        "crisi": 2,
+        "pnrrEuro": 973.98,
+        "differenziata": 74,
+        "reddito": 17920,
+        "vecchiaia": 201.6
+      }
+    },
+    {
+      "istat": "084039",
+      "nome": "Sant'Angelo Muxaro",
+      "provincia": "AG",
+      "abitanti": 1146,
+      "valori": {
+        "correnti": 1847.96,
+        "investimenti": 1607.82,
+        "autonomia": 42.75,
+        "ritardo": -3.4,
+        "crisi": 0,
+        "pnrrEuro": 4362.06,
+        "differenziata": 72,
+        "reddito": 15502,
+        "vecchiaia": 329.2
+      }
+    },
+    {
+      "istat": "083088",
+      "nome": "Sant'Angelo di Brolo",
+      "provincia": "ME",
+      "abitanti": 2683,
+      "valori": {
+        "correnti": 1654.38,
+        "investimenti": 1328.88,
+        "autonomia": 58.19,
+        "ritardo": 17.6,
+        "crisi": 0,
+        "pnrrEuro": 610.71,
+        "differenziata": 86.4,
+        "reddito": 16219,
+        "vecchiaia": 300.4
+      }
+    },
+    {
+      "istat": "085017",
+      "nome": "Santa Caterina Villarmosa",
+      "provincia": "CL",
+      "abitanti": 4516,
+      "valori": {
+        "correnti": 994.09,
+        "investimenti": 337.27,
+        "autonomia": 61.62,
+        "ritardo": -16.8,
+        "crisi": 0,
+        "pnrrEuro": 562.08,
+        "differenziata": 71,
+        "reddito": 17129,
+        "vecchiaia": 280.6
+      }
+    },
+    {
+      "istat": "082066",
+      "nome": "Santa Cristina Gela",
+      "provincia": "PA",
+      "abitanti": 986,
+      "valori": {
+        "correnti": 1767.05,
+        "investimenti": 142.23,
+        "autonomia": 41.73,
+        "ritardo": 3.4,
+        "crisi": 0,
+        "pnrrEuro": 2078.96,
+        "differenziata": 90.3,
+        "reddito": 18272,
+        "vecchiaia": 201.9
+      }
+    },
+    {
+      "istat": "088010",
+      "nome": "Santa Croce Camerina",
+      "provincia": "RG",
+      "abitanti": 11405,
+      "valori": {
+        "correnti": 874.84,
+        "investimenti": 556.5,
+        "autonomia": 78.96,
+        "ritardo": 25.8,
+        "crisi": 0,
+        "pnrrEuro": 2906.93,
+        "differenziata": 66.8,
+        "reddito": 16112,
+        "vecchiaia": 138.7
+      }
+    },
+    {
+      "istat": "083083",
+      "nome": "Santa Domenica Vittoria",
+      "provincia": "ME",
+      "abitanti": 858,
+      "valori": {
+        "correnti": 2876.09,
+        "investimenti": 2305.97,
+        "autonomia": 30.06,
+        "ritardo": 32.6,
+        "crisi": 2,
+        "pnrrEuro": 2471.99,
+        "differenziata": 35.1,
+        "reddito": 17374,
+        "vecchiaia": 258
+      }
+    },
+    {
+      "istat": "084037",
+      "nome": "Santa Elisabetta",
+      "provincia": "AG",
+      "abitanti": 2180,
+      "valori": {
+        "correnti": 1732,
+        "investimenti": 1064.56,
+        "autonomia": 44.13,
+        "ritardo": 55.7,
+        "crisi": 0,
+        "pnrrEuro": 381.63,
+        "differenziata": 71.5,
+        "reddito": 17193,
+        "vecchiaia": 218.4
+      }
+    },
+    {
+      "istat": "082067",
+      "nome": "Santa Flavia",
+      "provincia": "PA",
+      "abitanti": 11047,
+      "valori": {
+        "correnti": 760.3,
+        "investimenti": 208.82,
+        "autonomia": 81.36,
+        "ritardo": -10.9,
+        "crisi": 0,
+        "pnrrEuro": 515.29,
+        "differenziata": 73,
+        "reddito": 20473,
+        "vecchiaia": 173.2
+      }
+    },
+    {
+      "istat": "083086",
+      "nome": "Santa Lucia del Mela",
+      "provincia": "ME",
+      "abitanti": 4386,
+      "valori": {
+        "correnti": 1156.26,
+        "investimenti": 1221.82,
+        "autonomia": 45.92,
+        "ritardo": 6.7,
+        "crisi": 0,
+        "pnrrEuro": 2776.57,
+        "differenziata": 66.4,
+        "reddito": 16535,
+        "vecchiaia": 205.9
+      }
+    },
+    {
+      "istat": "084038",
+      "nome": "Santa Margherita di Belice",
+      "provincia": "AG",
+      "abitanti": 5978,
+      "valori": {
+        "correnti": 1310.12,
+        "investimenti": 357.55,
+        "autonomia": 51.98,
+        "ritardo": 14.3,
+        "crisi": 2,
+        "pnrrEuro": 1297.62,
+        "differenziata": 76.5,
+        "reddito": 16715,
+        "vecchiaia": 216.9
+      }
+    },
+    {
+      "istat": "087047",
+      "nome": "Santa Maria di Licodia",
+      "provincia": "CT",
+      "abitanti": 7618,
+      "valori": {
+        "correnti": 597.13,
+        "investimenti": 110.1,
+        "autonomia": 79.28,
+        "ritardo": null,
+        "crisi": 0,
+        "pnrrEuro": 1327.3,
+        "differenziata": 70.2,
+        "reddito": 17161,
+        "vecchiaia": 127.7
+      }
+    },
+    {
+      "istat": "083087",
+      "nome": "Santa Marina Salina",
+      "provincia": "ME",
+      "abitanti": 852,
+      "valori": {
+        "correnti": 3044.34,
+        "investimenti": 1987.05,
+        "autonomia": 62.21,
+        "ritardo": 1.5,
+        "crisi": 0,
+        "pnrrEuro": 3980.85,
+        "differenziata": 39.9,
+        "reddito": 22853,
+        "vecchiaia": 309.1
+      }
+    },
+    {
+      "istat": "081019",
+      "nome": "Santa Ninfa",
+      "provincia": "TP",
+      "abitanti": 4728,
+      "valori": {
+        "correnti": 870.07,
+        "investimenti": 306.86,
+        "autonomia": 53.93,
+        "ritardo": -20.3,
+        "crisi": 0,
+        "pnrrEuro": 587.8,
+        "differenziata": 84.7,
+        "reddito": 16826,
+        "vecchiaia": 255.7
+      }
+    },
+    {
+      "istat": "083089",
+      "nome": "Santa Teresa di Riva",
+      "provincia": "ME",
+      "abitanti": 9187,
+      "valori": {
+        "correnti": 1079.37,
+        "investimenti": 179.38,
+        "autonomia": 74.73,
+        "ritardo": 9.3,
+        "crisi": 0,
+        "pnrrEuro": 1036.95,
+        "differenziata": 75.5,
+        "reddito": 21677,
+        "vecchiaia": 232.6
+      }
+    },
+    {
+      "istat": "087048",
+      "nome": "Santa Venerina",
+      "provincia": "CT",
+      "abitanti": 8450,
+      "valori": {
+        "correnti": 838.51,
+        "investimenti": 373.07,
+        "autonomia": 63.72,
+        "ritardo": 14.4,
+        "crisi": 2,
+        "pnrrEuro": 548.68,
+        "differenziata": 82.6,
+        "reddito": 19375,
+        "vecchiaia": 167.1
+      }
+    },
+    {
+      "istat": "084040",
+      "nome": "Santo Stefano Quisquina",
+      "provincia": "AG",
+      "abitanti": 3934,
+      "valori": {
+        "correnti": 864.72,
+        "investimenti": 412.03,
+        "autonomia": 46.29,
+        "ritardo": 6.9,
+        "crisi": 0,
+        "pnrrEuro": 1175.84,
+        "differenziata": 61.5,
+        "reddito": 16857,
+        "vecchiaia": 379.7
+      }
+    },
+    {
+      "istat": "083091",
+      "nome": "Santo Stefano di Camastra",
+      "provincia": "ME",
+      "abitanti": 4364,
+      "valori": {
+        "correnti": 1137.6,
+        "investimenti": 1402.26,
+        "autonomia": 59.18,
+        "ritardo": 34,
+        "crisi": 0,
+        "pnrrEuro": 962.92,
+        "differenziata": 70.1,
+        "reddito": 19178,
+        "vecchiaia": 226
+      }
+    },
+    {
+      "istat": "083092",
+      "nome": "Saponara",
+      "provincia": "ME",
+      "abitanti": 3666,
+      "valori": {
+        "correnti": 944.28,
+        "investimenti": 306.54,
+        "autonomia": 73.61,
+        "ritardo": 14,
+        "crisi": 0,
+        "pnrrEuro": 471.3,
+        "differenziata": 82.7,
+        "reddito": 19950,
+        "vecchiaia": 257.9
+      }
+    },
+    {
+      "istat": "083093",
+      "nome": "Savoca",
+      "provincia": "ME",
+      "abitanti": 1756,
+      "valori": {
+        "correnti": 1125.33,
+        "investimenti": 647.08,
+        "autonomia": 59.86,
+        "ritardo": 35.4,
+        "crisi": 0,
+        "pnrrEuro": 577.61,
+        "differenziata": 59.7,
+        "reddito": 18555,
+        "vecchiaia": 163.8
+      }
+    },
+    {
+      "istat": "083094",
+      "nome": "Scaletta Zanclea",
+      "provincia": "ME",
+      "abitanti": 1846,
+      "valori": {
+        "correnti": 1784.78,
+        "investimenti": 1223.56,
+        "autonomia": 56.15,
+        "ritardo": 36.6,
+        "crisi": 0,
+        "pnrrEuro": 506.46,
+        "differenziata": 67.5,
+        "reddito": 19701,
+        "vecchiaia": 307.5
+      }
+    },
+    {
+      "istat": "084041",
+      "nome": "Sciacca",
+      "provincia": "AG",
+      "abitanti": 38576,
+      "valori": {
+        "correnti": 706.01,
+        "investimenti": 121.13,
+        "autonomia": 77.6,
+        "ritardo": -18.7,
+        "crisi": 0,
+        "pnrrEuro": 843.5,
+        "differenziata": 84.5,
+        "reddito": 18831,
+        "vecchiaia": 204.2
+      }
+    },
+    {
+      "istat": "082068",
+      "nome": "Sciara",
+      "provincia": "PA",
+      "abitanti": 2458,
+      "valori": {
+        "correnti": 1066.38,
+        "investimenti": 433.21,
+        "autonomia": 40.91,
+        "ritardo": -8,
+        "crisi": 0,
+        "pnrrEuro": 376.56,
+        "differenziata": 84.4,
+        "reddito": 15058,
+        "vecchiaia": 186.1
+      }
+    },
+    {
+      "istat": "088011",
+      "nome": "Scicli",
+      "provincia": "RG",
+      "abitanti": 26844,
+      "valori": {
+        "correnti": 788.32,
+        "investimenti": 267.17,
+        "autonomia": 83.18,
+        "ritardo": -2.7,
+        "crisi": 1,
+        "pnrrEuro": 1541.8,
+        "differenziata": 64.7,
+        "reddito": 17982,
+        "vecchiaia": 169.2
+      }
+    },
+    {
+      "istat": "082081",
+      "nome": "Scillato",
+      "provincia": "PA",
+      "abitanti": 577,
+      "valori": {
+        "correnti": 1760.02,
+        "investimenti": 968.81,
+        "autonomia": 50.38,
+        "ritardo": -1.4,
+        "crisi": 0,
+        "pnrrEuro": 2819.92,
+        "differenziata": 60.7,
+        "reddito": 17250,
+        "vecchiaia": 287.9
+      }
+    },
+    {
+      "istat": "082069",
+      "nome": "Sclafani Bagni",
+      "provincia": "PA",
+      "abitanti": 364,
+      "valori": {
+        "correnti": 3024.77,
+        "investimenti": 2515.74,
+        "autonomia": 44.24,
+        "ritardo": 1.1,
+        "crisi": 0,
+        "pnrrEuro": 8124.45,
+        "differenziata": 68.2,
+        "reddito": 14803,
+        "vecchiaia": 466.7
+      }
+    },
+    {
+      "istat": "087049",
+      "nome": "Scordia",
+      "provincia": "CT",
+      "abitanti": 15959,
+      "valori": {
+        "correnti": 694.51,
+        "investimenti": 183.8,
+        "autonomia": 56.76,
+        "ritardo": 20.7,
+        "crisi": 2,
+        "pnrrEuro": 1373.7,
+        "differenziata": 74.3,
+        "reddito": 17135,
+        "vecchiaia": 188.8
+      }
+    },
+    {
+      "istat": "085018",
+      "nome": "Serradifalco",
+      "provincia": "CL",
+      "abitanti": 5408,
+      "valori": {
+        "correnti": 904.56,
+        "investimenti": 501.4,
+        "autonomia": 39.95,
+        "ritardo": -4.6,
+        "crisi": 1,
+        "pnrrEuro": 803.08,
+        "differenziata": 75.1,
+        "reddito": 17851,
+        "vecchiaia": 247.4
+      }
+    },
+    {
+      "istat": "084042",
+      "nome": "Siculiana",
+      "provincia": "AG",
+      "abitanti": 4107,
+      "valori": {
+        "correnti": 895.29,
+        "investimenti": 1144.23,
+        "autonomia": 63.96,
+        "ritardo": 5.3,
+        "crisi": 0,
+        "pnrrEuro": 2015.15,
+        "differenziata": 71.5,
+        "reddito": 16203,
+        "vecchiaia": 239.1
+      }
+    },
+    {
+      "istat": "083095",
+      "nome": "Sinagra",
+      "provincia": "ME",
+      "abitanti": 2444,
+      "valori": {
+        "correnti": 1258.85,
+        "investimenti": 850.57,
+        "autonomia": 37.34,
+        "ritardo": 42.6,
+        "crisi": 0,
+        "pnrrEuro": 1173.87,
+        "differenziata": 93.9,
+        "reddito": 16567,
+        "vecchiaia": 234.2
+      }
+    },
+    {
+      "istat": "089017",
+      "nome": "Siracusa",
+      "provincia": "SR",
+      "abitanti": 115776,
+      "valori": {
+        "correnti": 986.81,
+        "investimenti": 227.28,
+        "autonomia": 80.28,
+        "ritardo": -6.8,
+        "crisi": 0,
+        "pnrrEuro": 1206.03,
+        "differenziata": 50.3,
+        "reddito": 23711,
+        "vecchiaia": 202.3
+      }
+    },
+    {
+      "istat": "089018",
+      "nome": "Solarino",
+      "provincia": "SR",
+      "abitanti": 7524,
+      "valori": {
+        "correnti": 964.34,
+        "investimenti": 127.19,
+        "autonomia": 63.48,
+        "ritardo": 21.4,
+        "crisi": 1,
+        "pnrrEuro": 548.17,
+        "differenziata": 71.4,
+        "reddito": 18546,
+        "vecchiaia": 152.8
+      }
+    },
+    {
+      "istat": "085019",
+      "nome": "Sommatino",
+      "provincia": "CL",
+      "abitanti": 6277,
+      "valori": {
+        "correnti": 623.52,
+        "investimenti": 387,
+        "autonomia": 62.88,
+        "ritardo": 51.6,
+        "crisi": 2,
+        "pnrrEuro": 914.49,
+        "differenziata": 70.4,
+        "reddito": 16932,
+        "vecchiaia": 231.7
+      }
+    },
+    {
+      "istat": "089019",
+      "nome": "Sortino",
+      "provincia": "SR",
+      "abitanti": 8044,
+      "valori": {
+        "correnti": 1086.62,
+        "investimenti": 631.69,
+        "autonomia": 68.98,
+        "ritardo": 7.4,
+        "crisi": 0,
+        "pnrrEuro": 393.24,
+        "differenziata": 83,
+        "reddito": 20035,
+        "vecchiaia": 242.6
+      }
+    },
+    {
+      "istat": "083096",
+      "nome": "Spadafora",
+      "provincia": "ME",
+      "abitanti": 4652,
+      "valori": {
+        "correnti": 1150.66,
+        "investimenti": 191.27,
+        "autonomia": 57.06,
+        "ritardo": 5.4,
+        "crisi": 1,
+        "pnrrEuro": 966.87,
+        "differenziata": 67.3,
+        "reddito": 20520,
+        "vecchiaia": 252.7
+      }
+    },
+    {
+      "istat": "086017",
+      "nome": "Sperlinga",
+      "provincia": "EN",
+      "abitanti": 652,
+      "valori": {
+        "correnti": 2011.06,
+        "investimenti": 721.72,
+        "autonomia": 49.59,
+        "ritardo": -8.1,
+        "crisi": 0,
+        "pnrrEuro": 726.05,
+        "differenziata": 55.8,
+        "reddito": 16673,
+        "vecchiaia": 488.6
+      }
+    },
+    {
+      "istat": "085020",
+      "nome": "Sutera",
+      "provincia": "CL",
+      "abitanti": 1144,
+      "valori": {
+        "correnti": 1820.92,
+        "investimenti": 116.71,
+        "autonomia": 37.05,
+        "ritardo": -2.2,
+        "crisi": 0,
+        "pnrrEuro": 827.02,
+        "differenziata": 81.4,
+        "reddito": 16370,
+        "vecchiaia": 366.3
+      }
+    },
+    {
+      "istat": "083097",
+      "nome": "Taormina",
+      "provincia": "ME",
+      "abitanti": 10480,
+      "valori": {
+        "correnti": 3580.04,
+        "investimenti": 834.16,
+        "autonomia": 89.48,
+        "ritardo": 19.6,
+        "crisi": 0,
+        "pnrrEuro": 3701.61,
+        "differenziata": 68.5,
+        "reddito": 26128,
+        "vecchiaia": 237.3
+      }
+    },
+    {
+      "istat": "083106",
+      "nome": "Terme Vigliatore",
+      "provincia": "ME",
+      "abitanti": 7295,
+      "valori": {
+        "correnti": 738.17,
+        "investimenti": 181,
+        "autonomia": 55.2,
+        "ritardo": 25.9,
+        "crisi": 2,
+        "pnrrEuro": 500.26,
+        "differenziata": 72.5,
+        "reddito": 17421,
+        "vecchiaia": 159.5
+      }
+    },
+    {
+      "istat": "082070",
+      "nome": "Termini Imerese",
+      "provincia": "PA",
+      "abitanti": 24797,
+      "valori": {
+        "correnti": 906.84,
+        "investimenti": 197.39,
+        "autonomia": 74.56,
+        "ritardo": -4.7,
+        "crisi": 0,
+        "pnrrEuro": 3323.53,
+        "differenziata": 55.7,
+        "reddito": 20764,
+        "vecchiaia": 193
+      }
+    },
+    {
+      "istat": "082071",
+      "nome": "Terrasini",
+      "provincia": "PA",
+      "abitanti": 13111,
+      "valori": {
+        "correnti": 884.41,
+        "investimenti": 171.08,
+        "autonomia": 75.02,
+        "ritardo": 13.6,
+        "crisi": 0,
+        "pnrrEuro": 350.38,
+        "differenziata": 86.5,
+        "reddito": 20170,
+        "vecchiaia": 148
+      }
+    },
+    {
+      "istat": "083098",
+      "nome": "Torregrotta",
+      "provincia": "ME",
+      "abitanti": 7260,
+      "valori": {
+        "correnti": 735.68,
+        "investimenti": 213.59,
+        "autonomia": 72.9,
+        "ritardo": -14.2,
+        "crisi": 0,
+        "pnrrEuro": 298.56,
+        "differenziata": 58.6,
+        "reddito": 18507,
+        "vecchiaia": 177.9
+      }
+    },
+    {
+      "istat": "083108",
+      "nome": "Torrenova",
+      "provincia": "ME",
+      "abitanti": 4501,
+      "valori": {
+        "correnti": 1360.75,
+        "investimenti": 470.94,
+        "autonomia": 68.46,
+        "ritardo": 22,
+        "crisi": 0,
+        "pnrrEuro": 1169.3,
+        "differenziata": 87.9,
+        "reddito": 19207,
+        "vecchiaia": 180.9
+      }
+    },
+    {
+      "istat": "082072",
+      "nome": "Torretta",
+      "provincia": "PA",
+      "abitanti": 4431,
+      "valori": {
+        "correnti": 777.58,
+        "investimenti": 195.91,
+        "autonomia": 43.28,
+        "ritardo": 30.9,
+        "crisi": 0,
+        "pnrrEuro": 570.16,
+        "differenziata": 72.2,
+        "reddito": 17605,
+        "vecchiaia": 114.9
+      }
+    },
+    {
+      "istat": "083099",
+      "nome": "Tortorici",
+      "provincia": "ME",
+      "abitanti": 5531,
+      "valori": {
+        "correnti": 788.56,
+        "investimenti": 256.32,
+        "autonomia": 68.26,
+        "ritardo": 7.3,
+        "crisi": 0,
+        "pnrrEuro": 497.79,
+        "differenziata": 66.7,
+        "reddito": 15253,
+        "vecchiaia": 222.1
+      }
+    },
+    {
+      "istat": "082073",
+      "nome": "Trabia",
+      "provincia": "PA",
+      "abitanti": 10728,
+      "valori": {
+        "correnti": 925.89,
+        "investimenti": 214.47,
+        "autonomia": 67.33,
+        "ritardo": 28.7,
+        "crisi": 2,
+        "pnrrEuro": 546.07,
+        "differenziata": 63.2,
+        "reddito": 19013,
+        "vecchiaia": 172.4
+      }
+    },
+    {
+      "istat": "081021",
+      "nome": "Trapani",
+      "provincia": "TP",
+      "abitanti": 54949,
+      "valori": {
+        "correnti": 1251.63,
+        "investimenti": 434.13,
+        "autonomia": 83.01,
+        "ritardo": 0,
+        "crisi": 0,
+        "pnrrEuro": 2353.67,
+        "differenziata": null,
+        "reddito": 21542,
+        "vecchiaia": 213.5
+      }
+    },
+    {
+      "istat": "082074",
+      "nome": "Trappeto",
+      "provincia": "PA",
+      "abitanti": 3123,
+      "valori": {
+        "correnti": 1193.61,
+        "investimenti": 882.29,
+        "autonomia": 60.62,
+        "ritardo": -6.4,
+        "crisi": 0,
+        "pnrrEuro": 1075.13,
+        "differenziata": 86.4,
+        "reddito": 17459,
+        "vecchiaia": 219.8
+      }
+    },
+    {
+      "istat": "087050",
+      "nome": "Trecastagni",
+      "provincia": "CT",
+      "abitanti": 11370,
+      "valori": {
+        "correnti": 707.83,
+        "investimenti": 270.69,
+        "autonomia": 75.97,
+        "ritardo": 1.9,
+        "crisi": 0,
+        "pnrrEuro": 360.2,
+        "differenziata": 78.5,
+        "reddito": 25035,
+        "vecchiaia": 146.5
+      }
+    },
+    {
+      "istat": "087051",
+      "nome": "Tremestieri Etneo",
+      "provincia": "CT",
+      "abitanti": 19275,
+      "valori": {
+        "correnti": 544.15,
+        "investimenti": 133.24,
+        "autonomia": 79.65,
+        "ritardo": 15,
+        "crisi": 0,
+        "pnrrEuro": 572.13,
+        "differenziata": 72.7,
+        "reddito": 27087,
+        "vecchiaia": 202.4
+      }
+    },
+    {
+      "istat": "083100",
+      "nome": "Tripi - Abakainon",
+      "provincia": "ME",
+      "abitanti": 718,
+      "valori": {
+        "correnti": 2223.95,
+        "investimenti": 1999.15,
+        "autonomia": 48.28,
+        "ritardo": 36,
+        "crisi": 0,
+        "pnrrEuro": 4575.76,
+        "differenziata": 86.5,
+        "reddito": 15831,
+        "vecchiaia": 346.2
+      }
+    },
+    {
+      "istat": "086018",
+      "nome": "Troina",
+      "provincia": "EN",
+      "abitanti": 8310,
+      "valori": {
+        "correnti": 991.52,
+        "investimenti": 875.85,
+        "autonomia": 83.91,
+        "ritardo": -6.1,
+        "crisi": 0,
+        "pnrrEuro": 1168.55,
+        "differenziata": 81.1,
+        "reddito": 17479,
+        "vecchiaia": 261
+      }
+    },
+    {
+      "istat": "083101",
+      "nome": "Tusa",
+      "provincia": "ME",
+      "abitanti": 2481,
+      "valori": {
+        "correnti": 1474.66,
+        "investimenti": 988.34,
+        "autonomia": 50.43,
+        "ritardo": 0.7,
+        "crisi": 0,
+        "pnrrEuro": 3161.15,
+        "differenziata": 80.5,
+        "reddito": 19445,
+        "vecchiaia": 409.2
+      }
+    },
+    {
+      "istat": "083102",
+      "nome": "Ucria",
+      "provincia": "ME",
+      "abitanti": 865,
+      "valori": {
+        "correnti": 1858.41,
+        "investimenti": 2850.28,
+        "autonomia": 31.18,
+        "ritardo": -13.1,
+        "crisi": 0,
+        "pnrrEuro": 2402.99,
+        "differenziata": 77.2,
+        "reddito": 16975,
+        "vecchiaia": 337.3
+      }
+    },
+    {
+      "istat": "082075",
+      "nome": "Ustica",
+      "provincia": "PA",
+      "abitanti": 1319,
+      "valori": {
+        "correnti": 2862.22,
+        "investimenti": 1395.5,
+        "autonomia": 50.2,
+        "ritardo": 12.2,
+        "crisi": 2,
+        "pnrrEuro": 10271.47,
+        "differenziata": 93,
+        "reddito": 21958,
+        "vecchiaia": 271.8
+      }
+    },
+    {
+      "istat": "081022",
+      "nome": "Valderice",
+      "provincia": "TP",
+      "abitanti": 11278,
+      "valori": {
+        "correnti": 1041.78,
+        "investimenti": 232.07,
+        "autonomia": 70.6,
+        "ritardo": -20.1,
+        "crisi": 0,
+        "pnrrEuro": 288.11,
+        "differenziata": 82.9,
+        "reddito": 19718,
+        "vecchiaia": 235.1
+      }
+    },
+    {
+      "istat": "083103",
+      "nome": "Valdina",
+      "provincia": "ME",
+      "abitanti": 1240,
+      "valori": {
+        "correnti": 1444.26,
+        "investimenti": 520.68,
+        "autonomia": 52.09,
+        "ritardo": 48.6,
+        "crisi": 0,
+        "pnrrEuro": 1444.89,
+        "differenziata": 52.1,
+        "reddito": 19780,
+        "vecchiaia": 235.7
+      }
+    },
+    {
+      "istat": "086019",
+      "nome": "Valguarnera Caropepe",
+      "provincia": "EN",
+      "abitanti": 6799,
+      "valori": {
+        "correnti": 614.51,
+        "investimenti": 287.22,
+        "autonomia": 56.6,
+        "ritardo": 64.2,
+        "crisi": 0,
+        "pnrrEuro": 1015.2,
+        "differenziata": 73.7,
+        "reddito": 16627,
+        "vecchiaia": 216.3
+      }
+    },
+    {
+      "istat": "082076",
+      "nome": "Valledolmo",
+      "provincia": "PA",
+      "abitanti": 3082,
+      "valori": {
+        "correnti": 1450.23,
+        "investimenti": 1084.8,
+        "autonomia": 52.7,
+        "ritardo": -11.8,
+        "crisi": 0,
+        "pnrrEuro": 1120.49,
+        "differenziata": 75.1,
+        "reddito": 14374,
+        "vecchiaia": 269.8
+      }
+    },
+    {
+      "istat": "085021",
+      "nome": "Vallelunga Pratameno",
+      "provincia": "CL",
+      "abitanti": 3037,
+      "valori": {
+        "correnti": 986.35,
+        "investimenti": 587.91,
+        "autonomia": 52.49,
+        "ritardo": null,
+        "crisi": 0,
+        "pnrrEuro": 417.83,
+        "differenziata": 72.4,
+        "reddito": 15979,
+        "vecchiaia": 229.4
+      }
+    },
+    {
+      "istat": "087052",
+      "nome": "Valverde",
+      "provincia": "CT",
+      "abitanti": 7804,
+      "valori": {
+        "correnti": 631.09,
+        "investimenti": 509.2,
+        "autonomia": 70.64,
+        "ritardo": 21.8,
+        "crisi": 0,
+        "pnrrEuro": 791.82,
+        "differenziata": 68.8,
+        "reddito": 25004,
+        "vecchiaia": 154.4
+      }
+    },
+    {
+      "istat": "083104",
+      "nome": "Venetico",
+      "provincia": "ME",
+      "abitanti": 3936,
+      "valori": {
+        "correnti": 887.61,
+        "investimenti": 277.73,
+        "autonomia": 65.68,
+        "ritardo": 24.4,
+        "crisi": 0,
+        "pnrrEuro": 194.81,
+        "differenziata": 60.1,
+        "reddito": 20173,
+        "vecchiaia": 216.6
+      }
+    },
+    {
+      "istat": "082077",
+      "nome": "Ventimiglia di Sicilia",
+      "provincia": "PA",
+      "abitanti": 1728,
+      "valori": {
+        "correnti": 1557.35,
+        "investimenti": 335.41,
+        "autonomia": 46.95,
+        "ritardo": -4.3,
+        "crisi": 0,
+        "pnrrEuro": 3167.62,
+        "differenziata": 76.6,
+        "reddito": 16195,
+        "vecchiaia": 231.6
+      }
+    },
+    {
+      "istat": "087053",
+      "nome": "Viagrande",
+      "provincia": "CT",
+      "abitanti": 8938,
+      "valori": {
+        "correnti": 748.72,
+        "investimenti": 380.16,
+        "autonomia": 78.62,
+        "ritardo": -16,
+        "crisi": 0,
+        "pnrrEuro": 1281.46,
+        "differenziata": 78.4,
+        "reddito": 25884,
+        "vecchiaia": 146.3
+      }
+    },
+    {
+      "istat": "082078",
+      "nome": "Vicari",
+      "provincia": "PA",
+      "abitanti": 2368,
+      "valori": {
+        "correnti": 1158.88,
+        "investimenti": 458.73,
+        "autonomia": 54.83,
+        "ritardo": -13,
+        "crisi": 0,
+        "pnrrEuro": 1427.42,
+        "differenziata": 51.4,
+        "reddito": 16717,
+        "vecchiaia": 284.3
+      }
+    },
+    {
+      "istat": "082079",
+      "nome": "Villabate",
+      "provincia": "PA",
+      "abitanti": 19487,
+      "valori": {
+        "correnti": 545.07,
+        "investimenti": 172.34,
+        "autonomia": 73.29,
+        "ritardo": -14.4,
+        "crisi": 2,
+        "pnrrEuro": 437.51,
+        "differenziata": 69.1,
+        "reddito": 18362,
+        "vecchiaia": 104
+      }
+    },
+    {
+      "istat": "084043",
+      "nome": "Villafranca Sicula",
+      "provincia": "AG",
+      "abitanti": 1316,
+      "valori": {
+        "correnti": 1320.48,
+        "investimenti": 170.09,
+        "autonomia": 64.54,
+        "ritardo": 166.2,
+        "crisi": 0,
+        "pnrrEuro": 551.55,
+        "differenziata": 87.8,
+        "reddito": 15455,
+        "vecchiaia": 215.2
+      }
+    },
+    {
+      "istat": "083105",
+      "nome": "Villafranca Tirrena",
+      "provincia": "ME",
+      "abitanti": 7793,
+      "valori": {
+        "correnti": 1114.42,
+        "investimenti": 117.88,
+        "autonomia": 62.89,
+        "ritardo": 59,
+        "crisi": 1,
+        "pnrrEuro": 388.83,
+        "differenziata": 71.1,
+        "reddito": 21325,
+        "vecchiaia": 256
+      }
+    },
+    {
+      "istat": "082080",
+      "nome": "Villafrati",
+      "provincia": "PA",
+      "abitanti": 3088,
+      "valori": {
+        "correnti": 1475.37,
+        "investimenti": 629.85,
+        "autonomia": 40.98,
+        "ritardo": -16.4,
+        "crisi": 0,
+        "pnrrEuro": 1261.11,
+        "differenziata": 78.8,
+        "reddito": 18387,
+        "vecchiaia": 203.4
+      }
+    },
+    {
+      "istat": "085022",
+      "nome": "Villalba",
+      "provincia": "CL",
+      "abitanti": 1374,
+      "valori": {
+        "correnti": 1228.78,
+        "investimenti": 292.68,
+        "autonomia": 57.4,
+        "ritardo": 2.9,
+        "crisi": 0,
+        "pnrrEuro": 635.52,
+        "differenziata": 67.3,
+        "reddito": 14389,
+        "vecchiaia": 298.6
+      }
+    },
+    {
+      "istat": "086020",
+      "nome": "Villarosa",
+      "provincia": "EN",
+      "abitanti": 4305,
+      "valori": {
+        "correnti": 1306.61,
+        "investimenti": 243.73,
+        "autonomia": 44,
+        "ritardo": -14,
+        "crisi": 0,
+        "pnrrEuro": 448.25,
+        "differenziata": 70.7,
+        "reddito": 16664,
+        "vecchiaia": 247.7
+      }
+    },
+    {
+      "istat": "081023",
+      "nome": "Vita",
+      "provincia": "TP",
+      "abitanti": 1731,
+      "valori": {
+        "correnti": 1160.41,
+        "investimenti": 352.23,
+        "autonomia": 64.46,
+        "ritardo": -11.1,
+        "crisi": 0,
+        "pnrrEuro": 542.19,
+        "differenziata": 81.4,
+        "reddito": 16257,
+        "vecchiaia": 377.2
+      }
+    },
+    {
+      "istat": "088012",
+      "nome": "Vittoria",
+      "provincia": "RG",
+      "abitanti": 65873,
+      "valori": {
+        "correnti": 766.63,
+        "investimenti": 239.21,
+        "autonomia": 75.37,
+        "ritardo": 10.6,
+        "crisi": 0,
+        "pnrrEuro": 886.71,
+        "differenziata": 64.8,
+        "reddito": 14906,
+        "vecchiaia": 122.3
+      }
+    },
+    {
+      "istat": "087054",
+      "nome": "Vizzini",
+      "provincia": "CT",
+      "abitanti": 5638,
+      "valori": {
+        "correnti": 1913.24,
+        "investimenti": 1254.88,
+        "autonomia": 28.37,
+        "ritardo": -1.3,
+        "crisi": 0,
+        "pnrrEuro": 8285.8,
+        "differenziata": 65.5,
+        "reddito": 17007,
+        "vecchiaia": 234
+      }
+    },
+    {
+      "istat": "087055",
+      "nome": "Zafferana Etnea",
+      "provincia": "CT",
+      "abitanti": 9362,
+      "valori": {
+        "correnti": 1830.79,
+        "investimenti": 47.27,
+        "autonomia": 30.36,
+        "ritardo": 2,
+        "crisi": 0,
+        "pnrrEuro": 319.61,
+        "differenziata": 67.8,
+        "reddito": 19346,
+        "vecchiaia": 156.1
+      }
+    }
+  ],
+  "estratto": {
+    "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+    "commit": "321ea7e0a0c8f22ba7ac477d95575d68c186eac9",
+    "file": [
+      {
+        "percorso": "src/data/generated/comuni-map.json",
+        "sha256": "84f8b4bdc0e0e7025467ddb1ba98fbeeb0461690fa13693b53a28802e24c5446"
+      },
+      {
+        "percorso": "public/mappe/comuni/elenco-0562a6a0915a.json.gz",
+        "sha256": "0562a6a0915a4793a3ce95577092957ac4f70beeeb29ad8b872d305f769aa8ef"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/correnti-561d30ee9991.json.gz",
+        "sha256": "561d30ee999159be89c63a6adfee234b22efbd47f09791b3d826017d333ea450"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/investimenti-2b8276a3bd87.json.gz",
+        "sha256": "2b8276a3bd87549dc7a10b1c8e434d5c317aa887fbdbdc855625148b86e647d7"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/autonomia-b9678948bb53.json.gz",
+        "sha256": "b9678948bb5348d06e2185504e554a204e55b2bad5d539918c643ad926dcefee"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/ritardo-29f09fab932c.json.gz",
+        "sha256": "29f09fab932c3a8786c7d6abd5d1ccbaa50f9412dcd0e784f8c76f04cff84062"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/crisi-0af08abf71d1.json.gz",
+        "sha256": "0af08abf71d14ddb6fac7e2d10955d134af825e48da1b7e4667172c7c924ccf2"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/pnrrEuro-b0bc6af0ab62.json.gz",
+        "sha256": "b0bc6af0ab629472dd51bf67b23ee4c44867845043f60dbb436a29168fae9990"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/differenziata-c0324999f0d8.json.gz",
+        "sha256": "c0324999f0d8d3656b9163f8532e0d9684904348fbd7f01bf7e9ea74069fd88f"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/reddito-0a57e85c9975.json.gz",
+        "sha256": "0a57e85c99753c2acd3762e4e4341aa1502dcd80d8cc7fa7b2c8f7eb9768d79d"
+      },
+      {
+        "percorso": "public/mappe/comuni/valori/vecchiaia-023c51046174.json.gz",
+        "sha256": "023c51046174abe74916cbe4bf9e52b0b002085b00f7d2e8db7dff00654444f0"
+      }
+    ]
+  },
+  "generato": "2026-12-26T20:35:41.378642+00:00"
+}

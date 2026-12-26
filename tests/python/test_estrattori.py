@@ -8,6 +8,7 @@ import json
 import importlib.util
 import io
 import tempfile
+import struct
 import unittest
 import zipfile
 from pathlib import Path
@@ -244,6 +245,34 @@ class MappaComuniTest(unittest.TestCase):
         # Con luoghi minori sommati insieme non si può dire che in città sia zero.
         self.assertIsNone(mappa.riepilogo_contratti(self.contratti([[7, 100, 2]], [3, 25, 2]), 4))
         self.assertIsNone(mappa.riepilogo_contratti(None, 4))
+
+
+class ConfiniTest(unittest.TestCase):
+    def test_decodifica(self):
+        # Un quadrato 10×10 fatto di un solo arco: 5 punti a differenze, poi 1 Comune, 1 poligono, 1 anello, 1 arco.
+        def numero(n):
+            out = b""
+            while n > 127:
+                out += bytes([n & 127 | 128])
+                n >>= 7
+            return out + bytes([n])
+        segno = lambda n: numero(n * 2 if n >= 0 else -n * 2 - 1)
+        passi = [(300, 5), (10, 0), (0, 10), (-10, 0), (0, -10)]
+        dati = mappa.FIRMA + struct.pack("<II3d", 1, 1, 0, 0, 1) + numero(5) + b"".join(segno(x) + segno(y) for x, y in passi) + numero(1) + numero(1) + numero(1) + numero(0)
+        archi, comuni = mappa.decodifica_confini(dati)
+        self.assertEqual(archi, [[(300, 5), (310, 5), (310, 15), (300, 15), (300, 5)]])
+        self.assertEqual(comuni, [[[[0]]]])
+        with self.assertRaises(ValueError):
+            mappa.decodifica_confini(dati + b"\0")
+
+    def test_tracciato(self):
+        self.assertEqual(mappa.tracciato([(1, 1), (5, 1), (5, 1), (5, 4), (1, 1)], True), "M1 1l4 0 0 3z")
+        self.assertEqual(mappa.tracciato([(5, 4), (1, 2)], False), "M5 4l-4-2")
+        self.assertEqual(mappa.tracciato([(1, 1), (1, 1)], True), "")
+
+    def test_anno(self):
+        self.assertEqual(mappa.anno_da_usare(["2024", "2025", "2026"], True, 2026), "2025")
+        self.assertEqual(mappa.anno_da_usare(["2024", "2025", "2026"], False, 2026), "2026")
 
 
 class RendicontiTest(unittest.TestCase):
