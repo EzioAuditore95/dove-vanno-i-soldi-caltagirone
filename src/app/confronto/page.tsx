@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { CITTA, importoGruppo, irpef, pagamenti, redditoMedio, siope, siopeAnno, titolo, totaleProprio, ultimoAnnoSiope, ultimoAnnoVoci, voci } from "@/lib/dati";
@@ -56,7 +57,7 @@ export default function ConfrontoPage() {
         <h1>{CITTA.nome} e i Comuni simili della regione</h1>
         <p className="lead">
           {numero(CITTA.confronto)} Comuni della regione {CITTA.regione} tra {numero(popMin)} e {numero(popMax)} mila abitanti. Tutti i
-          valori sono per abitante, così puoi confrontare città grandi e piccole.
+          valori sono per abitante, così puoi confrontare città grandi e piccole. Per vedere tutta la regione c&apos;è la <Link href="/mappa">mappa dei Comuni</Link>.
         </p>
       </section>
 

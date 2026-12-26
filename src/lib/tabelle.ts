@@ -62,6 +62,19 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       righe: d.anni.flatMap((y: J) => [riga(y, y.citta, "città"), ...y.confronto.map((e: J) => riga(y, e, "confronto"))]),
     };
   },
+  mappa: (d) => ({
+    colonne: ["codice ISTAT", "comune", "provincia", "abitanti", ...d.indicatori.map((i: J) => `${i.nome} ${i.anno}`)],
+    righe: d.comuni.map((c: J) => [
+      c.istat,
+      c.nome,
+      c.provincia,
+      c.abitanti,
+      ...d.indicatori.map((i: J) => {
+        const v = c.valori[i.id];
+        return v === null ? null : i.unita === "stato" ? ["nessuna procedura", "riequilibrio", "dissesto"][v] : String(v).replace(".", ",");
+      }),
+    ]),
+  }),
   eta: (d) => {
     const righe = (e: J, ambito: string, nome: string, istat: string | null): Cella[][] =>
       d.anni.map((a: number, i: number) => [a, ambito, nome, istat, ...[e.vecchiaia[i], e.dipendenza[i], e.anziani[i]].map((x: number | null) => (x === null ? null : String(x).replace(".", ",")))]);

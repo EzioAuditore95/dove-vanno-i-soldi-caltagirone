@@ -613,3 +613,44 @@ textarea.fb-input { resize: vertical; min-height: 160px; line-height: 1.5; }
 .flusso-nodo.alt { fill: var(--data); }
 .flusso-centro { fill: var(--text); }
 @media (max-width: 860px) { .flusso-pannello { display: none; } }
+
+/* Mappa dei Comuni: una sola tinta (ardesia) dal chiaro allo scuro, per non dare un giudizio con il colore;
+   il rosso resta alla città del sito, come negli altri grafici. */
+:root { --m1: #a9b9c6; --m2: #879cae; --m3: #647c92; --m4: #425b73; --m5: #1c3043; }
+@media (prefers-color-scheme: dark) { :root { --m1: #53697a; --m2: #6e8799; --m3: #8da6b9; --m4: #b1c8d8; --m5: #dfebf4; } }
+.mappa-comandi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-bottom: 16px; }
+.mappa-comandi select { width: 100%; min-width: 0; }
+.mappa-griglia { display: grid; gap: 16px; align-items: start; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .mappa-griglia { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+.mappa-tabella table { min-width: 0; }
+.mappa-tabella th, .mappa-tabella td { padding: 9px 8px; font-size: 14px; white-space: normal; }
+.mappa-tabella th { font-size: 12px; letter-spacing: 0; text-transform: none; overflow-wrap: break-word; }
+.mappa-tabella :is(th, td):first-child { padding-left: 14px; }
+.mappa-tabella :is(th, td):last-child { padding-right: 14px; }
+.mappa-titolo { font-size: 24px; }
+.mappa-disegno { position: relative; margin-top: 12px; }
+.mappa-disegno svg { display: block; width: 100%; height: auto; }
+.mappa-comune { stroke: var(--raised); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; }
+.k1 { fill: var(--m1); background: var(--m1); }
+.k2 { fill: var(--m2); background: var(--m2); }
+.k3 { fill: var(--m3); background: var(--m3); }
+.k4 { fill: var(--m4); background: var(--m4); }
+.k5 { fill: var(--m5); background: var(--m5); }
+.mappa-vuoto-fondo { fill: var(--raised); }
+.mappa-vuoto-riga { stroke: var(--muted); stroke-width: 3; }
+.mappa-province, .mappa-riquadro, .mappa-indicato, .mappa-alone, .mappa-contorno { fill: none; pointer-events: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.mappa-province { stroke: var(--text); stroke-width: 1.2; opacity: 0.7; }
+.mappa-riquadro { stroke: var(--line); stroke-width: 1; }
+.mappa-indicato { stroke: var(--text); stroke-width: 2; }
+.mappa-alone { stroke: var(--raised); stroke-width: 6; }
+.mappa-contorno { stroke-width: 3; }
+.mappa-contorno.citta { stroke: var(--data); }
+.mappa-contorno.altro { stroke: var(--text); }
+.mappa-tooltip { position: absolute; z-index: 2; transform: translate(-50%, calc(-100% - 14px)); display: grid; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow-hover); font-size: 14px; line-height: 1.35; pointer-events: none; width: max-content; max-width: 220px; }
+.mappa-legenda { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.mappa-legenda li { display: flex; align-items: center; gap: 6px; }
+.mappa-campione { flex: none; width: 18px; height: 14px; border-radius: 3px; border: 1px solid var(--line); }
+.mappa-campione.k0 { background: repeating-linear-gradient(45deg, var(--muted) 0 1.5px, var(--raised) 1.5px 5px); }
+.mappa-campione.citta { border: 3px solid var(--data); }
+.mappa-campione.altro { border: 3px solid var(--text); }
+.mappa-posizione { margin-top: 12px; }
