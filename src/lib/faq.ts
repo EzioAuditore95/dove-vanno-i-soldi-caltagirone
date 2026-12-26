@@ -368,6 +368,15 @@ export const FAQ: Gruppo[] = [
         vedi: { href: "/appalti", testo: "Appalti del Comune" },
       },
       {
+        id: "sede-legale",
+        domanda: "Cos'è la sede legale, e perché non dice tutto?",
+        risposta: [
+          "È l'indirizzo ufficiale di un'impresa, scritto nel registro delle imprese. Serve a capire dove si trova chi ha vinto un appalto.",
+          "Non dice dove si svolge il lavoro né chi ci lavora: un'impresa con sede in un'altra regione può assumere persone del posto. E il Comune non può scegliere un'impresa solo perché è della città: le regole sugli appalti vietano di favorirla.",
+        ],
+        vedi: { href: "/appalti#sede", testo: "Quanti appalti restano in città" },
+      },
+      {
         id: "affidamento-diretto",
         domanda: "Cos'è un «affidamento diretto»? È legale?",
         risposta: [
@@ -424,6 +433,15 @@ export const FAQ: Gruppo[] = [
           "L'IRPEF è l'imposta sul reddito delle persone fisiche. Si calcola a scaglioni: ogni fascia di reddito ha la sua aliquota, e quella più alta si applica solo alla parte di reddito che supera la soglia.",
           "Dall'imposta così calcolata (IRPEF lorda) si tolgono le detrazioni: per tipo di reddito (lavoro dipendente, pensione), per familiari a carico, per alcune spese. Gli oneri deducibili invece si tolgono prima, dal reddito.",
         ],
+      },
+      {
+        id: "indice-vecchiaia",
+        domanda: "Cos'è l'indice di vecchiaia?",
+        risposta: [
+          "È il numero di persone di 65 anni e più ogni 100 ragazzi fino a 14 anni. Sopra 100 gli anziani sono più dei ragazzi.",
+          "Conta per i soldi pubblici perché l'età cambia i bisogni: più assistenza e trasporti dove ci sono molti anziani, più nidi e scuole dove ci sono molti bambini.",
+        ],
+        vedi: { href: "/redditi#eta", testo: "L'età della popolazione" },
       },
       {
         id: "redditi-dichiarati",

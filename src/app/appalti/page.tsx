@@ -3,6 +3,8 @@ import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import Link from "next/link";
 import { aggiudicazioniOperatore, appalti, attiVerifica, trasparenza, nomeOperatoreAppalti, numeroOperatoriAppalti, operatoriAppalti, schedaOperatore, slugAppalti, type Aggiudicazione } from "@/lib/dati";
+import { sedeAppalti } from "@/lib/dati";
+import { mediana } from "@/lib/conti";
 import { data, euro, euroCompatto, euroMln, frase, leggibile, numero, percentuale } from "@/lib/format";
 import { contrattoBreve, PROCEDURE, proceduraDi } from "@/lib/procedure";
 import { progettiPerCup } from "@/lib/collegamenti";
@@ -85,6 +87,7 @@ export default function AppaltiPage() {
           ["operatori", "Operatori principali"],
           descritte > 0 && ["scelta", "Come sono scelti"],
           proc && quote.length > 1 && ["procedure", "Affidamenti diretti"],
+          ["sede", "Quanti restano in città"],
           controlli && ["controlli", "Affidamenti da controllare"],
           ["elenco", "Tutte le aggiudicazioni"],
           collegati.length > 0 && ["progetti", "Legati a PNRR e fondi europei"],
@@ -226,6 +229,10 @@ export default function AppaltiPage() {
           </div>
         </section>
       )}
+
+      <section className="section" id="sede">
+        <SedeImprese />
+      </section>
 
       {controlli && (
         <section className="section" id="controlli">
@@ -491,6 +498,66 @@ export default function AppaltiPage() {
 }
 
 /** Un gruppo di affidamenti diretti: chi o cosa li lega, totale e righe. */
+/** Quota degli appalti vinta da imprese con la sede legale in città, e il confronto con i Comuni simili. */
+function SedeImprese() {
+  const u = sedeAppalti.anni.at(-1)!;
+  const prima = sedeAppalti.anni.at(-2);
+  const quota = (e: { inCittaEuro: number; localizzatoEuro: number }) => (e.inCittaEuro / e.localizzatoEuro) * 100;
+  const enti = [u.citta, ...u.confronto].sort((a, b) => quota(b) - quota(a));
+  return (
+    <>
+      <div className="section-head">
+        <h2>Quanti appalti restano a imprese della città</h2>
+        <p>
+          Nel {u.anno} le imprese con <Spiega id="sede-legale">sede legale</Spiega> a {CITTA.nome} hanno vinto {numero(u.citta.inCittaContratti)} contratti del Comune per{" "}
+          <strong>{euroCompatto(u.citta.inCittaEuro)}</strong>: {numero(Math.round(quota(u.citta)))} euro ogni 100 tra i contratti di cui si conosce la sede dell&apos;impresa. Nei Comuni simili la{" "}
+          <Spiega id="mediana">mediana</Spiega> è {numero(Math.round(mediana(u.confronto.map(quota))))}.
+          {prima && ` Nel ${prima.anno} erano ${numero(Math.round(quota(prima.citta)))}.`}
+        </p>
+      </div>
+      <div className="grid-2">
+        <div className="panel">
+          <p className="panel-title">Dove hanno sede le imprese, {u.anno}</p>
+          <BarList
+            label={`Importo dei contratti del ${u.anno} per Comune in cui ha sede l'impresa`}
+            items={[
+              ...u.citta.luoghi.map((l) => ({
+                id: l.istat,
+                label: l.istat === CITTA.istat ? <strong>{l.nome}</strong> : l.nome,
+                value: l.euro,
+                display: euroCompatto(l.euro),
+                sub: l.contratti === 1 ? "1 contratto" : `${numero(l.contratti)} contratti`,
+                alt: l.istat !== CITTA.istat,
+              })),
+              ...(u.citta.resto.comuni > 0
+                ? [{ id: "resto", label: `Altri ${numero(u.citta.resto.comuni)} Comuni`, value: u.citta.resto.euro, display: euroCompatto(u.citta.resto.euro), sub: `${numero(u.citta.resto.contratti)} contratti`, alt: true }]
+                : []),
+            ]}
+          />
+          {u.citta.sconosciutaEuro > 0 && <p className="note">Per altri {euroCompatto(u.citta.sconosciutaEuro)} la sede dell&apos;impresa non è nota: restano fuori dalla quota.</p>}
+        </div>
+        <div className="panel">
+          <p className="panel-title">Quota che resta in città, {u.anno}</p>
+          <BarList
+            label={`Quota dell'importo a imprese con sede nello stesso Comune, ${u.anno}`}
+            max={100}
+            items={enti.map((e) => ({
+              id: e.istat,
+              label: e.istat === CITTA.istat ? <strong>{e.nome}</strong> : e.nome,
+              value: quota(e),
+              display: percentuale(quota(e)),
+              sub: `${euroCompatto(e.inCittaEuro)} su ${euroCompatto(e.localizzatoEuro)}`,
+              alt: e.istat !== CITTA.istat,
+            }))}
+          />
+          {u.senzaDati.length > 0 && <p className="note">Senza dati sufficienti: {u.senzaDati.join(", ")}.</p>}
+        </div>
+      </div>
+      <Fonte dataset={sedeAppalti} />
+    </>
+  );
+}
+
 function Gruppo({ g, titolo }: { g: GruppoDiretti; titolo: React.ReactNode }) {
   return (
     <div className="panel">

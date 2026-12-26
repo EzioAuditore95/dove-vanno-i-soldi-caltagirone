@@ -17,6 +17,8 @@ import { attiVerifica } from "@/lib/dati";
 import { appalti } from "@/lib/dati";
 import { rendiconto } from "@/lib/dati";
 import { abitantiPerIstat, rendiconti } from "@/lib/dati";
+import { CHI_PAGA, CHI_VIENE_PAGATO, incassiPerControparte, pagamentiPerControparte, totaleFlussi, type Controparte } from "@/lib/flussi";
+import { FlussoSoldi } from "@/components/flusso-soldi";
 import { quota, quoteIncassate, spesaPerSettore, totaleRiscossione } from "@/lib/rendiconti-bdap";
 import { parametriDeficitari, recuperoEvasione, riscossioneFerma, variazioneSpesa } from "@/lib/rendiconto";
 
@@ -104,6 +106,7 @@ export default function ComunePage() {
           ["sanzioni", "Multe e sanzioni"],
           ["entrate-sparite", "Entrate quasi sparite"],
           ["voci", "Spese voce per voce"],
+          ["soldi-in-movimento", "Chi paga il Comune e chi viene pagato"],
           ["settori", "Spesa per settore"],
           ["cassa", "Cassa e voci da chiarire"],
           ["energia", "Energia elettrica"],
@@ -183,6 +186,8 @@ export default function ComunePage() {
         <Fonte dataset={siope} />
       </section>
 
+      <SoldiInMovimento />
+
       <Entrate />
 
       <Sanzioni />
@@ -219,6 +224,123 @@ export default function ComunePage() {
     </div>
   );
 }
+
+/** Chi paga il Comune e chi viene pagato, nell'ultimo anno intero in cui ci sono sia gli incassi sia i pagamenti. */
+function SoldiInMovimento() {
+  const anni = entrate.anni.flatMap((e) => {
+    const v = voci.anni.find((x) => x.anno === e.anno);
+    return v ? [{ anno: e.anno, completo: e.completo && v.completo, entrano: incassiPerControparte(e), escono: pagamentiPerControparte(v) }] : [];
+  });
+  const ult = anni.filter((a) => a.completo).at(-1);
+  if (!ult) return null;
+  const elenco = (gruppi: readonly Controparte[], flussi: { id: string; centesimi: number }[]) => {
+    const totale = totaleFlussi(flussi);
+    return gruppi
+      .map((g) => ({ ...g, centesimi: flussi.find((f) => f.id === g.id)?.centesimi ?? 0 }))
+      .filter((g) => g.centesimi > 0)
+      .map((g) => ({ ...g, quota: (g.centesimi / totale) * 100 }))
+      .sort((a, b) => Number(a.id === "altro") - Number(b.id === "altro") || b.centesimi - a.centesimi);
+  };
+  const entrano = elenco(CHI_PAGA, ult.entrano);
+  const escono = elenco(CHI_VIENE_PAGATO, ult.escono);
+  // Nel disegno le voci sotto l'1,5% diventano righe illeggibili: stanno insieme in «Altro».
+  const nastri = (righe: typeof entrano, alt: boolean) => {
+    const grandi = righe.filter((r) => r.quota >= 1.5 && r.id !== "altro");
+    const resto = righe.filter((r) => !grandi.includes(r)).reduce((t, r) => t + r.centesimi, 0);
+    return [...grandi.map((r) => ({ id: r.id, nome: BREVI[r.id] ?? r.nome, valore: r.centesimi / 100, alt })), ...(resto > 0 ? [{ id: "altro", nome: "Altro", valore: resto / 100, alt }] : [])];
+  };
+  const barre = (righe: typeof entrano, alt: boolean) =>
+    righe.map((r) => ({ id: r.id, label: r.nome, value: r.centesimi / 100, display: `${euroCompatto(r.centesimi / 100)} · ${percentuale(r.quota)}`, sub: r.spiegazione, alt }));
+  const pubblici = entrano.filter((r) => r.id === "stato" || r.id === "regione").reduce((t, r) => t + r.quota, 0);
+  const fornitori = escono.find((r) => r.id === "fornitori");
+  const righeAnni = (gruppi: readonly Controparte[], lato: "entrano" | "escono", freccia: string) =>
+    gruppi
+      .map((g) => ({ ...g, valori: anni.map((a) => a[lato].find((f) => f.id === g.id)?.centesimi ?? 0) }))
+      .filter((g) => g.valori.some((v) => v > 0))
+      .map((g) => (
+        <tr key={`${lato}-${g.id}`}>
+          <td>
+            {freccia} {g.nome}
+          </td>
+          {g.valori.map((v, i) => (
+            <td key={anni[i].anno} className="n">
+              {euroMln(v / 100)}
+            </td>
+          ))}
+        </tr>
+      ));
+
+  return (
+    <section className="section" id="soldi-in-movimento">
+      <div className="section-head">
+        <h2>Chi paga il Comune e chi viene pagato</h2>
+        <p>
+          Gli stessi soldi delle altre sezioni, letti per chi li dà e chi li riceve. Nel {ult.anno} Stato e Regione hanno messo <strong>{numero(Math.round(pubblici))} euro ogni 100</strong>{" "}
+          incassati dal Comune{fornitori && <>, e {numero(Math.round(fornitori.quota))} euro ogni 100 pagati sono andati ai fornitori</>}. Sono esclusi i{" "}
+          <Spiega id="partite-di-giro">soldi di passaggio</Spiega>.
+        </p>
+      </div>
+      <div className="panel flusso-pannello">
+        <FlussoSoldi centro={`Il Comune, ${ult.anno}`} entrano={nastri(entrano, false)} escono={nastri(escono, true)} />
+      </div>
+      <div className="grid-2" style={{ marginTop: 16 }}>
+        <div className="panel">
+          <p className="panel-title">Chi paga il Comune, {ult.anno}</p>
+          <p className="note">In tutto {euroMln(totaleFlussi(ult.entrano) / 100)}.</p>
+          <BarList label={`Incassi del Comune per chi paga, ${ult.anno}`} items={barre(entrano, true)} />
+        </div>
+        <div className="panel">
+          <p className="panel-title">Chi viene pagato, {ult.anno}</p>
+          <p className="note">In tutto {euroMln(totaleFlussi(ult.escono) / 100)}.</p>
+          <BarList label={`Pagamenti del Comune per chi li riceve, ${ult.anno}`} items={barre(escono, false)} />
+        </div>
+      </div>
+      <details className="more" style={{ marginTop: 16 }}>
+        <summary>Gli stessi numeri anno per anno</summary>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Chi</th>
+                {anni.map((a) => (
+                  <th key={a.anno} scope="col" className="n">
+                    {a.anno}
+                    {!a.completo && " (in corso)"}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {righeAnni(CHI_PAGA, "entrano", "↓")}
+              {righeAnni(CHI_VIENE_PAGATO, "escono", "↑")}
+            </tbody>
+            <caption>↓ paga il Comune · ↑ viene pagato dal Comune.</caption>
+          </table>
+        </div>
+      </details>
+      <p className="note">
+        Incassi e pagamenti di un anno non coincidono: una parte dei soldi arriva o parte l&apos;anno dopo. In «Altro» tra i pagamenti ci sono anche le{" "}
+        <a href="#cassa">spese registrate senza una voce precisa</a>.
+      </p>
+      <Fonte dataset={voci} avvertenze={false} />
+    </section>
+  );
+}
+
+/** Nomi corti per il disegno. */
+const BREVI: Record<string, string> = {
+  stato: "Stato",
+  regione: "Regione",
+  tributi: "Tasse locali",
+  tariffe: "Servizi e multe",
+  patrimonio: "Vendite e permessi",
+  privati: "Privati",
+  ue: "Unione europea",
+  prestiti: "Prestiti",
+  fornitori: "Fornitori",
+  opere: "Opere e acquisti",
+  banche: "Banche",
+};
 
 /** Da dove arrivano i soldi: incassi SIOPE per voce, confronto con i Comuni simili e andamento dell'anno in corso. */
 function Entrate() {

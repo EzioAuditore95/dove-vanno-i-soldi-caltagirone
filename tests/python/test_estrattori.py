@@ -31,6 +31,7 @@ anac = carica("estrai-appalti-anac")
 amm = carica("estrai-amministratori")
 inc = carica("estrai-incarichi")
 rend = carica("estrai-rendiconti")
+mappa = carica("estrai-mappa-comuni")
 
 
 class SiopeTest(unittest.TestCase):
@@ -228,6 +229,21 @@ class AnacTest(unittest.TestCase):
 
     def test_mesi_indietro(self):
         self.assertEqual(anac.mesi_indietro("2026-02", 3), ["2026-02", "2026-01", "2025-12", "2025-11"])
+
+
+class MappaComuniTest(unittest.TestCase):
+    def contratti(self, top, rest):
+        return {"n": 5, "abroad": 1, "unknown": 2, "several": 3, "top": top, "rest": rest}
+
+    def test_sede_in_citta(self):
+        r = mappa.riepilogo_contratti(self.contratti([[7, 100, 2], [4, 50, 1]], [3, 25, 2]), 4)
+        self.assertEqual((r["localizzatoEuro"], r["inCittaEuro"], r["inCittaContratti"]), (175, 50, 1))
+
+    def test_citta_assente(self):
+        self.assertEqual(mappa.riepilogo_contratti(self.contratti([[7, 100, 2]], [0, 0, 0]), 4)["inCittaEuro"], 0)
+        # Con luoghi minori sommati insieme non si può dire che in città sia zero.
+        self.assertIsNone(mappa.riepilogo_contratti(self.contratti([[7, 100, 2]], [3, 25, 2]), 4))
+        self.assertIsNone(mappa.riepilogo_contratti(None, 4))
 
 
 class RendicontiTest(unittest.TestCase):
