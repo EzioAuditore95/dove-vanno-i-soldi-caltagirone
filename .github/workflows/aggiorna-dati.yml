@@ -69,6 +69,11 @@ jobs:
         continue-on-error: true
         run: python3 -I scripts/estrai-mappa-comuni.py eta
 
+      - name: Mappa dei Comuni della regione
+        id: mappa
+        continue-on-error: true
+        run: python3 -I scripts/estrai-mappa-comuni.py mappa confini
+
       # Amministratori in carica dal Ministero dell'Interno: se non risponde restano i dati precedenti.
       - name: Amministratori dal Ministero dell'Interno
         id: amministratori
@@ -131,6 +136,7 @@ jobs:
           rendiconti=${{ steps.rendiconti.outcome }}
           sede=${{ steps.sede.outcome }}
           eta=${{ steps.eta.outcome }}
+          mappa=${{ steps.mappa.outcome }}
           anac=${{ steps.anac.outcome }}
           amministratori=${{ steps.amministratori.outcome }}
           perlapa=${{ steps.perlapa.outcome }}
@@ -186,10 +192,10 @@ jobs:
           echo "- OpenBDAP (rendiconti): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Avviso se la mappa dei Comuni non si legge
-        if: steps.sede.outcome == 'failure' || steps.eta.outcome == 'failure'
+        if: steps.sede.outcome == 'failure' || steps.eta.outcome == 'failure' || steps.mappa.outcome == 'failure'
         run: |
-          echo "::warning title=Mappa dei Comuni::Sede delle imprese o età della popolazione non aggiornate: restano i dati precedenti. Si aggiornano dal computer con npm run dati:mappa."
-          echo "- Mappa dei Comuni (sede delle imprese, età): non aggiornata, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Mappa dei Comuni::Sede delle imprese, età della popolazione o mappa non aggiornate: restano i dati precedenti. Si aggiornano dal computer con npm run dati:mappa."
+          echo "- Mappa dei Comuni (sede delle imprese, età, pagina /mappa): non aggiornata, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       # La Ragioneria invece di solito risponde: se fallisce, il workflow va in errore e arriva l'email.
       - name: Errore se la Ragioneria non ha risposto

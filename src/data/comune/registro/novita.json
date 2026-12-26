@@ -13,6 +13,11 @@
         },
         {
           "area": "Dati",
+          "testo": "Nuovi dati: La mappa dei Comuni della regione (l'ultimo anno disponibile per ogni indicatore, dal 2023 al 2026).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
           "testo": "Nuovi dati: Rendiconti: tributi e multe riscossi, spesa per settore (2023, 2024, 2025).",
           "link": "/dati"
         },

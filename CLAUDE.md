@@ -25,7 +25,7 @@ Codice, nomi, commenti, commit e testi del sito sono in italiano. Rispondi in it
 Prima di proporre una modifica fai girare ciò che fa la CI (`.github/workflows/verifica.yml`): test, test:py, typecheck, lint, build, controlla:sito.
 
 ## Struttura
-- `src/app/` pagine (comune, appalti, pnrr, fondi-europei, personale, redditi, patrimonio, rifiuti, confronto, cosa-non-va, domande, novita, fonti, dati)
+- `src/app/` pagine (comune, appalti, pnrr, fondi-europei, personale, redditi, patrimonio, rifiuti, confronto, mappa, cosa-non-va, domande, novita, fonti, dati)
 - `src/components/` componenti; `src/lib/` logica (calcolatore, segnali, dati, conti, faq, novita)
 - `scripts/` estrattori (Python e Node) e `comune.config.json`
 - `.github/workflows/` aggiorna-dati (ogni lunedì), verifica (CI), promemoria (primo del mese)

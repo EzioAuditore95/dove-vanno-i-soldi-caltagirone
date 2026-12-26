@@ -20,6 +20,7 @@ export const FONTI_SEGUITE = {
   anac: { dataset: "appalti", nome: "ANAC (appalti, file mensili)" },
   sede: { dataset: "sede-appalti", nome: "DoveVannoINostriSoldi (sede delle imprese)" },
   eta: { dataset: "eta", nome: "DoveVannoINostriSoldi (dati ISTAT sull'età)" },
+  mappa: { dataset: "mappa", nome: "DoveVannoINostriSoldi (mappa dei Comuni)" },
   amministratori: { dataset: "amministratori", nome: "Ministero dell'Interno (amministratori)" },
   perlapa: { dataset: "incarichi", nome: "Funzione pubblica (PerlaPA, incarichi comunicati)" },
 } as const;
