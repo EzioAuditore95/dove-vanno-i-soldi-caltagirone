@@ -159,7 +159,7 @@ export default function FontiPage() {
           <code>{commit.slice(0, 12)}</code>), che scarica le fonti ufficiali e ne conserva provenienza e impronte di controllo. Da lì
           prendiamo solo le righe di {CITTA.nome} e dei Comuni di confronto. Altre fonti le scarichiamo direttamente: i
           pagamenti e gli incassi per <Spiega id="voce-economica">voce economica</Spiega> dagli open data <Spiega id="siope">SIOPE</Spiega>, i tempi di pagamento e i debiti verso i fornitori dalla
-          Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, i rifiuti da ISPRA, gli appalti più
+          Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, i rendiconti dei Comuni da OpenBDAP, i rifiuti da ISPRA, gli appalti più
           recenti dai file mensili ANAC, e aliquote e tariffe del calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì un controllo automatico riscarica tutto, rifà i
           test e aggiorna il sito solo se i dati sono cambiati e coerenti.
         </p>
@@ -167,8 +167,8 @@ export default function FontiPage() {
           <strong>Perché manca il fabbisogno standard.</strong> Nei Comuni delle Regioni a statuto ordinario il sito originale
           confronta la spesa con il <Spiega id="fabbisogno-standard">fabbisogno standard</Spiega> calcolato da SOSE e pubblicato su OpenCivitas. Per i Comuni siciliani
           quel dato non esiste: qui la spesa si legge per voce economica e si confronta con la <Spiega id="mediana">mediana</Spiega> di{" "}
-          {CITTA.confronto} Comuni della regione di dimensione simile. Quando il catalogo open data OpenBDAP tornerà disponibile
-          aggiungeremo la spesa per missione e programma dei rendiconti.
+          {CITTA.confronto} Comuni della regione di dimensione simile. La spesa per{" "}
+          <Link href="/comune#settori">settore</Link> viene invece dai rendiconti che i Comuni mandano alla Ragioneria dello Stato (OpenBDAP).
         </p>
         <p className="note">
           Il codice è aperto (licenza AGPL v3) ed è derivato da{" "}

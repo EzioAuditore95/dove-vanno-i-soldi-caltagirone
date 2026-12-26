@@ -10,6 +10,8 @@ import entrateJson from "@/data/comune/entrate.json";
 import pagamentiJson from "@/data/comune/pagamenti.json";
 import patrimonioJson from "@/data/comune/patrimonio.json";
 import rifiutiJson from "@/data/comune/rifiuti.json";
+import rendicontiJson from "@/data/comune/rendiconti.json";
+import type { Rendiconti } from "./rendiconti-bdap";
 import amministratoriJson from "@/data/comune/amministratori.json";
 import incarichiJson from "@/data/comune/incarichi.json";
 import personaleJson from "@/data/comune/personale.json";
@@ -312,6 +314,11 @@ export const rifiuti = rifiutiJson as unknown as Dataset & {
   anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[];
 };
 
+// ------------------------------------------------------------------ Rendiconti (OpenBDAP)
+export const rendiconti = rendicontiJson as unknown as Dataset & Rendiconti;
+/** Abitanti per codice ISTAT, dall'ultimo anno intero degli incassi SIOPE. */
+export const abitantiPerIstat: Record<string, number> = Object.fromEntries([ultimoAnnoEntrate.citta, ...ultimoAnnoEntrate.confronto].map((e) => [e.istat, e.popolazione]));
+
 // ------------------------------------------------------------------ Dissesto (curato a mano)
 export const dissesto = dissestoJson as unknown as Dataset & {
   curato: { aggiornato: string; prossimoControllo: string };
@@ -367,7 +374,7 @@ export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
 /** Proroghe, indennità, atti in regime di dissesto e transazioni, letti nel registro degli atti. */
 export const attiVerifica = attiVerificaJson as unknown as VerificaAtti;
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */

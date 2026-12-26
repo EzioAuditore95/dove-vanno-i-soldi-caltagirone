@@ -11,6 +11,8 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/comune#anni", titolo: "Conti del Comune, anno per anno", parole: "tributi trasferimenti investimenti spese correnti mutui andamento" },
   { url: "/comune#entrate", titolo: "Da dove arrivano i soldi, voce per voce", parole: "entrate imu tari addizionale irpef tasse tributi multe recupero evasione" },
   { url: "/comune#voci", titolo: "Per cosa paga il Comune, voce per voce", parole: "spese uscite personale beni servizi rifiuti energia contributi mutui scontrino" },
+  { url: "/comune#settori", titolo: "Spesa per settore: scuola, sociale, ambiente, strade", parole: "missioni programmi settori scuola istruzione sociale rifiuti ambiente strade cultura sport turismo polizia urbanistica impegni rendiconto" },
+  { url: "/comune#quota-incassata", titolo: "Quanto si incassa di IMU, TARI e multe", parole: "riscossione accertato riscosso evasione morosità tasse non pagate imu tari multe arretrati" },
   { url: "/comune#dissesto", titolo: "Il dissesto: debiti e pagamenti", parole: "dissesto finanziario debiti commissione straordinaria liquidazione osl" },
   { url: "/comune#debiti-fuori-bilancio", titolo: "Debiti fuori bilancio riconosciuti dal Consiglio", parole: "debiti fuori bilancio sentenze cause perse spese legali commissario ad acta art 194 tuel" },
   { url: "/comune#rendiconto", titolo: "Il rendiconto letto negli allegati: parametri, evasione, spesa corrente", parole: "rendiconto parametri deficitarietà ente strutturalmente deficitario recupero evasione accertamenti anticipazione fondo contenzioso spesa corrente revisori" },

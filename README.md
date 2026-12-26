@@ -55,6 +55,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 | `npm run dati:pagamenti` | Tempi di pagamento e debito commerciale | MEF-RGS, Piattaforma crediti commerciali |
 | `npm run dati:entrate` | Incassi per voce (IMU, TARI, addizionale IRPEF, trasferimenti) | SIOPE open data |
 | `npm run dati:rifiuti` | Raccolta differenziata e costi del servizio rifiuti | ISPRA, Catasto rifiuti |
+| `npm run dati:rendiconti` | Quota incassata di IMU, TARI e multe e spesa per missione, dai rendiconti degli ultimi tre anni. Di ogni archivio annuale (350 MB) legge solo i due file che servono, e solo se sono cambiati | MEF-RGS, OpenBDAP |
 | `npm run dati:coesione` | Progetti dei fondi di coesione localizzati in città | OpenCoesione (file della Sicilia) |
 | `npm run dati:amministratori` | Amministratori in carica dall'Anagrafe del Ministero dell'Interno (file nazionale di circa 30 MB): tiene solo nome, carica, liste e date, non dati anagrafici | Ministero dell'Interno (DAIT) |
 | `npm run dati:appalti` | Aggiunge agli appalti della base (copia completa ANAC di gennaio 2026) le aggiudicazioni dei file mensili ANAC; scarica solo i mesi nuovi (100-500 MB ciascuno) e salva le righe del Comune in `src/data/grezzi/anac-appalti.json`. Cerca oggetto e procedura dei CIG della base nei file annuali dei CIG (`cig-AAAA`, solo finché ne manca qualcuno), i CUP nel dataset `cup` (solo quando ANAC lo ripubblica) e, una volta l'anno, conta gli affidamenti diretti del Comune e dei Comuni di confronto per lo specchietto "Cosa non va" | ANAC open data (CC BY-SA 4.0) |
@@ -65,9 +66,9 @@ Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository
 
 Le aliquote del calcolatore sono in `src/lib/regole-fiscali.ts`, ognuna con il link alla fonte. Le tariffe TARI 2026 vengono dalla delibera di Consiglio n. 48 del 30/07/2026 (allegato B), pubblicata sul portale del Dipartimento delle Finanze tra gli "altri tributi comunali"; vanno aggiornate a mano ogni anno in `TARI_DOMESTICA` (con `null` il calcolatore non stima la TARI), insieme ad `ANNO_FISCALE`.
 
-Alcuni file sono curati a mano dagli atti (`dissesto.json`, `corte-conti.json`) e hanno una data `curato.prossimoControllo`. Il primo di ogni mese il workflow **Promemoria** apre una issue quando: è agosto o dopo e `ANNO_FISCALE` è dell'anno prima; un file curato ha superato la data di controllo; il catalogo OpenBDAP non è più in manutenzione. Ogni promemoria si apre una volta sola (etichetta `promemoria:<chiave>`). Per provarlo in locale: `node scripts/promemoria.mjs --data 2027-08-01`.
+Alcuni file sono curati a mano dagli atti (`dissesto.json`, `corte-conti.json`) e hanno una data `curato.prossimoControllo`. Il primo di ogni mese il workflow **Promemoria** apre una issue quando: è agosto o dopo e `ANNO_FISCALE` è dell'anno prima; un file curato ha superato la data di controllo. Ogni promemoria si apre una volta sola (etichetta `promemoria:<chiave>`). Per provarlo in locale: `node scripts/promemoria.mjs --data 2027-08-01`.
 
-Quando OpenCoesione, ISPRA, la Ragioneria o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
+Quando OpenCoesione, ISPRA, la Ragioneria, OpenBDAP o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
 
 La giunta della pagina `/amministratori` e i documenti di Amministrazione trasparente vengono da `src/data/comune/registro/amministratori-verifica.json`, compilato a mano: il sito del Comune non risponde ai server di GitHub e l'Anagrafe del Ministero resta indietro dopo i rimpasti. Va ricontrollato dopo ogni cambio in giunta e almeno una volta l'anno, quando escono le nuove dichiarazioni.
 
@@ -114,7 +115,6 @@ Il sito funziona per qualsiasi Comune italiano: nome, abitanti e codici stanno s
 
 ## Da fare
 
-- Spesa per missione e programma dai rendiconti OpenBDAP, quando il catalogo open data tornerà disponibile (a dicembre 2026 è in manutenzione straordinaria).
 - Rivedere con chi conosce la città la lista dei Comuni di confronto in `scripts/comune.config.json`.
 
 ## Licenza

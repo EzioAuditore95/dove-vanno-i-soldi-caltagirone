@@ -13,8 +13,6 @@ export type StatoPromemoria = {
   annoFiscale: number;
   /** Dataset curati a mano, con la data entro cui ricontrollarli. */
   curati: Curato[];
-  /** Testo della home del catalogo OpenBDAP, o null se non ha risposto. */
-  openBdap: string | null;
 };
 
 /** Le delibere su TARI e aliquote escono di solito entro luglio: da agosto l'anno fiscale va aggiornato. */
@@ -56,18 +54,6 @@ export function calcolaPromemoria(s: StatoPromemoria): Promemoria[] {
         ].join("\n"),
       });
     }
-  }
-
-  if (s.openBdap !== null && !/manutenzione/i.test(s.openBdap)) {
-    out.push({
-      chiave: "openbdap-disponibile",
-      titolo: "Il catalogo OpenBDAP sembra di nuovo disponibile",
-      corpo: [
-        "La home di https://openbdap.rgs.mef.gov.it/ non parla più di manutenzione.",
-        "",
-        "Se il catalogo open data risponde, si può aggiungere la spesa per missione e programma dai rendiconti (fase 4f del piano).",
-      ].join("\n"),
-    });
   }
 
   return out;

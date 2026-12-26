@@ -1,5 +1,5 @@
 # Una volta al mese controlla le cose che i dati automatici non aggiornano da
-# soli (regole fiscali dell'anno, file curati a mano, ritorno di OpenBDAP) e apre
+# soli (regole fiscali dell'anno, file curati a mano) e apre
 # una issue per ognuna. Ogni promemoria ha un'etichetta "promemoria:<chiave>":
 # se esiste già una issue con quell'etichetta, aperta o chiusa, non la ripete.
 name: Promemoria

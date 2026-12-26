@@ -35,6 +35,25 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       righe: d.anni.flatMap((y: J) => [...righe(y, y.citta, "città"), ...y.confronto.flatMap((c: J) => righe(y, c, "confronto"))]),
     };
   },
+  rendiconti: (d) => {
+    // Una riga per ogni voce riscossa e per ogni programma di spesa: le colonne che non c'entrano restano vuote.
+    const quote = (y: J, r: J, ambito: string, nome: string, istat: string | null): Cella[][] =>
+      Object.keys(d.voci)
+        .filter((v) => r[v])
+        .map((v) => [y.anno, ambito, nome, istat, "riscossione", d.voci[v], null, euroCsv(r[v].accertatoCentesimi), euroCsv(r[v].riscossoCentesimi), euroCsv(r[v].arretratiCentesimi), null]);
+    const spese = (y: J, e: J, ambito: string): Cella[][] =>
+      e.missioni.flatMap((m: J) => m.programmi.map((p: J) => [y.anno, ambito, e.nome, e.istat, "spesa per settore", d.missioni[m.codice], p.nome, null, null, null, euroCsv(p.impegniCentesimi)]));
+    const ente = (y: J, e: J, ambito: string) => [...quote(y, e.riscossione, ambito, e.nome, e.istat), ...spese(y, e, ambito)];
+    return {
+      colonne: ["anno", "ente", "nome", "codice ISTAT", "misura", "voce o missione", "programma", "accertato (€)", "riscosso nell'anno (€)", "arretrati riscossi (€)", "impegni (€)"],
+      righe: d.anni.flatMap((y: J) => [
+        ...ente(y, y.citta, "città"),
+        ...y.confronto.flatMap((e: J) => ente(y, e, "confronto")),
+        ...quote(y, y.regione.riscossione, "tutti i Comuni della regione", y.regione.nome, null),
+        ...quote(y, y.italia.riscossione, "tutti i Comuni italiani", "Italia", null),
+      ]),
+    };
+  },
   rifiuti: (d) => {
     const voci = Object.keys(d.vociCosto);
     const riga = (y: J, e: J, ambito: string): Cella[] => [
