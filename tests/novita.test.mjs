@@ -98,6 +98,7 @@ test("novità del sito: una voce per giorno, dalla più recente, con link a pagi
       assert.ok(n.testo);
       if (!n.link) continue;
       const [percorso, ancora] = n.link.split("#");
+      if (percorso.startsWith("/cosa-non-va/")) continue; // scheda di un punto critico: la controlla controlla:sito
       const sorgente = readFileSync(new URL(`../src/app${percorso === "/" ? "" : percorso}/page.tsx`, import.meta.url), "utf8");
       if (ancora) assert.ok(sorgente.includes(`id="${ancora}"`), `${n.link}: ancora mancante`);
     }

@@ -100,7 +100,7 @@ export function perGiorno(sito: { data: string; novita: NovitaSito[] }[], dati: 
   const giorni = [...new Set([...sito, ...dati].map((v) => v.data))].sort().reverse();
   return giorni.map((g) => ({
     data: g,
-    sito: sito.find((v) => v.data === g)?.novita ?? [],
+    sito: (sito.find((v) => v.data === g)?.novita ?? []).map((n) => (n.link ? { ...n, link: link(n.link) } : n)),
     dati: (dati.find((v) => v.data === g)?.cambiamenti ?? []).map((c) => ({ ...c, link: link(c.link) })),
   }));
 }

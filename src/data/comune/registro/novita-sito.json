@@ -51,16 +51,16 @@
       "data": "2026-12-19",
       "novita": [
         {
+          "testo": "Gare con una sola offerta: criterio, offerte ricevute e ribasso.",
+          "link": "/appalti#una-offerta"
+        },
+        {
           "testo": "Correzione: le adesioni a convenzioni e accordi quadro non contano più come affidamenti diretti. Due punti critici sono stati tolti e uno ricalcolato.",
           "link": "/appalti#controlli"
         },
         {
           "testo": "Correzione: più affidamenti con lo stesso codice di progetto contano come possibile frazionamento solo se gli oggetti sono simili.",
           "link": "/appalti#controlli"
-        },
-        {
-          "testo": "Gare con una sola offerta: criterio, offerte ricevute e ribasso.",
-          "link": "/appalti#una-offerta"
         }
       ]
     },
@@ -156,12 +156,32 @@
           "link": "/patrimonio#terreni"
         },
         {
+          "testo": "Scrivici: un modulo per segnalare un errore o proporre un'idea, senza registrarsi.",
+          "link": "/feedback"
+        },
+        {
+          "testo": "Progetti PNRR del Comune con la scadenza passata e senza un dato aggiornato.",
+          "link": "/cosa-non-va/pnrr-scadenza-passata"
+        },
+        {
+          "testo": "I tempi di pagamento dichiarati dal Comune accanto al dato della Ragioneria dello Stato.",
+          "link": "/comune#pagamenti"
+        },
+        {
+          "testo": "Le gare più grandi e la quota del primo operatore.",
+          "link": "/appalti"
+        },
+        {
           "testo": "Correzione: il punto sui tributi in calo guarda solo ai tributi propri, senza il fondo dello Stato, e non compare più.",
           "link": "/comune#entrate"
         },
         {
-          "testo": "Scrivici: un modulo per segnalare un errore o proporre un'idea, senza registrarsi.",
-          "link": "/feedback"
+          "testo": "Correzione: il punto sul canile dice che la gara è già stata decisa.",
+          "link": "/appalti#controlli"
+        },
+        {
+          "testo": "Correzione: il punto sugli incarichi non compare più anche tra le cose che vanno.",
+          "link": "/cosa-non-va"
         }
       ]
     },
@@ -198,10 +218,6 @@
           "link": "/appalti#procedure"
         },
         {
-          "testo": "Correzione: lo stesso operatore scritto in modi diversi ora è contato una volta sola.",
-          "link": "/appalti#operatori"
-        },
-        {
           "testo": "Ricerca, filtri e ordinamento nelle tabelle di appalti, PNRR e fondi europei.",
           "link": "/fondi-europei"
         },
@@ -226,6 +242,38 @@
         {
           "testo": "La tabella «Anno per anno» segue gli stessi dati settimanali delle altre sezioni.",
           "link": "/comune#anni"
+        },
+        {
+          "testo": "Appalti aggiornati al 25 novembre 2026 con i file mensili dell'ANAC: prima si fermavano al 2025.",
+          "link": "/appalti"
+        },
+        {
+          "testo": "La data di aggiornamento in home e sotto ogni dato, e i valori dei grafici in tabella."
+        },
+        {
+          "testo": "Tabelle e testata più facili da usare con la tastiera e con i lettori di schermo."
+        },
+        {
+          "testo": "Protezioni di sicurezza su tutte le pagine."
+        },
+        {
+          "testo": "A fondo pagina il link al codice del sito."
+        },
+        {
+          "testo": "Correzione: lo stesso operatore scritto in modi diversi ora è contato una volta sola.",
+          "link": "/appalti#operatori"
+        },
+        {
+          "testo": "Correzione: gli appalti senza nome dell'impresa non sono più sommati come se fossero di un solo operatore.",
+          "link": "/appalti#operatori"
+        },
+        {
+          "testo": "Correzione: la giunta è quella pubblicata dal Comune, più aggiornata dell'elenco del Ministero dell'Interno.",
+          "link": "/amministratori#giunta"
+        },
+        {
+          "testo": "Correzione: i dati sui fondi europei non erano fermi, e il sito non lo dice più.",
+          "link": "/fonti#stato"
         }
       ]
     },
@@ -263,6 +311,23 @@
         {
           "testo": "Questa pagina, con il feed RSS.",
           "link": "/novita"
+        },
+        {
+          "testo": "Il recupero dell'evasione a confronto con i Comuni simili.",
+          "link": "/comune#entrate"
+        },
+        {
+          "testo": "Personale e Patrimonio nel menu, e due refusi corretti."
+        },
+        {
+          "testo": "Primo indirizzo proprio del sito: dovevannoisoldideicalatini.it."
+        },
+        {
+          "testo": "Il progetto si può riusare per un altro Comune."
+        },
+        {
+          "testo": "Correzione: per l'anno in corso si legge la data di pubblicazione dei dati, non un mese ancora incompleto.",
+          "link": "/comune#voci"
         }
       ]
     },
@@ -270,7 +335,7 @@
       "data": "2026-12-10",
       "novita": [
         {
-          "testo": "Prima versione del sito: conti del Comune, appalti, PNRR, fondi europei, personale, patrimonio, redditi, confronto e cosa non va.",
+          "testo": "Il sito va online: calcolatore di quanto versi, conti del Comune, appalti, PNRR, fondi europei, personale, patrimonio, redditi, confronto e cosa non va.",
           "link": "/"
         },
         {
