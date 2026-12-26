@@ -28,6 +28,7 @@ Prima di proporre una modifica fai girare ciò che fa la CI (`.github/workflows/
 ## Struttura
 - `src/app/` pagine (comune, appalti, pnrr, fondi-europei, personale, redditi, patrimonio, rifiuti, confronto, mappa, cosa-non-va, domande, novita, fonti, dati)
 - `src/components/` componenti; `src/lib/` logica (calcolatore, segnali, dati, conti, faq, novita)
+- `docs/` guide per chi mantiene il sito: dati e file curati a mano, nuovo Comune, modulo «Scrivici»
 - `scripts/` estrattori (Python e Node) e `comune.config.json`
 - `.github/workflows/` aggiorna-dati (ogni lunedì), verifica (CI), promemoria (primo del mese)
 

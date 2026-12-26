@@ -10,7 +10,7 @@
 // Uso:  node scripts/nuovo-comune.mjs <codice ISTAT a 6 cifre> [--scrivi]
 // Senza --scrivi stampa la configurazione; con --scrivi sostituisce
 // scripts/comune.config.json. I campi DA_COMPLETARE vanno riempiti a mano
-// (vedi la guida nel README).
+// (vedi la guida in docs/nuovo-comune.md).
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -80,7 +80,7 @@ const confronto = scegliConfronto(citta, candidati);
 const [codiceFiscale, ipa, , provincia] = citta.siope;
 const config = {
   _nota:
-    "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito. Generata da scripts/nuovo-comune.mjs: i campi DA_COMPLETARE vanno riempiti a mano, i Comuni di confronto vanno rivisti (vedi README, «Il tuo Comune in 10 passi»).",
+    "Unico punto in cui si sceglie il Comune: lo leggono gli script di estrazione e le pagine del sito. Generata da scripts/nuovo-comune.mjs: i campi DA_COMPLETARE vanno riempiti a mano, i Comuni di confronto vanno rivisti (vedi docs/nuovo-comune.md).",
   // Il dominio del sito si mette quando c'è: fino ad allora su Vercel si usa l'indirizzo del progetto.
   // Link al codice a fondo pagina: null finché non si compila.
   sito: { dominio: null, repository: null },
