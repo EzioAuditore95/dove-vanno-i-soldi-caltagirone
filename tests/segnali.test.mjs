@@ -1,6 +1,6 @@
 // Lo specchietto "Cosa non va" è calcolato dai dati con regole fisse:
 // questi test fissano le regole e i numeri attesi sui dati reali di Caltagirone.
-// Per un altro Comune i numeri attesi vanno riscritti (vedi README, passo 8).
+// Per un altro Comune i numeri attesi vanno riscritti (vedi docs/nuovo-comune.md, passo 8).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
