@@ -1,0 +1,351 @@
+{
+  "id": "novita-sito",
+  "titolo": "Cosa è cambiato nel sito",
+  "spiegazione": "Pagine, sezioni, funzioni e correzioni del sito, scritte a mano a ogni modifica che i visitatori possono notare.",
+  "voci": [
+    {
+      "data": "2026-12-26",
+      "novita": [
+        {
+          "testo": "Mappa dei Comuni siciliani: nove indicatori, con il confronto tra ogni Comune e la nostra città.",
+          "link": "/mappa"
+        },
+        {
+          "testo": "Quanto si incassa entro l'anno di IMU, TARI e multe, dai rendiconti.",
+          "link": "/comune#quota-incassata"
+        },
+        {
+          "testo": "Spesa per settore: scuola, sociale, ambiente, strade.",
+          "link": "/comune#settori"
+        },
+        {
+          "testo": "Soldi in movimento: chi paga il Comune e chi viene pagato.",
+          "link": "/comune#soldi-in-movimento"
+        },
+        {
+          "testo": "Quanti appalti vanno a imprese con sede in città.",
+          "link": "/appalti#sede"
+        },
+        {
+          "testo": "L'età della popolazione e l'indice di vecchiaia.",
+          "link": "/redditi#eta"
+        },
+        {
+          "testo": "A fondo pagina il logo di GitHub porta al codice del sito, al posto di «Realizzato da»."
+        },
+        {
+          "testo": "Aggiornamento di sicurezza del programma con cui è fatto il sito."
+        }
+      ]
+    },
+    {
+      "data": "2026-12-22",
+      "novita": [
+        {
+          "testo": "Correzione: il 2026 è indicato come anno in corso, anche se i dati arrivano già a dicembre.",
+          "link": "/comune"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-19",
+      "novita": [
+        {
+          "testo": "Gare con una sola offerta: criterio, offerte ricevute e ribasso.",
+          "link": "/appalti#una-offerta"
+        },
+        {
+          "testo": "Correzione: le adesioni a convenzioni e accordi quadro non contano più come affidamenti diretti. Due punti critici sono stati tolti e uno ricalcolato.",
+          "link": "/appalti#controlli"
+        },
+        {
+          "testo": "Correzione: più affidamenti con lo stesso codice di progetto contano come possibile frazionamento solo se gli oggetti sono simili.",
+          "link": "/appalti#controlli"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-18",
+      "novita": [
+        {
+          "testo": "Incarichi e consulenze: l'elenco del Comune e il confronto con la banca dati nazionale.",
+          "link": "/incarichi"
+        },
+        {
+          "testo": "Incarichi agli avvocati, per tipo di causa e senza nomi.",
+          "link": "/incarichi#legali"
+        },
+        {
+          "testo": "Cosa manca in Amministrazione trasparente e quando sono stati approvati i bilanci.",
+          "link": "/trasparenza"
+        },
+        {
+          "testo": "Numeri che non tornano tra documenti ufficiali.",
+          "link": "/trasparenza#discordanze"
+        },
+        {
+          "testo": "Le spese approvate in regime di dissesto e le transazioni del Comune.",
+          "link": "/trasparenza#dissesto"
+        },
+        {
+          "testo": "Controlli sulle singole aggiudicazioni: stesso progetto, stesso operatore, soglie e possibili doppioni.",
+          "link": "/appalti#controlli"
+        },
+        {
+          "testo": "Le proroghe del servizio di canile.",
+          "link": "/appalti#controlli"
+        },
+        {
+          "testo": "Cassa: anticipazioni, incassi da regolarizzare e spese senza una voce precisa.",
+          "link": "/comune#cassa"
+        },
+        {
+          "testo": "Il rendiconto 2025 letto negli allegati e il disavanzo da ripianare.",
+          "link": "/comune#rendiconto"
+        },
+        {
+          "testo": "Registro dei debiti fuori bilancio: 48 atti dal 2023, pignoramenti compresi.",
+          "link": "/comune#debiti-fuori-bilancio"
+        },
+        {
+          "testo": "Società partecipate dal Comune.",
+          "link": "/comune#partecipate"
+        },
+        {
+          "testo": "Riscossione esterna e TARI.",
+          "link": "/comune#riscossione"
+        },
+        {
+          "testo": "Concessioni di lunga durata: illuminazione, cimitero, sosta.",
+          "link": "/comune#concessioni"
+        },
+        {
+          "testo": "Multe e sanzioni incassate dal Comune.",
+          "link": "/comune#sanzioni"
+        },
+        {
+          "testo": "Entrate quasi sparite da un anno all'altro.",
+          "link": "/comune#entrate-sparite"
+        },
+        {
+          "testo": "Quanto costa l'energia elettrica.",
+          "link": "/comune#energia"
+        },
+        {
+          "testo": "Assistenza in strutture e pulizie, a confronto con i Comuni simili.",
+          "link": "/comune#voci-confrontate"
+        },
+        {
+          "testo": "Le indennità degli amministratori.",
+          "link": "/amministratori#indennita"
+        },
+        {
+          "testo": "Il personale nell'ultimo rendiconto.",
+          "link": "/personale#ultimo-anno"
+        },
+        {
+          "testo": "Progetti PNRR del Comune senza appalti collegati.",
+          "link": "/pnrr#senza-appalti"
+        },
+        {
+          "testo": "Fondi europei in scadenza e progetti dei vecchi cicli ancora aperti.",
+          "link": "/fondi-europei#in-scadenza"
+        },
+        {
+          "testo": "Terreni del Comune non utilizzati.",
+          "link": "/patrimonio#terreni"
+        },
+        {
+          "testo": "Scrivici: un modulo per segnalare un errore o proporre un'idea, senza registrarsi.",
+          "link": "/feedback"
+        },
+        {
+          "testo": "Progetti PNRR del Comune con la scadenza passata e senza un dato aggiornato.",
+          "link": "/cosa-non-va/pnrr-scadenza-passata"
+        },
+        {
+          "testo": "I tempi di pagamento dichiarati dal Comune accanto al dato della Ragioneria dello Stato.",
+          "link": "/comune#pagamenti"
+        },
+        {
+          "testo": "Le gare più grandi e la quota del primo operatore.",
+          "link": "/appalti"
+        },
+        {
+          "testo": "Correzione: il punto sui tributi in calo guarda solo ai tributi propri, senza il fondo dello Stato, e non compare più.",
+          "link": "/comune#entrate"
+        },
+        {
+          "testo": "Correzione: il punto sul canile dice che la gara è già stata decisa.",
+          "link": "/appalti#controlli"
+        },
+        {
+          "testo": "Correzione: il punto sugli incarichi non compare più anche tra le cose che vanno.",
+          "link": "/cosa-non-va"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-17",
+      "novita": [
+        {
+          "testo": "Nuovo indirizzo del sito: dovevannoisoldideicaltagironesi.it.",
+          "link": "/"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-15",
+      "novita": [
+        {
+          "testo": "Il sito si chiama «Dove vanno i soldi dei caltagironesi».",
+          "link": "/"
+        },
+        {
+          "testo": "Ricerca in tutto il sito.",
+          "link": "/cerca"
+        },
+        {
+          "testo": "Chi governa il Comune: giunta, consiglio, liste e documenti pubblicati.",
+          "link": "/amministratori"
+        },
+        {
+          "testo": "Appalti: oggetto, procedura, progetti collegati e una scheda per ogni operatore.",
+          "link": "/appalti#elenco"
+        },
+        {
+          "testo": "Affidamenti diretti a confronto con i Comuni simili.",
+          "link": "/appalti#procedure"
+        },
+        {
+          "testo": "Ricerca, filtri e ordinamento nelle tabelle di appalti, PNRR e fondi europei.",
+          "link": "/fondi-europei"
+        },
+        {
+          "testo": "Il calcolo di quanto versi si può condividere con un link.",
+          "link": "/"
+        },
+        {
+          "testo": "I termini tecnici si spiegano sul posto, senza cambiare pagina.",
+          "link": "/domande"
+        },
+        {
+          "testo": "Stato degli aggiornamenti: quali fonti rispondono e quali sono ferme.",
+          "link": "/fonti#stato"
+        },
+        {
+          "testo": "Menu a gruppi, indice nelle pagine lunghe, tabelle e grafici leggibili sul telefono."
+        },
+        {
+          "testo": "Statistiche di visita senza cookie."
+        },
+        {
+          "testo": "La tabella «Anno per anno» segue gli stessi dati settimanali delle altre sezioni.",
+          "link": "/comune#anni"
+        },
+        {
+          "testo": "Appalti aggiornati al 25 novembre 2026 con i file mensili dell'ANAC: prima si fermavano al 2025.",
+          "link": "/appalti"
+        },
+        {
+          "testo": "La data di aggiornamento in home e sotto ogni dato, e i valori dei grafici in tabella."
+        },
+        {
+          "testo": "Tabelle e testata più facili da usare con la tastiera e con i lettori di schermo."
+        },
+        {
+          "testo": "Protezioni di sicurezza su tutte le pagine."
+        },
+        {
+          "testo": "A fondo pagina il link al codice del sito."
+        },
+        {
+          "testo": "Correzione: lo stesso operatore scritto in modi diversi ora è contato una volta sola.",
+          "link": "/appalti#operatori"
+        },
+        {
+          "testo": "Correzione: gli appalti senza nome dell'impresa non sono più sommati come se fossero di un solo operatore.",
+          "link": "/appalti#operatori"
+        },
+        {
+          "testo": "Correzione: la giunta è quella pubblicata dal Comune, più aggiornata dell'elenco del Ministero dell'Interno.",
+          "link": "/amministratori#giunta"
+        },
+        {
+          "testo": "Correzione: i dati sui fondi europei non erano fermi, e il sito non lo dice più.",
+          "link": "/fonti#stato"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-12",
+      "novita": [
+        {
+          "testo": "Domande frequenti: i termini tecnici spiegati e collegati dalle pagine.",
+          "link": "/domande"
+        },
+        {
+          "testo": "Il dissesto: tappe, debiti accertati e pagamenti.",
+          "link": "/comune#dissesto"
+        },
+        {
+          "testo": "Cosa ha detto la Corte dei conti sul Comune.",
+          "link": "/comune#corte-conti"
+        },
+        {
+          "testo": "Rifiuti: raccolta differenziata e costo del servizio.",
+          "link": "/rifiuti"
+        },
+        {
+          "testo": "Da dove arrivano i soldi, voce per voce e mese per mese.",
+          "link": "/comune#entrate"
+        },
+        {
+          "testo": "Una richiesta di accesso civico già scritta per ogni punto critico.",
+          "link": "/cosa-non-va"
+        },
+        {
+          "testo": "Scarica i dati: tutti i dataset, anche per foglio di calcolo.",
+          "link": "/dati"
+        },
+        {
+          "testo": "Questa pagina, con il feed RSS.",
+          "link": "/novita"
+        },
+        {
+          "testo": "Il recupero dell'evasione a confronto con i Comuni simili.",
+          "link": "/comune#entrate"
+        },
+        {
+          "testo": "Personale e Patrimonio nel menu, e due refusi corretti."
+        },
+        {
+          "testo": "Primo indirizzo proprio del sito: dovevannoisoldideicalatini.it."
+        },
+        {
+          "testo": "Il progetto si può riusare per un altro Comune."
+        },
+        {
+          "testo": "Correzione: per l'anno in corso si legge la data di pubblicazione dei dati, non un mese ancora incompleto.",
+          "link": "/comune#voci"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-10",
+      "novita": [
+        {
+          "testo": "Il sito va online: calcolatore di quanto versi, conti del Comune, appalti, PNRR, fondi europei, personale, patrimonio, redditi, confronto e cosa non va.",
+          "link": "/"
+        },
+        {
+          "testo": "Le tariffe TARI 2026 nel calcolatore.",
+          "link": "/"
+        },
+        {
+          "testo": "Nuovi colori, nuovo marchio e avviso di sito non ufficiale."
+        }
+      ]
+    }
+  ]
+}

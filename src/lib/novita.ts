@@ -5,6 +5,9 @@ import { euroMln, numero } from "./format.ts";
 
 export type Cambiamento = { area: string; testo: string; link: string };
 export type VoceNovita = { data: string; cambiamenti: Cambiamento[] };
+/** Una modifica al sito (pagina, funzione, correzione), dal registro curato a mano. */
+export type NovitaSito = { testo: string; link?: string };
+export type Giornata = { data: string; sito: NovitaSito[]; dati: Cambiamento[] };
 type SegnaleMinimo = { id: string; titolo: string; dato: string };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- JSON dei dataset, forme diverse per ognuno
 type J = any;
@@ -84,4 +87,20 @@ export function confronta(prima: Record<string, J>, dopo: Record<string, J>, seg
 export function aggiungi(registro: VoceNovita[], voce: VoceNovita, max = 52): VoceNovita[] {
   if (voce.cambiamenti.length === 0) return registro;
   return [voce, ...registro.filter((v) => v.data !== voce.data)].slice(0, max);
+}
+
+/**
+ * Unisce i due registri (sito e dati) per giorno, dal più recente.
+ * Un punto critico può sparire dopo essere stato registrato: la sua scheda non
+ * esiste più, quindi il link porta all'elenco.
+ */
+export function perGiorno(sito: { data: string; novita: NovitaSito[] }[], dati: VoceNovita[], puntiAttuali: Iterable<string>): Giornata[] {
+  const schede = new Set([...puntiAttuali].map((id) => `/cosa-non-va/${id}`));
+  const link = (l: string) => (l.startsWith("/cosa-non-va/") && !schede.has(l) ? "/cosa-non-va" : l);
+  const giorni = [...new Set([...sito, ...dati].map((v) => v.data))].sort().reverse();
+  return giorni.map((g) => ({
+    data: g,
+    sito: (sito.find((v) => v.data === g)?.novita ?? []).map((n) => (n.link ? { ...n, link: link(n.link) } : n)),
+    dati: (dati.find((v) => v.data === g)?.cambiamenti ?? []).map((c) => ({ ...c, link: link(c.link) })),
+  }));
 }

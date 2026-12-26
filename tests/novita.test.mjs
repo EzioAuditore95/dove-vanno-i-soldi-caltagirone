@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { aggiungi, confronta } from "../src/lib/novita.ts";
+import { aggiungi, confronta, perGiorno } from "../src/lib/novita.ts";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/comune/${name}.json`, import.meta.url), "utf8"));
 const IPA = JSON.parse(readFileSync(new URL("../scripts/comune.config.json", import.meta.url), "utf8")).citta.ipa;
@@ -74,5 +74,33 @@ test("il registro salvato ha la forma attesa", () => {
     assert.match(v.data, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(v.cambiamenti.length > 0);
     for (const c of v.cambiamenti) assert.ok(c.area && c.testo && c.link.startsWith("/"));
+  }
+});
+
+test("sito e dati uniti per giorno, con i link ai punti critici spariti riportati all'elenco", () => {
+  const sito = [{ data: "2026-12-10", novita: [{ testo: "s" }] }];
+  const c = (link) => ({ area: "Cosa non va", testo: link, link });
+  const g = perGiorno(sito, [{ data: "2026-12-12", cambiamenti: [c("/cosa-non-va/a"), c("/cosa-non-va/b"), c("/dati")] }, { data: "2026-12-10", cambiamenti: [c("/dati")] }], ["a"]);
+  assert.deepEqual(g.map((x) => x.data), ["2026-12-12", "2026-12-10"]);
+  assert.deepEqual(g[0].dati.map((x) => x.link), ["/cosa-non-va/a", "/cosa-non-va", "/dati"]);
+  assert.equal(g[0].sito.length, 0);
+  assert.equal(g[1].sito.length + g[1].dati.length, 2);
+});
+
+test("novità del sito: una voce per giorno, dalla più recente, con link a pagine e ancore che esistono", () => {
+  const { voci } = load("registro/novita-sito");
+  const date = voci.map((v) => v.data);
+  assert.deepEqual(date, [...new Set(date)].sort().reverse());
+  for (const v of voci) {
+    assert.match(v.data, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(v.novita.length > 0);
+    for (const n of v.novita) {
+      assert.ok(n.testo);
+      if (!n.link) continue;
+      const [percorso, ancora] = n.link.split("#");
+      if (percorso.startsWith("/cosa-non-va/")) continue; // scheda di un punto critico: la controlla controlla:sito
+      const sorgente = readFileSync(new URL(`../src/app${percorso === "/" ? "" : percorso}/page.tsx`, import.meta.url), "utf8");
+      if (ancora) assert.ok(sorgente.includes(`id="${ancora}"`), `${n.link}: ancora mancante`);
+    }
   }
 });
