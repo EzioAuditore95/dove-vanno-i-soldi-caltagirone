@@ -6,7 +6,7 @@ import { Marchio } from "@/components/marchio";
 import { LinkFeedback } from "@/components/link-feedback";
 import { Nav } from "@/components/nav";
 import { TornaSu } from "@/components/torna-su";
-import { AUTORE, REPOSITORY, SITE_URL } from "@/lib/sito";
+import { REPOSITORY, SITE_URL } from "@/lib/sito";
 import "./globals.css";
 import { CITTA, NOME_SITO } from "@/lib/comune";
 
@@ -78,16 +78,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p className="footer-feedback">
               Hai trovato un dato che non torna o hai un&apos;idea per il sito? <LinkFeedback />: non serve registrarsi.
             </p>
-            {AUTORE && (
+            {REPOSITORY && (
               <p className="footer-credits">
-                Realizzato da {AUTORE}
-                {REPOSITORY && (
-                  <>
-                    {" "}
-                    (<a href={REPOSITORY}>repository su GitHub</a>)
-                  </>
-                )}
-                .
+                <a href={REPOSITORY}>Repository su GitHub</a>
               </p>
             )}
           </div>
