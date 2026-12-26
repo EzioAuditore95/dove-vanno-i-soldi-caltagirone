@@ -69,11 +69,221 @@
       ]
     },
     {
+      "data": "2026-12-19",
+      "cambiamenti": [
+        {
+          "area": "Cosa non va",
+          "testo": "Affidamenti diretti registrati sopra la soglia di legge: ora 2 affidamenti diretti per 0,9 mln € (prima 7 affidamenti diretti per 9,0 mln €).",
+          "link": "/cosa-non-va/appalti-diretti-sopra-soglia"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Gare grandi con una sola offerta.",
+          "link": "/cosa-non-va/appalti-una-offerta"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Non è più un punto critico: Più appalti affidati senza gara che nei Comuni simili.",
+          "link": "/cosa-non-va"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Non è più un punto critico: Un progetto affidato in più parti senza gara, ognuna sotto la soglia.",
+          "link": "/cosa-non-va"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-18",
+      "cambiamenti": [
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Incarichi di consulenza e collaborazione (Incarichi iniziati dal 2019 al 2026, elenco salvato il 18/12/2026).",
+          "link": "/dati"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Milioni di spese per investimenti registrate senza una voce precisa.",
+          "link": "/cosa-non-va/spese-senza-voce"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Il Comune è ricorso all'anticipazione di cassa del tesoriere.",
+          "link": "/cosa-non-va/anticipazioni-tesoreria"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Molti incassi non sono ancora attribuiti a una voce di bilancio.",
+          "link": "/cosa-non-va/incassi-da-regolarizzare"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Progetti PNRR del Comune con la scadenza passata, senza un dato aggiornato.",
+          "link": "/cosa-non-va/pnrr-scadenza-passata"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Progetti del Comune vicini alla scadenza e quasi senza pagamenti.",
+          "link": "/cosa-non-va/coesione-in-scadenza"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Progetti di programmazioni chiuse da anni risultano ancora aperti.",
+          "link": "/cosa-non-va/coesione-vecchi-cicli"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Cattura, ricovero e mantenimento dei cani randagi (canile rifugio): la gara è decisa, intanto proroghe e affidamenti diretti.",
+          "link": "/cosa-non-va/servizio-in-proroga-canile"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Le indennità degli amministratori costano più che nei Comuni simili.",
+          "link": "/cosa-non-va/indennita-amministratori"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: L'energia elettrica costa più che nei Comuni simili.",
+          "link": "/cosa-non-va/energia-elettrica"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: L'assistenza sociale in strutture costa molto più che nei Comuni simili.",
+          "link": "/cosa-non-va/assistenza-residenziale"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Le pulizie costano molto più che nei Comuni simili.",
+          "link": "/cosa-non-va/pulizie"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Multe e sanzioni molto più alte che nei Comuni simili.",
+          "link": "/cosa-non-va/sanzioni-alte"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Entrate che quasi spariscono da un anno all'altro.",
+          "link": "/cosa-non-va/entrate-sparite"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Molti debiti fuori bilancio, quasi tutti per cause perse.",
+          "link": "/cosa-non-va/debiti-fuori-bilancio"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Il Comune è a un passo dall'essere «strutturalmente deficitario».",
+          "link": "/cosa-non-va/parametri-deficitari"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Nessun accertamento contro l'evasione dei tributi.",
+          "link": "/cosa-non-va/recupero-evasione"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: La riscossione esterna è decisa ma non ancora affidata.",
+          "link": "/cosa-non-va/riscossione-esterna"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: La TARI non si paga con pagoPA.",
+          "link": "/cosa-non-va/tari-pagopa"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Molti incarichi agli avvocati, ma non si trova quanto costano.",
+          "link": "/cosa-non-va/incarichi-legali"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Il Comune non ha comunicato il suo debito verso i fornitori.",
+          "link": "/cosa-non-va/debito-non-comunicato"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Un progetto affidato in più parti senza gara, ognuna sotto la soglia.",
+          "link": "/cosa-non-va"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Lo stesso operatore scelto più volte senza gara.",
+          "link": "/cosa-non-va/appalti-stesso-operatore"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Affidamenti diretti registrati sopra la soglia di legge.",
+          "link": "/cosa-non-va/appalti-diretti-sopra-soglia"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Bilanci approvati molto dopo la scadenza.",
+          "link": "/cosa-non-va/bilanci-in-ritardo"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Sezioni di Amministrazione trasparente vuote o ferme.",
+          "link": "/cosa-non-va/obblighi-trasparenza"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Incarichi di consulenza pubblicati dal Comune ma non comunicati alla banca dati nazionale.",
+          "link": "/cosa-non-va/incarichi-non-comunicati"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Non è più un punto critico: I tributi incassati sono calati.",
+          "link": "/cosa-non-va"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-15",
+      "cambiamenti": [
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Amministratori del Comune in carica (In carica al 24/08/2026).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
+          "testo": "Appalti aggiudicati dal Comune: ora il periodo è «Aggiudicazioni dal 2024-08-12 al 2026-11-25».",
+          "link": "/dati"
+        },
+        {
+          "area": "Appalti",
+          "testo": "86 aggiudicazioni in più: ora 237.",
+          "link": "/appalti"
+        },
+        {
+          "area": "Cosa non va",
+          "testo": "Nuovo punto critico: Più appalti affidati senza gara che nei Comuni simili.",
+          "link": "/cosa-non-va"
+        }
+      ]
+    },
+    {
       "data": "2026-12-12",
       "cambiamenti": [
         {
           "area": "Dati",
+          "testo": "Nuovi dati: Cosa ha detto la Corte dei conti sul Comune (pronunce depositate dal 2022 al 12/12/2026).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Il dissesto del Comune: tappe, debiti e pagamenti (dichiarazione del 16/06/2022, pagamenti fino al 10/12/2026).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
           "testo": "Nuovi dati: Da dove arrivano i soldi: incassi per voce (2024, 2025, 2026 (anno in corso, dati pubblicati il 10/12/2026)).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Rifiuti: raccolta differenziata e costo del servizio (2022, 2023, 2024).",
           "link": "/dati"
         },
         {
