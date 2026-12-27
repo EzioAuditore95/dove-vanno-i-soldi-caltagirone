@@ -1,5 +1,5 @@
 // Stato delle fonti che l'aggiornamento settimanale può saltare senza fermarsi
-// (OpenCoesione, ISPRA, Ragioneria, OpenBDAP, ANAC, mappa dei Comuni): se una non risponde restano i dati
+// (OpenCoesione, ISPRA, Ragioneria, Ministero dell'Interno, OpenBDAP, ANAC, mappa dei Comuni): se una non risponde restano i dati
 // della settimana prima, e qui si registra da quando.
 //
 // Il registro cambia solo quando cambia l'esito di una fonte, così le settimane
@@ -16,6 +16,7 @@ export const FONTI_SEGUITE = {
   coesione: { dataset: "opencoesione", nome: "OpenCoesione (fondi europei)" },
   rifiuti: { dataset: "rifiuti", nome: "ISPRA (rifiuti)" },
   pagamenti: { dataset: "pagamenti", nome: "Ragioneria dello Stato (tempi di pagamento)" },
+  trasferimenti: { dataset: "trasferimenti", nome: "Ministero dell'Interno (soldi dallo Stato e multe)" },
   rendiconti: { dataset: "rendiconti", nome: "OpenBDAP (rendiconti dei Comuni)" },
   anac: { dataset: "appalti", nome: "ANAC (appalti, file mensili)" },
   sede: { dataset: "sede-appalti", nome: "DoveVannoINostriSoldi (sede delle imprese)" },

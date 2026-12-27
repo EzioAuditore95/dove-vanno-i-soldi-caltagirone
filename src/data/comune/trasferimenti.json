@@ -1,0 +1,1758 @@
+{
+  "id": "trasferimenti",
+  "titolo": "Soldi dallo Stato al Comune e multe stradali dichiarate",
+  "fonte": {
+    "ente": "Ministero dell'Interno · Finanza locale",
+    "url": "https://finanzalocale.interno.gov.it/banchedati.html",
+    "licenza": "Nessuna licenza dichiarata: dati pubblici, citati con la fonte",
+    "periodo": "Importi assegnati 2023-2026; pagamenti fino al 21/12/2026; multe 2021-2025"
+  },
+  "avvertenze": [
+    "Assegnato e pagato sono due cose diverse: lo Stato versa spesso in un anno somme assegnate per anni precedenti. Non vanno sommati tra loro né con gli incassi SIOPE, che contano gli stessi soldi quando arrivano in cassa.",
+    "Ci sono solo i soldi che passano dalla finanza locale del Ministero dell'Interno: i fondi di altri ministeri, della Regione e dell'Unione europea non compaiono qui.",
+    "Gli importi dell'anno in corso possono ancora cambiare: il Ministero aggiunge voci e recuperi durante l'anno.",
+    "Le voci con il segno meno sono somme che lo Stato trattiene o recupera.",
+    "Le multe sono quelle dichiarate dal Comune al Ministero ogni anno, entro il 31 maggio, per l'anno prima (art. 142, comma 12-quater del codice della strada). Non sono state verificate da noi."
+  ],
+  "estratto": {
+    "repository": "https://finanzalocale.interno.gov.it/banchedati.html",
+    "scaricato": "2026-12-27",
+    "file": [
+      {
+        "url": "https://finanzalocale.interno.gov.it/apps/floc.php/spettanze/index/codice_ente/5190210110/anno/2026/cod/1/md/0",
+        "nota": "importi assegnati, una pagina per anno, ente e voce"
+      },
+      {
+        "url": "https://finanzalocale.interno.gov.it/apps/floc.php/pagamenti/index/codice_ente/5190210110/anno/2026/cod/7/md/0/trimestri/1T/scelta_vista/1",
+        "nota": "pagamenti, una pagina per trimestre"
+      },
+      {
+        "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/128350",
+        "sha256": "4a11b96ef422793198f1154f25b0648d345b2c704bb5355dfdf0ddaefc0e0a61"
+      },
+      {
+        "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/152997",
+        "sha256": "8f4c58e1a84ab75a7fdd72fb4ec595bbfc98f19421b079f77337048b8677cfdf"
+      },
+      {
+        "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/183895",
+        "sha256": "77d42b84bc9c7904cc0b0f5533b956564eda8ce35fd5c8c34edf74a7ca8dec08"
+      },
+      {
+        "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/213921",
+        "sha256": "1d4c44348d47636eababb7f2f2630f74d235a7a99cc1b14984eceb28c738a9ef"
+      },
+      {
+        "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/243024",
+        "sha256": "e6a2c5172a351f5fde243656c2279d261bd43db25e810c2af6a780646aaf22ec"
+      }
+    ]
+  },
+  "anni": [
+    {
+      "anno": 2023,
+      "inCorso": false,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "totaleCentesimi": 757312196,
+        "voci": [
+          {
+            "codice": "003691",
+            "nome": "FONDO DI SOLIDARIETA COMUNALE (SPETTANZA AL NETTO RECUPERI E DETRAZIONI)",
+            "centesimi": 631039744,
+            "dettaglio": [
+              {
+                "nome": "QUOTA FSC RISULTANTE DOPO LE OPERAZIONI DI PEREQUAZIONE",
+                "centesimi": 419348121
+              },
+              {
+                "nome": "INCREMENTO DOTAZIONE FSC 2022 300 MILIONI ART ART 1, COMMA 449 LETT D QUATER L 232/2016)",
+                "centesimi": 17667259
+              },
+              {
+                "nome": "QUOTA FONDO SOLIDARIETA COMUNALE RISTORO MINORI INTROITI IMU TASI E ABOLIZIONE TASI INQUILINI",
+                "centesimi": 155078978
+              },
+              {
+                "nome": "ACCANTONAMENTO ART 7 DPCM",
+                "centesimi": -391549
+              },
+              {
+                "nome": "FSC INCREMENTO FUNZIONI SOCIALI SICILIA E SARDEGNA (ART. 1 C 449 LETT D QUINQUIES L. 232/2016)",
+                "centesimi": 26301268
+              },
+              {
+                "nome": "FSC INCREMENTO ASILI NIDO (ART. 1 C. 449 LETT. D SEXIES L. 232/2016)",
+                "centesimi": 13035667
+              }
+            ]
+          },
+          {
+            "codice": "003397",
+            "nome": "CONTRIBUTI NON FISCALIZZATI DA FEDERALISMO MUNICIPALE",
+            "centesimi": 16334985,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTI COMPENSATIVI MINORI INTROITI ADDIZIONALE IRPEF",
+                "centesimi": 14651077
+              },
+              {
+                "nome": "MOBILITA DEL PERSONALE",
+                "centesimi": 1683908
+              }
+            ]
+          },
+          {
+            "codice": "003730",
+            "nome": "SOMME DA RECUPERARE CON LE PROCEDURE DI CUI ALL ARTICOLO 1, COMMA 128, LEGGE 228/2012",
+            "centesimi": -1724390,
+            "dettaglio": [
+              {
+                "nome": "RIDUZIONE FONDO DI MOBILITA EX AGES (ART. 7, C. 31 SEXIES, DL 78/10)",
+                "centesimi": -1639202
+              },
+              {
+                "nome": "TRASFERIMENTO CONTRIBUTI A FAVORE DELL ARAN (DM 7/11/2013)",
+                "centesimi": -85188
+              }
+            ]
+          },
+          {
+            "codice": "003417",
+            "nome": "CONTRIBUTI SPETTANTI PER FATTISPECIE SPECIFICHE DI LEGGE",
+            "centesimi": 72126324,
+            "dettaglio": [
+              {
+                "nome": "CONTRIBUTO RISTORO GETTITO TASI PER FINANZIAMENTO PIANI DI SICUREZZA (ART 1, C. 892, LS 145 2018)",
+                "centesimi": 36790086
+              },
+              {
+                "nome": "CONTRIBUTO PER CRITICITA GETTITO IMU E TASI (ART 1, C. 554, L. 160/19)",
+                "centesimi": 21299523
+              },
+              {
+                "nome": "SANIFICAZIONE LOCALI SEGGI ELETTORALI REFERENDUM 2022",
+                "centesimi": 991630
+              },
+              {
+                "nome": "FONDO PER GLI ENTI LOCALI PER GARANTIRE LA CONTINUITA DEI SERVIZI",
+                "centesimi": 10875112
+              },
+              {
+                "nome": "RESTITUZIONE RIDUZIONE AGES",
+                "centesimi": 708692
+              },
+              {
+                "nome": "CONTRIBUTO FORFETTARIO UNATANTUM",
+                "centesimi": 1461281
+              }
+            ]
+          },
+          {
+            "codice": "003437",
+            "nome": "ALTRE EROGAZIONI DI RISORSE CHE NON COSTITUISCONO TRASFERIMENTI ERARIALI",
+            "centesimi": 272425,
+            "dettaglio": [
+              {
+                "nome": "CINQUE PER MILLE GETTITO IRPEF",
+                "centesimi": 272425
+              }
+            ]
+          },
+          {
+            "codice": "004126",
+            "nome": "TRASFERIMENTI COMPENSATIVI",
+            "centesimi": 21263108,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTO COMPENSATIVO IMU (C.D. IMMOBILI MERCE ART. 3, DL 102/13 E DM 20/06/2014)",
+                "centesimi": 3033250
+              },
+              {
+                "nome": "ESENZIONE TASI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI (ART 7, C 2BIS, DL 34/2019)",
+                "centesimi": 488113
+              },
+              {
+                "nome": "TRASF. COMP. IMU COLT. DIRETTI E ESENZIONE FABB. RURALI (ART. 1, C 707, 708, 711, L. 147/2013)",
+                "centesimi": 917841
+              },
+              {
+                "nome": "TRASFERIMENTO COMPENS. IMU IMMOBILI AD USO PRODUTTIVO (ART. 1, C. 21, L. 208/15)",
+                "centesimi": 8135270
+              },
+              {
+                "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO (ART 1 C 49 L 178 DEL 2020)",
+                "centesimi": 1411168
+              },
+              {
+                "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+                "centesimi": 7277466
+              }
+            ]
+          },
+          {
+            "codice": "004127",
+            "nome": "CONTRIBUTO AGLI INVESTIMENTI",
+            "centesimi": 18000000,
+            "dettaglio": [
+              {
+                "nome": "CONTRIBUTO EFFICIENTAMENTO ENERGETICO E SVILUPPO TERRITORIALE ( ART 1 C 29 L 160/20 )",
+                "centesimi": 13000000
+              },
+              {
+                "nome": "CONTRIBUTO MANUTENZIONE STRAORDINARIA STRADE MARCIAPIEDI E ARREDI URBANI ( ART 1, C 407 L 234 21)",
+                "centesimi": 5000000
+              }
+            ]
+          }
+        ]
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "totaleCentesimi": 1040002883
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "totaleCentesimi": 839234307
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "totaleCentesimi": 918441564
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "totaleCentesimi": 615575114
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "totaleCentesimi": 376177600
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "totaleCentesimi": 846989849
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "totaleCentesimi": 1118620165
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "totaleCentesimi": 454310363
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "totaleCentesimi": 595181312
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "totaleCentesimi": 393158744
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "totaleCentesimi": 706756636
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "totaleCentesimi": 977047737
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "totaleCentesimi": 1042117991
+        }
+      ]
+    },
+    {
+      "anno": 2024,
+      "inCorso": false,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "totaleCentesimi": 741577002,
+        "voci": [
+          {
+            "codice": "003691",
+            "nome": "FONDO DI SOLIDARIETA COMUNALE (SPETTANZA AL NETTO RECUPERI E DETRAZIONI)",
+            "centesimi": 646522348,
+            "dettaglio": [
+              {
+                "nome": "QUOTA FSC RISULTANTE DOPO LE OPERAZIONI DI PEREQUAZIONE",
+                "centesimi": 419348121
+              },
+              {
+                "nome": "INCREMENTO DOTAZIONE FSC 2022 300 MILIONI ART ART 1, COMMA 449 LETT D QUATER L 232/2016)",
+                "centesimi": 26035960
+              },
+              {
+                "nome": "QUOTA FONDO SOLIDARIETA COMUNALE RISTORO MINORI INTROITI IMU TASI E ABOLIZIONE TASI INQUILINI",
+                "centesimi": 155078978
+              },
+              {
+                "nome": "ACCANTONAMENTO ART 7 DPCM",
+                "centesimi": -391549
+              },
+              {
+                "nome": "FSC INCREMENTO FUNZIONI SOCIALI SICILIA E SARDEGNA (ART. 1 C 449 LETT D QUINQUIES L. 232/2016)",
+                "centesimi": 30347617
+              },
+              {
+                "nome": "FSC INCREMENTO ASILI NIDO (ART. 1 C. 449 LETT. D SEXIES L. 232/2016)",
+                "centesimi": 16103221
+              }
+            ]
+          },
+          {
+            "codice": "003397",
+            "nome": "CONTRIBUTI NON FISCALIZZATI DA FEDERALISMO MUNICIPALE",
+            "centesimi": 8600577,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTI COMPENSATIVI MINORI INTROITI ADDIZIONALE IRPEF",
+                "centesimi": 6916669
+              },
+              {
+                "nome": "MOBILITA DEL PERSONALE",
+                "centesimi": 1683908
+              }
+            ]
+          },
+          {
+            "codice": "003730",
+            "nome": "SOMME DA RECUPERARE CON LE PROCEDURE DI CUI ALL ARTICOLO 1, COMMA 128, LEGGE 228/2012",
+            "centesimi": -22576254,
+            "dettaglio": [
+              {
+                "nome": "RIDUZIONE FONDO DI MOBILITA EX AGES (ART. 7, C. 31 SEXIES, DL 78/10)",
+                "centesimi": -1637493
+              },
+              {
+                "nome": "TRASFERIMENTO CONTRIBUTI A FAVORE DELL ARAN (DM 7/11/2013)",
+                "centesimi": -81580
+              },
+              {
+                "nome": "CONCORSO ALLA FINANZA PUBBLICA ( ART 1, C 853, L 178/20 APPLICATO SU FSC)",
+                "centesimi": -4660306
+              },
+              {
+                "nome": "RIDETER RISTORI SPECIFICI SPESA NON UTILIZZATI 31 DICEMBRE 2022 ( RIDUZIONE APPLICA SU FSC)",
+                "centesimi": -16196875
+              }
+            ]
+          },
+          {
+            "codice": "003417",
+            "nome": "CONTRIBUTI SPETTANTI PER FATTISPECIE SPECIFICHE DI LEGGE",
+            "centesimi": 73761603,
+            "dettaglio": [
+              {
+                "nome": "RIMBORSO SPESE ELETTORALI 2024",
+                "centesimi": 12404447
+              },
+              {
+                "nome": "CONTRIBUTO RISTORO GETTITO TASI PER FINANZIAMENTO PIANI DI SICUREZZA (ART 1, C. 892, LS 145 2018)",
+                "centesimi": 36790086
+              },
+              {
+                "nome": "CONTRIBUTO FORFETTARIO UNATANTUM",
+                "centesimi": 732325
+              },
+              {
+                "nome": "CONTRIBUTI PER INIZIATIVE LEGALITA E PER LA TUTELA DEGLI AMM VIITIME DI ATTI INTIMIDATORI",
+                "centesimi": 1240926
+              },
+              {
+                "nome": "ASSEGNAZIONE DELLE RISORSE ART 1 COMMA 508 L N 213 DEL 2023 (DM 23 LUGLIO 2024)",
+                "centesimi": 795191
+              },
+              {
+                "nome": "RIMBORSO CARTOLINE AVVISO ELETTORI ESTERO 2023",
+                "centesimi": 499105
+              },
+              {
+                "nome": "CONTRIBUTO PER CRITICITA GETTITO IMU E TASI (ART 1, C. 554, L. 160/19)",
+                "centesimi": 21299523
+              }
+            ]
+          },
+          {
+            "codice": "003437",
+            "nome": "ALTRE EROGAZIONI DI RISORSE CHE NON COSTITUISCONO TRASFERIMENTI ERARIALI",
+            "centesimi": 218509,
+            "dettaglio": [
+              {
+                "nome": "CINQUE PER MILLE GETTITO IRPEF",
+                "centesimi": 218509
+              }
+            ]
+          },
+          {
+            "codice": "004126",
+            "nome": "TRASFERIMENTI COMPENSATIVI",
+            "centesimi": 21263108,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTO COMPENSATIVO IMU (C.D. IMMOBILI MERCE ART. 3, DL 102/13 E DM 20/06/2014)",
+                "centesimi": 3033250
+              },
+              {
+                "nome": "ESENZIONE TASI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI (ART 7, C 2BIS, DL 34/2019)",
+                "centesimi": 488113
+              },
+              {
+                "nome": "TRASF. COMP. IMU COLT. DIRETTI E ESENZIONE FABB. RURALI (ART. 1, C 707, 708, 711, L. 147/2013)",
+                "centesimi": 917841
+              },
+              {
+                "nome": "TRASFERIMENTO COMPENS. IMU IMMOBILI AD USO PRODUTTIVO (ART. 1, C. 21, L. 208/15)",
+                "centesimi": 8135270
+              },
+              {
+                "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO (ART 1 C 49 L 178 DEL 2020)",
+                "centesimi": 1411168
+              },
+              {
+                "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+                "centesimi": 7277466
+              }
+            ]
+          },
+          {
+            "codice": "004127",
+            "nome": "CONTRIBUTO AGLI INVESTIMENTI",
+            "centesimi": 13000000,
+            "dettaglio": [
+              {
+                "nome": "CONTRIBUTO EFFICIENTAMENTO ENERGETICO E SVILUPPO TERRITORIALE ( ART 1 C 29 L 160/20 )",
+                "centesimi": 13000000
+              }
+            ]
+          },
+          {
+            "codice": "004854",
+            "nome": "CONTRIBUTI PER FATTISPECIE SPECIFICHE DI LEGGE",
+            "centesimi": 787111,
+            "dettaglio": [
+              {
+                "nome": "RESTITUZIONE RIDUZIONE AGES",
+                "centesimi": 787111
+              }
+            ]
+          }
+        ]
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "totaleCentesimi": 836099959
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "totaleCentesimi": 806673344
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "totaleCentesimi": 897773494
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "totaleCentesimi": 493334263
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "totaleCentesimi": 224774844
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "totaleCentesimi": 821142262
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "totaleCentesimi": 1069172464
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "totaleCentesimi": 445702074
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "totaleCentesimi": 602780456
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "totaleCentesimi": 315838483
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "totaleCentesimi": 713818953
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "totaleCentesimi": 783885935
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "totaleCentesimi": 606842550
+        }
+      ]
+    },
+    {
+      "anno": 2025,
+      "inCorso": false,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "totaleCentesimi": 731723965,
+        "voci": [
+          {
+            "codice": "003691",
+            "nome": "FONDO DI SOLIDARIETA COMUNALE (SPETTANZA AL NETTO RECUPERI E DETRAZIONI)",
+            "centesimi": 600056698,
+            "dettaglio": [
+              {
+                "nome": "QUOTA FSC RISULTANTE DOPO LE OPERAZIONI DI PEREQUAZIONE",
+                "centesimi": 419333303
+              },
+              {
+                "nome": "INCREMENTO DOTAZIONE FSC 2022 300 MILIONI ART ART 1, COMMA 449 LETT D QUATER L 232/2016)",
+                "centesimi": 26035960
+              },
+              {
+                "nome": "QUOTA FONDO SOLIDARIETA COMUNALE RISTORO MINORI INTROITI IMU TASI E ABOLIZIONE TASI INQUILINI",
+                "centesimi": 155078978
+              },
+              {
+                "nome": "ACCANTONAMENTO ART 7 DPCM",
+                "centesimi": -391543
+              }
+            ]
+          },
+          {
+            "codice": "003397",
+            "nome": "CONTRIBUTI NON FISCALIZZATI DA FEDERALISMO MUNICIPALE",
+            "centesimi": 8943725,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTI COMPENSATIVI MINORI INTROITI ADDIZIONALE IRPEF",
+                "centesimi": 7259817
+              },
+              {
+                "nome": "MOBILITA DEL PERSONALE",
+                "centesimi": 1683908
+              }
+            ]
+          },
+          {
+            "codice": "003730",
+            "nome": "SOMME DA RECUPERARE CON LE PROCEDURE DI CUI ALL ARTICOLO 1, COMMA 128, LEGGE 228/2012",
+            "centesimi": -22534647,
+            "dettaglio": [
+              {
+                "nome": "RIDUZIONE FONDO DI MOBILITA EX AGES (ART. 7, C. 31 SEXIES, DL 78/10)",
+                "centesimi": -1604399
+              },
+              {
+                "nome": "TRASFERIMENTO CONTRIBUTI A FAVORE DELL ARAN (DM 7/11/2013)",
+                "centesimi": -73067
+              },
+              {
+                "nome": "CONCORSO ALLA FINANZA PUBBLICA ( ART 1, C 853, L 178/20)",
+                "centesimi": -4660306
+              },
+              {
+                "nome": "RIDETER RISTORI SPECIFICI SPESA NON UTILIZZATI 31 DICEMBRE 2022 SURPLUS FINALE",
+                "centesimi": -16196875
+              }
+            ]
+          },
+          {
+            "codice": "003417",
+            "nome": "CONTRIBUTI SPETTANTI PER FATTISPECIE SPECIFICHE DI LEGGE",
+            "centesimi": 68959063,
+            "dettaglio": [
+              {
+                "nome": "CONTRIBUTO RISTORO GETTITO TASI PER FINANZIAMENTO PIANI DI SICUREZZA (ART 1, C. 892, LS 145 2018)",
+                "centesimi": 36790086
+              },
+              {
+                "nome": "ASSEGNAZIONE DELLE RISORSE ART 1 COMMA 508 L N 213 DEL 2023 (DM 23 LUGLIO 2024)",
+                "centesimi": 795191
+              },
+              {
+                "nome": "RIMBORSO SPESE ELETTORALI 2025",
+                "centesimi": 10074263
+              },
+              {
+                "nome": "CONTRIBUTO PER CRITICITA GETTITO IMU E TASI (ART 1, C. 554, L. 160/19)",
+                "centesimi": 21299523
+              }
+            ]
+          },
+          {
+            "codice": "003437",
+            "nome": "ALTRE EROGAZIONI DI RISORSE CHE NON COSTITUISCONO TRASFERIMENTI ERARIALI",
+            "centesimi": 308270,
+            "dettaglio": [
+              {
+                "nome": "CINQUE PER MILLE GETTITO IRPEF ANNO IMPOSTA 2023",
+                "centesimi": 308270
+              }
+            ]
+          },
+          {
+            "codice": "004126",
+            "nome": "TRASFERIMENTI COMPENSATIVI",
+            "centesimi": 21263108,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTO COMPENSATIVO IMU (C.D. IMMOBILI MERCE ART. 3, DL 102/13 E DM 20/06/2014)",
+                "centesimi": 3033250
+              },
+              {
+                "nome": "ESENZIONE TASI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI (ART 7, C 2BIS, DL 34/2019)",
+                "centesimi": 488113
+              },
+              {
+                "nome": "TRASF. COMP. IMU COLT. DIRETTI E ESENZIONE FABB. RURALI (ART. 1, C 707, 708, 711, L. 147/2013)",
+                "centesimi": 917841
+              },
+              {
+                "nome": "TRASFERIMENTO COMPENS. IMU IMMOBILI AD USO PRODUTTIVO (ART. 1, C. 21, L. 208/15)",
+                "centesimi": 8135270
+              },
+              {
+                "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO (ART 1 C 49 L 178 DEL 2020)",
+                "centesimi": 1411168
+              },
+              {
+                "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+                "centesimi": 7277466
+              }
+            ]
+          },
+          {
+            "codice": "004854",
+            "nome": "CONTRIBUTI PER FATTISPECIE SPECIFICHE DI LEGGE",
+            "centesimi": 396660,
+            "dettaglio": [
+              {
+                "nome": "RESTITUZIONE RIDUZIONE AGES",
+                "centesimi": 396660
+              }
+            ]
+          },
+          {
+            "codice": "004905",
+            "nome": "FONDO SPECIALE EQUITA LIVELLO DEI SERVIZI",
+            "centesimi": 54331088,
+            "dettaglio": [
+              {
+                "nome": "FINANZIAMENTO E SVILUPPO DEI SERVIZI SOCIALE REGIONE SICILIANA E REGIONE SARDEGNA",
+                "centesimi": 34393966
+              },
+              {
+                "nome": "RISORSE DESTINATE ALL INCREMENTO DEI POSTI NEGLI ASILI NIDO",
+                "centesimi": 19937122
+              }
+            ]
+          }
+        ]
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "totaleCentesimi": 907268803
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "totaleCentesimi": 790165416
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "totaleCentesimi": 879557973
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "totaleCentesimi": 507456056
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "totaleCentesimi": 239767985
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "totaleCentesimi": 847532198
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "totaleCentesimi": 1091275358
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "totaleCentesimi": 452569281
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "totaleCentesimi": 565094979
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "totaleCentesimi": 314291787
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "totaleCentesimi": 736809289
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "totaleCentesimi": 777174573
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "totaleCentesimi": 568003041
+        }
+      ]
+    },
+    {
+      "anno": 2026,
+      "inCorso": true,
+      "citta": {
+        "nome": "Caltagirone",
+        "istat": "087011",
+        "totaleCentesimi": 781766015,
+        "voci": [
+          {
+            "codice": "003691",
+            "nome": "FONDO DI SOLIDARIETA COMUNALE (SPETTANZA AL NETTO RECUPERI E DETRAZIONI)",
+            "centesimi": 600037870,
+            "dettaglio": [
+              {
+                "nome": "QUOTA FSC RISULTANTE DOPO LE OPERAZIONI DI PEREQUAZIONE",
+                "centesimi": 419314466
+              },
+              {
+                "nome": "INCREMENTO DOTAZIONE FSC 2022 300 MILIONI ART ART 1, COMMA 449 LETT D QUATER L 232/2016)",
+                "centesimi": 26035960
+              },
+              {
+                "nome": "QUOTA FONDO SOLIDARIETA COMUNALE RISTORO MINORI INTROITI IMU TASI E ABOLIZIONE TASI INQUILINI",
+                "centesimi": 155078978
+              },
+              {
+                "nome": "ACCANTONAMENTO ART 7 DPCM",
+                "centesimi": -391534
+              }
+            ]
+          },
+          {
+            "codice": "003397",
+            "nome": "CONTRIBUTI NON FISCALIZZATI DA FEDERALISMO MUNICIPALE",
+            "centesimi": 1683908,
+            "dettaglio": [
+              {
+                "nome": "MOBILITA DEL PERSONALE",
+                "centesimi": 1683908
+              }
+            ]
+          },
+          {
+            "codice": "003730",
+            "nome": "SOMME DA RECUPERARE CON LE PROCEDURE DI CUI ALL ARTICOLO 1, COMMA 128, LEGGE 228/2012",
+            "centesimi": -17865652,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTO CONTRIBUTI A FAVORE DELL ARAN (DM 7/11/2013)",
+                "centesimi": -69948
+              },
+              {
+                "nome": "RIDUZIONE FONDO DI MOBILITA EX AGES (ART 7 C 31 SEXIES DL 78/10)",
+                "centesimi": -1598829
+              },
+              {
+                "nome": "RIDETER RISTORI SPECIFICI SPESA NON UTILIZZATI 31 DICEMBRE 2022 SURPLUS FINALE",
+                "centesimi": -16196875
+              }
+            ]
+          },
+          {
+            "codice": "003417",
+            "nome": "CONTRIBUTI SPETTANTI PER FATTISPECIE SPECIFICHE DI LEGGE",
+            "centesimi": 66830100,
+            "dettaglio": [
+              {
+                "nome": "RIMBORSO SPESE ELETTORALI 2026",
+                "centesimi": 8740491
+              },
+              {
+                "nome": "CONTRIBUTO RISTORO GETTITO TASI PER FINANZIAMENTO PIANI DI SICUREZZA (ART 1, C. 892, LS 145 2018)",
+                "centesimi": 36790086
+              },
+              {
+                "nome": "CONTRIBUTO PER CRITICITA GETTITO IMU E TASI (ART 1, C. 554, L. 160/19)",
+                "centesimi": 21299523
+              }
+            ]
+          },
+          {
+            "codice": "003437",
+            "nome": "ALTRE EROGAZIONI DI RISORSE CHE NON COSTITUISCONO TRASFERIMENTI ERARIALI",
+            "centesimi": 308994,
+            "dettaglio": [
+              {
+                "nome": "CINQUE PER MILLE GETTITO IRPEF",
+                "centesimi": 308994
+              }
+            ]
+          },
+          {
+            "codice": "004126",
+            "nome": "TRASFERIMENTI COMPENSATIVI",
+            "centesimi": 21263108,
+            "dettaglio": [
+              {
+                "nome": "TRASFERIMENTO COMPENSATIVO IMU (C.D. IMMOBILI MERCE ART. 3, DL 102/13 E DM 20/06/2014)",
+                "centesimi": 3033250
+              },
+              {
+                "nome": "ESENZIONE TASI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI (ART 7, C 2BIS, DL 34/2019)",
+                "centesimi": 488113
+              },
+              {
+                "nome": "TRASF. COMP. IMU COLT. DIRETTI E ESENZIONE FABB. RURALI (ART. 1, C 707, 708, 711, L. 147/2013)",
+                "centesimi": 917841
+              },
+              {
+                "nome": "TRASFERIMENTO COMPENS. IMU IMMOBILI AD USO PRODUTTIVO (ART. 1, C. 21, L. 208/15)",
+                "centesimi": 8135270
+              },
+              {
+                "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+                "centesimi": 7277466
+              },
+              {
+                "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO (ART 1 C 49 L 178 DEL 2020)",
+                "centesimi": 1411168
+              }
+            ]
+          },
+          {
+            "codice": "004854",
+            "nome": "CONTRIBUTI PER FATTISPECIE SPECIFICHE DI LEGGE",
+            "centesimi": 35941890,
+            "dettaglio": [
+              {
+                "nome": "FONDO PER SPESE ASSISTENZA MINORI ALLONTANATI DALLA CASA FAMILIARE DALL AUTORITA GIUDIZIARIA",
+                "centesimi": 35941890
+              }
+            ]
+          },
+          {
+            "codice": "003027",
+            "nome": "ALTRI CONTRIBUTI GENERALI",
+            "centesimi": 3500,
+            "dettaglio": [
+              {
+                "nome": "CONTRIBUTO CONTRASTO EVASIONE FISCALE",
+                "centesimi": 3500
+              }
+            ]
+          },
+          {
+            "codice": "004905",
+            "nome": "FONDO SPECIALE EQUITA LIVELLO DEI SERVIZI",
+            "centesimi": 73562297,
+            "dettaglio": [
+              {
+                "nome": "FINANZIAMENTO E SVILUPPO DEI SERVIZI SOCIALE REGIONE SICILIANA E REGIONE SARDEGNA",
+                "centesimi": 38946109
+              },
+              {
+                "nome": "RISORSE DESTINATE ALL INCREMENTO DEI POSTI NEGLI ASILI NIDO",
+                "centesimi": 33739456
+              },
+              {
+                "nome": "RISORSE DESTINATE AL POTENZIAMENTO DEL SERVIZIO TRASPORTO ALUNNI CON DISABILITA",
+                "centesimi": 876732
+              }
+            ]
+          }
+        ]
+      },
+      "confronto": [
+        {
+          "nome": "Acireale",
+          "istat": "087004",
+          "totaleCentesimi": 908941181
+        },
+        {
+          "nome": "Paternò",
+          "istat": "087033",
+          "totaleCentesimi": 903199927
+        },
+        {
+          "nome": "Misterbianco",
+          "istat": "087029",
+          "totaleCentesimi": 939488604
+        },
+        {
+          "nome": "Adrano",
+          "istat": "087006",
+          "totaleCentesimi": 596005472
+        },
+        {
+          "nome": "Belpasso",
+          "istat": "087007",
+          "totaleCentesimi": 302126407
+        },
+        {
+          "nome": "Gela",
+          "istat": "085007",
+          "totaleCentesimi": 914884221
+        },
+        {
+          "nome": "Caltanissetta",
+          "istat": "085004",
+          "totaleCentesimi": 1152715635
+        },
+        {
+          "nome": "Niscemi",
+          "istat": "085013",
+          "totaleCentesimi": 441709912
+        },
+        {
+          "nome": "Enna",
+          "istat": "086009",
+          "totaleCentesimi": 568061434
+        },
+        {
+          "nome": "Piazza Armerina",
+          "istat": "086014",
+          "totaleCentesimi": 321763731
+        },
+        {
+          "nome": "Vittoria",
+          "istat": "088012",
+          "totaleCentesimi": 834459099
+        },
+        {
+          "nome": "Modica",
+          "istat": "088006",
+          "totaleCentesimi": 858237756
+        },
+        {
+          "nome": "Augusta",
+          "istat": "089001",
+          "totaleCentesimi": 571145371
+        }
+      ]
+    }
+  ],
+  "pagamenti": [
+    {
+      "data": "2023-02-06",
+      "nome": "FONDO PER GARANTIRE LA CONTINUITA DEI SERVIZI SPETTANZA 2022 -DM 29.12.22",
+      "annoSpettanza": 2023,
+      "centesimi": 9653647
+    },
+    {
+      "data": "2023-02-07",
+      "nome": "FONDO PER GARANTIRE LA CONTINUITA DEI SERVIZI SPETTANZA 2022 -DM 29.12.22",
+      "annoSpettanza": 2022,
+      "centesimi": 0
+    },
+    {
+      "data": "2023-02-16",
+      "nome": "ANTICIPO DI RISORSE ART 3 C 1 E 2 DL 78 DEL 2015",
+      "annoSpettanza": 2023,
+      "centesimi": 77148810
+    },
+    {
+      "data": "2023-02-20",
+      "nome": "Minori introiti addizionale Irpef anno 2022",
+      "annoSpettanza": 2023,
+      "centesimi": 5972119
+    },
+    {
+      "data": "2023-02-20",
+      "nome": "Minori introiti addizionale Irpef da cedolare secca su affitti art 3 dlgs 23 del 2011 anno 2022",
+      "annoSpettanza": 2023,
+      "centesimi": 2223459
+    },
+    {
+      "data": "2023-03-01",
+      "nome": "CONTRIBUTO ART 1 CO 711 L 147 2013",
+      "annoSpettanza": 2023,
+      "centesimi": 917841
+    },
+    {
+      "data": "2023-03-01",
+      "nome": "CONTRIBUTO ART 3 DL 102 2013",
+      "annoSpettanza": 2023,
+      "centesimi": 3033250
+    },
+    {
+      "data": "2023-03-01",
+      "nome": "CONTRIBUTO RISTORO TASI FIN PIANI DI SICUREZZA",
+      "annoSpettanza": 2023,
+      "centesimi": 36790086
+    },
+    {
+      "data": "2023-03-01",
+      "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+      "annoSpettanza": 2023,
+      "centesimi": 7277466
+    },
+    {
+      "data": "2023-03-03",
+      "nome": "TRASF COMP IMU IMMOBILI AD USO PRODUTTIVO",
+      "annoSpettanza": 2023,
+      "centesimi": 8135270
+    },
+    {
+      "data": "2023-03-07",
+      "nome": "CONTRIBUTO PER INTERVENTO SUI COMUNI",
+      "annoSpettanza": 2023,
+      "centesimi": 21299523
+    },
+    {
+      "data": "2023-03-07",
+      "nome": "ESENZIONE DELLA TASI PER GLI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI",
+      "annoSpettanza": 2023,
+      "centesimi": 488113
+    },
+    {
+      "data": "2023-03-15",
+      "nome": "RISTORO AI COMUNI DELLA PERDITA DI GETTITO DERIVANTE ESENZIONE SECONDA RATA IMU SETTORE TURISTICO",
+      "annoSpettanza": 2021,
+      "centesimi": 431962
+    },
+    {
+      "data": "2023-03-15",
+      "nome": "RISTORO COMUNI MINORI ENTRATE IMU PRIMA RATA 2022 CINEMA E TEATRI",
+      "annoSpettanza": 2022,
+      "centesimi": 215981
+    },
+    {
+      "data": "2023-05-03",
+      "nome": "CONTRIBUTO MOBILITA DEL PERSONALE",
+      "annoSpettanza": 2023,
+      "centesimi": 841954
+    },
+    {
+      "data": "2023-06-23",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2023,
+      "centesimi": 26677450
+    },
+    {
+      "data": "2023-06-23",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2023,
+      "centesimi": 362122013
+    },
+    {
+      "data": "2023-06-23",
+      "nome": "FONDO PER GLI ENTI LOCALI PER GARANTIRE LA CONTINUITA DEI SERVIZI",
+      "annoSpettanza": 2023,
+      "centesimi": 10875112
+    },
+    {
+      "data": "2023-07-17",
+      "nome": "cinque per mille",
+      "annoSpettanza": 2023,
+      "centesimi": 272425
+    },
+    {
+      "data": "2023-07-21",
+      "nome": "MESSA IN SICUREZZA ART.1 CO. 139 L 145 2018 PNRR 2021 E SEGUENTI",
+      "annoSpettanza": 2021,
+      "centesimi": 19752754
+    },
+    {
+      "data": "2023-08-09",
+      "nome": "MESSA IN SICUREZZA ART.1 CO. 139 L 145 2018 PNRR 2021 E SEGUENTI",
+      "annoSpettanza": 2022,
+      "centesimi": 10832682
+    },
+    {
+      "data": "2023-09-06",
+      "nome": "FSC COMMA 449 D QUINQIES FUNZIONI SOCIALI SICILIA E SARDEGNA",
+      "annoSpettanza": 2023,
+      "centesimi": 26301268
+    },
+    {
+      "data": "2023-09-06",
+      "nome": "FSC COMMA 449 D SEXIES ASILI NIDO",
+      "annoSpettanza": 2023,
+      "centesimi": 13035667
+    },
+    {
+      "data": "2023-09-19",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2022,
+      "centesimi": 6500000
+    },
+    {
+      "data": "2023-09-22",
+      "nome": "CONTRIBUTO MANUTENZIONE STRAORDINARIA STRADE MARCIAPIEDI E ARREDO URBANO",
+      "annoSpettanza": 2023,
+      "centesimi": 5000000
+    },
+    {
+      "data": "2023-10-09",
+      "nome": "CONTRIBUTO MOBILITA DEL PERSONALE",
+      "annoSpettanza": 2023,
+      "centesimi": 841954
+    },
+    {
+      "data": "2023-10-18",
+      "nome": "RESTITUZIONE RIDUZIONE AGES",
+      "annoSpettanza": 2023,
+      "centesimi": 708692
+    },
+    {
+      "data": "2023-11-08",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2023,
+      "centesimi": 118340562
+    },
+    {
+      "data": "2023-11-14",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2023,
+      "centesimi": 53253253
+    },
+    {
+      "data": "2023-12-01",
+      "nome": "SANIFICAZIONE LOCALI SEDE SEGGI ELETTORALI REFERENDUM 2022",
+      "annoSpettanza": 2023,
+      "centesimi": 991630
+    },
+    {
+      "data": "2023-12-06",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2023,
+      "centesimi": 6500000
+    },
+    {
+      "data": "2023-12-11",
+      "nome": "RIMBORSO SPESE ELEZIONI POLITICHE 25 SETTEMBRE 2022",
+      "annoSpettanza": 2022,
+      "centesimi": 749141
+    },
+    {
+      "data": "2023-12-13",
+      "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO",
+      "annoSpettanza": 2023,
+      "centesimi": 1411168
+    },
+    {
+      "data": "2023-12-13",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2023,
+      "centesimi": 29585141
+    },
+    {
+      "data": "2023-12-14",
+      "nome": "RIMBORSO SPESE REFERENDUM E AMMINISTRATIVE 12 GIUGNO 2022",
+      "annoSpettanza": 2022,
+      "centesimi": 535553
+    },
+    {
+      "data": "2023-12-18",
+      "nome": "CONTRIBUTO FORFETTARIO UNATANTUM PER RAFFORZAMENTO OFFERTA DI ASSISTENZA E ACCOGLIENZA",
+      "annoSpettanza": 2023,
+      "centesimi": 1461281
+    },
+    {
+      "data": "2024-02-27",
+      "nome": "ANTICIPO DI RISORSE ART 3 C 1 E 2 DL 78 DEL 2015",
+      "annoSpettanza": 2024,
+      "centesimi": 77148810
+    },
+    {
+      "data": "2024-03-04",
+      "nome": "MINORI INTROITI ADDIZIONALE IRPEF",
+      "annoSpettanza": 2023,
+      "centesimi": 4190334
+    },
+    {
+      "data": "2024-03-06",
+      "nome": "MINORI INTROITI ADDIZIONALE IRPEF (CEDOLARE SECCA)",
+      "annoSpettanza": 2023,
+      "centesimi": 2216220
+    },
+    {
+      "data": "2024-03-11",
+      "nome": "Pagamento rateale con maggiorazione tre per cento LB 197- 2022 art. 1 comma 160 p.1",
+      "annoSpettanza": 2023,
+      "centesimi": 48945
+    },
+    {
+      "data": "2024-03-13",
+      "nome": "CONTRIBUTO RISTORO TASI FIN PIANI DI SICUREZZA",
+      "annoSpettanza": 2024,
+      "centesimi": 36790086
+    },
+    {
+      "data": "2024-03-19",
+      "nome": "CONTRIBUTO PER INTERVENTO SUI COMUNI",
+      "annoSpettanza": 2024,
+      "centesimi": 21299523
+    },
+    {
+      "data": "2024-03-19",
+      "nome": "ESENZIONE DELLA TASI PER GLI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI",
+      "annoSpettanza": 2024,
+      "centesimi": 488113
+    },
+    {
+      "data": "2024-03-20",
+      "nome": "CONTRIBUTO ART 1 CO 711 L 147 2013",
+      "annoSpettanza": 2024,
+      "centesimi": 917841
+    },
+    {
+      "data": "2024-03-20",
+      "nome": "CONTRIBUTO ART 3 DL 102 2013",
+      "annoSpettanza": 2024,
+      "centesimi": 3033250
+    },
+    {
+      "data": "2024-03-20",
+      "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+      "annoSpettanza": 2024,
+      "centesimi": 7277466
+    },
+    {
+      "data": "2024-03-20",
+      "nome": "TRASF COMP IMU IMMOBILI AD USO PRODUTTIVO",
+      "annoSpettanza": 2024,
+      "centesimi": 8135270
+    },
+    {
+      "data": "2024-04-04",
+      "nome": "CONTRIBUTO AI COMUNI PER INVESTIMENTI IN PROGETTI DI RIGENERAZIONE URBANA",
+      "annoSpettanza": 2022,
+      "centesimi": 89126000
+    },
+    {
+      "data": "2024-05-13",
+      "nome": "CONTRIBUTO MOBILITA DEL PERSONALE",
+      "annoSpettanza": 2024,
+      "centesimi": 841954
+    },
+    {
+      "data": "2024-05-27",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2024,
+      "centesimi": 21058627
+    },
+    {
+      "data": "2024-05-27",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2024,
+      "centesimi": 370193694
+    },
+    {
+      "data": "2024-05-27",
+      "nome": "FSC COMMA 449 D SEXIES ASILI NIDO",
+      "annoSpettanza": 2024,
+      "centesimi": 16103221
+    },
+    {
+      "data": "2024-06-05",
+      "nome": "MESSA IN SICUREZZA ART.1 CO. 139 L 145 2018 PNRR 2021 E SEGUENTI",
+      "annoSpettanza": 2022,
+      "centesimi": 9200000
+    },
+    {
+      "data": "2024-06-12",
+      "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO",
+      "annoSpettanza": 2024,
+      "centesimi": 1411168
+    },
+    {
+      "data": "2024-06-17",
+      "nome": "CONTRIBUTO AI COMUNI PER INVESTIMENTI IN PROGETTI DI RIGENERAZIONE URBANA",
+      "annoSpettanza": 2022,
+      "centesimi": 7874000
+    },
+    {
+      "data": "2024-07-01",
+      "nome": "RIMBORSO SPESE ELETTORALI 2024",
+      "annoSpettanza": 2024,
+      "centesimi": 10943066
+    },
+    {
+      "data": "2024-07-16",
+      "nome": "cinque per mille",
+      "annoSpettanza": 2024,
+      "centesimi": 218509
+    },
+    {
+      "data": "2024-07-17",
+      "nome": "FSC COMMA 449 D QUINQIES FUNZIONI SOCIALI SICILIA E SARDEGNA",
+      "annoSpettanza": 2024,
+      "centesimi": 30347617
+    },
+    {
+      "data": "2024-08-01",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2020,
+      "centesimi": 3250000
+    },
+    {
+      "data": "2024-09-03",
+      "nome": "CONTRIBUTO FORFETTARIO UNATANTUM PER RAFFORZAMENTO OFFERTA DI ASSISTENZA E ACCOGLIENZA",
+      "annoSpettanza": 2024,
+      "centesimi": 732325
+    },
+    {
+      "data": "2024-09-13",
+      "nome": "CONTRIBUTI PER INIZIATIVE LEGALITA E PER LA TUTELA DEGLI AMM VIITIME DI ATTI INTIMIDATORI",
+      "annoSpettanza": 2024,
+      "centesimi": 1240926
+    },
+    {
+      "data": "2024-10-14",
+      "nome": "CONTRIBUTO MOBILITA DEL PERSONALE",
+      "annoSpettanza": 2024,
+      "centesimi": 841954
+    },
+    {
+      "data": "2024-10-28",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2024,
+      "centesimi": 186242935
+    },
+    {
+      "data": "2024-10-29",
+      "nome": "ASSEGNAZIONE RISORSE ARTICOLO 1 COMMA 508 L 213 DEL 2023",
+      "annoSpettanza": 2024,
+      "centesimi": 795191
+    },
+    {
+      "data": "2024-11-06",
+      "nome": "RESTITUZIONE RIDUZIONE AGES",
+      "annoSpettanza": 2024,
+      "centesimi": 787111
+    },
+    {
+      "data": "2024-12-19",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2021,
+      "centesimi": 6000000
+    },
+    {
+      "data": "2024-12-19",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2022,
+      "centesimi": 6500000
+    },
+    {
+      "data": "2024-12-19",
+      "nome": "MINORI INTROITI ADDIZIONALE IRPEF",
+      "annoSpettanza": 2024,
+      "centesimi": 4704859
+    },
+    {
+      "data": "2024-12-19",
+      "nome": "MINORI INTROITI ADDIZIONALE IRPEF (CEDOLARE SECCA)",
+      "annoSpettanza": 2024,
+      "centesimi": 2211810
+    },
+    {
+      "data": "2025-02-11",
+      "nome": "CONTRIBUTO AI COMUNI PER INVESTIMENTI IN PROGETTI DI RIGENERAZIONE URBANA",
+      "annoSpettanza": 2022,
+      "centesimi": 155635138
+    },
+    {
+      "data": "2025-02-11",
+      "nome": "PIANI URBANI INTEGRATI FONDO NAZIONALE",
+      "annoSpettanza": 2022,
+      "centesimi": 89826843
+    },
+    {
+      "data": "2025-03-10",
+      "nome": "ANTICIPO DI RISORSE ART 3 C 1 E 2 DL 78 DEL 2015",
+      "annoSpettanza": 2025,
+      "centesimi": 77148810
+    },
+    {
+      "data": "2025-03-11",
+      "nome": "PIANO NAZIONALE DEGLI INVESTIMENTI PROGRAMMA PIANI URBANI INTEGRATI",
+      "annoSpettanza": 2022,
+      "centesimi": 21607628
+    },
+    {
+      "data": "2025-04-01",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2021,
+      "centesimi": 2250000
+    },
+    {
+      "data": "2025-10-14",
+      "nome": "RIMBORSO SPESE ELETTORALI",
+      "annoSpettanza": 2025,
+      "centesimi": 9066836
+    },
+    {
+      "data": "2025-11-10",
+      "nome": "RIMBORSO SPESE CARTOLINE AVVISO ELETTORI ESTERO",
+      "annoSpettanza": 2024,
+      "centesimi": 499105
+    },
+    {
+      "data": "2025-12-12",
+      "nome": "RIMBORSO SPESE ELETTORALI 2024",
+      "annoSpettanza": 2024,
+      "centesimi": 1461381
+    },
+    {
+      "data": "2026-02-25",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2025,
+      "centesimi": 579199517
+    },
+    {
+      "data": "2026-02-26",
+      "nome": "ANTICIPO DI RISORSE ART 3 C 1 E 2 DL 78 DEL 2015",
+      "annoSpettanza": 2026,
+      "centesimi": 77148810
+    },
+    {
+      "data": "2026-03-03",
+      "nome": "FINANZIAMENTO E SVILUPPO DEI SERVIZI SOCIALE",
+      "annoSpettanza": 2025,
+      "centesimi": 34393966
+    },
+    {
+      "data": "2026-03-03",
+      "nome": "RISORSE DESTINATE ALL INCREMENTO DEI POSTI NEGLI ASILI NIDO",
+      "annoSpettanza": 2025,
+      "centesimi": 19937122
+    },
+    {
+      "data": "2026-03-16",
+      "nome": "MINORI INTROITI ADDIZIONALE IRPEF",
+      "annoSpettanza": 2025,
+      "centesimi": 5056817
+    },
+    {
+      "data": "2026-03-16",
+      "nome": "MINORI INTROITI ADDIZIONALE IRPEF (CEDOLARE SECCA)",
+      "annoSpettanza": 2025,
+      "centesimi": 2203000
+    },
+    {
+      "data": "2026-03-18",
+      "nome": "CONTRIBUTO MANUTENZIONE STRAORDINARIA STRADE MARCIAPIEDI E ARREDO URBANO",
+      "annoSpettanza": 2022,
+      "centesimi": 2500000
+    },
+    {
+      "data": "2026-03-25",
+      "nome": "CONTRIBUTO PER INTERVENTO SUI COMUNI",
+      "annoSpettanza": 2025,
+      "centesimi": 21299523
+    },
+    {
+      "data": "2026-04-09",
+      "nome": "CONTRIBUTO MESSA IN SICUREZZA DEGLI EDIFICI DEL TERRITORIO",
+      "annoSpettanza": 2020,
+      "centesimi": 33480000
+    },
+    {
+      "data": "2026-04-10",
+      "nome": "MESSA IN SICUREZZA ART.1 CO. 139 L 145 2018 PNRR 2021 E SEGUENTI",
+      "annoSpettanza": 2021,
+      "centesimi": 42938751
+    },
+    {
+      "data": "2026-04-13",
+      "nome": "MESSA IN SICUREZZA ART.1 CO. 139 L 145 2018 PNRR 2021 E SEGUENTI",
+      "annoSpettanza": 2022,
+      "centesimi": 11383392
+    },
+    {
+      "data": "2026-04-15",
+      "nome": "ASSEGNAZIONE RISORSE ARTICOLO 1 COMMA 508 L 213 DEL 2023",
+      "annoSpettanza": 2025,
+      "centesimi": 795191
+    },
+    {
+      "data": "2026-04-20",
+      "nome": "FINANZIAMENTO E SVILUPPO DEI SERVIZI SOCIALE",
+      "annoSpettanza": 2026,
+      "centesimi": 38946109
+    },
+    {
+      "data": "2026-04-20",
+      "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+      "annoSpettanza": 2026,
+      "centesimi": 7277466
+    },
+    {
+      "data": "2026-04-21",
+      "nome": "ESENZIONE DELLA TASI PER GLI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI",
+      "annoSpettanza": 2025,
+      "centesimi": 488113
+    },
+    {
+      "data": "2026-04-21",
+      "nome": "TRASF COMP IMU IMMOBILI AD USO PRODUTTIVO",
+      "annoSpettanza": 2026,
+      "centesimi": 8135270
+    },
+    {
+      "data": "2026-04-22",
+      "nome": "CONTRIBUTO MOBILITA DEL PERSONALE",
+      "annoSpettanza": 2025,
+      "centesimi": 1683908
+    },
+    {
+      "data": "2026-04-23",
+      "nome": "CONTRIBUTO ART 3 DL 102 2013",
+      "annoSpettanza": 2026,
+      "centesimi": 3033250
+    },
+    {
+      "data": "2026-04-24",
+      "nome": "CONTRIBUTO ART 1 CO 711 L 147 2013",
+      "annoSpettanza": 2026,
+      "centesimi": 917841
+    },
+    {
+      "data": "2026-05-05",
+      "nome": "CONTRIBUTO PER INTERVENTO SUI COMUNI",
+      "annoSpettanza": 2026,
+      "centesimi": 21299523
+    },
+    {
+      "data": "2026-05-11",
+      "nome": "FONDO DI SOLIDARIETA",
+      "annoSpettanza": 2026,
+      "centesimi": 583771047
+    },
+    {
+      "data": "2026-05-22",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2023,
+      "centesimi": 6500000
+    },
+    {
+      "data": "2026-05-22",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2024,
+      "centesimi": 13000000
+    },
+    {
+      "data": "2026-05-25",
+      "nome": "CONTRIBUTO ART 3 DL 102 2013",
+      "annoSpettanza": 2025,
+      "centesimi": 3033250
+    },
+    {
+      "data": "2026-05-26",
+      "nome": "CONTRIBUTO PER INVESTIMENTI OPERE PUBBLICHE ART 1 COMMA 29 LEGGE 160 DEL 2019",
+      "annoSpettanza": 2020,
+      "centesimi": 3250000
+    },
+    {
+      "data": "2026-06-03",
+      "nome": "CONTRIBUTO ART 1 CO 711 L 147 2013",
+      "annoSpettanza": 2025,
+      "centesimi": 917841
+    },
+    {
+      "data": "2026-06-03",
+      "nome": "RISTORO IMU AGRICOLA ARTICOLO 3 COMMA 5 DPCM 10 MARZO 2017",
+      "annoSpettanza": 2025,
+      "centesimi": 7277466
+    },
+    {
+      "data": "2026-06-03",
+      "nome": "TRASF COMP IMU IMMOBILI AD USO PRODUTTIVO",
+      "annoSpettanza": 2025,
+      "centesimi": 8135270
+    },
+    {
+      "data": "2026-06-04",
+      "nome": "ESENZIONE DELLA TASI PER GLI IMMOBILI COSTRUITI E DESTINATI ALLA VENDITA NON LOCATI",
+      "annoSpettanza": 2026,
+      "centesimi": 488113
+    },
+    {
+      "data": "2026-06-04",
+      "nome": "RISORSE DESTINATE ALL INCREMENTO DEI POSTI NEGLI ASILI NIDO",
+      "annoSpettanza": 2026,
+      "centesimi": 33739456
+    },
+    {
+      "data": "2026-06-08",
+      "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO",
+      "annoSpettanza": 2025,
+      "centesimi": 1411168
+    },
+    {
+      "data": "2026-06-17",
+      "nome": "CINQUE PER MILLE GETTITO IRPEF",
+      "annoSpettanza": 2025,
+      "centesimi": 308270
+    },
+    {
+      "data": "2026-06-22",
+      "nome": "CONTRIBUTO RISTORO TASI FIN PIANI DI SICUREZZA",
+      "annoSpettanza": 2026,
+      "centesimi": 36790086
+    },
+    {
+      "data": "2026-06-24",
+      "nome": "MESSA IN SICUREZZA ART.1 CO. 139 L 145 2018 PNRR 2021 E SEGUENTI",
+      "annoSpettanza": 2021,
+      "centesimi": 30104161
+    },
+    {
+      "data": "2026-07-17",
+      "nome": "ESENZIONE IMU IMMOBILIARI POSSEDUTE DA RESIDENTI ALL ESTERO",
+      "annoSpettanza": 2026,
+      "centesimi": 1411168
+    },
+    {
+      "data": "2026-07-20",
+      "nome": "RISORSE DESTINATE AL POTENZIAMENTO DEL SERVIZIO TRASPORTO ALUNNI CON DISABILITA",
+      "annoSpettanza": 2026,
+      "centesimi": 876732
+    },
+    {
+      "data": "2026-09-21",
+      "nome": "RIMBORSO SPESE ELETTORALI",
+      "annoSpettanza": 2026,
+      "centesimi": 8740491
+    },
+    {
+      "data": "2026-10-01",
+      "nome": "MESSA IN SICUREZZA ART.1 CO. 139 L 145 2018 PNRR 2021 E SEGUENTI",
+      "annoSpettanza": 2021,
+      "centesimi": 10351978
+    },
+    {
+      "data": "2026-11-12",
+      "nome": "CONTRIBUTO RISTORO TASI FIN PIANI DI SICUREZZA",
+      "annoSpettanza": 2025,
+      "centesimi": 36790086
+    },
+    {
+      "data": "2026-11-16",
+      "nome": "CONTRIBUTO AI COMUNI PER INVESTIMENTI IN PROGETTI DI RIGENERAZIONE URBANA",
+      "annoSpettanza": 2022,
+      "centesimi": 109386747
+    },
+    {
+      "data": "2026-12-16",
+      "nome": "RESTITUZIONE RIDUZIONE AGES",
+      "annoSpettanza": 2025,
+      "centesimi": 396660
+    },
+    {
+      "data": "2026-12-21",
+      "nome": "CONTRIBUTO MOBILITA DEL PERSONALE",
+      "annoSpettanza": 2026,
+      "centesimi": 1683908
+    }
+  ],
+  "multe": [
+    {
+      "anno": 2021,
+      "presentata": "2022-10-03",
+      "documento": 128350,
+      "altreViolazioniCentesimi": 12520800,
+      "velocitaCentesimi": 0,
+      "totaleCentesimi": 12520800,
+      "rendicontoApprovato": false,
+      "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/128350"
+    },
+    {
+      "anno": 2022,
+      "presentata": "2023-06-03",
+      "documento": 152997,
+      "altreViolazioniCentesimi": 79478500,
+      "velocitaCentesimi": 0,
+      "totaleCentesimi": 79478500,
+      "rendicontoApprovato": false,
+      "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/152997"
+    },
+    {
+      "anno": 2023,
+      "presentata": "2024-06-04",
+      "documento": 183895,
+      "altreViolazioniCentesimi": 104654380,
+      "velocitaCentesimi": 0,
+      "totaleCentesimi": 104654380,
+      "rendicontoApprovato": false,
+      "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/183895"
+    },
+    {
+      "anno": 2024,
+      "presentata": "2025-05-29",
+      "documento": 213921,
+      "altreViolazioniCentesimi": 78909909,
+      "velocitaCentesimi": 0,
+      "totaleCentesimi": 78909909,
+      "rendicontoApprovato": false,
+      "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/213921"
+    },
+    {
+      "anno": 2025,
+      "presentata": "2026-05-29",
+      "documento": 243024,
+      "altreViolazioniCentesimi": 13474599,
+      "velocitaCentesimi": 3582300,
+      "totaleCentesimi": 17056899,
+      "rendicontoApprovato": false,
+      "url": "https://finanzalocale.interno.gov.it/apps/floc.php/violazioniCdS/downloadpdf/243024"
+    }
+  ],
+  "generato": "2026-12-27T17:43:11Z"
+}

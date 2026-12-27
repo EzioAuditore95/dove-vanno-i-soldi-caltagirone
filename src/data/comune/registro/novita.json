@@ -4,6 +4,16 @@
   "spiegazione": "Registro settimanale dei cambiamenti nei dati del sito, generato dal confronto con la versione precedente.",
   "voci": [
     {
+      "data": "2026-12-27",
+      "cambiamenti": [
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Soldi dallo Stato al Comune e multe stradali dichiarate (Importi assegnati 2023-2026; pagamenti fino al 21/12/2026; multe 2021-2025).",
+          "link": "/dati"
+        }
+      ]
+    },
+    {
       "data": "2026-12-26",
       "cambiamenti": [
         {

@@ -28,6 +28,7 @@ entrate = carica("estrai-siope-entrate")
 rifiuti = carica("estrai-rifiuti")
 coesione = carica("estrai-opencoesione")
 pagamenti = carica("estrai-pagamenti")
+trasferimenti = carica("estrai-trasferimenti")
 anac = carica("estrai-appalti-anac")
 amm = carica("estrai-amministratori")
 inc = carica("estrai-incarichi")
@@ -380,6 +381,71 @@ class TestIncarichi(unittest.TestCase):
     def test_tipo(self):
         righe, _ = inc.leggi_comune(self.TESTO)
         self.assertEqual([r["tipo"] for r in righe], ["PNRR e fondi europei", "Commissioni di concorso", "Altri incarichi"])
+
+
+class Trasferimenti(unittest.TestCase):
+    """Pagine della finanza locale del Ministero dell'Interno e relazioni sulle multe."""
+
+    def test_importi(self):
+        self.assertEqual(trasferimenti.centesimi("6.000.378,70"), 600037870)
+        self.assertEqual(trasferimenti.centesimi("-3.915,34"), -391534)
+        self.assertEqual(trasferimenti.centesimi("0"), 0)
+        self.assertEqual(trasferimenti.centesimi("35,5"), 3550)
+        for sbagliato in ("", "n.d.", "1,234.56"):
+            with self.assertRaises(ValueError):
+                trasferimenti.centesimi(sbagliato)
+
+    def _spettanze(self, totale):
+        voce = '<tr><td><a href="/x/cod_spett_sup/{}">{}</a></td><td>{}</td></tr>'
+        return (
+            '<table><tr><td>menu</td><td>9,99</td></tr></table><div id="center"><table><tr><th>Attribuzioni</th><th>Importo</th></tr>'
+            + voce.format("003691", "FONDO DI SOLIDARIETA", "1.000,00")
+            + voce.format("003730", "SOMME DA RECUPERARE", "-100,50")
+            + f"<tr><td>TOTALE GENERALE ATTRIBUZIONI</td><td>{totale}</td></tr></table></div>"
+        )
+
+    def test_spettanze(self):
+        s = trasferimenti.leggi_spettanze(self._spettanze("899,50"))
+        self.assertEqual(s["totaleCentesimi"], 89950)
+        self.assertEqual([(v["codice"], v["centesimi"]) for v in s["voci"]], [("003691", 100000), ("003730", -10050)])
+        with self.assertRaises(ValueError):  # voci che non tornano con il totale
+            trasferimenti.leggi_spettanze(self._spettanze("900,00"))
+        with self.assertRaises(ValueError):  # pagina di errore
+            trasferimenti.leggi_spettanze("<div id='center'>dati errati, riavviare la ricerca</div>")
+        self.assertIsNone(trasferimenti.leggi_spettanze("Spettanza non determinata per questa tipologia ente per l'anno: 2027"))
+
+    def test_pagamenti(self):
+        testo = (
+            '<div id="center"><table><tr><th>Descrizione Pagamento</th><th>Anno Spettanza</th><th>Importo</th><th>Data Pagam.</th></tr>'
+            "<tr><td><a>FONDO DI SOLIDARIETA</a></td><td>2025</td><td>5.791.995,17</td><td>25-02-2026</td></tr></table>"
+        )
+        self.assertEqual(trasferimenti.leggi_pagamenti(testo), [{"data": "2026-02-25", "nome": "FONDO DI SOLIDARIETA", "annoSpettanza": 2025, "centesimi": 579199517}])
+        self.assertEqual(trasferimenti.leggi_pagamenti("Non esistono pagamenti per l'anno: 2027"), [])
+        with self.assertRaises(ValueError):
+            trasferimenti.leggi_pagamenti("<html>manutenzione</html>")
+
+    def test_elenco_multe_tiene_l_ultima_relazione(self):
+        riga = "<tr><td>Relazione prodotta in data <strong>{}</strong> relativa a proventi dell'anno <strong>{}</strong></td><td><input onclick=\"downloadpdf({})\"></td></tr>"
+        testo = riga.format("30/05/2026", 2025, 12) + riga.format("29/05/2026", 2025, 11) + riga.format("29/05/2025", 2024, 5)
+        self.assertEqual([(r["anno"], r["documento"], r["presentata"]) for r in trasferimenti.leggi_elenco_multe(testo)], [(2024, 5, "2025-05-29"), (2025, 12, "2026-05-30")])
+
+    def test_relazione_multe(self):
+        testo = (
+            "- i dati contenuti si intendono da rendiconto approvato:   NO\nQUADRO 1\nA) Proventi complessivi delle sanzioni\n€ 134.745,99\n"
+            "B) Proventi complessivi\n€ 35.823,00\nC) 50% del totale\n€ 0,00\nD) 50% del totale\n€ 0,00\n"
+            "TOTALE PROVENTI VIOLAZIONI AL CODICE DELLA STRADA € {}\nQuadro 2"
+        )
+        r = trasferimenti.leggi_relazione_multe(testo.format("170.568,99"))
+        self.assertEqual((r["altreViolazioniCentesimi"], r["velocitaCentesimi"], r["totaleCentesimi"], r["rendicontoApprovato"]), (13474599, 3582300, 17056899, False))
+        with self.assertRaises(ValueError):
+            trasferimenti.leggi_relazione_multe(testo.format("170.000,00"))
+
+    def test_trova_ente(self):
+        enti = [{"id": "5190210330", "nome": "PATERNO' (CT)"}, {"id": "1010020010", "nome": "ENNA (XX)"}, {"id": "5190280090", "nome": "ENNA (EN)"}]
+        self.assertEqual(trasferimenti.trova_ente(enti, "Paternò", "19")["id"], "5190210330")
+        self.assertEqual(trasferimenti.trova_ente(enti, "Enna", "19")["id"], "5190280090")
+        with self.assertRaises(ValueError):
+            trasferimenti.trova_ente(enti, "Gela", "19")
 
 
 if __name__ == "__main__":

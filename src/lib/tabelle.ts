@@ -35,6 +35,21 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       righe: d.anni.flatMap((y: J) => [...righe(y, y.citta, "città"), ...y.confronto.flatMap((c: J) => righe(y, c, "confronto"))]),
     };
   },
+  trasferimenti: (d) => ({
+    // Una riga per ogni importo assegnato, versamento e relazione sulle multe: le colonne che non c'entrano restano vuote.
+    colonne: ["tipo", "ente", "nome", "anno", "data", "voce", "dettaglio", "importo (€)"],
+    righe: [
+      ...d.anni.flatMap((y: J) => [
+        ...y.citta.voci.flatMap((v: J) => v.dettaglio.map((x: J) => ["assegnato", "città", y.citta.nome, y.anno, null, v.nome, x.nome, euroCsv(x.centesimi)])),
+        ...y.confronto.map((c: J) => ["assegnato, totale", "confronto", c.nome, y.anno, null, null, null, euroCsv(c.totaleCentesimi)]),
+      ]),
+      ...d.pagamenti.map((p: J) => ["pagato", "città", d.anni[0].citta.nome, p.annoSpettanza, p.data, p.nome, null, euroCsv(p.centesimi)]),
+      ...d.multe.flatMap((m: J) => [
+        ["multe dichiarate", "città", d.anni[0].citta.nome, m.anno, m.presentata, "eccesso di velocità", null, euroCsv(m.velocitaCentesimi)],
+        ["multe dichiarate", "città", d.anni[0].citta.nome, m.anno, m.presentata, "altre violazioni", null, euroCsv(m.altreViolazioniCentesimi)],
+      ]),
+    ],
+  }),
   rendiconti: (d) => {
     // Una riga per ogni voce riscossa e per ogni programma di spesa: le colonne che non c'entrano restano vuote.
     const quote = (y: J, r: J, ambito: string, nome: string, istat: string | null): Cella[][] =>
