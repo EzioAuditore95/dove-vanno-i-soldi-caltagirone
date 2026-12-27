@@ -13,6 +13,9 @@ import rifiutiJson from "@/data/comune/rifiuti.json";
 import rendicontiJson from "@/data/comune/rendiconti.json";
 import sedeAppaltiJson from "@/data/comune/sede-appalti.json";
 import etaJson from "@/data/comune/eta.json";
+import trasferimentiJson from "@/data/comune/trasferimenti.json";
+import type { RegistroDecreti, Trasferimenti } from "./trasferimenti";
+import decretiRegioneJson from "@/data/comune/registro/decreti-regione.json";
 import type { Rendiconti } from "./rendiconti-bdap";
 import mappaJson from "@/data/comune/mappa.json";
 import confiniJson from "@/data/grezzi/confini-regione.json";
@@ -348,6 +351,11 @@ export const eta = etaJson as unknown as Dataset & {
 export const mappa = mappaJson as unknown as Dataset & { indicatori: Indicatore[]; comuni: ComuneMappa[] };
 export const confiniRegione: Confini = { larghezza: confiniJson.larghezza, altezza: confiniJson.altezza, riquadri: confiniJson.riquadri, province: confiniJson.province, comuni: confiniJson.comuni };
 
+// ------------------------------------------------------------------ Soldi dallo Stato e dalla Regione
+export const trasferimenti = trasferimentiJson as unknown as Dataset & Trasferimenti;
+/** Decreti della Regione che assegnano soldi al Comune, letti a mano. */
+export const decretiRegione = decretiRegioneJson as unknown as RegistroDecreti;
+
 // ------------------------------------------------------------------ Dissesto (curato a mano)
 export const dissesto = dissestoJson as unknown as Dataset & {
   curato: { aggiornato: string; prossimoControllo: string };
@@ -403,7 +411,7 @@ export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
 /** Proroghe, indennità, atti in regime di dissesto e transazioni, letti nel registro degli atti. */
 export const attiVerifica = attiVerificaJson as unknown as VerificaAtti;
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, mappa, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, trasferimenti, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, mappa, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */

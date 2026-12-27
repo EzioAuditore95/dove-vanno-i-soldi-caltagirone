@@ -16,6 +16,7 @@ import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE } from "@/lib/contro
 import { attiVerifica } from "@/lib/dati";
 import { appalti } from "@/lib/dati";
 import { rendiconto } from "@/lib/dati";
+import { trasferimenti } from "@/lib/dati";
 import { abitantiPerIstat, rendiconti } from "@/lib/dati";
 import { CHI_PAGA, CHI_VIENE_PAGATO, incassiPerControparte, pagamentiPerControparte, totaleFlussi, type Controparte } from "@/lib/flussi";
 import { FlussoSoldi } from "@/components/flusso-soldi";
@@ -1236,6 +1237,39 @@ function Sanzioni() {
         </table>
       </div>
       <p className="note">{s.spiegazione}</p>
+      <h3>Le multe stradali dichiarate al Ministero</h3>
+      <p className="note">
+        Ogni anno, entro il 31 maggio, il Comune dichiara al Ministero dell&apos;Interno i proventi delle multe stradali dell&apos;anno prima. Vengono dalla sua contabilità e possono
+        comprendere multe <Spiega id="accertato">accertate</Spiega> ma non ancora pagate: per questo non coincidono con gli incassi della tabella sopra.
+      </p>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Anno delle multe</th>
+              <th scope="col" className="n">Eccesso di velocità</th>
+              <th scope="col" className="n">Altre violazioni</th>
+              <th scope="col" className="n">Totale dichiarato</th>
+              <th scope="col">Relazione</th>
+            </tr>
+          </thead>
+          <tbody>
+            {trasferimenti.multe.map((m) => (
+              <tr key={m.anno}>
+                <td>{m.anno}</td>
+                <td className="n">{euro(m.velocitaCentesimi / 100)}</td>
+                <td className="n">{euro(m.altreViolazioniCentesimi / 100)}</td>
+                <td className="n">{euro(m.totaleCentesimi / 100)}</td>
+                <td>
+                  <a href={m.url}>PDF</a> del {data(m.presentata)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Fonte dataset={trasferimenti} avvertenze={false} />
+      <h3>Gli atti sulle multe per velocità</h3>
       <ul>
         {s.atti.map((a) => (
           <li key={a.numero + a.data}>

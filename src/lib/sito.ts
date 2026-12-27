@@ -21,6 +21,7 @@ export const PAGINE = [
   "/",
   "/comune",
   "/cosa-non-va",
+  "/trasferimenti",
   "/pnrr",
   "/fondi-europei",
   "/appalti",

@@ -4,6 +4,23 @@
   "spiegazione": "Pagine, sezioni, funzioni e correzioni del sito, scritte a mano a ogni modifica che i visitatori possono notare.",
   "voci": [
     {
+      "data": "2026-12-27",
+      "novita": [
+        {
+          "testo": "Nuova pagina «Soldi dallo Stato e dalla Regione»: quanto è assegnato, per cosa, quando arriva e il confronto con i Comuni simili.",
+          "link": "/trasferimenti"
+        },
+        {
+          "testo": "I decreti della Regione del 2026 che assegnano soldi al Comune, letti uno per uno.",
+          "link": "/trasferimenti#regione"
+        },
+        {
+          "testo": "Le multe stradali che il Comune dichiara ogni anno al Ministero dell'Interno.",
+          "link": "/comune#sanzioni"
+        }
+      ]
+    },
+    {
       "data": "2026-12-26",
       "novita": [
         {

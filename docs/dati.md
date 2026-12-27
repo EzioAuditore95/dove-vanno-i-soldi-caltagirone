@@ -21,6 +21,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 | `npm run dati:entrate` | Incassi per voce (IMU, TARI, addizionale IRPEF, trasferimenti) | SIOPE open data |
 | `npm run dati:rifiuti` | Raccolta differenziata e costi del servizio rifiuti | ISPRA, Catasto rifiuti |
 | `npm run dati:rendiconti` | Quota incassata di IMU, TARI e multe e spesa per missione, dai rendiconti degli ultimi tre anni. Di ogni archivio annuale (350 MB) legge solo i due file che servono, e solo se sono cambiati | MEF-RGS, OpenBDAP |
+| `npm run dati:trasferimenti` | Soldi assegnati e versati dallo Stato (dal 2023, con il totale dei Comuni di confronto) e proventi delle multe stradali dichiarati dal Comune, letti dai PDF delle relazioni | Ministero dell'Interno, finanza locale |
 | `npm run dati:mappa` | Sede legale delle imprese che vincono gli appalti, età della popolazione e pagina `/mappa` (indicatori e confini di tutti i Comuni della regione), dai file della mappa nazionale dei Comuni (circa 3 MB) | DoveVannoINostriSoldi, da ANAC, Consip e ISTAT |
 | `npm run dati:coesione` | Progetti dei fondi di coesione localizzati in città | OpenCoesione (file della Sicilia) |
 | `npm run dati:amministratori` | Amministratori in carica dall'Anagrafe del Ministero dell'Interno (file nazionale di circa 30 MB): tiene solo nome, carica, liste e date, non dati anagrafici | Ministero dell'Interno (DAIT) |
@@ -32,7 +33,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 
 Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository originale oppure impronta SHA-256 del file scaricato) e viene riscritto solo se i dati cambiano.
 
-Quando OpenCoesione, ISPRA, la Ragioneria, OpenBDAP o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
+Quando OpenCoesione, ISPRA, la Ragioneria, il Ministero dell'Interno, OpenBDAP o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
 
 ## Aliquote e tariffe del calcolatore
 
@@ -63,6 +64,10 @@ Le sezioni `/comune#rendiconto`, `/comune#riscossione`, `/comune#partecipate` e 
 ### Proroghe, indennità, dissesto e transazioni
 
 Le sezioni `/appalti#proroga-<servizio>`, `/amministratori#indennita`, `/trasparenza#dissesto` e `/trasparenza#transazioni` e il punto sui servizi tirati avanti con proroghe vengono da `src/data/comune/registro/atti-verifica.json`, compilato a mano dal registro degli atti degli organi politici: proroghe di un servizio (con l'espressione per trovarne i CIG in ANAC), atti sulle indennità, conteggio degli atti che citano l'art. 250, comma 2 del TUEL e transazioni con il solo tipo di controparte. I punti sulle indennità e sull'energia elettrica confrontano due voci SIOPE del quinto livello con i Comuni di confronto: `scripts/estrai-siope-voci.py` le scrive in `vociConfronto` (elenco `VOCI_CONFRONTO`). I punti sui fondi di coesione in scadenza e sui vecchi cicli ancora aperti usano le regole di `src/lib/coesione.ts`. Le sezioni `/comune#sanzioni`, `/comune#entrate-sparite` e `/comune#voci-confrontate` e i punti su multe, entrate sparite e recupero dell'evasione usano `src/lib/controlli-entrate.ts`: `scripts/estrai-siope-entrate.py` scrive per ogni Comune le voci di `VOCI_CONFRONTO` (multe, canone unico, IMU e TARI dopo i controlli) in `vociConfronto`. Il punto sui tributi in calo guarda ai tributi propri, senza il fondo perequativo dello Stato.
+
+### Decreti della Regione
+
+La sezione `/trasferimenti#regione` viene da `src/data/comune/registro/decreti-regione.json`, compilato a mano dai decreti del Dipartimento regionale delle autonomie locali in cui compare il Comune: importo, a che cosa serve, se il pagamento è stato disposto, link al PDF. L'elenco dei decreti è su [regione.sicilia.it](https://www.regione.sicilia.it/istituzioni/servizi-informativi/decreti-e-direttive); alcuni PDF non hanno testo leggibile e vanno guardati. Il campo `prossimoControllo` fa aprire un promemoria quando scade.
 
 ### Incarichi di consulenza
 

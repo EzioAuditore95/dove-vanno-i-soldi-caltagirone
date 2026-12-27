@@ -1,0 +1,115 @@
+{
+  "titolo": "Decreti della Regione che assegnano soldi al Comune",
+  "anno": 2026,
+  "verificatoIl": "2026-12-27",
+  "prossimoControllo": "2027-02-28",
+  "fonte": {
+    "nome": "Regione Siciliana, Dipartimento delle autonomie locali, decreti e direttive",
+    "url": "https://www.regione.sicilia.it/istituzioni/servizi-informativi/decreti-e-direttive"
+  },
+  "nota": "Decreti del 2026 del Dipartimento regionale delle autonomie locali in cui compare il Comune, letti uno per uno nei PDF originali. L'elenco può non essere completo e non comprende gli altri dipartimenti della Regione (per esempio famiglia, istruzione, infrastrutture). Sono somme assegnate: quando arrivano in cassa si vedono negli incassi SIOPE.",
+  "decreti": [
+    {
+      "id": "personale-ex-precario",
+      "titolo": "Stipendi del personale ex precario stabilizzato",
+      "spiegazione": "Contributo per i dipendenti che prima erano precari pagati dalla Regione, assunti stabilmente dal Comune.",
+      "tipo": "corrente",
+      "centesimi": 210178008,
+      "stato": "Si versa a rate ogni tre mesi",
+      "atti": [
+        { "nome": "D.A. 313", "data": "2026-06-11", "url": "https://www.regione.sicilia.it/system/files/2026-06/Allegato%20al%20D.A.%20n.%20313%20del%2011.06.2026_0.pdf" },
+        { "nome": "D.R.S. 461", "data": "2026-07-30", "url": "https://www.regione.sicilia.it/system/files/2026-07/D.R.S.%20n.%20461%20del%2030.07.2026%20con%20allegato.pdf" }
+      ]
+    },
+    {
+      "id": "alluvioni-dissesto",
+      "titolo": "Comuni in dissesto colpiti da alluvioni",
+      "spiegazione": "Fondo di 3,5 milioni diviso in parti uguali fra i tre Comuni in dissesto con più di una calamità da alluvione riconosciuta fra il 2016 e il 2025.",
+      "tipo": "corrente",
+      "centesimi": 116666667,
+      "stato": "Pagamento disposto",
+      "atti": [
+        { "nome": "D.A. 573", "data": "2026-10-22", "url": "https://www.regione.sicilia.it/system/files/2026-10/D.A.%20573%20del%2022.10.2026.pdf" },
+        { "nome": "D.D.G. 602", "data": "2026-10-30", "url": "https://www.regione.sicilia.it/system/files/2026-10/D.D.G.%20n.%20602%20del%2030.10.2026.pdf" }
+      ]
+    },
+    {
+      "id": "parte-corrente",
+      "titolo": "Contributo ordinario per le spese di ogni giorno",
+      "spiegazione": "La quota del Comune nel riparto fra tutti i Comuni siciliani. Il riparto è provvisorio.",
+      "tipo": "corrente",
+      "centesimi": 97823235,
+      "stato": "Pagati i primi tre trimestri: 733.674,26 €",
+      "atti": [
+        { "nome": "D.A. 137", "data": "2026-03-27", "url": "https://www.regione.sicilia.it/system/files/2026-03/D.A.%20n.%20137%20del%2027.03.2026.pdf" },
+        { "nome": "D.D.G. 146, mandati", "data": "2026-04-07", "url": "https://www.regione.sicilia.it/system/files/2026-04/Mandati%201%5E%202%5E%20e%203%5E%20trim.%202026%20D.D.G.%20n.%20146%202026.pdf" }
+      ]
+    },
+    {
+      "id": "investimenti",
+      "titolo": "Fondo investimenti",
+      "spiegazione": "La quota del Comune nel fondo di 115 milioni per gli investimenti dei Comuni siciliani.",
+      "tipo": "investimenti",
+      "centesimi": 70740403,
+      "stato": "Pagamento disposto",
+      "atti": [{ "nome": "D.A. 156", "data": "2026-04-08", "url": "https://www.regione.sicilia.it/system/files/2026-04/D.A.%20n.%20156%20del%2008.04.2026_0.pdf" }]
+    },
+    {
+      "id": "territorio-vasto",
+      "titolo": "Comuni con un territorio molto esteso",
+      "spiegazione": "Fondo di 2,5 milioni per i Comuni con più di 250 km² di territorio. Va speso per riqualificare il territorio e per la manutenzione del patrimonio comunale.",
+      "tipo": "corrente",
+      "centesimi": 34480904,
+      "stato": "Pagamento disposto",
+      "atti": [
+        { "nome": "D.A. 333", "data": "2026-06-17", "url": "https://www.regione.sicilia.it/system/files/2026-06/D.A.%20n.%20333%20del%2017.06.2026%20con%20Tabella.pdf" },
+        { "nome": "D.D.G. 352", "data": "2026-06-23", "url": "https://www.regione.sicilia.it/system/files/2026-06/D.D.G.%20n.%20352%20del%2023.06.2026.pdf" }
+      ]
+    },
+    {
+      "id": "ore-ex-precari",
+      "titolo": "Più ore di lavoro per il personale ex precario",
+      "spiegazione": "Contributo per aumentare le ore dei contratti, a partire da chi ne ha meno.",
+      "tipo": "corrente",
+      "centesimi": 12672261,
+      "stato": "Assegnato",
+      "atti": [{ "nome": "D.A. 108", "data": "2026-03-11", "url": "https://www.regione.sicilia.it/system/files/2026-03/D.A.%20n.%20108%20del%2011.03.2026.pdf" }]
+    },
+    {
+      "id": "integrazione-parte-corrente",
+      "titolo": "Aggiunta al contributo ordinario",
+      "spiegazione": "Altri 20 milioni per tutti i Comuni siciliani, decisi a novembre.",
+      "tipo": "corrente",
+      "centesimi": 11783592,
+      "stato": "Pagamento disposto",
+      "atti": [{ "nome": "D.D.G. 646", "data": "2026-11-19", "url": "https://www.regione.sicilia.it/system/files/2026-11/D.D.G.%20n.%20646%20del%2019.11.2026.pdf" }]
+    },
+    {
+      "id": "strade-industriali",
+      "titolo": "Strade delle zone industriali passate al Comune",
+      "spiegazione": "In proporzione ai chilometri di strade ricevuti dalla Regione: per il Comune 13,35 km.",
+      "tipo": "corrente",
+      "centesimi": 8186474,
+      "stato": "Da chiedere: il Comune deve presentare un piano di utilizzo",
+      "atti": [{ "nome": "D.A. 640", "data": "2026-11-18", "url": "https://www.regione.sicilia.it/system/files/2026-11/D.A.%20n.%20640%20del%2018.11.2026%20con%20Tabella.pdf" }]
+    },
+    {
+      "id": "canili",
+      "titolo": "Ricovero dei cani randagi",
+      "spiegazione": "In proporzione alla spesa del 2025, che il Comune ha dichiarato in 308.270,18 €.",
+      "tipo": "corrente",
+      "centesimi": 5054741,
+      "stato": "Assegnato",
+      "atti": [{ "nome": "D.A. 667", "data": "2026-11-30", "url": "https://www.regione.sicilia.it/system/files/2026-11/D.A.%20667%20del%2030.11.2026.pdf" }]
+    },
+    {
+      "id": "citta-che-legge",
+      "titolo": "Città che legge",
+      "spiegazione": "Contributo ai Comuni con la qualifica di «Città che legge».",
+      "tipo": "corrente",
+      "centesimi": 2180677,
+      "stato": "Assegnato",
+      "atti": [{ "nome": "D.A. 264", "data": "2026-05-27", "url": "https://www.regione.sicilia.it/system/files/2026-05/DA%20n.%20264_27.05.2026.pdf" }]
+    }
+  ]
+}

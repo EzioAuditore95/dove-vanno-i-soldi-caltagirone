@@ -31,6 +31,7 @@ const GRUPPI: readonly Gruppo[] = [
   {
     titolo: "Soldi da fuori",
     voci: [
+      ["/trasferimenti", "Stato e Regione"],
       ["/pnrr", "PNRR"],
       ["/fondi-europei", "Fondi europei"],
     ],

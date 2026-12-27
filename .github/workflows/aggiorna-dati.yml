@@ -74,6 +74,12 @@ jobs:
         continue-on-error: true
         run: python3 -I scripts/estrai-mappa-comuni.py mappa confini
 
+      # Soldi assegnati e versati dallo Stato e relazioni sulle multe: se non risponde restano i dati precedenti.
+      - name: Soldi dallo Stato dal Ministero dell'Interno
+        id: trasferimenti
+        continue-on-error: true
+        run: npm run dati:trasferimenti
+
       # Amministratori in carica dal Ministero dell'Interno: se non risponde restano i dati precedenti.
       - name: Amministratori dal Ministero dell'Interno
         id: amministratori
@@ -134,6 +140,7 @@ jobs:
           rifiuti=${{ steps.rifiuti.outcome }}
           pagamenti=${{ steps.pagamenti.outcome }}
           rendiconti=${{ steps.rendiconti.outcome }}
+          trasferimenti=${{ steps.trasferimenti.outcome }}
           sede=${{ steps.sede.outcome }}
           eta=${{ steps.eta.outcome }}
           mappa=${{ steps.mappa.outcome }}
@@ -172,6 +179,12 @@ jobs:
         run: |
           echo "::warning title=Amministratori::Amministratori non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:amministratori."
           echo "- Ministero dell'Interno (amministratori): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avviso se la finanza locale non ha risposto
+        if: steps.trasferimenti.outcome == 'failure'
+        run: |
+          echo "::warning title=Finanza locale::Soldi dallo Stato e multe non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:trasferimenti."
+          echo "- Ministero dell'Interno (soldi dallo Stato e multe): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Avviso se PerlaPA non ha risposto
         if: steps.perlapa.outcome == 'failure'
