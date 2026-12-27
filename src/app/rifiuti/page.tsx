@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { CITTA, mediana, rifiuti } from "@/lib/dati";
-import { euro, numero, percentuale } from "@/lib/format";
+import { CITTA, differenziata, mediana, rifiuti } from "@/lib/dati";
+import { annoInCorso, cumulato, quota } from "@/lib/differenziata";
+import { euro, nomeMese, numero, percentuale } from "@/lib/format";
 import { Spiega } from "@/components/spiega";
 
 const pc = (n: number | null) => (n === null ? numero(null) : percentuale(n, 1));
 
 export const metadata: Metadata = {
   title: "Rifiuti",
-  description: `Raccolta differenziata, rifiuti prodotti e costo del servizio per abitante a ${CITTA.nome}, a confronto con i Comuni simili (dati ISPRA).`,
+  description: `Raccolta differenziata, rifiuti prodotti e costo del servizio per abitante a ${CITTA.nome}, a confronto con i Comuni simili (dati ISPRA), e la differenziata mese per mese.`,
 };
 
 export default function RifiutiPage() {
@@ -23,6 +24,11 @@ export default function RifiutiPage() {
   const medRd = mediana(ultimo.confronto.map((e) => e.differenziataPercentuale ?? 0));
   const nome = (e: { nome: string }) => (e.nome === c.nome ? <strong>{e.nome}</strong> : e.nome);
   const voci = Object.entries(rifiuti.vociCosto);
+  // Dati mensili della società d'ambito: solo se vanno oltre l'ultimo anno di ISPRA.
+  const mesi = differenziata && differenziata.anni.at(-1)!.anno > ultimo.anno ? annoInCorso(differenziata) : null;
+  const periodo = mesi ? (mesi.finoA === 1 ? `a ${nomeMese(1)}` : `da ${nomeMese(1)} a ${nomeMese(mesi.finoA)}`) : "";
+  const tonnellate = (kg: number) => numero(Math.round(kg / 1000));
+  const ispraStessoAnno = mesi && rifiuti.anni.find((a) => a.anno === mesi.prima.anno);
 
   return (
     <div className="wrap">
@@ -33,6 +39,12 @@ export default function RifiutiPage() {
           Nel {ultimo.anno} a {CITTA.nome} la <Spiega id="raccolta-differenziata">raccolta differenziata</Spiega> è stata del <strong>{pc(c.differenziataPercentuale)}</strong>
           {(c.differenziataPercentuale ?? 0) >= obiettivo ? ", sopra" : ", sotto"} l&apos;obiettivo di legge del {obiettivo}%. Il servizio
           è costato {euro(c.costoAbitante)} per abitante: è la cifra che famiglie e imprese pagano, divisa tra loro, con la <Spiega id="tari">TARI</Spiega>.
+          {mesi && (
+            <>
+              {" "}
+              Nel {mesi.ultimo.anno}, {periodo}, la differenziata è al <a href="#mese-per-mese">{pc(quota(mesi.citta))}</a> (dati provvisori).
+            </>
+          )}
         </p>
       </section>
 
@@ -90,6 +102,62 @@ export default function RifiutiPage() {
           />
         </div>
       </section>
+
+      {mesi && differenziata && (
+        <section className="section" id="mese-per-mese">
+          <h2>La differenziata nel {mesi.ultimo.anno}, mese per mese</h2>
+          <p className="note">
+            ISPRA pubblica i dati di un anno solo alla fine dell&apos;anno dopo. Per il {mesi.ultimo.anno} usiamo quelli provvisori della
+            società che organizza il servizio nella zona ({differenziata.fonte.ente}).
+            {ispraStessoAnno && (
+              <>
+                {" "}
+                Per il {mesi.prima.anno} questa fonte dà {pc(quota(cumulato(mesi.prima, 12)))}, ISPRA {pc(ispraStessoAnno.citta.differenziataPercentuale)}.
+              </>
+            )}
+          </p>
+          <div className="grid-3">
+            <div className="panel figure">
+              <span className="label">Differenziata {mesi.ultimo.anno}, {periodo}</span>
+              <span className="value">{pc(quota(mesi.citta))}</span>
+              <span className="exact">
+                stessi mesi del {mesi.prima.anno}: {pc(quota(mesi.cittaPrima))} · obiettivo di legge {obiettivo}%
+              </span>
+            </div>
+            <div className="panel figure">
+              <span className="label">Rifiuti raccolti {mesi.ultimo.anno}, {periodo}</span>
+              <span className="value">{tonnellate(mesi.citta.totaleKg)} t</span>
+              <span className="exact">
+                stessi mesi del {mesi.prima.anno}: {tonnellate(mesi.cittaPrima.totaleKg)} tonnellate
+              </span>
+            </div>
+            <div className="panel figure">
+              <span className="label">Tutta la zona {mesi.ultimo.anno}, {periodo}</span>
+              <span className="value">{pc(quota(mesi.zona))}</span>
+              <span className="exact">{differenziata.comuniZona} Comuni, {CITTA.nome} compresa</span>
+            </div>
+          </div>
+          <div className="panel" style={{ marginTop: "1rem" }}>
+            <p className="note">La tacca segna l&apos;obiettivo di legge del {obiettivo}%, che vale sull&apos;anno intero e non sul singolo mese.</p>
+            <BarList
+              label={`Raccolta differenziata a ${CITTA.nome} nel ${mesi.ultimo.anno}, mese per mese`}
+              max={100}
+              items={mesi.ultimo.mesi.map((m) => {
+                const prima = mesi.prima.mesi.find((x) => x.mese === m.mese);
+                return {
+                  id: String(m.mese),
+                  label: `${nomeMese(m.mese)} ${mesi.ultimo.anno}`,
+                  value: quota(m.citta),
+                  display: pc(quota(m.citta)),
+                  sub: `${tonnellate(m.citta.totaleKg)} tonnellate di rifiuti${prima ? ` · ${nomeMese(m.mese)} ${mesi.prima.anno}: ${pc(quota(prima.citta))} su ${tonnellate(prima.citta.totaleKg)}` : ""}`,
+                  ref: obiettivo,
+                };
+              })}
+            />
+          </div>
+          <Fonte dataset={differenziata} />
+        </section>
+      )}
 
       <section className="section">
         <h2>Dove vanno i soldi del servizio</h2>

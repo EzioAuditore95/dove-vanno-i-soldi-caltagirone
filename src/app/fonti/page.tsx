@@ -159,7 +159,7 @@ export default function FontiPage() {
           <code>{commit.slice(0, 12)}</code>), che scarica le fonti ufficiali e ne conserva provenienza e impronte di controllo. Da lì
           prendiamo solo le righe di {CITTA.nome} e dei Comuni di confronto. Altre fonti le scarichiamo direttamente: i
           pagamenti e gli incassi per <Spiega id="voce-economica">voce economica</Spiega> dagli open data <Spiega id="siope">SIOPE</Spiega>, i tempi di pagamento e i debiti verso i fornitori dalla
-          Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, i rendiconti dei Comuni da OpenBDAP, i soldi assegnati e versati dallo Stato e le multe dichiarate dal Ministero dell&apos;Interno, i rifiuti da ISPRA, l&apos;età della popolazione (ISTAT) e la sede delle imprese (Consip) dalla mappa dei Comuni del progetto nazionale, gli appalti più
+          Ragioneria Generale dello Stato, i progetti dei fondi di coesione da OpenCoesione, i rendiconti dei Comuni da OpenBDAP, i soldi assegnati e versati dallo Stato e le multe dichiarate dal Ministero dell&apos;Interno, i rifiuti da ISPRA e, mese per mese, dalla società che organizza il servizio nella zona, l&apos;età della popolazione (ISTAT) e la sede delle imprese (Consip) dalla mappa dei Comuni del progetto nazionale, gli appalti più
           recenti dai file mensili ANAC, e aliquote e tariffe del calcolatore dal portale del Dipartimento delle Finanze. Ogni lunedì un controllo automatico riscarica tutto, rifà i
           test e aggiorna il sito solo se i dati sono cambiati e coerenti.
         </p>

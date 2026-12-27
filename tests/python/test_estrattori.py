@@ -26,6 +26,7 @@ def carica(nome: str):
 voci = carica("estrai-siope-voci")
 entrate = carica("estrai-siope-entrate")
 rifiuti = carica("estrai-rifiuti")
+differenziata = carica("estrai-differenziata")
 coesione = carica("estrai-opencoesione")
 pagamenti = carica("estrai-pagamenti")
 trasferimenti = carica("estrai-trasferimenti")
@@ -439,6 +440,28 @@ class Trasferimenti(unittest.TestCase):
         self.assertEqual((r["altreViolazioniCentesimi"], r["velocitaCentesimi"], r["totaleCentesimi"], r["rendicontoApprovato"]), (13474599, 3582300, 17056899, False))
         with self.assertRaises(ValueError):
             trasferimenti.leggi_relazione_multe(testo.format("170.000,00"))
+
+    def test_differenziata_link_dei_mesi(self):
+        base = "https://esempio.it/dati"
+        testo = f'<a href="{base}/anno-2025/gennaio-2">x</a><a href="{base}/anno-2025/marzo/">x</a><a href="{base}/anno-2025/riepilogo-annuale">x</a>'
+        self.assertEqual(differenziata.pagine_dei_mesi(testo, base), {(2025, 1): f"{base}/anno-2025/gennaio-2", (2025, 3): f"{base}/anno-2025/marzo"})
+
+    def test_differenziata_tabella(self):
+        riga = "<tr><th>{}</th><td>{}</td><td>{}</td><td>{}</td><td>0%</td></tr>"
+        testo = "<div>Dati Raccolta RSU Marzo 2026</div><table class=\"tableDatiRD\">" + riga.format("ALFA", "1.000", "500", "1.500") + "{}" + "</table>"
+        buono = testo.format(riga.format("BETA", "300", "200", "500") + riga.format("TOTALE ATO", "1.300", "700", "2.000"))
+        titolo = "Dati Raccolta RSU marzo 2026"
+        self.assertEqual(differenziata.leggi_tabella(buono, titolo, "Alfa"), ({"differenziataKg": 1000, "totaleKg": 1500}, {"differenziataKg": 1300, "totaleKg": 2000}, 2))
+        with self.assertRaises(ValueError):  # il sito ha risposto con il mese di un altro anno
+            differenziata.leggi_tabella(buono, "Dati Raccolta RSU marzo 2025", "Alfa")
+        with self.assertRaises(ValueError):  # manca un Comune: la somma non dà il totale
+            differenziata.leggi_tabella(testo.format(riga.format("TOTALE ATO", "1.300", "700", "2.000")), titolo, "Alfa")
+
+    def test_differenziata_mesi_e_riepilogo(self):
+        righe = [{"citta": {"differenziataKg": 60, "totaleKg": 100}}] * 12
+        differenziata.controlla_anno(righe, {"differenziataKg": 720, "totaleKg": 1200})
+        with self.assertRaises(ValueError):
+            differenziata.controlla_anno(righe, {"differenziataKg": 800, "totaleKg": 1200})
 
     def test_trova_ente(self):
         enti = [{"id": "5190210330", "nome": "PATERNO' (CT)"}, {"id": "1010020010", "nome": "ENNA (XX)"}, {"id": "5190280090", "nome": "ENNA (EN)"}]

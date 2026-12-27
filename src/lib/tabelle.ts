@@ -114,6 +114,14 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       righe: d.anni.flatMap((y: J) => [riga(y, y.citta, "città"), ...y.confronto.map((c: J) => riga(y, c, "confronto"))]),
     };
   },
+  differenziata: (d) => ({
+    colonne: ["anno", "mese", "ente", "raccolta differenziata (kg)", "rifiuti urbani (kg)", "raccolta differenziata (%)"],
+    righe: d.anni.flatMap((y: J) =>
+      y.mesi.flatMap((m: J) =>
+        [["città", m.citta], ["tutta la zona", m.zona]].map(([ente, q]: J) => [y.anno, m.mese, ente, q.differenziataKg, q.totaleKg, Math.round((10000 * q.differenziataKg) / q.totaleKg) / 100]),
+      ),
+    ),
+  }),
   pagamenti: (d) => ({
     colonne: ["comune", "codice IPA", "misura", "anno", "periodo", "anno completo", "ritardo medio (giorni)", "tempo medio di pagamento (giorni)", "fatture", "dovuto (€)", "pagato (€)", "debito scaduto (€)"],
     righe: d.comuni.flatMap((c: J) => [

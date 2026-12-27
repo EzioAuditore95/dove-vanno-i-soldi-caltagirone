@@ -52,6 +52,12 @@ jobs:
         continue-on-error: true
         run: npm run dati:rifiuti
 
+      # Un mese nuovo ogni mese, da un sito piccolo: se non risponde restano i dati precedenti.
+      - name: Differenziata mese per mese
+        id: differenziata
+        continue-on-error: true
+        run: npm run dati:differenziata
+
       # Rendiconti dei Comuni: si leggono solo i due file che servono, e solo se sono cambiati.
       - name: Rendiconti da OpenBDAP
         id: rendiconti
@@ -138,6 +144,7 @@ jobs:
           node scripts/stato-fonti.mjs
           coesione=${{ steps.coesione.outcome == 'failure' && 'skipped' || steps.coesione.outcome }}
           rifiuti=${{ steps.rifiuti.outcome }}
+          differenziata=${{ steps.differenziata.outcome }}
           pagamenti=${{ steps.pagamenti.outcome }}
           rendiconti=${{ steps.rendiconti.outcome }}
           trasferimenti=${{ steps.trasferimenti.outcome }}
@@ -197,6 +204,12 @@ jobs:
         run: |
           echo "::warning title=ISPRA::Rifiuti non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:rifiuti."
           echo "- ISPRA (rifiuti): non aggiornato, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Avviso se i dati mensili della differenziata non sono arrivati
+        if: steps.differenziata.outcome == 'failure'
+        run: |
+          echo "::warning title=Differenziata::Dati mensili non aggiornati: restano i dati precedenti. Si aggiornano dal computer con npm run dati:differenziata."
+          echo "- Differenziata mese per mese: non aggiornata, restano i dati precedenti." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Avviso se OpenBDAP non ha risposto
         if: steps.rendiconti.outcome == 'failure'

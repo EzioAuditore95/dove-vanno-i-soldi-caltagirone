@@ -520,7 +520,7 @@ export const FAQ: Gruppo[] = [
         domanda: "Come si calcola la percentuale di raccolta differenziata?",
         risposta: [
           "È la quota dei rifiuti urbani raccolti separatamente (carta, plastica, vetro, organico e altri) sul totale dei rifiuti urbani prodotti, calcolata da ISPRA con un metodo uguale per tutti i Comuni.",
-          "L'obiettivo di legge è il 65% (articolo 205 del decreto legislativo 152/2006). ISPRA pubblica i dati di un anno alla fine dell'anno successivo.",
+          "L'obiettivo di legge è il 65% (articolo 205 del decreto legislativo 152/2006). ISPRA pubblica i dati di un anno alla fine dell'anno successivo: per l'anno in corso mostriamo quelli mensili, provvisori, della società che organizza il servizio.",
         ],
         vedi: { href: "/rifiuti", testo: "Rifiuti" },
       },
