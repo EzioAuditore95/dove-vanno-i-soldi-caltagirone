@@ -1,5 +1,5 @@
 // Stato delle fonti che l'aggiornamento settimanale può saltare senza fermarsi
-// (OpenCoesione, ISPRA, Ragioneria, Ministero dell'Interno, OpenBDAP, ANAC, mappa dei Comuni): se una non risponde restano i dati
+// (OpenCoesione, ISPRA, società d'ambito dei rifiuti, Ragioneria, Ministero dell'Interno, OpenBDAP, ANAC, mappa dei Comuni): se una non risponde restano i dati
 // della settimana prima, e qui si registra da quando.
 //
 // Il registro cambia solo quando cambia l'esito di una fonte, così le settimane
@@ -15,6 +15,7 @@ export type RegistroStato = Record<string, StatoFonte>;
 export const FONTI_SEGUITE = {
   coesione: { dataset: "opencoesione", nome: "OpenCoesione (fondi europei)" },
   rifiuti: { dataset: "rifiuti", nome: "ISPRA (rifiuti)" },
+  differenziata: { dataset: "differenziata", nome: "Società d'ambito dei rifiuti (differenziata mese per mese)" },
   pagamenti: { dataset: "pagamenti", nome: "Ragioneria dello Stato (tempi di pagamento)" },
   trasferimenti: { dataset: "trasferimenti", nome: "Ministero dell'Interno (soldi dallo Stato e multe)" },
   rendiconti: { dataset: "rendiconti", nome: "OpenBDAP (rendiconti dei Comuni)" },

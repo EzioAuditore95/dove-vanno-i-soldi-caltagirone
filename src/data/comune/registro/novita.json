@@ -8,6 +8,11 @@
       "cambiamenti": [
         {
           "area": "Dati",
+          "testo": "Nuovi dati: Raccolta differenziata mese per mese (gennaio 2025 – ottobre 2026).",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
           "testo": "Nuovi dati: Soldi dallo Stato al Comune e multe stradali dichiarate (Importi assegnati 2023-2026; pagamenti fino al 21/12/2026; multe 2021-2025).",
           "link": "/dati"
         }

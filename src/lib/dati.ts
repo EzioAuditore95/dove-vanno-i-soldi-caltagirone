@@ -9,6 +9,8 @@ import corteContiJson from "@/data/comune/corte-conti.json";
 import entrateJson from "@/data/comune/entrate.json";
 import pagamentiJson from "@/data/comune/pagamenti.json";
 import patrimonioJson from "@/data/comune/patrimonio.json";
+import differenziataJson from "@/data/comune/differenziata.json";
+import type { DifferenziataMensile } from "./differenziata";
 import rifiutiJson from "@/data/comune/rifiuti.json";
 import rendicontiJson from "@/data/comune/rendiconti.json";
 import sedeAppaltiJson from "@/data/comune/sede-appalti.json";
@@ -323,6 +325,9 @@ export const rifiuti = rifiutiJson as unknown as Dataset & {
   anni: { anno: number; citta: EnteRifiuti; confronto: EnteRifiuti[] }[];
 };
 
+/** Differenziata mese per mese: esiste solo dove la pubblica la società d'ambito; null se il file è di un altro Comune. */
+export const differenziata = differenziataJson.istat === CITTA.istat ? (differenziataJson as unknown as Dataset & DifferenziataMensile) : null;
+
 // ------------------------------------------------------------------ Rendiconti (OpenBDAP)
 export const rendiconti = rendicontiJson as unknown as Dataset & Rendiconti;
 /** Abitanti per codice ISTAT, dall'ultimo anno intero degli incassi SIOPE. */
@@ -411,7 +416,7 @@ export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
 /** Proroghe, indennità, atti in regime di dissesto e transazioni, letti nel registro degli atti. */
 export const attiVerifica = attiVerificaJson as unknown as VerificaAtti;
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, trasferimenti, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, mappa, personale, patrimonio, rifiuti, amministratori, incarichi, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, trasferimenti, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, mappa, personale, patrimonio, rifiuti, ...(differenziata ? [differenziata] : []), amministratori, incarichi, dissesto, corteConti, scuole];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */

@@ -1,0 +1,388 @@
+{
+  "id": "differenziata",
+  "titolo": "Raccolta differenziata mese per mese",
+  "fonte": {
+    "ente": "Kalat Ambiente SRR",
+    "url": "https://www.kalatambientesrr.it/raccolta-differenziata",
+    "licenza": "Nessuna licenza dichiarata: dati pubblici, citati con la fonte",
+    "periodo": "gennaio 2025 – ottobre 2026"
+  },
+  "avvertenze": [
+    "Sono dati provvisori della società che organizza il servizio: ISPRA pubblica quelli definitivi di un anno alla fine dell'anno dopo.",
+    "La zona comprende 15 Comuni, non i Comuni di confronto usati nel resto del sito.",
+    "La percentuale cambia con le stagioni: ha senso confrontare gli stessi mesi di anni diversi."
+  ],
+  "istat": "087011",
+  "comuniZona": 15,
+  "estratto": {
+    "repository": "https://www.kalatambientesrr.it/raccolta-differenziata",
+    "scaricato": "2026-12-27",
+    "file": [
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/gennaio-2",
+        "sha256": "08d11fe00ff8bf0d8754c0f2f569bef5866280f4b4e26297723544a52ec6d5d8",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/febbraio",
+        "sha256": "d92c039bae5434b6ffbec98b233a6ca87e64bd1c99951bb8cbc3e5b04cac4abd",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/marzo",
+        "sha256": "dc8c19073220ca70817bfc8898ef4343f7b83a5ab47946a02bd4fff379a67789",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/aprile",
+        "sha256": "c65abe6e3e73270eb8aaab22ce4ee0fbc4d287dda080f2575b45fdbba8d46f2f",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/maggio",
+        "sha256": "abaa38b5040b41526ab4e55f533188b8bdcc2b3311cbc9e4d0e95382d63e316d",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/giugno",
+        "sha256": "73a28c256b06facac361c20572a9400400a790d46a3a8c0039dc40504d42cab2",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/luglio",
+        "sha256": "32174f7b5be8b6d4b4cd775b8c558ea2a5108900f238d8df19553a33de1ce97f",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/agosto",
+        "sha256": "6703ffd5f51d56c76428d2d768e1080b17e08d7979355c5881fa9bbaa941ed1c",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/settembre",
+        "sha256": "5535e98b768316fafe08a478407c439814f63d050bbcec7dc5bde1c456f0cee7",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/ottobre",
+        "sha256": "5a06b4d5b0de5ad6259536c0dd32263a3f00815ef3e38b24cf2eeb4c9106e593",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/novembre",
+        "sha256": "fd608eecc1689a99787474d4a985658609bb932559975b820118423f4cc66467",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2025/dicembre",
+        "sha256": "4435dc2289af76fe280c990114e0597864c5c54b35aae2be615e213a9bbae8ca",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/gennaio",
+        "sha256": "125487bd38c8e2992234b25bd5b31534b0bbc00d30f4ec0e92135b8bd5477c26",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/febbraio",
+        "sha256": "fbc6182f705b088a6972baefd1fb3479615d52cf347620475dee3e32f6a77f86",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/marzo",
+        "sha256": "5dc87bc7869506647ad74391a7e3fb019ff37251d57f949396309f4853684e4c",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/aprile",
+        "sha256": "9c404cc6e6182920017baccb5c212c307f7d35e62efc4264db34de39f3c003e6",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/maggio",
+        "sha256": "8b9836da0ed40e345546de62bd2f37a8d82fd8a4941fb8aec48495cdb1371f7c",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/giugno",
+        "sha256": "34408d53db0792bb63c3ef0f0d890fddaa4edd8071d866a00c18c25dc1d19268",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/luglio",
+        "sha256": "56c1e5d775fc58092612ea9e09006c0982ea017024a23432420bfa51b40df34d",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/agosto",
+        "sha256": "9277777e29b615ee49c8d532c449df241870e9a3c74b15377198e73f65e47e96",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/settembre",
+        "sha256": "c0ebde376606621df8b20d458dd67042004f5da9ad1a9e016fb688b49b3b6829",
+        "nota": "impronta dei numeri letti, non della pagina"
+      },
+      {
+        "url": "https://www.kalatambientesrr.it/raccolta-differenziata/anno-2026/ottobre",
+        "sha256": "3f815fcf65b9a32875cb7eb3309e002b549e5da370cd930b1ffc35f9e244aaae",
+        "nota": "impronta dei numeri letti, non della pagina"
+      }
+    ]
+  },
+  "anni": [
+    {
+      "anno": 2025,
+      "mesi": [
+        {
+          "mese": 1,
+          "citta": {
+            "differenziataKg": 703180,
+            "totaleKg": 1124940
+          },
+          "zona": {
+            "differenziataKg": 2694042,
+            "totaleKg": 3918773
+          }
+        },
+        {
+          "mese": 2,
+          "citta": {
+            "differenziataKg": 648330,
+            "totaleKg": 1009270
+          },
+          "zona": {
+            "differenziataKg": 2453577,
+            "totaleKg": 3439953
+          }
+        },
+        {
+          "mese": 3,
+          "citta": {
+            "differenziataKg": 760799,
+            "totaleKg": 1159999
+          },
+          "zona": {
+            "differenziataKg": 2777934,
+            "totaleKg": 3891468
+          }
+        },
+        {
+          "mese": 4,
+          "citta": {
+            "differenziataKg": 749000,
+            "totaleKg": 1115580
+          },
+          "zona": {
+            "differenziataKg": 2801125,
+            "totaleKg": 3840568
+          }
+        },
+        {
+          "mese": 5,
+          "citta": {
+            "differenziataKg": 780870,
+            "totaleKg": 1222145
+          },
+          "zona": {
+            "differenziataKg": 2816620,
+            "totaleKg": 4082768
+          }
+        },
+        {
+          "mese": 6,
+          "citta": {
+            "differenziataKg": 772040,
+            "totaleKg": 1156488
+          },
+          "zona": {
+            "differenziataKg": 2708695,
+            "totaleKg": 3767835
+          }
+        },
+        {
+          "mese": 7,
+          "citta": {
+            "differenziataKg": 822100,
+            "totaleKg": 1203780
+          },
+          "zona": {
+            "differenziataKg": 3060845,
+            "totaleKg": 4113159
+          }
+        },
+        {
+          "mese": 8,
+          "citta": {
+            "differenziataKg": 761280,
+            "totaleKg": 1164520
+          },
+          "zona": {
+            "differenziataKg": 2744310,
+            "totaleKg": 3907899
+          }
+        },
+        {
+          "mese": 9,
+          "citta": {
+            "differenziataKg": 799661,
+            "totaleKg": 1182961
+          },
+          "zona": {
+            "differenziataKg": 2906028,
+            "totaleKg": 3990053
+          }
+        },
+        {
+          "mese": 10,
+          "citta": {
+            "differenziataKg": 737581,
+            "totaleKg": 1195107
+          },
+          "zona": {
+            "differenziataKg": 2725368,
+            "totaleKg": 4024180
+          }
+        },
+        {
+          "mese": 11,
+          "citta": {
+            "differenziataKg": 704370,
+            "totaleKg": 1080374
+          },
+          "zona": {
+            "differenziataKg": 2538719,
+            "totaleKg": 3623834
+          }
+        },
+        {
+          "mese": 12,
+          "citta": {
+            "differenziataKg": 769112,
+            "totaleKg": 1192403
+          },
+          "zona": {
+            "differenziataKg": 2796256,
+            "totaleKg": 3877365
+          }
+        }
+      ]
+    },
+    {
+      "anno": 2026,
+      "mesi": [
+        {
+          "mese": 1,
+          "citta": {
+            "differenziataKg": 656516,
+            "totaleKg": 1138996
+          },
+          "zona": {
+            "differenziataKg": 2665685,
+            "totaleKg": 4041892
+          }
+        },
+        {
+          "mese": 2,
+          "citta": {
+            "differenziataKg": 658951,
+            "totaleKg": 1067011
+          },
+          "zona": {
+            "differenziataKg": 2443156,
+            "totaleKg": 3556898
+          }
+        },
+        {
+          "mese": 3,
+          "citta": {
+            "differenziataKg": 751270,
+            "totaleKg": 1162590
+          },
+          "zona": {
+            "differenziataKg": 2802266,
+            "totaleKg": 3894628
+          }
+        },
+        {
+          "mese": 4,
+          "citta": {
+            "differenziataKg": 726565,
+            "totaleKg": 1150598
+          },
+          "zona": {
+            "differenziataKg": 2783431,
+            "totaleKg": 3923784
+          }
+        },
+        {
+          "mese": 5,
+          "citta": {
+            "differenziataKg": 688462,
+            "totaleKg": 1168442
+          },
+          "zona": {
+            "differenziataKg": 2579902,
+            "totaleKg": 3904454
+          }
+        },
+        {
+          "mese": 6,
+          "citta": {
+            "differenziataKg": 756770,
+            "totaleKg": 1181163
+          },
+          "zona": {
+            "differenziataKg": 2727465,
+            "totaleKg": 3783207
+          }
+        },
+        {
+          "mese": 7,
+          "citta": {
+            "differenziataKg": 925047,
+            "totaleKg": 1348631
+          },
+          "zona": {
+            "differenziataKg": 3192437,
+            "totaleKg": 4303082
+          }
+        },
+        {
+          "mese": 8,
+          "citta": {
+            "differenziataKg": 958320,
+            "totaleKg": 1409236
+          },
+          "zona": {
+            "differenziataKg": 3223141,
+            "totaleKg": 4403252
+          }
+        },
+        {
+          "mese": 9,
+          "citta": {
+            "differenziataKg": 900280,
+            "totaleKg": 1318120
+          },
+          "zona": {
+            "differenziataKg": 3085107,
+            "totaleKg": 4154682
+          }
+        },
+        {
+          "mese": 10,
+          "citta": {
+            "differenziataKg": 801826,
+            "totaleKg": 1235806
+          },
+          "zona": {
+            "differenziataKg": 2902122,
+            "totaleKg": 4112542
+          }
+        }
+      ]
+    }
+  ],
+  "generato": "2026-12-27T18:20:14Z"
+}
