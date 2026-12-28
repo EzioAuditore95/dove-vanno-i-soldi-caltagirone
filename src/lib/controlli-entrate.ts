@@ -23,7 +23,7 @@ export type AnnoEntrataControllo = {
   anno: number;
   ultimoMese: number;
   completo: boolean;
-  citta: EnteEntrata & { voci: { codice: string; voce: string; centesimi: number }[] };
+  citta: EnteEntrata & { voci: { codice: string; voce: string; centesimi: number }[]; vociMesi?: Record<string, number[]> };
   confronto: EnteEntrata[];
 };
 
@@ -63,6 +63,31 @@ export function entrataConfrontata(anni: AnnoEntrataControllo[], id: string): En
     });
   }
   return out;
+}
+
+/** Voce generica delle sanzioni: non dice da quali violazioni vengono i soldi. */
+export const VOCE_SANZIONI_GENERICA = "3.02.02.01.999";
+
+export type SanzioniConcentrate = { anno: number; euro: number; mesi: { mese: number; euro: number }[]; quota: number };
+
+/**
+ * Le sanzioni nella voce generica dell'ultimo anno, se almeno il 90% è arrivato
+ * in al massimo tre mesi: un andamento da chiarire con il Comune.
+ */
+export function sanzioniConcentrate(anni: AnnoEntrataControllo[]): SanzioniConcentrate | null {
+  const a = anni.at(-1);
+  const mesi = a?.citta.vociMesi?.[VOCE_SANZIONI_GENERICA];
+  if (!a || !mesi) return null;
+  const totale = mesi.reduce((t, c) => t + c, 0);
+  if (totale / 100 < REGOLE_ENTRATE.minimoSparite) return null;
+  const primi = mesi
+    .map((c, i) => ({ mese: i + 1, euro: c / 100 }))
+    .sort((x, y) => y.euro - x.euro)
+    .slice(0, 3)
+    .filter((m) => m.euro > 0);
+  const quota = (primi.reduce((t, m) => t + m.euro, 0) / (totale / 100)) * 100;
+  if (quota < 90) return null;
+  return { anno: a.anno, euro: totale / 100, mesi: primi.sort((x, y) => x.mese - y.mese), quota };
 }
 
 export type EntrataSparita = { codice: string; voce: string; prima: number; dopo: number; ancoraDopo: number | null };

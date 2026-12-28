@@ -515,8 +515,8 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         dato: `${euroMln(sanz.euro)} incassati ${periodo}, ${euro(sanz.perAbitante)} per abitante`,
         confronto: `mediana di ${numero(sanz.conIncassi)} Comuni di confronto ${euro(sanz.mediana)} (${numero(Math.round(sanz.multiplo))} volte)${strada ? ` · registrate come multe del codice della strada: ${euro(strada.euro)}` : ""}`,
         spiegazione:
-          "Un aumento così forte di solito viene da un autovelox o da altri controlli automatici. Su una strada che non è del Comune una parte dei proventi può spettare all'ente proprietario, e tutte le multe stradali hanno vincoli su come spenderle.",
-        domanda: "Da dove vengono queste multe, c'è qualcosa da versare ad altri enti e come vengono spesi i proventi?",
+          "I dati non dicono da quali sanzioni vengono questi soldi: possono essere multe stradali, altre sanzioni, somme di anni precedenti o incassi registrati nella voce sbagliata. Se sono multe stradali, la legge pone vincoli su come spenderle.",
+        domanda: "Da quali sanzioni vengono questi soldi, a quali anni si riferiscono e come vengono spesi?",
         fonte: `SIOPE ${sanz.anno}`,
         link: "/comune#sanzioni",
       });

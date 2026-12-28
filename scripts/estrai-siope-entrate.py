@@ -58,6 +58,10 @@ VOCI_CONFRONTO = {
     "recupero-tari": {"nome": "TARI riscossa dopo i controlli", "prefissi": ["1.01.01.51.002"]},
 }
 
+# Voci della città di cui si tengono anche i totali mese per mese: la voce generica
+# delle sanzioni, che non dice da dove vengono i soldi (/comune#sanzioni).
+VOCI_MESI = ("3.02.02.01.999",)
+
 PUBBLICATO: dict[str, datetime] = {}
 
 
@@ -164,6 +168,7 @@ def main():
         file_usati.append({"url": f"{BASE}/{nome}", "sha256": sha256(z)})
         tot = {e: {"totale": 0, "recupero": 0, "gruppi": {g["id"]: 0 for g in GRUPPI}, "scelte": {k: 0 for k in VOCI_CONFRONTO}} for e in comuni}
         quinto, mesi = {}, [0] * 12
+        voci_mesi = {v: [0] * 12 for v in VOCI_MESI}
         # Righe: [codice ente, anno, mese, codice gestionale, importo in centesimi]
         for r in righe_csv(z, "ENTRATE_"):
             ente = r[0]
@@ -184,6 +189,8 @@ def main():
             if ente == ente_citta:
                 mesi[int(r[2]) - 1] += cent
                 quinto[cod] = quinto.get(cod, 0) + cent
+                if cod in voci_mesi:
+                    voci_mesi[cod][int(r[2]) - 1] += cent
         mesi_con_dati = [i + 1 for i, v in enumerate(mesi) if v != 0]
         if not mesi_con_dati:
             sys.exit(f"SIOPE entrate {anno}: nessun incasso per {citta['nome']}")
@@ -208,7 +215,7 @@ def main():
             # L'anno in corso non è mai completo, anche se ci sono già incassi di dicembre.
             "completo": ultimo == 12 and anno < adesso.year,
             "pubblicato": pubblicato.date().isoformat() if pubblicato and anno >= adesso.year else None,
-            "citta": {**blocco(ente_citta), "mesiCentesimi": mesi[:ultimo], "voci": voci[:40]},
+            "citta": {**blocco(ente_citta), "mesiCentesimi": mesi[:ultimo], "vociMesi": {k: v[:ultimo] for k, v in voci_mesi.items()}, "voci": voci[:40]},
             "confronto": [blocco(e) for e in sorted((e for e in comuni if e != ente_citta), key=lambda e: ordine.index(comuni[e]["istat"]))],
         })
         print(f"✓ SIOPE entrate {anno}: {citta['nome']} {tot[ente_citta]['totale'] / 100:,.2f} € in tutto, {sum(tot[ente_citta]['gruppi'].values()) / 100:,.2f} € propri")

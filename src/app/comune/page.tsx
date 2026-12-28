@@ -12,7 +12,7 @@ import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { adesione } from "@/lib/controlli-appalti";
 import { cassaTesoreria, OGGETTO_ENERGIA, REGOLE_CONTI, speseSenzaVoce, VOCE_ENERGIA } from "@/lib/controlli-conti";
 import { VoceConfrontata } from "@/components/voce-confrontata";
-import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE } from "@/lib/controlli-entrate";
+import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE, sanzioniConcentrate } from "@/lib/controlli-entrate";
 import { attiVerifica } from "@/lib/dati";
 import { appalti } from "@/lib/dati";
 import { rendiconto } from "@/lib/dati";
@@ -1203,6 +1203,7 @@ function Sanzioni() {
   const righe = entrataConfrontata(entrate.anni, "sanzioni");
   const strada = entrataConfrontata(entrate.anni, "sanzioni-strada");
   const s = attiVerifica.sanzioni;
+  const concentrate = sanzioniConcentrate(entrate.anni);
   return (
     <section className="section" id="sanzioni">
       <div className="section-head">
@@ -1239,9 +1240,14 @@ function Sanzioni() {
           </tbody>
         </table>
       </div>
-      <p className="note">
-        {s.spiegazione} Il parere è riportato da <a href={s.fonteParere.url}>{s.fonteParere.nome}</a>.
-      </p>
+      {concentrate && (
+        <p>
+          Nel {concentrate.anno}, {euro(concentrate.euro)} sono in una voce generica: «altre multe, ammende, sanzioni e oblazioni a carico delle famiglie». Quasi tutto è arrivato in{" "}
+          {concentrate.mesi.length === 1 ? "un mese" : `${numero(concentrate.mesi.length)} mesi`}:{" "}
+          {concentrate.mesi.map((m) => `${nomeMese(m.mese)} (${euro(m.euro)})`).join(", ")}. I dati non dicono da quali sanzioni vengono: possono essere multe stradali, altre
+          sanzioni, somme di anni precedenti o incassi registrati nella voce sbagliata.
+        </p>
+      )}
       <h3>Le multe stradali dichiarate al Ministero</h3>
       <p className="note">
         Ogni anno, entro il 31 maggio, il Comune dichiara al Ministero dell&apos;Interno i proventi delle multe stradali dell&apos;anno prima. Vengono dalla sua contabilità e possono
@@ -1274,7 +1280,55 @@ function Sanzioni() {
         </table>
       </div>
       <Fonte dataset={trasferimenti} avvertenze={false} />
+      <h3>Quanto il Comune prevede di incassare</h3>
+      <p className="note">
+        Sono le previsioni decise dalla Giunta per le multe stradali, non soldi già incassati. Una parte è messa da parte per le multe che potrebbero non essere pagate (fondo crediti di
+        dubbia esigibilità).
+      </p>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Anno</th>
+              <th scope="col" className="n">Eccesso di velocità</th>
+              <th scope="col" className="n">Altre violazioni</th>
+              <th scope="col" className="n">Totale previsto</th>
+              <th scope="col" className="n">Messo da parte</th>
+              <th scope="col" className="n">Da spendere</th>
+              <th scope="col">Atto</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.previsioni.anni.map((p) => (
+              <tr key={p.anno}>
+                <td>{p.anno}</td>
+                <td className="n">{euro(p.velocitaCentesimi / 100)}</td>
+                <td className="n">{euro(p.altreViolazioniCentesimi / 100)}</td>
+                <td className="n">{euro(p.entrataCentesimi / 100)}</td>
+                <td className="n">{euro(p.accantonatoCentesimi / 100)}</td>
+                <td className="n">{euro(p.disponibileCentesimi / 100)}</td>
+                <td>
+                  <a href={p.url}>{p.atto}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Nel {s.previsioni.velocita.anno}, dei {euro(s.previsioni.velocita.disponibileCentesimi / 100)} da spendere che vengono dalle multe per velocità, la Giunta destina:
+      </p>
+      <ul>
+        {s.previsioni.velocita.destinazioni.map((d) => (
+          <li key={d.nome}>
+            {d.nome}: {euro(d.centesimi / 100)}
+          </li>
+        ))}
+      </ul>
       <h3>Gli atti sulle multe per velocità</h3>
+      <p className="note">
+        {s.spiegazione} Il parere è riportato da <a href={s.fonteParere.url}>{s.fonteParere.nome}</a>.
+      </p>
       <ul>
         {s.atti.map((a) => (
           <li key={a.numero + a.data}>
@@ -1283,7 +1337,7 @@ function Sanzioni() {
         ))}
       </ul>
       <p className="note">
-        Domanda per il Comune: da dove vengono queste multe, c&apos;è qualcosa da versare ad altri enti e come vengono spesi i proventi? Atti letti il{" "}
+        Domanda per il Comune: da quali sanzioni vengono questi soldi, a quali anni si riferiscono, c&apos;è qualcosa da versare ad altri enti e come vengono spesi? Atti letti il{" "}
         {data(s.verificatoIl)} nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
       </p>
       <Fonte dataset={entrate} avvertenze={false} />
