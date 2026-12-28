@@ -6,7 +6,7 @@ import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
-import { data, euro, euroCompatto, euroMln, finoAlMese, nomeMese, numero, percentuale, percentualeConSegno } from "@/lib/format";
+import { data, euro, euroCompatto, euroMln, finoAlMese, frase, nomeMese, numero, percentuale, percentualeConSegno } from "@/lib/format";
 import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { adesione } from "@/lib/controlli-appalti";
@@ -20,6 +20,7 @@ import { trasferimenti } from "@/lib/dati";
 import { abitantiPerIstat, rendiconti } from "@/lib/dati";
 import { CHI_PAGA, CHI_VIENE_PAGATO, incassiPerControparte, pagamentiPerControparte, totaleFlussi, type Controparte } from "@/lib/flussi";
 import { FlussoSoldi } from "@/components/flusso-soldi";
+import { contrattiStrade, pagamentiStrade } from "@/lib/strade";
 import { quota, quoteIncassate, spesaPerSettore, totaleRiscossione } from "@/lib/rendiconti-bdap";
 import { parametriDeficitari, recuperoEvasione, riscossioneFerma, variazioneSpesa } from "@/lib/rendiconto";
 
@@ -110,6 +111,7 @@ export default function ComunePage() {
           ["soldi-in-movimento", "Chi paga il Comune e chi viene pagato"],
           ["settori", "Spesa per settore"],
           ["cassa", "Cassa e voci da chiarire"],
+          ["strade", "Strade"],
           ["energia", "Energia elettrica"],
           ["voci-confrontate", "Assistenza in strutture e pulizie"],
           ["dissesto", "Il dissesto"],
@@ -201,6 +203,7 @@ export default function ComunePage() {
 
       <Cassa />
 
+      <Strade />
       <Energia />
 
       <VociConfrontate />
@@ -1334,6 +1337,85 @@ function EntrateSparite() {
         Nell&apos;anno in corso parte degli incassi può essere ancora <Spiega id="da-regolarizzare">da regolarizzare</Spiega>, cioè non ancora attribuita a una voce.
       </p>
       <Fonte dataset={entrate} avvertenze={false} />
+    </section>
+  );
+}
+
+function Strade() {
+  const anni = pagamentiStrade(voci.anni);
+  const contratti = contrattiStrade(appalti.aggiudicazioni);
+  if (anni.length === 0) return null;
+  return (
+    <section className="section" id="strade">
+      <div className="section-head">
+        <h2>Strade</h2>
+        <p>
+          Quanto ha pagato il Comune per costruire e rifare le strade. È la voce «Infrastrutture stradali», che raccoglie gli investimenti: la manutenzione di ogni giorno può essere
+          registrata in altre voci, dove non si distingue da quella degli edifici.
+        </p>
+      </div>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Anno</th>
+              <th scope="col" className="n">Pagato</th>
+              <th scope="col" className="n">Per abitante</th>
+            </tr>
+          </thead>
+          <tbody>
+            {anni.map((a) => (
+              <tr key={a.anno}>
+                <td>
+                  {a.anno}
+                  {a.completo ? "" : " (provvisorio)"}
+                </td>
+                <td className="n">{euro(a.euro)}</td>
+                <td className="n">{euro(a.perAbitante, true)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        Sono i soldi usciti nell&apos;anno, anche per lavori decisi prima. Il dato non dice quali strade sono state rifatte né chi ha finanziato i lavori. Le strade statali e
+        provinciali non sono del Comune: le spese dei loro gestori qui non ci sono.
+      </p>
+      <Fonte dataset={voci} avvertenze={false} />
+      {contratti.length > 0 && (
+        <>
+          <h3>I contratti per le strade registrati in ANAC</h3>
+          <div className="table-wrap" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Lavori</th>
+                  <th scope="col" className="n">Importo</th>
+                  <th scope="col">CIG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contratti.map((c) => (
+                  <tr key={c.cig}>
+                    <td>{data(c.data)}</td>
+                    <td>{c.oggetto ? frase(c.oggetto) : "Oggetto non indicato"}</td>
+                    <td className="n">{euro((c.importoCentesimi ?? 0) / 100)}</td>
+                    <td>{c.cig}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">
+            Contratti di lavori che nell&apos;oggetto parlano di strade, viabilità o segnaletica: alcuni comprendono anche altro, come il taglio dell&apos;erba. L&apos;importo è quello
+            aggiudicato, non quanto è stato pagato; in un accordo quadro è il massimo che si può spendere. L&apos;elenco può non essere completo e non spiega da solo i pagamenti qui
+            sopra. Le imprese sono in <Link href="/appalti#elenco">tutte le aggiudicazioni</Link>.
+          </p>
+          <Fonte dataset={appalti} avvertenze={false} />
+        </>
+      )}
+      <p className="note">Domanda per il Comune: quali strade sono state rifatte con questi soldi, chi le ha finanziate e quali sono le prossime?</p>
     </section>
   );
 }
