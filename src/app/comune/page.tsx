@@ -1274,6 +1274,51 @@ function Sanzioni() {
         </table>
       </div>
       <Fonte dataset={trasferimenti} avvertenze={false} />
+      <h3>Quanto il Comune prevede di incassare</h3>
+      <p className="note">
+        Sono le previsioni decise dalla Giunta per le multe stradali, non soldi già incassati. Una parte è messa da parte per le multe che potrebbero non essere pagate (fondo crediti di
+        dubbia esigibilità).
+      </p>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Anno</th>
+              <th scope="col" className="n">Eccesso di velocità</th>
+              <th scope="col" className="n">Altre violazioni</th>
+              <th scope="col" className="n">Totale previsto</th>
+              <th scope="col" className="n">Messo da parte</th>
+              <th scope="col" className="n">Da spendere</th>
+              <th scope="col">Atto</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.previsioni.anni.map((p) => (
+              <tr key={p.anno}>
+                <td>{p.anno}</td>
+                <td className="n">{euro(p.velocitaCentesimi / 100)}</td>
+                <td className="n">{euro(p.altreViolazioniCentesimi / 100)}</td>
+                <td className="n">{euro(p.entrataCentesimi / 100)}</td>
+                <td className="n">{euro(p.accantonatoCentesimi / 100)}</td>
+                <td className="n">{euro(p.disponibileCentesimi / 100)}</td>
+                <td>
+                  <a href={p.url}>{p.atto}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Nel {s.previsioni.velocita.anno}, dei {euro(s.previsioni.velocita.disponibileCentesimi / 100)} da spendere che vengono dalle multe per velocità, la Giunta destina:
+      </p>
+      <ul>
+        {s.previsioni.velocita.destinazioni.map((d) => (
+          <li key={d.nome}>
+            {d.nome}: {euro(d.centesimi / 100)}
+          </li>
+        ))}
+      </ul>
       <h3>Gli atti sulle multe per velocità</h3>
       <ul>
         {s.atti.map((a) => (

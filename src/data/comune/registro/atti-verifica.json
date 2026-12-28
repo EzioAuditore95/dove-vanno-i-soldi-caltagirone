@@ -30,7 +30,22 @@
       { "tipo": "Delibera di Giunta", "numero": 54, "data": "2026-05-29", "oggetto": "Presa d'atto della fase sperimentale e prosecuzione del rilevamento della velocità sulla S.S. 417" },
       { "tipo": "Delibera di Consiglio", "numero": 53, "data": "2026-08-11", "oggetto": "Convenzione con la centrale unica di committenza «Trinacria Sud» per la gara triennale di gestione delle infrazioni e della postazione fissa" },
       { "tipo": "Delibera di Giunta", "numero": 117, "data": "2026-12-24", "oggetto": "Destinazione dei proventi delle multe stradali per il 2027 (artt. 208 e 142 del codice della strada)" }
-    ]
+    ],
+    "previsioni": {
+      "anni": [
+        { "anno": 2026, "entrataCentesimi": 100000000, "velocitaCentesimi": 20000000, "altreViolazioniCentesimi": 80000000, "accantonatoCentesimi": 82040000, "disponibileCentesimi": 17960000, "atto": "Delibera di Giunta n. 23 del 26 febbraio 2026", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvOrgani&id=38862&codEstr=P_OP" },
+        { "anno": 2027, "entrataCentesimi": 500000000, "velocitaCentesimi": 400000000, "altreViolazioniCentesimi": 100000000, "accantonatoCentesimi": 277550000, "disponibileCentesimi": 222450000, "atto": "Delibera di Giunta n. 117 del 24 dicembre 2026", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvOrgani&id=71068&codEstr=P_OP" }
+      ],
+      "velocita": {
+        "anno": 2027,
+        "disponibileCentesimi": 178000000,
+        "destinazioni": [
+          { "nome": "Potenziamento dei controlli e gestione del servizio", "centesimi": 119600000 },
+          { "nome": "Manutenzione e sicurezza delle strade", "centesimi": 53400000 },
+          { "nome": "Mezzi della Polizia locale", "centesimi": 5000000 }
+        ]
+      }
+    }
   },
   "indennita": {
     "voce": "1.03.02.01.001",

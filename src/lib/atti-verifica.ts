@@ -22,6 +22,22 @@ export type ServizioInProroga = {
 
 export type Transazione = { numero: number; data: string; controparte: string; nota: string | null };
 
+/** Quanto il Comune prevede di incassare dalle multe stradali: previsioni di bilancio, non incassi. */
+export type PrevisioniMulte = {
+  anni: {
+    anno: number;
+    entrataCentesimi: number;
+    velocitaCentesimi: number;
+    altreViolazioniCentesimi: number;
+    /** Fondo crediti di dubbia esigibilità: multe che potrebbero non essere pagate. */
+    accantonatoCentesimi: number;
+    disponibileCentesimi: number;
+    atto: string;
+    url: string;
+  }[];
+  velocita: { anno: number; disponibileCentesimi: number; destinazioni: { nome: string; centesimi: number }[] };
+};
+
 export type VerificaAtti = {
   titolo: string;
   verificatoIl: string;
@@ -29,7 +45,7 @@ export type VerificaAtti = {
   fonte: { nome: string; url: string };
   nota: string;
   serviziInProroga: ServizioInProroga[];
-  sanzioni: { verificatoIl: string; spiegazione: string; fonteParere: { nome: string; url: string }; atti: Atto[] };
+  sanzioni: { verificatoIl: string; spiegazione: string; fonteParere: { nome: string; url: string }; atti: Atto[]; previsioni: PrevisioniMulte };
   indennita: { voce: string; norma: string; spiegazione: string; atti: Atto[] };
   attiDissesto: { ricerca: string; spiegazione: string; perAnno: { anno: number; atti: number }[] };
   transazioni: { ricerca: string; atti: Transazione[] };
