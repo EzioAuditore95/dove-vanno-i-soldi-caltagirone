@@ -1280,8 +1280,8 @@ function Sanzioni() {
         ))}
       </ul>
       <p className="note">
-        Domanda per il Comune: da dove vengono queste multe, una parte dei proventi spetta all&apos;ente proprietario della strada e come vengono spesi? Atti letti il{" "}
-        {data(attiVerifica.verificatoIl)} nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
+        Domanda per il Comune: da dove vengono queste multe, c&apos;è qualcosa da versare ad altri enti e come vengono spesi i proventi? Atti letti il{" "}
+        {data(s.verificatoIl)} nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
       </p>
       <Fonte dataset={entrate} avvertenze={false} />
     </section>
