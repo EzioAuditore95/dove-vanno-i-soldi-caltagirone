@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { appalti, isComune, linkAppalti, pnrr } from "@/lib/dati";
+import { appalti, isComune, linkAppalti, pnrr, statiPnrr } from "@/lib/dati";
 import { progettiSenzaAppalto } from "@/lib/controlli-appalti";
 import { data, euro, euroCompatto, euroMln, leggibile, numero } from "@/lib/format";
 import { CITTA } from "@/lib/comune";
@@ -22,6 +22,8 @@ export default function PnrrPage() {
   const totale = progetti.reduce((a, p) => a + attribuito(p), 0);
   const delComune = progetti.filter((p) => isComune(p.soggettoAttuatore));
   const totComune = delComune.reduce((a, p) => a + attribuito(p), 0);
+  const aggiornati = delComune.some((p) => p.statoAl);
+  const conclusiComune = delComune.filter((p) => p.stato === "Concluso").length;
   const conclusi = progetti.filter((p) => p.stato === "Concluso").length;
   const senzaAppalto = progettiSenzaAppalto(progetti, appalti.aggiudicazioni, isComune).sort((a, b) => attribuito(b) - attribuito(a));
   const dateAppalti = appalti.aggiudicazioni.map((a) => a.data).filter((x): x is string => !!x).sort();
@@ -69,7 +71,10 @@ export default function PnrrPage() {
         <div className="panel figure">
           <span className="label">Progetti gestiti dal Comune</span>
           <span className="value">{euroCompatto(totComune)}</span>
-          <span className="exact">{delComune.length} progetti</span>
+          <span className="exact">
+            {delComune.length} progetti: {conclusiComune} conclusi e {delComune.length - conclusiComune} in corso
+            {aggiornati && ` al ${data(statiPnrr.estrazione)}`}
+          </span>
         </div>
         <div className="panel figure">
           <span className="label">Stato dei progetti</span>
@@ -193,6 +198,12 @@ export default function PnrrPage() {
             };
           })}
         />
+        {aggiornati && (
+          <p className="note">
+            Lo stato dei progetti del Comune è aggiornato al {data(statiPnrr.estrazione)}, letto a mano il {data(statiPnrr.verificatoIl)} nel{" "}
+            <a href={statiPnrr.fonte.url}>file di Italia Domani</a> (572 MB). Per gli altri enti vale l&apos;estrazione indicata qui sotto.
+          </p>
+        )}
         <Fonte dataset={pnrr} />
       </section>
     </div>

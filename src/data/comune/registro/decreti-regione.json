@@ -1,7 +1,7 @@
 {
   "titolo": "Decreti della Regione che assegnano soldi al Comune",
   "anno": 2026,
-  "verificatoIl": "2026-12-27",
+  "verificatoIl": "2026-12-28",
   "prossimoControllo": "2027-02-28",
   "fonte": {
     "nome": "Regione Siciliana, Dipartimento delle autonomie locali, decreti e direttive",
@@ -36,13 +36,14 @@
     {
       "id": "parte-corrente",
       "titolo": "Contributo ordinario per le spese di ogni giorno",
-      "spiegazione": "La quota del Comune nel riparto fra tutti i Comuni siciliani. Il riparto è provvisorio.",
+      "spiegazione": "La quota del Comune nel riparto fra tutti i Comuni siciliani. È il riparto definitivo di ottobre, 45.651,07 € in meno di quello provvisorio di marzo.",
       "tipo": "corrente",
-      "centesimi": 97823235,
+      "centesimi": 93258128,
       "stato": "Pagati i primi tre trimestri: 733.674,26 €",
       "atti": [
         { "nome": "D.A. 137", "data": "2026-03-27", "url": "https://www.regione.sicilia.it/system/files/2026-03/D.A.%20n.%20137%20del%2027.03.2026.pdf" },
-        { "nome": "D.D.G. 146, mandati", "data": "2026-04-07", "url": "https://www.regione.sicilia.it/system/files/2026-04/Mandati%201%5E%202%5E%20e%203%5E%20trim.%202026%20D.D.G.%20n.%20146%202026.pdf" }
+        { "nome": "D.D.G. 146, mandati", "data": "2026-04-07", "url": "https://www.regione.sicilia.it/system/files/2026-04/Mandati%201%5E%202%5E%20e%203%5E%20trim.%202026%20D.D.G.%20n.%20146%202026.pdf" },
+        { "nome": "D.A. 570, riparto definitivo", "data": "2026-10-20", "url": "https://www.regione.sicilia.it/system/files/2026-10/D.A.%20n.%20570%20del%2020.10.2026.pdf" }
       ]
     },
     {
@@ -85,6 +86,15 @@
       "atti": [{ "nome": "D.D.G. 646", "data": "2026-11-19", "url": "https://www.regione.sicilia.it/system/files/2026-11/D.D.G.%20n.%20646%20del%2019.11.2026.pdf" }]
     },
     {
+      "id": "siti-unesco",
+      "titolo": "Comuni con siti UNESCO",
+      "spiegazione": "La quota del Comune nel fondo di 4 milioni per i Comuni con siti o geoparchi UNESCO.",
+      "tipo": "corrente",
+      "centesimi": 9299760,
+      "stato": "Assegnato",
+      "atti": [{ "nome": "D.A. 265", "data": "2026-05-27", "url": "https://www.regione.sicilia.it/system/files/2026-05/DA%20n.%20265_27.05.2026.pdf" }]
+    },
+    {
       "id": "strade-industriali",
       "titolo": "Strade delle zone industriali passate al Comune",
       "spiegazione": "In proporzione ai chilometri di strade ricevuti dalla Regione: per il Comune 13,35 km.",
@@ -107,9 +117,9 @@
       "titolo": "Città che legge",
       "spiegazione": "Contributo ai Comuni con la qualifica di «Città che legge».",
       "tipo": "corrente",
-      "centesimi": 2180677,
+      "centesimi": 2148221,
       "stato": "Assegnato",
-      "atti": [{ "nome": "D.A. 264", "data": "2026-05-27", "url": "https://www.regione.sicilia.it/system/files/2026-05/DA%20n.%20264_27.05.2026.pdf" }]
+      "atti": [{ "nome": "D.A. 264", "data": "2026-05-27", "url": "https://www.regione.sicilia.it/system/files/2026-05/DA%20n.%20264_27.05.2026.pdf" }, { "nome": "D.A. 335, rettifica", "data": "2026-06-17", "url": "https://www.regione.sicilia.it/system/files/2026-06/D.A.%20n.%20335%20del%2017.06.2026_0.pdf" }]
     }
   ]
 }

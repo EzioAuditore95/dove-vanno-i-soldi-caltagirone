@@ -68,6 +68,8 @@ Le sezioni `/appalti#proroga-<servizio>`, `/amministratori#indennita`, `/traspar
 
 ### Decreti della Regione
 
+In `/pnrr` lo stato dei progetti del Comune viene da `src/data/comune/registro/pnrr-stati.json`, compilato a mano dal file `PNRR_Progetti.csv` di Italia Domani quando è più recente dell'estrazione di `pnrr.json` (`src/lib/pnrr.ts`): appena `pnrr.json` ha una data uguale o successiva, il registro viene ignorato. I pagamenti del dissesto degli ultimi anni vengono da `voci.json` (`src/lib/dissesto.ts`), gli altri da `dissesto.json`.
+
 La sezione `/trasferimenti#regione` viene da `src/data/comune/registro/decreti-regione.json`, compilato a mano dai decreti del Dipartimento regionale delle autonomie locali in cui compare il Comune: importo, a che cosa serve, se il pagamento è stato disposto, link al PDF. L'elenco dei decreti è su [regione.sicilia.it](https://www.regione.sicilia.it/istituzioni/servizi-informativi/decreti-e-direttive); alcuni PDF non hanno testo leggibile e vanno guardati. Il campo `prossimoControllo` fa aprire un promemoria quando scade.
 
 ### Piano dei costi dei rifiuti

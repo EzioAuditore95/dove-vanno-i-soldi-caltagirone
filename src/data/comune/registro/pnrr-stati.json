@@ -1,0 +1,31 @@
+{
+  "titolo": "Stato dei progetti PNRR del Comune",
+  "estrazione": "2026-11-16",
+  "verificatoIl": "2026-12-28",
+  "prossimoControllo": "2027-02-28",
+  "fonte": {
+    "nome": "Italia Domani, file dei progetti PNRR",
+    "url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/PNRR_Progetti.csv"
+  },
+  "nota": "Stato e date dei soli progetti gestiti dal Comune che a giugno 2026 erano ancora in corso, letti nel file di Italia Domani più recente. Gli altri progetti restano quelli dell'estrazione precedente. Quando i dati generati superano questa data, il registro non conta più.",
+  "progetti": [
+    {"cup": "B21F24000430006", "stato": "In Corso", "finePrevista": "30/06/2027", "fineEffettiva": null},
+    {"cup": "B21F24000680006", "stato": "In Corso", "finePrevista": "30/06/2027", "fineEffettiva": null},
+    {"cup": "B28H25000570006", "stato": "In Corso", "finePrevista": "30/09/2026", "fineEffettiva": null},
+    {"cup": "B94H22000010006", "stato": "In Corso", "finePrevista": "31/12/2026", "fineEffettiva": null},
+    {"cup": "B94H22000210006", "stato": "In Corso", "finePrevista": "31/12/2026", "fineEffettiva": null},
+    {"cup": "B94H22000220006", "stato": "In Corso", "finePrevista": "31/12/2026", "fineEffettiva": null},
+    {"cup": "B94H22000200006", "stato": "In Corso", "finePrevista": "31/12/2026", "fineEffettiva": null},
+    {"cup": "B94H22000240006", "stato": "In Corso", "finePrevista": "31/12/2026", "fineEffettiva": null},
+    {"cup": "B23D22000190001", "stato": "In Corso", "finePrevista": "31/12/2026", "fineEffettiva": null},
+    {"cup": "B71J25000520006", "stato": "Concluso", "finePrevista": "31/12/2026", "fineEffettiva": "12/09/2026"},
+    {"cup": "B29C25000000001", "stato": "Concluso", "finePrevista": "10/08/2026", "fineEffettiva": "10/08/2026"},
+    {"cup": "B27G24000270006", "stato": "Concluso", "finePrevista": "28/11/2025", "fineEffettiva": "28/11/2025"},
+    {"cup": "B21B21001540001", "stato": "Concluso", "finePrevista": "10/06/2026", "fineEffettiva": "10/06/2026"},
+    {"cup": "B25F21000560001", "stato": "Concluso", "finePrevista": "24/06/2026", "fineEffettiva": "24/06/2026"},
+    {"cup": "B29J21002730001", "stato": "Concluso", "finePrevista": "30/06/2026", "fineEffettiva": "30/06/2026"},
+    {"cup": "B29J21002740001", "stato": "Concluso", "finePrevista": "30/06/2026", "fineEffettiva": "30/06/2026"},
+    {"cup": "B29J21002720001", "stato": "Concluso", "finePrevista": "30/06/2026", "fineEffettiva": "30/06/2026"},
+    {"cup": "B29J21002710001", "stato": "Concluso", "finePrevista": "30/06/2026", "fineEffettiva": "30/06/2026"}
+  ]
+}

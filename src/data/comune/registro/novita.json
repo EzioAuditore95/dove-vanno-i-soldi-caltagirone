@@ -8,6 +8,11 @@
       "cambiamenti": [
         {
           "area": "Dati",
+          "testo": "Il dissesto del Comune: tappe, debiti e pagamenti: ora il periodo è «dichiarazione del 16/06/2022, pagamenti SIOPE dal 2023, aggiornati ogni settimana».",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
           "testo": "Da dove arrivano i soldi: incassi per voce: ora il periodo è «2024, 2025, 2026 (anno in corso, dati pubblicati il 24/12/2026)».",
           "link": "/dati"
         },

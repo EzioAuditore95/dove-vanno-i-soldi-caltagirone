@@ -34,6 +34,7 @@ import pnrrJson from "@/data/comune/pnrr.json";
 import scuoleJson from "@/data/comune/scuole.json";
 import siopeJson from "@/data/comune/siope.json";
 import vociJson from "@/data/comune/voci.json";
+import statiPnrrJson from "@/data/comune/registro/pnrr-stati.json";
 import statoFontiJson from "@/data/comune/registro/stato-fonti.json";
 import amministratoriVerificaJson from "@/data/comune/registro/amministratori-verifica.json";
 import trasparenzaVerificaJson from "@/data/comune/registro/trasparenza-verifica.json";
@@ -61,6 +62,8 @@ export const isEnteCitta = (ente: string) => ente.toUpperCase().startsWith(`COMU
 // ------------------------------------------------------------------ Voci economiche (SIOPE)
 import { calcolaScontrino, type EnteVoci } from "./conti";
 import { nomeOperatore, slugOperatori, unisciOperatori } from "./operatori";
+import { pagamentiAggiornati } from "./dissesto";
+import { conStatiAggiornati, type RegistroStatiPnrr } from "./pnrr";
 import { fontiFerme, type RegistroStato } from "./stato-fonti";
 export { GRUPPI, importoGruppo, mediana, type VoceScontrino, type IdGruppo } from "./conti";
 export type AnnoVoci = {
@@ -69,6 +72,7 @@ export type AnnoVoci = {
   completo: boolean;
   citta: EnteVoci & { voci: { codice: string; voce: string; centesimi: number }[]; vociConfronto: { codice: string; centesimi: number }[] };
   confronto: (EnteVoci & { vociConfronto: { codice: string; centesimi: number }[] })[];
+  pubblicato: string | null;
   gestioneCommissariale: { nome: string; dal: string; al: string | null; totaleCentesimi: number; macro: { codice: string; centesimi: number }[] }[];
 };
 export const voci = vociJson as unknown as Dataset & { macroaggregati: Record<string, string>; vociConfronto: Record<string, string>; anni: AnnoVoci[] };
@@ -182,8 +186,12 @@ export type ProgettoPnrr = {
   fineEffettiva: string | null;
   localizzazioni: number;
   quotaPercentuale: number | null;
+  /** Data dello stato, se viene dal registro letto a mano (AAAA-MM-GG). */
+  statoAl?: string;
 };
-export const pnrr = pnrrJson as unknown as Dataset & { dataEstrazione: string | null; progetti: ProgettoPnrr[] };
+/** Con gli stati dei progetti del Comune letti a mano, finché sono più recenti dell'estrazione. */
+export const statiPnrr: RegistroStatiPnrr = statiPnrrJson;
+export const pnrr = conStatiAggiornati(pnrrJson as unknown as Dataset & { dataEstrazione: string | null; progetti: ProgettoPnrr[] }, statiPnrr);
 export const isComune = isEnteCitta;
 
 // ------------------------------------------------------------------ Personale
@@ -371,7 +379,7 @@ export const trasferimenti = trasferimentiJson as unknown as Dataset & Trasferim
 export const decretiRegione = decretiRegioneJson as unknown as RegistroDecreti;
 
 // ------------------------------------------------------------------ Dissesto (curato a mano)
-export const dissesto = dissestoJson as unknown as Dataset & {
+type DatiDissesto = Dataset & {
   curato: { aggiornato: string; prossimoControllo: string };
   tappe: { data: string; titolo: string; descrizione: string; fonte: { nome: string; url: string } }[];
   cifre: {
@@ -389,6 +397,9 @@ export const dissesto = dissestoJson as unknown as Dataset & {
   };
   pagamentiGestione: { codiceSiope: string; dal: string; anni: { anno: number; centesimi: number; completo: boolean; pubblicato?: string }[] };
 };
+const dissestoCurato = dissestoJson as unknown as DatiDissesto;
+/** I pagamenti degli ultimi anni vengono da voci.json, riscaricato da SIOPE ogni settimana. */
+export const dissesto: DatiDissesto = { ...dissestoCurato, pagamentiGestione: pagamentiAggiornati(dissestoCurato.pagamentiGestione, voci.anni) };
 
 // ------------------------------------------------------------------ Corte dei conti (curato a mano)
 export const corteConti = corteContiJson as unknown as Dataset & {

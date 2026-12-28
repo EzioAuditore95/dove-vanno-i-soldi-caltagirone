@@ -100,7 +100,7 @@ export type DatiSegnali = {
   siope: { anni: { anno: number; completo: boolean; ultimoMese?: number; tipo: "pagamenti" | "incassi"; citta: EnteSiope; confronto: EnteSiope[] }[] };
   personale: { dipendenti: { anno: number; tempoIndeterminato: number }[] };
   patrimonio: { fabbricatiFermi: { ente: string; utilizzo: string; fabbricati: number | null }[] };
-  pnrr: { dataEstrazione: string | null; progetti: { stato: string; finePrevista: string; soggettoAttuatore: string; finanziamentoAttribuitoCentesimi: number | null }[] };
+  pnrr: { dataEstrazione: string | null; progetti: { stato: string; statoAl?: string; finePrevista: string; soggettoAttuatore: string; finanziamentoAttribuitoCentesimi: number | null }[] };
   pagamenti?: {
     comuni: {
       ipa: string;
@@ -334,17 +334,18 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   if (rif) {
     const ritardo = d.pnrr.progetti.filter((p) => {
       const fine = daGgMmAaaa(p.finePrevista);
-      return p.stato === "In Corso" && fine !== null && fine < rif;
+      return p.stato === "In Corso" && fine !== null && fine < (p.statoAl ?? rif);
     });
     if (ritardo.length > 0) {
       const delComune = ritardo.filter((p) => p.soggettoAttuatore.toUpperCase().startsWith(`COMUNE DI ${d.citta.nome.toUpperCase()}`));
+      const statoAl = delComune.map((p) => p.statoAl).filter((x) => !!x).sort().at(-1);
       const valore = ritardo.reduce((a, p) => a + (p.finanziamentoAttribuitoCentesimi ?? 0), 0) / 100;
       out.push({
         id: "pnrr-in-ritardo",
         area: "PNRR",
         titolo: "Progetti PNRR non conclusi entro la data prevista",
         dato: `${numero(ritardo.length)} progetti in corso oltre la scadenza prevista, per ${euroMln(valore)}`,
-        confronto: `alla data della fonte (${data(rif)}) · ${delComune.length} del Comune`,
+        confronto: `alla data della fonte (${data(rif)}) · ${delComune.length} del Comune${statoAl ? ` (dato del ${data(statoAl)})` : ""}`,
         spiegazione:
           "Il PNRR ha scadenze stringenti: un progetto che non si chiude in tempo rischia di perdere il finanziamento. Lo stato è quello comunicato da chi gestisce il progetto, che può aggiornarlo in ritardo.",
         domanda: "A che punto sono i progetti in ritardo, a partire da quelli del Comune, e i fondi sono al sicuro?",
@@ -360,7 +361,7 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   if (rif && d.oggi && d.oggi > rif) {
     const delComune = d.pnrr.progetti.filter((p) => {
       const fine = daGgMmAaaa(p.finePrevista);
-      return p.stato === "In Corso" && fine !== null && fine >= rif && fine < d.oggi! && p.soggettoAttuatore.toUpperCase().startsWith(`COMUNE DI ${d.citta.nome.toUpperCase()}`);
+      return p.stato === "In Corso" && fine !== null && fine >= (p.statoAl ?? rif) && fine < d.oggi! && p.soggettoAttuatore.toUpperCase().startsWith(`COMUNE DI ${d.citta.nome.toUpperCase()}`);
     });
     if (delComune.length > 0) {
       const valore = delComune.reduce((a, p) => a + (p.finanziamentoAttribuitoCentesimi ?? 0), 0) / 100;
@@ -370,9 +371,9 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
         area: "PNRR",
         titolo: "Progetti PNRR del Comune con la scadenza passata, senza un dato aggiornato",
         dato: `${numero(delComune.length)} progetti del Comune per ${euroMln(valore)} dovevano finire entro il ${data(fini.at(-1))}`,
-        confronto: `l'ultimo dato pubblico, del ${data(rif)}, li dava ancora in corso`,
+        confronto: `il dato del ${data(delComune.map((p) => p.statoAl ?? rif).sort().at(-1))} li dava ancora in corso`,
         spiegazione:
-          "Il PNRR si chiude nel 2026: un progetto non concluso rischia di perdere il finanziamento. Italia Domani non ha ancora pubblicato un aggiornamento successivo, quindi non si sa se questi progetti sono stati chiusi in tempo.",
+          "Il PNRR si chiude nel 2026: un progetto non concluso rischia di perdere il finanziamento. Sul sito non c'è ancora un dato successivo alla scadenza, quindi non si sa se questi progetti sono stati chiusi in tempo.",
         domanda: "I progetti PNRR del Comune con scadenza nel 2026 sono stati conclusi e rendicontati, e ci sono fondi a rischio?",
         fonte: "Italia Domani · ReGiS",
         link: "/pnrr",
