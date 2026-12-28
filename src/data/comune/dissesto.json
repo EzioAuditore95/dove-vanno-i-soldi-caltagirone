@@ -5,7 +5,7 @@
     "ente": "Comune di Caltagirone (comunicati ufficiali) · SIOPE · raccolta a mano",
     "url": "https://www.comune.caltagirone.ct.it/it/novita/page/dissesto-si-e-insediato-l-organismo-straordinario-di-liquidazione",
     "licenza": "atti e comunicati pubblici, citando la fonte; SIOPE IODL 2.0 / CC BY",
-    "periodo": "dichiarazione del 16/06/2022, pagamenti fino al 10/12/2026"
+    "periodo": "dichiarazione del 16/06/2022, pagamenti SIOPE dal 2023, aggiornati ogni settimana"
   },
   "avvertenze": [
     "Le tappe e le cifre sono raccolte a mano dai comunicati del Comune: ogni cifra ha accanto la sua fonte. Il piano di estinzione dei debiti dell'Organismo straordinario di liquidazione non risulta pubblicato sul sito del Comune.",
@@ -92,7 +92,7 @@
       { "anno": 2023, "centesimi": 402015624, "completo": true },
       { "anno": 2024, "centesimi": 262006444, "completo": true },
       { "anno": 2025, "centesimi": 188872208, "completo": true },
-      { "anno": 2026, "centesimi": 111038713, "completo": false, "pubblicato": "2026-12-10" }
+      { "anno": 2026, "centesimi": 116452289, "completo": false, "pubblicato": "2026-12-24" }
     ]
   },
   "estratto": {
