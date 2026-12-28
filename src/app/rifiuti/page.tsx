@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
-import { CITTA, differenziata, mediana, rifiuti } from "@/lib/dati";
+import { CITTA, differenziata, mediana, pianoRifiuti, rifiuti } from "@/lib/dati";
 import { annoInCorso, cumulato, quota } from "@/lib/differenziata";
-import { euro, nomeMese, numero, percentuale } from "@/lib/format";
+import { data, euro, euroMln, nomeMese, numero, percentuale } from "@/lib/format";
+import { crescitaPiano } from "@/lib/piano-rifiuti";
 import { Spiega } from "@/components/spiega";
 
 const pc = (n: number | null) => (n === null ? numero(null) : percentuale(n, 1));
@@ -24,6 +25,7 @@ export default function RifiutiPage() {
   const medRd = mediana(ultimo.confronto.map((e) => e.differenziataPercentuale ?? 0));
   const nome = (e: { nome: string }) => (e.nome === c.nome ? <strong>{e.nome}</strong> : e.nome);
   const voci = Object.entries(rifiuti.vociCosto);
+  const piano = crescitaPiano(pianoRifiuti);
   // Dati mensili della società d'ambito: solo se vanno oltre l'ultimo anno di ISPRA.
   const mesi = differenziata && differenziata.anni.at(-1)!.anno > ultimo.anno ? annoInCorso(differenziata) : null;
   const periodo = mesi ? (mesi.finoA === 1 ? `a ${nomeMese(1)}` : `da ${nomeMese(1)} a ${nomeMese(mesi.finoA)}`) : "";
@@ -215,6 +217,44 @@ export default function RifiutiPage() {
           </table>
         </div>
         <Fonte dataset={rifiuti} />
+      </section>
+
+      <section className="section" id="piano-costi">
+        <h2>Il piano dei costi: {euroMln(piano.euro)} nel {pianoRifiuti.annoPiano}</h2>
+        <p style={{ maxWidth: "70ch" }}>
+          Il piano economico finanziario (PEF) dei rifiuti, approvato dal Consiglio comunale, stabilisce i costi che la{" "}
+          <Spiega id="tari">TARI</Spiega> deve coprire per intero. Per il {pianoRifiuti.annoPiano} sono <strong>{euro(piano.euro)}</strong>, contro{" "}
+          {euro(piano.primaEuro)} del {pianoRifiuti.annoPiano - 1}: il {pc(piano.percentuale)} in più.
+        </p>
+        <p style={{ maxWidth: "70ch" }}>
+          {euro(pianoRifiuti.accantonamentoEuro)} sono messi da parte per la TARI che potrebbe non essere pagata (fondo crediti di dubbia
+          esigibilità). Senza questa somma l&apos;aumento sarebbe del {pc(piano.senzaAccantonamento)}. L&apos;autorità nazionale, ARERA, fissa
+          un limite alla crescita annuale, qui del {pc(pianoRifiuti.limiteCrescitaPercentuale)}: il piano chiede di superarlo proprio per
+          l&apos;accantonamento.
+        </p>
+        <div className="panel">
+          <BarList
+            label="Costi del servizio rifiuti previsti dal piano, anno per anno"
+            items={pianoRifiuti.anni.map((a) => ({
+              id: String(a.anno),
+              label: a.anno > pianoRifiuti.annoPiano ? `${a.anno} (previsione)` : String(a.anno),
+              value: a.euro,
+              display: euro(a.euro),
+              alt: a.anno !== pianoRifiuti.annoPiano,
+            }))}
+          />
+        </div>
+        <p className="note">
+          <strong>Da chiedere al Comune:</strong> quanta TARI non viene pagata ogni anno, e che cosa si fa per recuperarla?
+        </p>
+        <p className="note">{pianoRifiuti.nota}</p>
+        <div className="source">
+          <p>
+            <strong>Fonte:</strong> <a href={pianoRifiuti.delibera.url}>{pianoRifiuti.delibera.nome}</a> del {data(pianoRifiuti.delibera.data)} e{" "}
+            <a href={pianoRifiuti.relazione.url}>{pianoRifiuti.relazione.nome}</a>, dal portale del Dipartimento delle Finanze · letti a mano
+            il {data(pianoRifiuti.verificatoIl)}
+          </p>
+        </div>
       </section>
     </div>
   );

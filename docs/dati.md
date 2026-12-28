@@ -70,6 +70,10 @@ Le sezioni `/appalti#proroga-<servizio>`, `/amministratori#indennita`, `/traspar
 
 La sezione `/trasferimenti#regione` viene da `src/data/comune/registro/decreti-regione.json`, compilato a mano dai decreti del Dipartimento regionale delle autonomie locali in cui compare il Comune: importo, a che cosa serve, se il pagamento è stato disposto, link al PDF. L'elenco dei decreti è su [regione.sicilia.it](https://www.regione.sicilia.it/istituzioni/servizi-informativi/decreti-e-direttive); alcuni PDF non hanno testo leggibile e vanno guardati. Il campo `prossimoControllo` fa aprire un promemoria quando scade.
 
+### Piano dei costi dei rifiuti
+
+La sezione `/rifiuti#piano-costi` viene da `src/data/comune/registro/piano-rifiuti.json`, compilato a mano dalla delibera con cui il Consiglio approva ogni anno le tariffe TARI e dalla relazione allegata (tabella «Limite alla crescita annuale delle entrate tariffarie», righe `Ta` e `Ta-1`). Gli atti sono sul portale del Dipartimento delle Finanze, tra gli "altri tributi comunali", insieme alle tariffe del calcolatore: vanno aggiornati insieme.
+
 ### Incarichi di consulenza
 
 L'elenco degli incarichi (`src/data/comune/registro/incarichi-trasparenza.csv`) viene dallo stesso sito, per lo stesso motivo: dalla pagina [Consulenti e collaboratori](https://servizi.comune.caltagirone.ct.it/openweb/benefici/consulenti.php) si scarica «Elenco in formato aperto», si toglie la colonna del codice fiscale e si lancia `npm run dati:incarichi -- --salvato AAAA-MM-GG`. Il workflow del lunedì ricontrolla solo PerlaPA.
