@@ -22,7 +22,8 @@
     }
   ],
   "sanzioni": {
-    "spiegazione": "Dal decreto del Prefetto del 30/10/2025 funziona un rilevatore fisso della velocità sulla strada statale 417. Su una strada che non è del Comune, metà dei proventi delle multe per eccesso di velocità spetta all'ente proprietario della strada (art. 142, comma 12-bis del codice della strada).",
+    "spiegazione": "Dal decreto del Prefetto del 30/10/2025 funziona un rilevatore fisso della velocità sulla strada statale 417. Su una strada che non è del Comune, la legge divide a metà con l'ente proprietario i proventi delle multe per velocità rilevate a distanza, ma esclude le strade in concessione (art. 142, comma 12-bis del codice della strada). Per il parere n. 2144 del Ministero dei Trasporti, dell'8 maggio 2013, le strade statali sono in concessione all'Anas e quindi i proventi non si dividono; il parere fa però eccezione per le regioni a statuto speciale, come la Sicilia. Non abbiamo trovato una regola chiara per la statale 417: va chiesto al Comune.",
+    "fonteParere": { "nome": "Studio Cataldi", "url": "https://www.studiocataldi.it/articoli/13882-multe-autovelox-sulle-strade-statali-la-destinazione-dei-proventi.asp" },
     "atti": [
       { "tipo": "Delibera di Giunta", "numero": 180, "data": "2025-12-16", "oggetto": "Prelievo dal fondo di riserva per l'accertamento delle infrazioni con dispositivi fissi di rilevazione" },
       { "tipo": "Delibera di Giunta", "numero": 54, "data": "2026-05-29", "oggetto": "Presa d'atto della fase sperimentale e prosecuzione del rilevamento della velocità sulla S.S. 417" },

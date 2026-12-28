@@ -29,7 +29,7 @@ export type VerificaAtti = {
   fonte: { nome: string; url: string };
   nota: string;
   serviziInProroga: ServizioInProroga[];
-  sanzioni: { spiegazione: string; atti: Atto[] };
+  sanzioni: { spiegazione: string; fonteParere: { nome: string; url: string }; atti: Atto[] };
   indennita: { voce: string; norma: string; spiegazione: string; atti: Atto[] };
   attiDissesto: { ricerca: string; spiegazione: string; perAnno: { anno: number; atti: number }[] };
   transazioni: { ricerca: string; atti: Transazione[] };

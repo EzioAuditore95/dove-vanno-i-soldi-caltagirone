@@ -1236,7 +1236,9 @@ function Sanzioni() {
           </tbody>
         </table>
       </div>
-      <p className="note">{s.spiegazione}</p>
+      <p className="note">
+        {s.spiegazione} Il parere è riportato da <a href={s.fonteParere.url}>{s.fonteParere.nome}</a>.
+      </p>
       <h3>Le multe stradali dichiarate al Ministero</h3>
       <p className="note">
         Ogni anno, entro il 31 maggio, il Comune dichiara al Ministero dell&apos;Interno i proventi delle multe stradali dell&apos;anno prima. Vengono dalla sua contabilità e possono
@@ -1278,7 +1280,7 @@ function Sanzioni() {
         ))}
       </ul>
       <p className="note">
-        Domanda per il Comune: da dove vengono queste multe, quanto va versato all&apos;ente proprietario della strada e come vengono spesi i proventi? Atti letti il{" "}
+        Domanda per il Comune: da dove vengono queste multe, una parte dei proventi spetta all&apos;ente proprietario della strada e come vengono spesi? Atti letti il{" "}
         {data(attiVerifica.verificatoIl)} nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
       </p>
       <Fonte dataset={entrate} avvertenze={false} />
