@@ -46,7 +46,7 @@ export function percentualeConSegno(n: number): string {
 }
 
 export function percentuale(n: number, decimali = 0): string {
-  const f = decimali === 1 ? unDecimale : intero;
+  const f = decimali === 2 ? dueDecimali : decimali === 1 ? unDecimale : intero;
   return `${f.format(n)}%`;
 }
 
