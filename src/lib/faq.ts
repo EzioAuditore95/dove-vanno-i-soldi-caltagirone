@@ -520,9 +520,19 @@ export const FAQ: Gruppo[] = [
         domanda: "Come si calcola la percentuale di raccolta differenziata?",
         risposta: [
           "È la quota dei rifiuti urbani raccolti separatamente (carta, plastica, vetro, organico e altri) sul totale dei rifiuti urbani prodotti, calcolata da ISPRA con un metodo uguale per tutti i Comuni.",
-          "L'obiettivo di legge è il 65% (articolo 205 del decreto legislativo 152/2006). ISPRA pubblica i dati di un anno alla fine dell'anno successivo: per l'anno in corso mostriamo quelli mensili, provvisori, della società che organizza il servizio.",
+          "ISPRA pubblica i dati di un anno alla fine dell'anno successivo: per l'anno in corso mostriamo quelli mensili, provvisori, della società che organizza il servizio.",
         ],
         vedi: { href: "/rifiuti", testo: "Rifiuti" },
+      },
+      {
+        id: "obiettivo-differenziata",
+        domanda: "Cos'è l'obiettivo di legge del 65% di differenziata?",
+        risposta: [
+          "È la quota minima di raccolta differenziata chiesta dal Codice dell'ambiente (articolo 205 del decreto legislativo 152/2006): almeno 65 chili ogni 100 di rifiuti urbani, da raggiungere entro il 31 dicembre 2012. Da allora resta il minimo da rispettare.",
+          "Chi resta sotto paga il 20% in più sul tributo regionale per i rifiuti portati in discarica. Chi lo supera ha uno sconto sullo stesso tributo: dal 30%, se lo supera di meno di 10 punti, fino al 70%, se lo supera di almeno 25. Conta la percentuale dell'anno prima.",
+          "L'aumento non si applica ai Comuni che hanno ottenuto una deroga o che producono molti meno rifiuti per abitante degli altri della stessa zona (almeno il 30% in meno). Il tributo è solo una parte del costo del servizio: la TARI non sale o scende da sola del 20%.",
+        ],
+        vedi: { href: "/rifiuti#obiettivo-di-legge", testo: "L'obiettivo di legge nella pagina Rifiuti" },
       },
       {
         id: "costo-rifiuti",
@@ -604,7 +614,7 @@ export const PAROLE_PER_AREA: Record<string, [string, string][]> = {
   Pagamenti: [["tempi-pagamento", "tempo medio ponderato"], ["debito-scaduto", "debito scaduto"]],
   Trasparenza: [["amministrazione-trasparente", "Amministrazione trasparente"], ["debito-scaduto", "debito commerciale"], ["rendiconto", "rendiconto"], ["accesso-civico", "accesso civico"]],
   Incarichi: [["incarichi-perlapa", "incarichi e PerlaPA"], ["incarichi-legali", "incarichi agli avvocati"], ["accesso-civico", "accesso civico"]],
-  Rifiuti: [["raccolta-differenziata", "raccolta differenziata"], ["costo-rifiuti", "costo del servizio"], ["tari", "TARI"], ["mediana", "mediana"]],
+  Rifiuti: [["raccolta-differenziata", "raccolta differenziata"], ["obiettivo-differenziata", "obiettivo di legge"], ["costo-rifiuti", "costo del servizio"], ["tari", "TARI"], ["mediana", "mediana"]],
 };
 
 /** Tutte le domande, in ordine. */
