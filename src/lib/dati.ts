@@ -97,7 +97,7 @@ export type AnnoEntrate = {
   ultimoMese: number;
   completo: boolean;
   pubblicato: string | null;
-  citta: EnteEntrate & { mesiCentesimi: number[]; voci: { codice: string; voce: string; centesimi: number }[] };
+  citta: EnteEntrate & { mesiCentesimi: number[]; vociMesi?: Record<string, number[]>; voci: { codice: string; voce: string; centesimi: number }[] };
   confronto: EnteEntrate[];
 };
 export const entrate = entrateJson as unknown as Dataset & { gruppi: { id: string; nome: string; spiegazione: string }[]; vociConfronto: Record<string, string>; anni: AnnoEntrate[] };

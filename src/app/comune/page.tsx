@@ -12,7 +12,7 @@ import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { adesione } from "@/lib/controlli-appalti";
 import { cassaTesoreria, OGGETTO_ENERGIA, REGOLE_CONTI, speseSenzaVoce, VOCE_ENERGIA } from "@/lib/controlli-conti";
 import { VoceConfrontata } from "@/components/voce-confrontata";
-import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE } from "@/lib/controlli-entrate";
+import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE, sanzioniConcentrate } from "@/lib/controlli-entrate";
 import { attiVerifica } from "@/lib/dati";
 import { appalti } from "@/lib/dati";
 import { rendiconto } from "@/lib/dati";
@@ -1203,6 +1203,7 @@ function Sanzioni() {
   const righe = entrataConfrontata(entrate.anni, "sanzioni");
   const strada = entrataConfrontata(entrate.anni, "sanzioni-strada");
   const s = attiVerifica.sanzioni;
+  const concentrate = sanzioniConcentrate(entrate.anni);
   return (
     <section className="section" id="sanzioni">
       <div className="section-head">
@@ -1239,9 +1240,14 @@ function Sanzioni() {
           </tbody>
         </table>
       </div>
-      <p className="note">
-        {s.spiegazione} Il parere è riportato da <a href={s.fonteParere.url}>{s.fonteParere.nome}</a>.
-      </p>
+      {concentrate && (
+        <p>
+          Nel {concentrate.anno}, {euro(concentrate.euro)} sono in una voce generica: «altre multe, ammende, sanzioni e oblazioni a carico delle famiglie». Quasi tutto è arrivato in{" "}
+          {concentrate.mesi.length === 1 ? "un mese" : `${numero(concentrate.mesi.length)} mesi`}:{" "}
+          {concentrate.mesi.map((m) => `${nomeMese(m.mese)} (${euro(m.euro)})`).join(", ")}. I dati non dicono da quali sanzioni vengono: possono essere multe stradali, altre
+          sanzioni, somme di anni precedenti o incassi registrati nella voce sbagliata.
+        </p>
+      )}
       <h3>Le multe stradali dichiarate al Ministero</h3>
       <p className="note">
         Ogni anno, entro il 31 maggio, il Comune dichiara al Ministero dell&apos;Interno i proventi delle multe stradali dell&apos;anno prima. Vengono dalla sua contabilità e possono
@@ -1320,6 +1326,9 @@ function Sanzioni() {
         ))}
       </ul>
       <h3>Gli atti sulle multe per velocità</h3>
+      <p className="note">
+        {s.spiegazione} Il parere è riportato da <a href={s.fonteParere.url}>{s.fonteParere.nome}</a>.
+      </p>
       <ul>
         {s.atti.map((a) => (
           <li key={a.numero + a.data}>
@@ -1328,7 +1337,7 @@ function Sanzioni() {
         ))}
       </ul>
       <p className="note">
-        Domanda per il Comune: da dove vengono queste multe, c&apos;è qualcosa da versare ad altri enti e come vengono spesi i proventi? Atti letti il{" "}
+        Domanda per il Comune: da quali sanzioni vengono questi soldi, a quali anni si riferiscono, c&apos;è qualcosa da versare ad altri enti e come vengono spesi? Atti letti il{" "}
         {data(s.verificatoIl)} nel <a href={attiVerifica.fonte.url}>registro del Comune</a>.
       </p>
       <Fonte dataset={entrate} avvertenze={false} />
