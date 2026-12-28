@@ -74,6 +74,10 @@ La sezione `/trasferimenti#regione` viene da `src/data/comune/registro/decreti-r
 
 La sezione `/rifiuti#piano-costi` viene da `src/data/comune/registro/piano-rifiuti.json`, compilato a mano dalla delibera con cui il Consiglio approva ogni anno le tariffe TARI e dalla relazione allegata (tabella «Limite alla crescita annuale delle entrate tariffarie», righe `Ta` e `Ta-1`). Gli atti sono sul portale del Dipartimento delle Finanze, tra gli "altri tributi comunali", insieme alle tariffe del calcolatore: vanno aggiornati insieme.
 
+### Costo della discarica e premi regionali
+
+Le sezioni `/rifiuti#costo-discarica` e `/rifiuti#premi-regione` vengono da `src/data/comune/registro/costi-discarica.json`, compilato a mano. Le tariffe e gli importi (in centesimi, IVA inclusa) vengono dalle determine dei dirigenti, in Amministrazione trasparente: [Provvedimenti dirigenti](https://servizi.comune.caltagirone.ct.it/openweb/pratiche/registri.php?sezione=provvDirigenti), cercando il nome del gestore dell'impianto. Le tonnellate non sono negli atti: le calcola `src/lib/costi-discarica.ts` dividendo la fattura senza IVA per la tariffa, e un test le confronta con l'indifferenziato di `differenziata.json`. I premi vengono dai decreti della Regione. Il campo `prossimoControllo` fa aprire un promemoria quando scade.
+
 ### Incarichi di consulenza
 
 L'elenco degli incarichi (`src/data/comune/registro/incarichi-trasparenza.csv`) viene dallo stesso sito, per lo stesso motivo: dalla pagina [Consulenti e collaboratori](https://servizi.comune.caltagirone.ct.it/openweb/benefici/consulenti.php) si scarica «Elenco in formato aperto», si toglie la colonna del codice fiscale e si lancia `npm run dati:incarichi -- --salvato AAAA-MM-GG`. Il workflow del lunedì ricontrolla solo PerlaPA.

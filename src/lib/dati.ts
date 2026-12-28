@@ -19,6 +19,8 @@ import trasferimentiJson from "@/data/comune/trasferimenti.json";
 import type { RegistroDecreti, Trasferimenti } from "./trasferimenti";
 import pianoRifiutiJson from "@/data/comune/registro/piano-rifiuti.json";
 import type { PianoRifiuti } from "./piano-rifiuti";
+import costiDiscaricaJson from "@/data/comune/registro/costi-discarica.json";
+import type { CostiDiscarica } from "./costi-discarica";
 import decretiRegioneJson from "@/data/comune/registro/decreti-regione.json";
 import type { Rendiconti } from "./rendiconti-bdap";
 import mappaJson from "@/data/comune/mappa.json";
@@ -332,6 +334,8 @@ export const differenziata = differenziataJson.istat === CITTA.istat ? (differen
 
 /** Costi previsti dal piano del servizio rifiuti, letti a mano dalla delibera sulla TARI. */
 export const pianoRifiuti: PianoRifiuti = pianoRifiutiJson;
+/** Quanto si paga per l'indifferenziato e premi regionali, letti a mano dalle determine e dai decreti. */
+export const costiDiscarica = costiDiscaricaJson as unknown as CostiDiscarica;
 
 // ------------------------------------------------------------------ Rendiconti (OpenBDAP)
 export const rendiconti = rendicontiJson as unknown as Dataset & Rendiconti;

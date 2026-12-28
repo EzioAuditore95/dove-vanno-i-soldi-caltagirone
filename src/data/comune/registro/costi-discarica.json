@@ -1,0 +1,316 @@
+{
+  "titolo": "Costo della discarica e premi regionali per la differenziata",
+  "verificatoIl": "2026-12-28",
+  "prossimoControllo": "2027-03-31",
+  "anno": 2026,
+  "ivaPercentuale": 10,
+  "impianti": {
+    "abituale": {
+      "nome": "Gela",
+      "gestore": "Impianti SRR ATO 4",
+      "centesimiTonnellata": 19236,
+      "tributoCentesimi": 1236,
+      "dettaglio": "180 € di tariffa provvisoria più 12,36 € di tributo speciale",
+      "atto": {
+        "nome": "Determina 71",
+        "data": "2026-02-09",
+        "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=37974&codEstr=P_DIR"
+      }
+    },
+    "sostitutivo": {
+      "nome": "Catania",
+      "gestore": "Sicula Trasporti",
+      "centesimiTonnellata": 34000,
+      "dettaglio": "tariffa della convenzione firmata per l'emergenza",
+      "atto": {
+        "nome": "Determina 519",
+        "data": "2026-06-22",
+        "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=68687&codEstr=P_DIR"
+      }
+    }
+  },
+  "mesi": [
+    {
+      "mese": 1,
+      "abituale": {
+        "centesimi": 10209084,
+        "atti": [
+          {
+            "nome": "Determina 431",
+            "data": "2026-03-06",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=66936&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 2,
+      "abituale": {
+        "centesimi": 8634386,
+        "atti": [
+          {
+            "nome": "Determina 588",
+            "data": "2026-03-30",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=67818&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 3,
+      "abituale": {
+        "centesimi": 8703367,
+        "atti": [
+          {
+            "nome": "Determina 628",
+            "data": "2026-04-10",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=67882&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 4,
+      "abituale": {
+        "centesimi": 8972094,
+        "atti": [
+          {
+            "nome": "Determina 800",
+            "data": "2026-05-17",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=68279&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 5,
+      "abituale": {
+        "centesimi": 10156185,
+        "atti": [
+          {
+            "nome": "Determina 918",
+            "data": "2026-06-10",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=68573&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 6,
+      "abituale": {
+        "centesimi": 6520965,
+        "atti": [
+          {
+            "nome": "Determina 1130",
+            "data": "2026-07-14",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=69032&codEstr=P_DIR"
+          }
+        ]
+      },
+      "sostitutivo": {
+        "centesimi": 4344384,
+        "atti": [
+          {
+            "nome": "Determina 1131",
+            "data": "2026-07-14",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=69060&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 7,
+      "abituale": {
+        "centesimi": 7838362,
+        "atti": [
+          {
+            "nome": "Determina 1414",
+            "data": "2026-08-25",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=69633&codEstr=P_DIR"
+          }
+        ]
+      },
+      "sostitutivo": {
+        "centesimi": 1986688,
+        "atti": [
+          {
+            "nome": "Determina 1484",
+            "data": "2026-09-10",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=69812&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 8,
+      "abituale": {
+        "centesimi": 6267897,
+        "atti": [
+          {
+            "nome": "Determina 1541",
+            "data": "2026-09-21",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=69793&codEstr=P_DIR"
+          }
+        ]
+      },
+      "sostitutivo": {
+        "centesimi": 5785032,
+        "atti": [
+          {
+            "nome": "Determina 1502",
+            "data": "2026-09-15",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=69814&codEstr=P_DIR"
+          },
+          {
+            "nome": "Determina 1709",
+            "data": "2026-10-26",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=70199&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 9,
+      "abituale": {
+        "centesimi": 4267045,
+        "atti": [
+          {
+            "nome": "Determina 1728",
+            "data": "2026-10-28",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=70228&codEstr=P_DIR"
+          }
+        ]
+      },
+      "sostitutivo": {
+        "centesimi": 8085132,
+        "atti": [
+          {
+            "nome": "Determina 1709",
+            "data": "2026-10-26",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=70199&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 10,
+      "abituale": {
+        "centesimi": 4217954,
+        "atti": [
+          {
+            "nome": "Determina 1949",
+            "data": "2026-12-09",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=70855&codEstr=P_DIR"
+          }
+        ]
+      },
+      "sostitutivo": {
+        "centesimi": 8785536,
+        "atti": [
+          {
+            "nome": "Determina 2004",
+            "data": "2026-12-14",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=70957&codEstr=P_DIR"
+          }
+        ]
+      }
+    },
+    {
+      "mese": 11,
+      "abituale": {
+        "centesimi": 7224734,
+        "atti": [
+          {
+            "nome": "Determina 1949",
+            "data": "2026-12-09",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=70855&codEstr=P_DIR"
+          }
+        ]
+      },
+      "sostitutivo": {
+        "centesimi": 1732840,
+        "atti": [
+          {
+            "nome": "Determina 2004",
+            "data": "2026-12-14",
+            "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=70957&codEstr=P_DIR"
+          }
+        ]
+      }
+    }
+  ],
+  "motivo": "A giugno l'impianto di Gela ha chiuso per lavori. A luglio, dopo il sequestro, gli accessi erano limitati. Da agosto la Regione ha mandato a Catania i rifiuti di Caltagirone e di altri Comuni, con decreti prorogati più volte per i lavori e i guasti dell'impianto di Gela.",
+  "note": [
+    "Le determine non indicano i mesi né le tonnellate. Le tonnellate sono un nostro calcolo: importo della fattura senza IVA, diviso per la tariffa. I mesi sono assegnati in base alla data della fattura e coincidono, con uno scarto sotto la tonnellata, con l'indifferenziato pubblicato da Kalat Ambiente fino a ottobre; per novembre tornano con il file della Regione di dicembre 2026.",
+    "Dalla fattura di Catania di novembre sono esclusi 100 € di penale.",
+    "È il solo costo di smaltimento dell'indifferenziato, non quello di tutto il servizio. La tariffa di Gela è provvisoria e può avere conguagli."
+  ],
+  "contributo": {
+    "testo": "Per il 2025 la Regione ha dato 120 € a tonnellata ai Comuni che portavano i rifiuti all'impianto di Catania. Per il 2026 non abbiamo trovato un decreto.",
+    "nome": "D.D.G. 1083 del 2026",
+    "url": "https://www.regione.sicilia.it/system/files/2026-07/20260709_1083_DDG_D00%20Extracosti%20rifiuti%20anno%202025.pdf"
+  },
+  "premi": [
+    {
+      "anno": 2020,
+      "soglia": 65,
+      "percentuale": 64.51,
+      "esito": "no",
+      "fonte": {
+        "nome": "Kalat Ambiente",
+        "url": "https://www.kalatambientesrr.it/parlano-di-noi/raccolta-differenziata-nel-territorio-calatino-premiati-14-comuni-su-15-con-242-656-euro-dalla-regione-siciliana"
+      }
+    },
+    {
+      "anno": 2021,
+      "soglia": 65,
+      "percentuale": 64.26,
+      "esito": "no",
+      "fonte": {
+        "nome": "D.A. 569 del 2023, allegato",
+        "url": "https://www.regione.sicilia.it/system/files/2023-11/Allegato%20al%20D.A.%20n.%20569%20del%2029.11.2023.pdf"
+      }
+    },
+    {
+      "anno": 2022,
+      "soglia": 75,
+      "percentuale": 66.47,
+      "esito": "no",
+      "fonte": {
+        "nome": "D.D.G. 563 del 2024",
+        "url": "https://www.regione.sicilia.it/system/files/2024-12/D.D.G.%20n.%20563%20del%206.12.2024_0.pdf"
+      }
+    },
+    {
+      "anno": 2023,
+      "soglia": null,
+      "percentuale": 66.86,
+      "esito": "non-trovato"
+    },
+    {
+      "anno": 2024,
+      "soglia": 60,
+      "percentuale": 65.36,
+      "esito": "si",
+      "centesimi": 14804824,
+      "fonte": {
+        "nome": "Determina 102",
+        "data": "2026-02-16",
+        "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvDirigenti&id=68308&codEstr=P_DIR"
+      }
+    },
+    {
+      "anno": 2025,
+      "soglia": null,
+      "percentuale": 65.24,
+      "esito": "non-trovato"
+    }
+  ],
+  "notaPremi": "La soglia la decide ogni volta la Regione. «Non trovato» vuol dire che non abbiamo trovato né un decreto né un incasso: non prova che il premio non ci sia stato.",
+  "datoRegione": {
+    "percentuale": 64.56,
+    "finoAlMese": 11,
+    "nome": "file di dicembre 2026",
+    "url": "https://www.regione.sicilia.it/system/files/2026-12/dati_da_pubblicare_2026_sui_rifiuti_dicembre_2026_signed.pdf"
+  }
+}
