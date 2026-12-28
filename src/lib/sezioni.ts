@@ -49,6 +49,7 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/patrimonio", titolo: "Patrimonio: immobili pubblici", parole: "fabbricati immobili edifici terreni beni comunali" },
   { url: "/patrimonio#terreni", titolo: "Terreni del Comune non utilizzati", parole: "terreni pascoli boschi agricoli affitto concessione ettari" },
   { url: "/rifiuti", titolo: "Rifiuti: raccolta differenziata e costo", parole: "differenziata tari spazzatura ispra costo per abitante" },
+  { url: "/rifiuti#piano-costi", titolo: "Il piano dei costi dei rifiuti e la TARI", parole: "pef piano economico finanziario tari aumento accantonamento crediti bollette non pagate arera delibera" },
   { url: "/rifiuti#mese-per-mese", titolo: "Raccolta differenziata mese per mese", parole: "mensile anno in corso provvisori spazzatura srr tonnellate" },
   { url: "/amministratori#indennita", titolo: "Le indennità degli amministratori", parole: "indennità sindaco assessori giunta presidente consiglio compensi stipendio politici" },
   { url: "/amministratori", titolo: "Chi governa il Comune", parole: "sindaco giunta assessori consiglio comunale consiglieri liste elezioni" },

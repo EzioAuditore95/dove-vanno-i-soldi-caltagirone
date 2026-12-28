@@ -17,6 +17,8 @@ import sedeAppaltiJson from "@/data/comune/sede-appalti.json";
 import etaJson from "@/data/comune/eta.json";
 import trasferimentiJson from "@/data/comune/trasferimenti.json";
 import type { RegistroDecreti, Trasferimenti } from "./trasferimenti";
+import pianoRifiutiJson from "@/data/comune/registro/piano-rifiuti.json";
+import type { PianoRifiuti } from "./piano-rifiuti";
 import decretiRegioneJson from "@/data/comune/registro/decreti-regione.json";
 import type { Rendiconti } from "./rendiconti-bdap";
 import mappaJson from "@/data/comune/mappa.json";
@@ -327,6 +329,9 @@ export const rifiuti = rifiutiJson as unknown as Dataset & {
 
 /** Differenziata mese per mese: esiste solo dove la pubblica la società d'ambito; null se il file è di un altro Comune. */
 export const differenziata = differenziataJson.istat === CITTA.istat ? (differenziataJson as unknown as Dataset & DifferenziataMensile) : null;
+
+/** Costi previsti dal piano del servizio rifiuti, letti a mano dalla delibera sulla TARI. */
+export const pianoRifiuti: PianoRifiuti = pianoRifiutiJson;
 
 // ------------------------------------------------------------------ Rendiconti (OpenBDAP)
 export const rendiconti = rendicontiJson as unknown as Dataset & Rendiconti;

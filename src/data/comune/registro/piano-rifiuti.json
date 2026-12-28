@@ -1,0 +1,26 @@
+{
+  "titolo": "Piano dei costi del servizio rifiuti (PEF)",
+  "verificatoIl": "2026-12-28",
+  "prossimoControllo": "2027-08-31",
+  "annoPiano": 2026,
+  "delibera": {
+    "nome": "Delibera di Consiglio n. 48",
+    "data": "2026-07-30",
+    "url": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/download_lib.php?key=0900f23080d0bbab&nome=474703_DIMUNIC-15ct26b428d.pdf"
+  },
+  "relazione": {
+    "nome": "relazione del piano 2026-2029",
+    "url": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/download_lib.php?key=0900f23080d0bd4f&nome=474703_DIMUNIC-15ct26b428d-at2.pdf"
+  },
+  "anni": [
+    { "anno": 2024, "euro": 6232457 },
+    { "anno": 2025, "euro": 6699855 },
+    { "anno": 2026, "euro": 8181228 },
+    { "anno": 2027, "euro": 8030873 },
+    { "anno": 2028, "euro": 8050344 },
+    { "anno": 2029, "euro": 8050344 }
+  ],
+  "accantonamentoEuro": 1025783,
+  "limiteCrescitaPercentuale": 6.8,
+  "nota": "Sono i costi che il piano prevede di coprire con la TARI, non quanto è stato speso o incassato. Non si confrontano con i costi per abitante dichiarati a ISPRA qui sopra, calcolati in un altro modo."
+}
