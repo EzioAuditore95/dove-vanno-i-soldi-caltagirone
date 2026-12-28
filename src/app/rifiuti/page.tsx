@@ -39,7 +39,7 @@ export default function RifiutiPage() {
         <h1>Quanto differenzia la città e quanto costa il servizio</h1>
         <p className="lead">
           Nel {ultimo.anno} a {CITTA.nome} la <Spiega id="raccolta-differenziata">raccolta differenziata</Spiega> è stata del <strong>{pc(c.differenziataPercentuale)}</strong>
-          {(c.differenziataPercentuale ?? 0) >= obiettivo ? ", sopra" : ", sotto"} l&apos;obiettivo di legge del {obiettivo}%. Il servizio
+          {(c.differenziataPercentuale ?? 0) >= obiettivo ? ", sopra" : ", sotto"} l&apos;<Spiega id="obiettivo-differenziata">obiettivo di legge</Spiega> del {obiettivo}%. Il servizio
           è costato {euro(c.costoAbitante)} per abitante: è la cifra che famiglie e imprese pagano, divisa tra loro, con la <Spiega id="tari">TARI</Spiega>.
           {mesi && (
             <>
@@ -102,6 +102,53 @@ export default function RifiutiPage() {
               .sort((a, b) => a.costoAbitante! - b.costoAbitante!)
               .map((e) => ({ id: e.istat, label: nome(e), value: e.costoAbitante!, display: euro(e.costoAbitante), alt: e.nome !== c.nome }))}
           />
+        </div>
+      </section>
+
+      <section className="section" id="obiettivo-di-legge">
+        <h2>Cosa chiede la legge: almeno il {obiettivo}%</h2>
+        <p style={{ maxWidth: "70ch" }}>
+          Il Codice dell&apos;ambiente fissa una quota minima di raccolta differenziata: almeno il {obiettivo}% del peso dei rifiuti urbani,
+          da raggiungere entro il 31 dicembre 2012. Da allora è il minimo da rispettare ogni anno.
+          {c.differenziataPercentuale !== null && (
+            <>
+              {" "}
+              Nel {ultimo.anno} {CITTA.nome} era al <strong>{pc(c.differenziataPercentuale)}</strong>, {c.differenziataPercentuale >= obiettivo ? "sopra" : "sotto"} il minimo.
+            </>
+          )}
+        </p>
+        <div className="grid-3">
+          <div className="panel">
+            <h3>Chi resta sotto</h3>
+            <p>Il Comune paga il 20% in più sul tributo regionale per i rifiuti portati in discarica, salvo alcune eccezioni.</p>
+          </div>
+          <div className="panel">
+            <h3>Chi lo supera</h3>
+            <p>Lo stesso tributo si riduce: del 30% se il Comune è sopra di meno di 10 punti, fino al 70% da 25 punti in su.</p>
+          </div>
+          <div className="panel">
+            <h3>Quale anno conta</h3>
+            <p>
+              Quello prima: la percentuale del {ultimo.anno} vale per il tributo del {ultimo.anno + 1}, quella del {ultimo.anno + 1} per il{" "}
+              {ultimo.anno + 2}.
+            </p>
+          </div>
+        </div>
+        <p className="note">
+          <strong>Da chiedere al Comune:</strong> quanto paga di tributo per la discarica, e con quale sconto o aumento?
+        </p>
+        <p className="note">
+          Il tributo è solo una parte del costo del servizio: la TARI non cambia in automatico della stessa percentuale. Queste sono le
+          regole nazionali: non abbiamo verificato quale sconto o aumento sia stato applicato al Comune.
+        </p>
+        <div className="source">
+          <p>
+            <strong>Fonte:</strong>{" "}
+            <a href="https://www.brocardi.it/codice-dell-ambiente/parte-quarta/titolo-i/capo-iii/art205.html">
+              articolo 205 del decreto legislativo 152/2006
+            </a>{" "}
+            (testo su Brocardi.it), commi 1, 3, 3-bis, 3-ter e 3-septies · letto il {data("2026-12-28")}
+          </p>
         </div>
       </section>
 
