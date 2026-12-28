@@ -23,8 +23,32 @@
       "dal": "2026-12-22"
     },
     "perlapa": {
+      "esito": "non-aggiornato",
+      "dal": "2026-12-28"
+    },
+    "differenziata": {
       "esito": "ok",
-      "dal": "2026-12-22"
+      "dal": "2026-12-28"
+    },
+    "rendiconti": {
+      "esito": "ok",
+      "dal": "2026-12-28"
+    },
+    "trasferimenti": {
+      "esito": "ok",
+      "dal": "2026-12-28"
+    },
+    "sede": {
+      "esito": "ok",
+      "dal": "2026-12-28"
+    },
+    "eta": {
+      "esito": "ok",
+      "dal": "2026-12-28"
+    },
+    "mappa": {
+      "esito": "ok",
+      "dal": "2026-12-28"
     }
   }
 }

@@ -4,6 +4,21 @@
   "spiegazione": "Registro settimanale dei cambiamenti nei dati del sito, generato dal confronto con la versione precedente.",
   "voci": [
     {
+      "data": "2026-12-28",
+      "cambiamenti": [
+        {
+          "area": "Dati",
+          "testo": "Da dove arrivano i soldi: incassi per voce: ora il periodo è «2024, 2025, 2026 (anno in corso, dati pubblicati il 24/12/2026)».",
+          "link": "/dati"
+        },
+        {
+          "area": "Dati",
+          "testo": "Per cosa paga il Comune: pagamenti per voce economica: ora il periodo è «2024, 2025, 2026 (anno in corso, dati pubblicati il 24/12/2026)».",
+          "link": "/dati"
+        }
+      ]
+    },
+    {
       "data": "2026-12-27",
       "cambiamenti": [
         {

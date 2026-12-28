@@ -6,7 +6,7 @@
     "url": "https://www.siope.it/Siope/",
     "fileUfficiale": "https://www.siope.it/documenti/siope2/open/last/",
     "licenza": "IODL 2.0 / CC BY",
-    "periodo": "2024, 2025, 2026 (anno in corso, dati pubblicati il 19/12/2026)"
+    "periodo": "2024, 2025, 2026 (anno in corso, dati pubblicati il 24/12/2026)"
   },
   "avvertenze": [
     "Sono pagamenti di cassa: soldi usciti nell'anno, anche per impegni presi in anni precedenti.",
@@ -51,33 +51,33 @@
   },
   "estratto": {
     "repository": "https://www.siope.it/documenti/siope2/open/last",
-    "scaricato": "2026-12-22",
+    "scaricato": "2026-12-28",
     "file": [
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ANAGRAFICHE.zip",
-        "sha256": "ac7414515c169b1b757e8235f1fcd25490af60d10b6b3e9d266c29ce0bb62b1f"
+        "sha256": "f2d5657541e3899ff6d4fd44b3ded8a8dbed8e296a276466876cdae2c8ce8c14"
       },
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_USCITE.2024.zip",
-        "sha256": "96ef1fc0b95a2cd288d804175fed1830181e6ce2310bdf344a29fb8cb1013eea"
+        "sha256": "9a05ce0ca33036d5f62adc991b7ae2878b218b2c3bbc7f6ff10b0f99bbfd3177"
       },
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_USCITE.2025.zip",
-        "sha256": "cd7810689a7adfbba0796a270e5b13dcd3baaabe2842e5b7c28c7dc0477cd0e2"
+        "sha256": "44dbe1ac7a0fab34b0091987a4005f4b4b383cf2b6643226f7c830ddd28bdb43"
       },
       {
         "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_USCITE.2026.zip",
-        "sha256": "6dfd0c7cf1e06c78e951de4aee4cb51d07a7fdcee75d9db1f59b57697017798e"
+        "sha256": "df90ab068a19791e9ce0f5cf7c4e3a5554cd709b19066ca35e9404f0553026fc"
       }
     ]
   },
-  "generato": "2026-12-22T13:00:16.795414+00:00",
+  "generato": "2026-12-28T14:02:23.624214+00:00",
   "anni": [
     {
       "anno": 2024,
       "ultimoMese": 12,
       "completo": true,
-      "pubblicato": "2026-12-19",
+      "pubblicato": "2026-12-24",
       "citta": {
         "nome": "Caltagirone",
         "istat": "087011",
@@ -1471,7 +1471,7 @@
       "anno": 2025,
       "ultimoMese": 12,
       "completo": true,
-      "pubblicato": "2026-12-19",
+      "pubblicato": "2026-12-24",
       "citta": {
         "nome": "Caltagirone",
         "istat": "087011",
@@ -2869,20 +2869,20 @@
       "anno": 2026,
       "ultimoMese": 12,
       "completo": false,
-      "pubblicato": "2026-12-19",
+      "pubblicato": "2026-12-24",
       "citta": {
         "nome": "Caltagirone",
         "istat": "087011",
         "popolazione": 35610,
-        "totaleCentesimi": 5654288859,
+        "totaleCentesimi": 5894096229,
         "macro": [
           {
             "codice": "0.00",
-            "centesimi": 428995
+            "centesimi": 472670
           },
           {
             "codice": "1.01",
-            "centesimi": 876354248
+            "centesimi": 876704197
           },
           {
             "codice": "1.02",
@@ -2890,11 +2890,11 @@
           },
           {
             "codice": "1.03",
-            "centesimi": 2432834966
+            "centesimi": 2584972503
           },
           {
             "codice": "1.04",
-            "centesimi": 120242728
+            "centesimi": 131274391
           },
           {
             "codice": "1.07",
@@ -2906,19 +2906,19 @@
           },
           {
             "codice": "1.10",
-            "centesimi": 15918364
+            "centesimi": 16918364
           },
           {
             "codice": "2.02",
-            "centesimi": 519424024
+            "centesimi": 588521802
           },
           {
             "codice": "2.03",
-            "centesimi": 225474849
+            "centesimi": 227030766
           },
           {
             "codice": "2.05",
-            "centesimi": 366189386
+            "centesimi": 366565886
           },
           {
             "codice": "4.01",
@@ -2934,25 +2934,25 @@
           },
           {
             "codice": "7.01",
-            "centesimi": 482695715
+            "centesimi": 486897227
           },
           {
             "codice": "7.02",
-            "centesimi": 18097465
+            "centesimi": 18110304
           }
         ],
         "vociConfronto": [
           {
             "codice": "1.03.02.01.001",
-            "centesimi": 59891755
+            "centesimi": 64203855
           },
           {
             "codice": "1.03.02.05.004",
-            "centesimi": 218218891
+            "centesimi": 226047225
           },
           {
             "codice": "1.03.02.15.008",
-            "centesimi": 538323940
+            "centesimi": 571378297
           },
           {
             "codice": "1.03.02.13.002",
@@ -2963,12 +2963,12 @@
           {
             "codice": "1.03.02.15.004",
             "voce": "Contratti di servizio per la raccolta rifiuti",
-            "centesimi": 821723962
+            "centesimi": 861759708
           },
           {
             "codice": "1.03.02.15.008",
             "voce": "Contratti di servizio di assistenza sociale residenziale e semiresidenziale",
-            "centesimi": 538323940
+            "centesimi": 571378297
           },
           {
             "codice": "1.01.01.01.002",
@@ -2978,17 +2978,22 @@
           {
             "codice": "2.05.99.99.999",
             "voce": "Altre spese in conto capitale n.a.c.",
-            "centesimi": 366189386
+            "centesimi": 366565886
           },
           {
             "codice": "1.03.02.05.004",
             "voce": "Energia elettrica",
-            "centesimi": 218218891
+            "centesimi": 226047225
           },
           {
             "codice": "2.02.01.09.012",
             "voce": "Infrastrutture stradali",
-            "centesimi": 184334026
+            "centesimi": 201360409
+          },
+          {
+            "codice": "2.02.02.01.999",
+            "voce": "Altri terreni n.a.c.",
+            "centesimi": 186381291
           },
           {
             "codice": "1.03.02.15.009",
@@ -2996,14 +3001,9 @@
             "centesimi": 174322710
           },
           {
-            "codice": "2.02.02.01.999",
-            "voce": "Altri terreni n.a.c.",
-            "centesimi": 171988054
-          },
-          {
             "codice": "1.01.02.01.001",
             "voce": "Contributi obbligatori per il personale",
-            "centesimi": 153495625
+            "centesimi": 153845574
           },
           {
             "codice": "4.03.01.01.999",
@@ -3018,12 +3018,12 @@
           {
             "codice": "1.03.02.99.999",
             "voce": "Altri servizi diversi n.a.c.",
-            "centesimi": 112537781
+            "centesimi": 123791434
           },
           {
             "codice": "2.03.01.01.999",
             "voce": "Contributi agli investimenti a altre Amministrazioni Centrali n.a.c.",
-            "centesimi": 97215770
+            "centesimi": 98322320
           },
           {
             "codice": "1.07.05.04.003",
@@ -3033,7 +3033,7 @@
           {
             "codice": "2.02.01.09.999",
             "voce": "Beni immobili n.a.c.",
-            "centesimi": 82518500
+            "centesimi": 83140212
           },
           {
             "codice": "1.01.01.01.004",
@@ -3041,19 +3041,34 @@
             "centesimi": 78900776
           },
           {
+            "codice": "1.03.01.02.007",
+            "voce": "Altri materiali tecnico-specialistici non sanitari",
+            "centesimi": 71179589
+          },
+          {
             "codice": "1.01.01.01.001",
             "voce": "Arretrati per anni precedenti corrisposti al personale a tempo indeterminato",
             "centesimi": 65973855
           },
           {
-            "codice": "1.03.01.02.007",
-            "voce": "Altri materiali tecnico-specialistici non sanitari",
-            "centesimi": 60883201
+            "codice": "1.03.01.02.999",
+            "voce": "Altri beni e materiali di consumo n.a.c.",
+            "centesimi": 64269357
           },
           {
             "codice": "1.03.02.01.001",
             "voce": "Organi istituzionali dell'amministrazione - Indennita'",
-            "centesimi": 59891755
+            "centesimi": 64203855
+          },
+          {
+            "codice": "2.02.01.09.016",
+            "voce": "Impianti sportivi",
+            "centesimi": 60604477
+          },
+          {
+            "codice": "1.04.02.02.999",
+            "voce": "Altri assegni e sussidi assistenziali",
+            "centesimi": 59107861
           },
           {
             "codice": "4.01.02.01.001",
@@ -3066,14 +3081,9 @@
             "centesimi": 56674206
           },
           {
-            "codice": "1.04.02.02.999",
-            "voce": "Altri assegni e sussidi assistenziali",
-            "centesimi": 51271198
-          },
-          {
-            "codice": "1.03.01.02.999",
-            "voce": "Altri beni e materiali di consumo n.a.c.",
-            "centesimi": 47816771
+            "codice": "1.03.02.15.001",
+            "voce": "Contratti di servizio di trasporto pubblico",
+            "centesimi": 46657908
           },
           {
             "codice": "1.02.01.01.001",
@@ -3098,7 +3108,12 @@
           {
             "codice": "2.03.01.02.001",
             "voce": "Contributi agli investimenti a Regioni e province autonome",
-            "centesimi": 34483145
+            "centesimi": 34932512
+          },
+          {
+            "codice": "1.04.01.04.001",
+            "voce": "Trasferimenti correnti a organismi interni e/o unita' locali della amministrazione",
+            "centesimi": 32371795
           },
           {
             "codice": "1.04.02.05.999",
@@ -3116,24 +3131,14 @@
             "centesimi": 30543180
           },
           {
-            "codice": "1.03.02.15.001",
-            "voce": "Contratti di servizio di trasporto pubblico",
-            "centesimi": 30399465
-          },
-          {
             "codice": "1.01.01.01.006",
             "voce": "Voci stipendiali corrisposte al personale a tempo determinato",
             "centesimi": 29526193
           },
           {
-            "codice": "1.04.01.04.001",
-            "voce": "Trasferimenti correnti a organismi interni e/o unita' locali della amministrazione",
-            "centesimi": 29176795
-          },
-          {
-            "codice": "2.02.01.09.016",
-            "voce": "Impianti sportivi",
-            "centesimi": 26018442
+            "codice": "1.03.02.03.999",
+            "voce": "Altri aggi di riscossione n.a.c.",
+            "centesimi": 23021243
           },
           {
             "codice": "1.03.02.02.005",
@@ -3143,7 +3148,7 @@
           {
             "codice": "1.03.02.16.002",
             "voce": "Spese postali",
-            "centesimi": 21262914
+            "centesimi": 21266509
           },
           {
             "codice": "1.03.01.02.006",
@@ -3154,11 +3159,6 @@
             "codice": "2.02.01.09.001",
             "voce": "Fabbricati ad uso abitativo",
             "centesimi": 17865328
-          },
-          {
-            "codice": "2.02.01.99.999",
-            "voce": "Altri beni materiali diversi",
-            "centesimi": 17003017
           }
         ]
       },
@@ -3167,7 +3167,7 @@
           "nome": "Acireale",
           "istat": "087004",
           "popolazione": 50505,
-          "totaleCentesimi": 9272665006,
+          "totaleCentesimi": 10342570122,
           "macro": [
             {
               "codice": "0.00",
@@ -3175,7 +3175,7 @@
             },
             {
               "codice": "1.01",
-              "centesimi": 1647620639
+              "centesimi": 1827042062
             },
             {
               "codice": "1.02",
@@ -3183,11 +3183,11 @@
             },
             {
               "codice": "1.03",
-              "centesimi": 2988074837
+              "centesimi": 3263631118
             },
             {
               "codice": "1.04",
-              "centesimi": 513297314
+              "centesimi": 533813432
             },
             {
               "codice": "1.07",
@@ -3195,27 +3195,27 @@
             },
             {
               "codice": "1.09",
-              "centesimi": 50097043
+              "centesimi": 51058509
             },
             {
               "codice": "1.10",
-              "centesimi": 469701554
+              "centesimi": 475270907
             },
             {
               "codice": "2.02",
-              "centesimi": 1253727175
+              "centesimi": 1586047257
             },
             {
               "codice": "2.03",
-              "centesimi": 368624106
+              "centesimi": 387894701
             },
             {
               "codice": "2.05",
-              "centesimi": 71810803
+              "centesimi": 75725605
             },
             {
               "codice": "3.03",
-              "centesimi": 248675055
+              "centesimi": 402124418
             },
             {
               "codice": "4.03",
@@ -3223,7 +3223,7 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 1270920611
+              "centesimi": 1349846244
             },
             {
               "codice": "7.02",
@@ -3233,19 +3233,19 @@
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 85062671
+              "centesimi": 91699401
             },
             {
               "codice": "1.03.02.05.004",
-              "centesimi": 212915753
+              "centesimi": 213013365
             },
             {
               "codice": "1.03.02.15.008",
-              "centesimi": 218968855
+              "centesimi": 241495030
             },
             {
               "codice": "1.03.02.13.002",
-              "centesimi": 22405780
+              "centesimi": 24384677
             }
           ]
         },
@@ -3253,15 +3253,15 @@
           "nome": "Paternò",
           "istat": "087033",
           "popolazione": 44954,
-          "totaleCentesimi": 5192265146,
+          "totaleCentesimi": 5264985975,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 114391086
+              "centesimi": 113641129
             },
             {
               "codice": "1.01",
-              "centesimi": 561158039
+              "centesimi": 570147432
             },
             {
               "codice": "1.02",
@@ -3269,11 +3269,11 @@
             },
             {
               "codice": "1.03",
-              "centesimi": 1896120894
+              "centesimi": 1918108326
             },
             {
               "codice": "1.04",
-              "centesimi": 263787003
+              "centesimi": 270096035
             },
             {
               "codice": "1.07",
@@ -3285,11 +3285,11 @@
             },
             {
               "codice": "1.10",
-              "centesimi": 137194389
+              "centesimi": 139878799
             },
             {
               "codice": "2.02",
-              "centesimi": 1623228882
+              "centesimi": 1654684076
             },
             {
               "codice": "4.03",
@@ -3297,7 +3297,7 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 165927385
+              "centesimi": 167972710
             },
             {
               "codice": "7.02",
@@ -3307,11 +3307,11 @@
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 24793660
+              "centesimi": 25360303
             },
             {
               "codice": "1.03.02.05.004",
-              "centesimi": 104012557
+              "centesimi": 110642176
             },
             {
               "codice": "1.03.02.15.008",
@@ -3327,7 +3327,7 @@
           "nome": "Misterbianco",
           "istat": "087029",
           "popolazione": 48878,
-          "totaleCentesimi": 5433676799,
+          "totaleCentesimi": 5759290104,
           "macro": [
             {
               "codice": "0.00",
@@ -3335,19 +3335,19 @@
             },
             {
               "codice": "1.01",
-              "centesimi": 743388629
+              "centesimi": 874858971
             },
             {
               "codice": "1.02",
-              "centesimi": 54355727
+              "centesimi": 63063502
             },
             {
               "codice": "1.03",
-              "centesimi": 2215568999
+              "centesimi": 2326461865
             },
             {
               "codice": "1.04",
-              "centesimi": 153116641
+              "centesimi": 166809310
             },
             {
               "codice": "1.07",
@@ -3355,7 +3355,7 @@
             },
             {
               "codice": "1.08",
-              "centesimi": 7972636
+              "centesimi": 8214123
             },
             {
               "codice": "1.09",
@@ -3363,11 +3363,11 @@
             },
             {
               "codice": "1.10",
-              "centesimi": 68356615
+              "centesimi": 79274552
             },
             {
               "codice": "2.02",
-              "centesimi": 1439606088
+              "centesimi": 1459389493
             },
             {
               "codice": "2.05",
@@ -3383,17 +3383,17 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 578073436
+              "centesimi": 607730089
             },
             {
               "codice": "7.02",
-              "centesimi": 21123467
+              "centesimi": 21373638
             }
           ],
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 56615471
+              "centesimi": 59204702
             },
             {
               "codice": "1.03.02.05.004",
@@ -3413,7 +3413,7 @@
           "nome": "Adrano",
           "istat": "087006",
           "popolazione": 33781,
-          "totaleCentesimi": 4117910742,
+          "totaleCentesimi": 4314893403,
           "macro": [
             {
               "codice": "0.00",
@@ -3421,19 +3421,19 @@
             },
             {
               "codice": "1.01",
-              "centesimi": 524460352
+              "centesimi": 604850614
             },
             {
               "codice": "1.02",
-              "centesimi": 36071227
+              "centesimi": 39425822
             },
             {
               "codice": "1.03",
-              "centesimi": 1015328845
+              "centesimi": 1040253504
             },
             {
               "codice": "1.04",
-              "centesimi": 357171187
+              "centesimi": 368745643
             },
             {
               "codice": "1.07",
@@ -3441,15 +3441,15 @@
             },
             {
               "codice": "1.09",
-              "centesimi": 1218846
+              "centesimi": 1481055
             },
             {
               "codice": "1.10",
-              "centesimi": 104080022
+              "centesimi": 105762705
             },
             {
               "codice": "2.02",
-              "centesimi": 1402953874
+              "centesimi": 1461117486
             },
             {
               "codice": "2.03",
@@ -3465,7 +3465,7 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 424237467
+              "centesimi": 440867652
             },
             {
               "codice": "7.02",
@@ -3495,15 +3495,15 @@
           "nome": "Belpasso",
           "istat": "087007",
           "popolazione": 28177,
-          "totaleCentesimi": 2447541745,
+          "totaleCentesimi": 2670171803,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 38378943
+              "centesimi": 86394776
             },
             {
               "codice": "1.01",
-              "centesimi": 326221937
+              "centesimi": 344643304
             },
             {
               "codice": "1.02",
@@ -3511,11 +3511,11 @@
             },
             {
               "codice": "1.03",
-              "centesimi": 1111658665
+              "centesimi": 1223585004
             },
             {
               "codice": "1.04",
-              "centesimi": 67065221
+              "centesimi": 67647221
             },
             {
               "codice": "1.07",
@@ -3523,11 +3523,11 @@
             },
             {
               "codice": "1.10",
-              "centesimi": 30953083
+              "centesimi": 33481377
             },
             {
               "codice": "2.02",
-              "centesimi": 577960032
+              "centesimi": 619094827
             },
             {
               "codice": "2.03",
@@ -3547,7 +3547,7 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 178468143
+              "centesimi": 178489573
             },
             {
               "codice": "7.02",
@@ -3557,15 +3557,15 @@
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 19166449
+              "centesimi": 19846863
             },
             {
               "codice": "1.03.02.05.004",
-              "centesimi": 70686874
+              "centesimi": 75119834
             },
             {
               "codice": "1.03.02.15.008",
-              "centesimi": 115901468
+              "centesimi": 117587344
             },
             {
               "codice": "1.03.02.13.002",
@@ -3577,15 +3577,15 @@
           "nome": "Gela",
           "istat": "085007",
           "popolazione": 70856,
-          "totaleCentesimi": 7616262946,
+          "totaleCentesimi": 8181375344,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 125352077
+              "centesimi": 140370775
             },
             {
               "codice": "1.01",
-              "centesimi": 1084673236
+              "centesimi": 1084707622
             },
             {
               "codice": "1.02",
@@ -3593,11 +3593,11 @@
             },
             {
               "codice": "1.03",
-              "centesimi": 2538212020
+              "centesimi": 2986632208
             },
             {
               "codice": "1.04",
-              "centesimi": 106476635
+              "centesimi": 122001438
             },
             {
               "codice": "1.07",
@@ -3609,11 +3609,11 @@
             },
             {
               "codice": "1.10",
-              "centesimi": 54537363
+              "centesimi": 56007808
             },
             {
               "codice": "2.02",
-              "centesimi": 1533370031
+              "centesimi": 1615506743
             },
             {
               "codice": "2.03",
@@ -3621,7 +3621,7 @@
             },
             {
               "codice": "2.05",
-              "centesimi": 25336132
+              "centesimi": 25750250
             },
             {
               "codice": "4.03",
@@ -3629,7 +3629,7 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 765121132
+              "centesimi": 767214180
             },
             {
               "codice": "7.02",
@@ -3647,7 +3647,7 @@
             },
             {
               "codice": "1.03.02.15.008",
-              "centesimi": 135137611
+              "centesimi": 186924867
             },
             {
               "codice": "1.03.02.13.002",
@@ -3659,55 +3659,55 @@
           "nome": "Caltanissetta",
           "istat": "085004",
           "popolazione": 58343,
-          "totaleCentesimi": 6610876260,
+          "totaleCentesimi": 6850444861,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 29361279
+              "centesimi": 1282129
             },
             {
               "codice": "1.01",
-              "centesimi": 1279852999
+              "centesimi": 1310791615
             },
             {
               "codice": "1.02",
-              "centesimi": 76969875
+              "centesimi": 88850103
             },
             {
               "codice": "1.03",
-              "centesimi": 3461781486
+              "centesimi": 3581994629
             },
             {
               "codice": "1.04",
-              "centesimi": 378553260
+              "centesimi": 389139859
             },
             {
               "codice": "1.07",
-              "centesimi": 15808547
+              "centesimi": 15922709
             },
             {
               "codice": "1.10",
-              "centesimi": 81387094
+              "centesimi": 87365644
             },
             {
               "codice": "2.02",
-              "centesimi": 635424671
+              "centesimi": 662927676
             },
             {
               "codice": "2.05",
-              "centesimi": 41718786
+              "centesimi": 41835716
             },
             {
               "codice": "4.03",
-              "centesimi": 50691761
+              "centesimi": 51291761
             },
             {
               "codice": "7.01",
-              "centesimi": 283774724
+              "centesimi": 324169540
             },
             {
               "codice": "7.02",
-              "centesimi": 275551778
+              "centesimi": 294873480
             }
           ],
           "vociConfronto": [
@@ -3717,7 +3717,7 @@
             },
             {
               "codice": "1.03.02.05.004",
-              "centesimi": 201753253
+              "centesimi": 215561715
             },
             {
               "codice": "1.03.02.15.008",
@@ -3733,7 +3733,7 @@
           "nome": "Niscemi",
           "istat": "085013",
           "popolazione": 24885,
-          "totaleCentesimi": 2589714390,
+          "totaleCentesimi": 2714941763,
           "macro": [
             {
               "codice": "0.00",
@@ -3741,19 +3741,19 @@
             },
             {
               "codice": "1.01",
-              "centesimi": 282894898
+              "centesimi": 333523072
             },
             {
               "codice": "1.02",
-              "centesimi": 16096650
+              "centesimi": 18378368
             },
             {
               "codice": "1.03",
-              "centesimi": 916636110
+              "centesimi": 944414615
             },
             {
               "codice": "1.04",
-              "centesimi": 88180720
+              "centesimi": 88614638
             },
             {
               "codice": "1.07",
@@ -3761,11 +3761,11 @@
             },
             {
               "codice": "1.09",
-              "centesimi": 16899531
+              "centesimi": 17694507
             },
             {
               "codice": "1.10",
-              "centesimi": 287688483
+              "centesimi": 311589094
             },
             {
               "codice": "2.02",
@@ -3789,17 +3789,17 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 190677364
+              "centesimi": 209978101
             },
             {
               "codice": "7.02",
-              "centesimi": 123294134
+              "centesimi": 123402868
             }
           ],
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 12858271
+              "centesimi": 13975778
             },
             {
               "codice": "1.03.02.05.004",
@@ -3807,7 +3807,7 @@
             },
             {
               "codice": "1.03.02.15.008",
-              "centesimi": 156707280
+              "centesimi": 175120945
             },
             {
               "codice": "1.03.02.13.002",
@@ -3819,27 +3819,27 @@
           "nome": "Enna",
           "istat": "086009",
           "popolazione": 25332,
-          "totaleCentesimi": 4288411705,
+          "totaleCentesimi": 4732352901,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 1690305
+              "centesimi": 49270681
             },
             {
               "codice": "1.01",
-              "centesimi": 735496630
+              "centesimi": 824861594
             },
             {
               "codice": "1.02",
-              "centesimi": 56677132
+              "centesimi": 56785507
             },
             {
               "codice": "1.03",
-              "centesimi": 1619991197
+              "centesimi": 1765606993
             },
             {
               "codice": "1.04",
-              "centesimi": 200224907
+              "centesimi": 225868062
             },
             {
               "codice": "1.07",
@@ -3847,15 +3847,15 @@
             },
             {
               "codice": "1.09",
-              "centesimi": 5037756
+              "centesimi": 5264842
             },
             {
               "codice": "1.10",
-              "centesimi": 9438147
+              "centesimi": 10055497
             },
             {
               "codice": "2.02",
-              "centesimi": 1110012541
+              "centesimi": 1232057541
             },
             {
               "codice": "2.05",
@@ -3867,25 +3867,25 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 530458030
+              "centesimi": 539711620
             },
             {
               "codice": "7.02",
-              "centesimi": 6507768
+              "centesimi": 9993272
             }
           ],
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 31279114
+              "centesimi": 34916194
             },
             {
               "codice": "1.03.02.05.004",
-              "centesimi": 138233727
+              "centesimi": 143206813
             },
             {
               "codice": "1.03.02.15.008",
-              "centesimi": 105145206
+              "centesimi": 117975710
             },
             {
               "codice": "1.03.02.13.002",
@@ -3897,7 +3897,7 @@
           "nome": "Piazza Armerina",
           "istat": "086014",
           "popolazione": 20619,
-          "totaleCentesimi": 2864217118,
+          "totaleCentesimi": 3141302646,
           "macro": [
             {
               "codice": "0.00",
@@ -3905,19 +3905,19 @@
             },
             {
               "codice": "1.01",
-              "centesimi": 431696509
+              "centesimi": 504689829
             },
             {
               "codice": "1.02",
-              "centesimi": 25955198
+              "centesimi": 33494919
             },
             {
               "codice": "1.03",
-              "centesimi": 1007048720
+              "centesimi": 1023523845
             },
             {
               "codice": "1.04",
-              "centesimi": 28028488
+              "centesimi": 28756088
             },
             {
               "codice": "1.07",
@@ -3929,11 +3929,11 @@
             },
             {
               "codice": "1.10",
-              "centesimi": 15440511
+              "centesimi": 16240605
             },
             {
               "codice": "2.02",
-              "centesimi": 683114174
+              "centesimi": 713637817
             },
             {
               "codice": "2.05",
@@ -3945,21 +3945,21 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 464355478
+              "centesimi": 598812420
             },
             {
               "codice": "7.02",
-              "centesimi": 195829162
+              "centesimi": 209398245
             }
           ],
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 20436632
+              "centesimi": 21749012
             },
             {
               "codice": "1.03.02.05.004",
-              "centesimi": 23849593
+              "centesimi": 24447416
             },
             {
               "codice": "1.03.02.15.008",
@@ -3975,31 +3975,31 @@
           "nome": "Vittoria",
           "istat": "088012",
           "popolazione": 64649,
-          "totaleCentesimi": 8126101142,
+          "totaleCentesimi": 8562776015,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 31090
+              "centesimi": 0
             },
             {
               "codice": "1.01",
-              "centesimi": 1177195330
+              "centesimi": 1373963478
             },
             {
               "codice": "1.02",
-              "centesimi": 69840762
+              "centesimi": 77022756
             },
             {
               "codice": "1.03",
-              "centesimi": 2436376180
+              "centesimi": 2473988929
             },
             {
               "codice": "1.04",
-              "centesimi": 665693118
+              "centesimi": 688323742
             },
             {
               "codice": "1.07",
-              "centesimi": 89904681
+              "centesimi": 90220580
             },
             {
               "codice": "1.09",
@@ -4007,19 +4007,19 @@
             },
             {
               "codice": "1.10",
-              "centesimi": 56491316
+              "centesimi": 56958533
             },
             {
               "codice": "2.02",
-              "centesimi": 1922146052
+              "centesimi": 1970495450
             },
             {
               "codice": "2.03",
-              "centesimi": 93036629
+              "centesimi": 94156811
             },
             {
               "codice": "2.05",
-              "centesimi": 434544759
+              "centesimi": 438095732
             },
             {
               "codice": "3.04",
@@ -4027,21 +4027,21 @@
             },
             {
               "codice": "4.03",
-              "centesimi": 283976172
+              "centesimi": 286718196
             },
             {
               "codice": "7.01",
-              "centesimi": 661788672
+              "centesimi": 769843703
             },
             {
               "codice": "7.02",
-              "centesimi": 177758520
+              "centesimi": 185670244
             }
           ],
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 37402755
+              "centesimi": 40562051
             },
             {
               "codice": "1.03.02.05.004",
@@ -4061,27 +4061,27 @@
           "nome": "Modica",
           "istat": "088006",
           "popolazione": 53485,
-          "totaleCentesimi": 9479233730,
+          "totaleCentesimi": 9819116408,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 39297448
+              "centesimi": 29422033
             },
             {
               "codice": "1.01",
-              "centesimi": 670147312
+              "centesimi": 681037693
             },
             {
               "codice": "1.02",
-              "centesimi": 62022663
+              "centesimi": 65159079
             },
             {
               "codice": "1.03",
-              "centesimi": 2600210198
+              "centesimi": 2740738350
             },
             {
               "codice": "1.04",
-              "centesimi": 356188678
+              "centesimi": 357496298
             },
             {
               "codice": "1.07",
@@ -4093,19 +4093,19 @@
             },
             {
               "codice": "1.10",
-              "centesimi": 10267818
+              "centesimi": 10358293
             },
             {
               "codice": "2.02",
-              "centesimi": 739625511
+              "centesimi": 838013358
             },
             {
               "codice": "2.03",
-              "centesimi": 160173651
+              "centesimi": 162154244
             },
             {
               "codice": "2.05",
-              "centesimi": 12477778
+              "centesimi": 13770788
             },
             {
               "codice": "4.03",
@@ -4113,21 +4113,21 @@
             },
             {
               "codice": "5.01",
-              "centesimi": 3313376473
+              "centesimi": 3351114461
             },
             {
               "codice": "7.01",
-              "centesimi": 555646855
+              "centesimi": 564867725
             },
             {
               "codice": "7.02",
-              "centesimi": 269130891
+              "centesimi": 314315632
             }
           ],
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 18178194
+              "centesimi": 18207794
             },
             {
               "codice": "1.03.02.05.004",
@@ -4147,27 +4147,27 @@
           "nome": "Augusta",
           "istat": "089001",
           "popolazione": 34703,
-          "totaleCentesimi": 6582596303,
+          "totaleCentesimi": 7091945331,
           "macro": [
             {
               "codice": "0.00",
-              "centesimi": 0
+              "centesimi": 1421387
             },
             {
               "codice": "1.01",
-              "centesimi": 807315093
+              "centesimi": 929441576
             },
             {
               "codice": "1.02",
-              "centesimi": 63285846
+              "centesimi": 73421888
             },
             {
               "codice": "1.03",
-              "centesimi": 2631974066
+              "centesimi": 2765260751
             },
             {
               "codice": "1.04",
-              "centesimi": 59213431
+              "centesimi": 64245114
             },
             {
               "codice": "1.07",
@@ -4183,11 +4183,11 @@
             },
             {
               "codice": "2.02",
-              "centesimi": 1842278835
+              "centesimi": 2025258509
             },
             {
               "codice": "2.05",
-              "centesimi": 2763942
+              "centesimi": 3549211
             },
             {
               "codice": "4.03",
@@ -4195,7 +4195,7 @@
             },
             {
               "codice": "7.01",
-              "centesimi": 854433491
+              "centesimi": 908015296
             },
             {
               "codice": "7.02",
@@ -4205,15 +4205,15 @@
           "vociConfronto": [
             {
               "codice": "1.03.02.01.001",
-              "centesimi": 33056798
+              "centesimi": 33255619
             },
             {
               "codice": "1.03.02.05.004",
-              "centesimi": 92727749
+              "centesimi": 103959751
             },
             {
               "codice": "1.03.02.15.008",
-              "centesimi": 94760854
+              "centesimi": 97127511
             },
             {
               "codice": "1.03.02.13.002",
