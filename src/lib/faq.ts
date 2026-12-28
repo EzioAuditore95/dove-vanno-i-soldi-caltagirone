@@ -528,7 +528,7 @@ export const FAQ: Gruppo[] = [
         id: "obiettivo-differenziata",
         domanda: "Cos'è l'obiettivo di legge del 65% di differenziata?",
         risposta: [
-          "È la quota minima di raccolta differenziata chiesta dal Codice dell'ambiente (articolo 205 del decreto legislativo 152/2006): almeno 65 chili ogni 100 di rifiuti urbani, da raggiungere entro il 31 dicembre 2012. Da allora resta il minimo da rispettare.",
+          "È la quota minima di raccolta differenziata chiesta dal Codice dell'ambiente (articolo 205 del decreto legislativo 152/2006): almeno il 65% del peso dei rifiuti urbani, da raggiungere entro il 31 dicembre 2012. Da allora resta il minimo da rispettare.",
           "Chi resta sotto paga il 20% in più sul tributo regionale per i rifiuti portati in discarica. Chi lo supera ha uno sconto sullo stesso tributo: dal 30%, se lo supera di meno di 10 punti, fino al 70%, se lo supera di almeno 25. Conta la percentuale dell'anno prima.",
           "L'aumento non si applica ai Comuni che hanno ottenuto una deroga o che producono molti meno rifiuti per abitante degli altri della stessa zona (almeno il 30% in meno). Il tributo è solo una parte del costo del servizio: la TARI non sale o scende da sola del 20%.",
         ],

@@ -108,7 +108,7 @@ export default function RifiutiPage() {
       <section className="section" id="obiettivo-di-legge">
         <h2>Cosa chiede la legge: almeno il {obiettivo}%</h2>
         <p style={{ maxWidth: "70ch" }}>
-          Il Codice dell&apos;ambiente fissa la quota minima di rifiuti da raccogliere in modo differenziato: {obiettivo} chili ogni 100,
+          Il Codice dell&apos;ambiente fissa una quota minima di raccolta differenziata: almeno il {obiettivo}% del peso dei rifiuti urbani,
           da raggiungere entro il 31 dicembre 2012. Da allora è il minimo da rispettare ogni anno.
           {c.differenziataPercentuale !== null && (
             <>
