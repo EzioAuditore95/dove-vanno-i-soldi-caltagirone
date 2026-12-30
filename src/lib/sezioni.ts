@@ -27,6 +27,7 @@ export const SEZIONI: readonly Sezione[] = [
   { url: "/comune#sanzioni", titolo: "Multe e sanzioni incassate dal Comune", parole: "multe sanzioni autovelox velocità codice della strada polizia locale anas proventi art 142 208" },
   { url: "/comune#entrate-sparite", titolo: "Entrate quasi sparite da un anno all'altro", parole: "canone unico occupazione suolo pubblico pubblicità affissioni diritti reali entrate calate" },
   { url: "/comune#voci-confrontate", titolo: "Assistenza in strutture e pulizie", parole: "ricoveri case di riposo comunità disabili anziani minori distretto socio sanitario pulizie lavanderia" },
+  { url: "/comune#programma", titolo: "Cosa prevede il Comune per il prossimo anno: lavori e assunzioni", parole: "programma triennale lavori pubblici opere pubbliche dup documento unico programmazione bilancio di previsione assunzioni fabbisogno personale" },
   { url: "/comune#strade", titolo: "Quanto si spende per le strade", parole: "strade buche asfalto manutenzione stradale segnaletica viabilità marciapiedi infrastrutture stradali" },
   { url: "/comune#energia", titolo: "Quanto costa l'energia elettrica", parole: "energia elettrica bollette luce illuminazione pubblica edifici comunali consip enel" },
   { url: "/comune#pagamenti", titolo: "Paga in tempo i fornitori?", parole: "tempi di pagamento ritardo fatture debito commerciale fornitori" },
