@@ -1,0 +1,151 @@
+{
+  "titolo": "Bilancio di previsione, lavori pubblici e assunzioni previsti",
+  "nota": "Letto a mano negli schemi approvati dalla Giunta. Sono previsioni: il Consiglio può cambiarle prima di approvarle.",
+  "verificatoIl": "2026-12-30",
+  "prossimoControllo": "2027-02-28",
+  "anno": 2027,
+  "periodo": "2027-2029",
+  "schemaGiunta": "2026-12-24",
+  "scadenza": "2026-12-31",
+  "approvatoConsiglio": null,
+  "fonti": {
+    "bilancio": {
+      "nome": "Delibera di Giunta n. 121 del 24/12/2026, schema di bilancio di previsione 2027-2029",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvOrgani&id=71072&codEstr=P_OP"
+    },
+    "dup": {
+      "nome": "Delibera di Giunta n. 120 del 24/12/2026, schema del Documento unico di programmazione (DUP) 2027-2029",
+      "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?sezione=provvOrgani&id=71071&codEstr=P_OP"
+    }
+  },
+  "opere": {
+    "anni": [
+      {
+        "anno": 2027,
+        "centesimi": 1123389802
+      },
+      {
+        "anno": 2028,
+        "centesimi": 3428595719
+      },
+      {
+        "anno": 2029,
+        "centesimi": 6666674668
+      }
+    ],
+    "vincolateCentesimi": 1088389802,
+    "altreCentesimi": 35000000,
+    "interventi": [
+      {
+        "nome": "Consolidamento del centro storico, quartiere Santo Stefano",
+        "settore": "Difesa del suolo",
+        "centesimi": [
+          335000000,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Efficienza energetica del palazzo municipale di via Santa Maria di Gesù",
+        "settore": "Edifici comunali",
+        "centesimi": [
+          169698102,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Riqualificazione del quartiere Matrice-Sant'Agostino, area UNESCO",
+        "settore": "Strade e spazi pubblici",
+        "centesimi": [
+          150000000,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Nuova illuminazione a risparmio energetico del campo sportivo Agesilao Greco",
+        "settore": "Sport",
+        "centesimi": [
+          110000000,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Consolidamento dopo la frana di via Sfere, verso il fosso Sant'Ippolito",
+        "settore": "Difesa del suolo",
+        "centesimi": [
+          100000000,
+          70000000,
+          30000000
+        ]
+      },
+      {
+        "nome": "Living lab in via Municipio, con sedi anche a Vizzini e Grammichele",
+        "settore": "Innovazione e formazione",
+        "centesimi": [
+          95966700,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Efficienza energetica degli uffici comunali di Granieri",
+        "settore": "Edifici comunali",
+        "centesimi": [
+          42300000,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Ammodernamento del palazzetto dello sport di viale Autonomia",
+        "settore": "Sport",
+        "centesimi": [
+          40000000,
+          30000000,
+          0
+        ]
+      },
+      {
+        "nome": "Pavimentazione del viale del Giardino pubblico sopra la balconata di via Roma",
+        "settore": "Strade e spazi pubblici",
+        "centesimi": [
+          35000000,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Area sportiva all'aperto della scuola di via Fisicara",
+        "settore": "Scuola",
+        "centesimi": [
+          26450000,
+          0,
+          0
+        ]
+      },
+      {
+        "nome": "Area sportiva all'aperto della scuola di via Verga",
+        "settore": "Scuola",
+        "centesimi": [
+          18975000,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "personale": {
+    "stipendiCentesimi": 26659804,
+    "oneriCentesimi": 6986500,
+    "irapCentesimi": 2266083,
+    "settori": [
+      "Urbanistica",
+      "Servizi generali",
+      "Ufficio tecnico",
+      "Vigilanza"
+    ]
+  }
+}

@@ -20,6 +20,8 @@ import { trasferimenti } from "@/lib/dati";
 import { abitantiPerIstat, rendiconti } from "@/lib/dati";
 import { CHI_PAGA, CHI_VIENE_PAGATO, incassiPerControparte, pagamentiPerControparte, totaleFlussi, type Controparte } from "@/lib/flussi";
 import { FlussoSoldi } from "@/components/flusso-soldi";
+import { previsioniBilancio } from "@/lib/dati";
+import { statoSchema, totaleAssunzioni, totaleIntervento } from "@/lib/previsioni-bilancio";
 import { contrattiStrade, pagamentiStrade } from "@/lib/strade";
 import { quota, quoteIncassate, spesaPerSettore, totaleRiscossione } from "@/lib/rendiconti-bdap";
 import { parametriDeficitari, recuperoEvasione, riscossioneFerma, variazioneSpesa } from "@/lib/rendiconto";
@@ -111,6 +113,7 @@ export default function ComunePage() {
           ["soldi-in-movimento", "Chi paga il Comune e chi viene pagato"],
           ["settori", "Spesa per settore"],
           ["cassa", "Cassa e voci da chiarire"],
+          ["programma", `Cosa prevede per il ${previsioniBilancio.anno}`],
           ["strade", "Strade"],
           ["energia", "Energia elettrica"],
           ["voci-confrontate", "Assistenza in strutture e pulizie"],
@@ -203,6 +206,7 @@ export default function ComunePage() {
 
       <Cassa />
 
+      <Programma />
       <Strade />
       <Energia />
 
@@ -1391,6 +1395,80 @@ function EntrateSparite() {
         Nell&apos;anno in corso parte degli incassi può essere ancora <Spiega id="da-regolarizzare">da regolarizzare</Spiega>, cioè non ancora attribuita a una voce.
       </p>
       <Fonte dataset={entrate} avvertenze={false} />
+    </section>
+  );
+}
+
+/** Lavori e assunzioni nello schema del prossimo bilancio: previsioni, non spese fatte. */
+function Programma() {
+  const p = previsioniBilancio;
+  const [primo, ...dopo] = p.opere.anni;
+  return (
+    <section className="section" id="programma">
+      <div className="section-head">
+        <h2>Cosa prevede il Comune per il {p.anno}</h2>
+        <p>
+          Lavori pubblici e assunzioni scritti nei documenti per il bilancio {p.periodo}. {statoSchema(p)} Sono previsioni, non soldi spesi.
+        </p>
+      </div>
+      <div className="grid-2">
+        <div className="panel">
+          <div className="figure">
+            <span className="label">Lavori pubblici previsti nel {p.anno}</span>
+            <span className="value">{euroMln(primo.centesimi / 100)}</span>
+            <span className="exact">
+              {euro(primo.centesimi / 100, true)} · {numero(p.opere.interventi.length)} interventi da avviare
+            </span>
+          </div>
+        </div>
+        <div className="panel">
+          <div className="figure">
+            <span className="label">Per il fabbisogno di personale nel {p.anno}</span>
+            <span className="value">{euro(totaleAssunzioni(p) / 100)}</span>
+            <span className="exact">stipendi, contributi e IRAP</span>
+          </div>
+        </div>
+      </div>
+      <h3>I lavori da avviare nel {p.anno}</h3>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Intervento</th>
+              <th scope="col" className="n">Previsto nel {p.anno}</th>
+              <th scope="col" className="n">In tre anni</th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.opere.interventi.map((i) => (
+              <tr key={i.nome}>
+                <td>
+                  {i.nome}
+                  <div className="note">{i.settore}</div>
+                </td>
+                <td className="n">{euro(i.centesimi[0] / 100)}</td>
+                <td className="n">{euro(totaleIntervento(i) / 100)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        «Da avviare» vuol dire che nel {p.anno} il Comune prevede di far partire l&apos;affidamento, cioè la scelta dell&apos;impresa: il cantiere può aprire dopo. Essere
+        nell&apos;elenco non garantisce che i soldi ci siano già. Per il {p.anno} il programma indica {euro(p.opere.vincolateCentesimi / 100)} da entrate con destinazione vincolata per legge
+        e {euro(p.opere.altreCentesimi / 100)} da altre fonti; nessun mutuo e niente dagli stanziamenti di bilancio. Ci sono solo i lavori da 150.000 euro in su.
+      </p>
+      <p className="note">
+        Per gli anni dopo il programma prevede {dopo.map((a) => `${euroMln(a.centesimi / 100)} nel ${a.anno}`).join(" e ")}.
+      </p>
+      <p className="note">
+        La somma per il personale riguarda questi settori: {p.personale.settori.join(", ")}. Nel documento non abbiamo trovato quante persone sono previste. Quanti sono oggi i
+        dipendenti è nella pagina <Link href="/personale">Personale</Link>.
+      </p>
+      <p className="note">
+        Fonte: <a href={p.fonti.dup.url}>{p.fonti.dup.nome}</a>. Letta il {data(p.verificatoIl)}.
+      </p>
+      <p className="note">Domanda per il Comune: quali di questi lavori hanno già il finanziamento assegnato, e quando partono le gare?</p>
     </section>
   );
 }

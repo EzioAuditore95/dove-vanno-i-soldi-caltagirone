@@ -21,6 +21,8 @@ import pianoRifiutiJson from "@/data/comune/registro/piano-rifiuti.json";
 import type { PianoRifiuti } from "./piano-rifiuti";
 import costiDiscaricaJson from "@/data/comune/registro/costi-discarica.json";
 import type { CostiDiscarica } from "./costi-discarica";
+import previsioniBilancioJson from "@/data/comune/registro/previsioni-bilancio.json";
+import type { PrevisioniBilancio } from "./previsioni-bilancio";
 import decretiRegioneJson from "@/data/comune/registro/decreti-regione.json";
 import type { Rendiconti } from "./rendiconti-bdap";
 import mappaJson from "@/data/comune/mappa.json";
@@ -421,6 +423,9 @@ export const incarichi = incarichiJson as unknown as Dataset & {
 };
 
 // ------------------------------------------------------------------ Amministrazione trasparente (verificata a mano)
+/** Schema del prossimo bilancio, lavori pubblici e assunzioni previsti, letti a mano negli atti. */
+export const previsioniBilancio: PrevisioniBilancio = previsioniBilancioJson;
+
 /** Obblighi di pubblicazione e date dei bilanci, verificati a mano sul sito del Comune. */
 export const trasparenza = trasparenzaVerificaJson as unknown as VerificaTrasparenza;
 
