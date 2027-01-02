@@ -4,6 +4,15 @@
   "spiegazione": "Pagine, sezioni, funzioni e correzioni del sito, scritte a mano a ogni modifica che i visitatori possono notare.",
   "voci": [
     {
+      "data": "2027-01-02",
+      "novita": [
+        {
+          "testo": "Corretto il confronto sull'energia elettrica: la voce comprende anche il canone per gestire l'illuminazione pubblica.",
+          "link": "/comune#energia"
+        }
+      ]
+    },
+    {
       "data": "2026-12-30",
       "novita": [
         {

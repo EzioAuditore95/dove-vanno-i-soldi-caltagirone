@@ -365,7 +365,10 @@ test("quinto giro: coesione in scadenza, vecchi cicli, canile, indennità ed ene
   assert.match(canile.confronto, /400\.000/);
   const ind = byId(segnali, "indennita-amministratori");
   assert.match(ind.dato, /nel 2025/);
-  assert.ok(byId(segnali, "energia-elettrica"));
+  const energia = byId(segnali, "energia-elettrica");
+  assert.match(energia.spiegazione, /canone per la gestione degli impianti di illuminazione/);
+  const senzaRegistro = calcolaSegnali({ ...dati(), attiVerifica: undefined });
+  assert.doesNotMatch(byId(senzaRegistro, "energia-elettrica").spiegazione, /canone/);
 });
 
 test("sesto giro: multe, entrate sparite, recupero con il confronto, voci di spesa", () => {

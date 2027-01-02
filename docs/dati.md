@@ -70,6 +70,10 @@ Le sezioni `/appalti#proroga-<servizio>`, `/amministratori#indennita`, `/traspar
 
 La sezione `/comune#programma` viene da `src/data/comune/registro/previsioni-bilancio.json`, compilato a mano dagli schemi di bilancio e di DUP approvati dalla Giunta (registro degli atti degli organi politici). Quando il Consiglio vota, metti la data in `approvatoConsiglio`, ricontrolla gli importi sul testo approvato e aggiungi il bilancio in `trasparenza-verifica.json`. L'allegato del DUP sulle alienazioni contiene nomi di privati: non va riportato.
 
+### Canone dell'illuminazione nella voce dell'energia
+
+L'avvertenza in `/comune#energia` e nel punto «energia-elettrica» viene da `energia` in `src/data/comune/registro/atti-verifica.json`: il canone del concessionario, letto nelle determine. Resta da controllare mese per mese in `SIOPE_USCITE` quante rate sono nella voce 1.03.02.05.004. Senza quel campo l'avvertenza non compare.
+
 ### Decreti della Regione
 
 In `/pnrr` lo stato dei progetti del Comune viene da `src/data/comune/registro/pnrr-stati.json`, compilato a mano dal file `PNRR_Progetti.csv` di Italia Domani quando è più recente dell'estrazione di `pnrr.json` (`src/lib/pnrr.ts`): appena `pnrr.json` ha una data uguale o successiva, il registro viene ignorato. I pagamenti del dissesto degli ultimi anni vengono da `voci.json` (`src/lib/dissesto.ts`), gli altri da `dissesto.json`.

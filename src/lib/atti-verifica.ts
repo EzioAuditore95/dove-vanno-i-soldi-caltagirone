@@ -38,6 +38,12 @@ export type PrevisioniMulte = {
   velocita: { anno: number; disponibileCentesimi: number; destinazioni: { nome: string; centesimi: number }[] };
 };
 
+/** Canone per gestire gli impianti di illuminazione, senza i consumi: almeno in parte è registrato nella voce SIOPE dell'energia. */
+export type EnergiaVerifica = {
+  verificatoIl: string;
+  canoneIlluminazione: { anno: number; centesimi: number; mensileCentesimi: number; /** I due aggiornamenti SIOPE tra cui la voce è cresciuta di una rata esatta. */ riscontro: { datiPrima: string; datiDopo: string; mese: string }; atti: (Atto & { url: string })[] };
+};
+
 export type VerificaAtti = {
   titolo: string;
   verificatoIl: string;
@@ -46,6 +52,7 @@ export type VerificaAtti = {
   nota: string;
   serviziInProroga: ServizioInProroga[];
   sanzioni: { verificatoIl: string; spiegazione: string; fonteParere: { nome: string; url: string }; atti: Atto[]; previsioni: PrevisioniMulte };
+  energia?: EnergiaVerifica;
   indennita: { voce: string; norma: string; spiegazione: string; atti: Atto[] };
   attiDissesto: { ricerca: string; spiegazione: string; perAnno: { anno: number; atti: number }[] };
   transazioni: { ricerca: string; atti: Transazione[] };
