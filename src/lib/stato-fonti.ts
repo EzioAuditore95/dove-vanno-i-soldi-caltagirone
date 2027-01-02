@@ -1,5 +1,5 @@
 // Stato delle fonti che l'aggiornamento settimanale può saltare senza fermarsi
-// (OpenCoesione, ISPRA, società d'ambito dei rifiuti, Ragioneria, Ministero dell'Interno, OpenBDAP, ANAC, mappa dei Comuni): se una non risponde restano i dati
+// (OpenCoesione, ISPRA, società d'ambito dei rifiuti, Ragioneria, Ministero dell'Interno, OpenBDAP, Ministero dell'Istruzione, ANAC, mappa dei Comuni): se una non risponde restano i dati
 // della settimana prima, e qui si registra da quando.
 //
 // Il registro cambia solo quando cambia l'esito di una fonte, così le settimane
@@ -20,6 +20,7 @@ export const FONTI_SEGUITE = {
   trasferimenti: { dataset: "trasferimenti", nome: "Ministero dell'Interno (soldi dallo Stato e multe)" },
   rendiconti: { dataset: "rendiconti", nome: "OpenBDAP (rendiconti dei Comuni)" },
   anac: { dataset: "appalti", nome: "ANAC (appalti, file mensili)" },
+  scuole: { dataset: "edifici-scolastici", nome: "Ministero dell'Istruzione (edifici scolastici)" },
   sede: { dataset: "sede-appalti", nome: "DoveVannoINostriSoldi (sede delle imprese)" },
   eta: { dataset: "eta", nome: "DoveVannoINostriSoldi (dati ISTAT sull'età)" },
   mappa: { dataset: "mappa", nome: "DoveVannoINostriSoldi (mappa dei Comuni)" },

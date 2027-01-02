@@ -39,6 +39,7 @@ const GRUPPI: readonly Gruppo[] = [
   {
     titolo: "La città",
     voci: [
+      ["/scuole", "Scuole"],
       ["/redditi", "Redditi"],
       ["/confronto", "Confronto con Comuni simili"],
       ["/mappa", "Mappa della regione"],

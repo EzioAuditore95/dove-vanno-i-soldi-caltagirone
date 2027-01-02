@@ -1,0 +1,716 @@
+{
+  "id": "edifici-scolastici",
+  "titolo": "Edifici delle scuole statali",
+  "fonte": {
+    "ente": "Ministero dell'Istruzione e del Merito, Anagrafe dell'edilizia scolastica",
+    "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Edilizia%20Scolastica",
+    "licenza": "IODL 2.0",
+    "periodo": "anno scolastico 2024/25"
+  },
+  "avvertenze": [
+    "«No» vuol dire che il certificato non risulta nell'anagrafe: può mancare davvero o non essere stato registrato. Da solo non dice che l'edificio è pericoloso.",
+    "I dati li inseriscono gli enti che hanno in carico gli edifici: la qualità cambia molto da un Comune all'altro e qualche sede può mancare.",
+    "Il file non dice di chi è l'edificio. Lo dividiamo per tipo di scuola: per legge il Comune cura infanzia, primaria e media, la Provincia o Città metropolitana le superiori."
+  ],
+  "estratto": {
+    "repository": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/",
+    "scaricato": "2027-01-02",
+    "file": [
+      {
+        "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDIANAGRAFESTA202120242520250806.csv",
+        "sha256": "7a6a1a3e2566d9620080e562b322b7e28d78792c72e6758712dcd2e994837cf4"
+      },
+      {
+        "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDICONSICUREZZASTA202120242520250806.csv",
+        "sha256": "d420dfc50e336f7302b646db01ae188b270a4dff9cb91c9c5eee234340686c2e"
+      },
+      {
+        "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDIETAORIGINESTA202120242520250806.csv",
+        "sha256": "e3fd12f7b4c05cb16dc6d404ed2f9662f10d2c3ffd7913062f8df0e1223d5a95"
+      },
+      {
+        "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/SCUANAGRAFESTAT20242520250831.csv",
+        "sha256": "91fac2ac891aa111ad448123e33a0118a854ce58237f985d21b1d7424f0be6fa"
+      }
+    ]
+  },
+  "annoScolastico": "2024/25",
+  "edifici": [
+    {
+      "codice": "0870112053",
+      "indirizzo": "MARIO SCELBA 1",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTTF004019",
+          "nome": "CUCUZZA-EUCLIDE - SEZ. ITI",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112202",
+      "indirizzo": "FRA` CHERUBINO 4",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTIS04700P",
+          "nome": "I.S. SECUSIO CALTAGIRONE",
+          "istituto": "I.S. SECUSIO CALTAGIRONE"
+        },
+        {
+          "codice": "CTPC047012",
+          "nome": "LICEO CLASSICO E LINGUISTICO SECUSIO",
+          "istituto": "I.S. SECUSIO CALTAGIRONE"
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112244",
+      "indirizzo": "FRA` CHERUBINO 4",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTPC047012",
+          "nome": "LICEO CLASSICO E LINGUISTICO SECUSIO",
+          "istituto": "I.S. SECUSIO CALTAGIRONE"
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "no",
+      "costruzione": null
+    },
+    {
+      "codice": "0870112248",
+      "indirizzo": "P. S. MATTERELLA 21",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTIS04900A",
+          "nome": "I.S. \"MAJORANA-ARCOLEO\"",
+          "istituto": "I.S. \"MAJORANA-ARCOLEO\""
+        },
+        {
+          "codice": "CTPS04901R",
+          "nome": "LICEO SCIENTIFICO STATALE \"E. MAJORANA\"",
+          "istituto": "I.S. \"MAJORANA-ARCOLEO\""
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112330",
+      "indirizzo": "Asilo Infantile 13",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTEE825061",
+          "nome": "PLESSO CARMINE",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112331",
+      "indirizzo": "DUCA DEGLI ABRUZZI 43",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA82507R",
+          "nome": "S.ORSOLA",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        },
+        {
+          "codice": "CTEE825072",
+          "nome": "S. ORSOLA",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112333",
+      "indirizzo": "ACQUANUOVA 245",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA82504N",
+          "nome": "PLESSO ACQUANUOVA",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        },
+        {
+          "codice": "CTEE82502R",
+          "nome": "PLESSO ACQUANUOVA",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112334",
+      "indirizzo": "P. P. MORRETTA 1",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA82506Q",
+          "nome": "PLESSO SEMINI",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        },
+        {
+          "codice": "CTEE82503T",
+          "nome": "PLESSO SEMINI",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112335",
+      "indirizzo": "FISICARA 1",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA822024",
+          "nome": "SCUOLA INFANZIA \"FISICARA\"",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        },
+        {
+          "codice": "CTEE822018",
+          "nome": "SCUOLA PRIMARIA \"FISICARA\"",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112336",
+      "indirizzo": "MADONNA DELLA VIA 161",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA822013",
+          "nome": "SCUOLA INFANZIA \"EX ONMI\"",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        },
+        {
+          "codice": "CTEE822029",
+          "nome": "PRIMARIA ARCOLEO",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        },
+        {
+          "codice": "CTIC822006",
+          "nome": "I.C. G. ARCOLEO - V. DA FELTRE",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        },
+        {
+          "codice": "CTMM822017",
+          "nome": "SEC. I GR. ARCOLEO - DA FELTRE",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112340",
+      "indirizzo": "San Domenico Savio 4",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA822035",
+          "nome": "SC INFANZIA \"S. DOMENICO SAVIO\"",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        },
+        {
+          "codice": "CTEE8AX01R",
+          "nome": "PLESSO S DOMENICO SAVIO",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112341",
+      "indirizzo": "MONTESSORI 5",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA8AX03N",
+          "nome": "PLESSO VERGA",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112342",
+      "indirizzo": "Mario Milazzo 45",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA8AX01G",
+          "nome": "PLESSO S.DOMENICO SAVIO",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        },
+        {
+          "codice": "CTEE82203A",
+          "nome": "SCUOLA PRIMARIA FELTRE",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        },
+        {
+          "codice": "CTEE8AX01R",
+          "nome": "PLESSO S DOMENICO SAVIO",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112343",
+      "indirizzo": "montessori 1",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA8AX04P",
+          "nome": "PLESSO AUTONOMIA",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        },
+        {
+          "codice": "CTEE8AX03V",
+          "nome": "VIALE AUTONOMIA",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        },
+        {
+          "codice": "CTIC8AX00P",
+          "nome": "IC MONTESSORI - GOBETTI",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        },
+        {
+          "codice": "CTMM8AX01Q",
+          "nome": "S.M. MONTESSORI GOBETTI",
+          "istituto": "IC MONTESSORI - GOBETTI"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112410",
+      "indirizzo": "MARIO SCELBA 5",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTIS00400R",
+          "nome": "IIS CUCUZZA - EUCLIDE",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        },
+        {
+          "codice": "CTRH004011",
+          "nome": "CUCUZZA-EUCLIDE SEDE IPSSAR",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        },
+        {
+          "codice": "CTTA004501",
+          "nome": "CAT- ITA- IPSSEOA SERALE",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        },
+        {
+          "codice": "CTTL00401D",
+          "nome": "CUCUZZA-EUCLIDE CALTAGIRONE -SEZ. ITG",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112429",
+      "indirizzo": "S.M.DI GESU` corpo principale",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTIS024002",
+          "nome": "I.I.S. \"C. A. DALLA CHIESA\"",
+          "istituto": "I.I.S. \"C. A. DALLA CHIESA\""
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112446",
+      "indirizzo": "S.MARIA DI GESU` corpo B-C",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTIS024002",
+          "nome": "I.I.S. \"C. A. DALLA CHIESA\"",
+          "istituto": "I.I.S. \"C. A. DALLA CHIESA\""
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112464",
+      "indirizzo": "S.M.DI GESU` (Prefabbricato)",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTIS024002",
+          "nome": "I.I.S. \"C. A. DALLA CHIESA\"",
+          "istituto": "I.I.S. \"C. A. DALLA CHIESA\""
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1997 e il 2008"
+    },
+    {
+      "codice": "0870112466",
+      "indirizzo": "S.M.DI GESU` - palestra laboratori",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTRI02401N",
+          "nome": "I.P.S.I.A \"C. A. DALLA CHIESA\"",
+          "istituto": "I.I.S. \"C. A. DALLA CHIESA\""
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112467",
+      "indirizzo": "Santa Maria di Gesù 34",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTRI02401N",
+          "nome": "I.P.S.I.A \"C. A. DALLA CHIESA\"",
+          "istituto": "I.I.S. \"C. A. DALLA CHIESA\""
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112516",
+      "indirizzo": "balatazze 32",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTTA00401L",
+          "nome": "CUCUZZA-EUCLIDE - SEZ. ITA",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        },
+        {
+          "codice": "CTTA004501",
+          "nome": "CAT- ITA- IPSSEOA SERALE",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "no",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112523",
+      "indirizzo": "balatazze 32",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTTA00401L",
+          "nome": "CUCUZZA-EUCLIDE - SEZ. ITA",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        },
+        {
+          "codice": "CTTA004501",
+          "nome": "CAT- ITA- IPSSEOA SERALE",
+          "istituto": "IIS CUCUZZA - EUCLIDE"
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "no",
+      "costruzione": null
+    },
+    {
+      "codice": "0870112556",
+      "indirizzo": "AUTONOMIA 6",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTTD04901L",
+          "nome": "ITC G. ARCOLEO - CALTAGIRONE",
+          "istituto": "I.S. \"MAJORANA-ARCOLEO\""
+        },
+        {
+          "codice": "CTTD049512",
+          "nome": "I.T.C. SERALE CALTAGIORNE",
+          "istituto": "I.S. \"MAJORANA-ARCOLEO\""
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "si",
+      "costruzione": null
+    },
+    {
+      "codice": "0870112873",
+      "indirizzo": "DEGLI STUDI 8",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA82505P",
+          "nome": "PLESSO TARANTO",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        },
+        {
+          "codice": "CTCT70300N",
+          "nome": "C.T.P. N.8 (C/O IC NARBONE CALTAGIRONE)",
+          "istituto": "CPIA CATANIA 1"
+        },
+        {
+          "codice": "CTEE82505X",
+          "nome": "SCUOLA PRIMARIA NARBONE",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        },
+        {
+          "codice": "CTIC82500N",
+          "nome": "IC A. NARBONE - CALTAGIRONE",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        },
+        {
+          "codice": "CTMM82501P",
+          "nome": "A. NARBONE - CALTAGIRONE",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1976 e il 1992"
+    },
+    {
+      "codice": "0870112916",
+      "indirizzo": "Torino 1",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA822046",
+          "nome": "SC. INFANZIA GRANIERI",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        },
+        {
+          "codice": "CTEE82204B",
+          "nome": "SCUOLA PRIMARIA GRANIERI",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "non-definito",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112917",
+      "indirizzo": "GELA 2",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA82508T",
+          "nome": "VIA GELA",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        },
+        {
+          "codice": "CTEE825083",
+          "nome": "VIA GELA",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 2009 e il 2017"
+    },
+    {
+      "codice": "0870112918",
+      "indirizzo": "MADONNA DELLA VIA - EX ONMI 7",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA822013",
+          "nome": "SCUOLA INFANZIA \"EX ONMI\"",
+          "istituto": "I.C. G. ARCOLEO - V. DA FELTRE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "si",
+      "costruzione": "tra il 1950 e il 1970"
+    },
+    {
+      "codice": "0870112919",
+      "indirizzo": "SAN GIOVANNI BOSCO 32",
+      "ciclo": "primo",
+      "scuole": [
+        {
+          "codice": "CTAA82509V",
+          "nome": "EX PADRI CROCIFERI",
+          "istituto": "IC A. NARBONE - CALTAGIRONE"
+        }
+      ],
+      "agibilita": "si",
+      "prevenzioneIncendi": "no",
+      "costruzione": "prima del 1800"
+    },
+    {
+      "codice": "0870112992",
+      "indirizzo": "SAN GREGORIO 153",
+      "ciclo": "secondo",
+      "scuole": [
+        {
+          "codice": "CTSD04701G",
+          "nome": "IA ISTITUTO D'ARTE CALTAGIRONE",
+          "istituto": "I.S. SECUSIO CALTAGIRONE"
+        }
+      ],
+      "agibilita": "no",
+      "prevenzioneIncendi": "no",
+      "costruzione": "prima del 1800"
+    }
+  ],
+  "confronto": [
+    {
+      "nome": "Caltagirone",
+      "istat": "087011",
+      "edifici": 15,
+      "conAgibilita": 14,
+      "conPrevenzioneIncendi": 7
+    },
+    {
+      "nome": "Acireale",
+      "istat": "087004",
+      "edifici": 36,
+      "conAgibilita": 1,
+      "conPrevenzioneIncendi": 9
+    },
+    {
+      "nome": "Paternò",
+      "istat": "087033",
+      "edifici": 9,
+      "conAgibilita": 3,
+      "conPrevenzioneIncendi": 2
+    },
+    {
+      "nome": "Misterbianco",
+      "istat": "087029",
+      "edifici": 16,
+      "conAgibilita": 1,
+      "conPrevenzioneIncendi": 7
+    },
+    {
+      "nome": "Adrano",
+      "istat": "087006",
+      "edifici": 4,
+      "conAgibilita": 0,
+      "conPrevenzioneIncendi": 0
+    },
+    {
+      "nome": "Belpasso",
+      "istat": "087007",
+      "edifici": 1,
+      "conAgibilita": 0,
+      "conPrevenzioneIncendi": 1
+    },
+    {
+      "nome": "Gela",
+      "istat": "085007",
+      "edifici": 22,
+      "conAgibilita": 0,
+      "conPrevenzioneIncendi": 0
+    },
+    {
+      "nome": "Caltanissetta",
+      "istat": "085004",
+      "edifici": 28,
+      "conAgibilita": 7,
+      "conPrevenzioneIncendi": 10
+    },
+    {
+      "nome": "Niscemi",
+      "istat": "085013",
+      "edifici": 6,
+      "conAgibilita": 3,
+      "conPrevenzioneIncendi": 3
+    },
+    {
+      "nome": "Enna",
+      "istat": "086009",
+      "edifici": 17,
+      "conAgibilita": 0,
+      "conPrevenzioneIncendi": 0
+    },
+    {
+      "nome": "Piazza Armerina",
+      "istat": "086014",
+      "edifici": 14,
+      "conAgibilita": 1,
+      "conPrevenzioneIncendi": 1
+    },
+    {
+      "nome": "Vittoria",
+      "istat": "088012",
+      "edifici": 27,
+      "conAgibilita": 4,
+      "conPrevenzioneIncendi": 3
+    },
+    {
+      "nome": "Modica",
+      "istat": "088006",
+      "edifici": 31,
+      "conAgibilita": 4,
+      "conPrevenzioneIncendi": 6
+    },
+    {
+      "nome": "Augusta",
+      "istat": "089001",
+      "edifici": 11,
+      "conAgibilita": 1,
+      "conPrevenzioneIncendi": 2
+    }
+  ],
+  "italia": {
+    "edifici": 31887,
+    "conAgibilita": 12620,
+    "conPrevenzioneIncendi": 10803
+  },
+  "generato": "2027-01-02T11:34:57Z"
+}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { CumulatoMesi } from "@/components/cumulato-mesi";
 import { Fonte } from "@/components/fonte";
+import { Contributi } from "@/components/contributi";
 import { IndicePagina } from "@/components/indice-pagina";
 import { Spiega } from "@/components/spiega";
 import { CITTA, titoliPerAnno, corteConti, trasparenza, dissesto, entrate, GRUPPI, importoGruppo, mediana, pagamenti, scontrino, siope, siopeAnno, totaleProprio, ultimoAnnoEntrate, ultimoAnnoSiope, ultimoAnnoVoci, voci, type EnteSiope } from "@/lib/dati";
@@ -117,6 +118,7 @@ export default function ComunePage() {
           ["strade", "Strade"],
           ["energia", "Energia elettrica"],
           ["voci-confrontate", "Assistenza in strutture e pulizie"],
+          ["contributi", "A chi dà contributi"],
           ["dissesto", "Il dissesto"],
           ["debiti-fuori-bilancio", "Debiti fuori bilancio"],
           ["rendiconto", `Il rendiconto ${rendiconto.anno}`],
@@ -211,6 +213,10 @@ export default function ComunePage() {
       <Energia />
 
       <VociConfrontate />
+
+      <section className="section" id="contributi">
+        <Contributi />
+      </section>
 
       <Dissesto />
 

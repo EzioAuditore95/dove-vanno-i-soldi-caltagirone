@@ -114,6 +114,18 @@ const COSTRUTTORI: Record<string, (d: J) => Tabella> = {
       righe: d.anni.flatMap((y: J) => [riga(y, y.citta, "città"), ...y.confronto.map((c: J) => riga(y, c, "confronto"))]),
     };
   },
+  "edifici-scolastici": (d) => ({
+    colonne: ["codice edificio", "indirizzo", "scuole", "chi se ne occupa", "costruito", "certificato di agibilità", "certificato di prevenzione incendi"],
+    righe: d.edifici.map((e: J) => [
+      e.codice,
+      e.indirizzo,
+      e.scuole.map((s: J) => s.nome ?? s.codice).join(", "),
+      ({ primo: "Comune", secondo: "Provincia o Città metropolitana", misto: "entrambi" } as J)[e.ciclo],
+      e.costruzione,
+      e.agibilita,
+      e.prevenzioneIncendi,
+    ]),
+  }),
   differenziata: (d) => ({
     colonne: ["anno", "mese", "ente", "raccolta differenziata (kg)", "rifiuti urbani (kg)", "raccolta differenziata (%)"],
     righe: d.anni.flatMap((y: J) =>

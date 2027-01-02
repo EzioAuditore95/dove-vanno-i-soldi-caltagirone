@@ -34,6 +34,7 @@ anac = carica("estrai-appalti-anac")
 amm = carica("estrai-amministratori")
 inc = carica("estrai-incarichi")
 rend = carica("estrai-rendiconti")
+scuole = carica("estrai-scuole")
 mappa = carica("estrai-mappa-comuni")
 
 
@@ -469,6 +470,27 @@ class Trasferimenti(unittest.TestCase):
         self.assertEqual(trasferimenti.trova_ente(enti, "Enna", "19")["id"], "5190280090")
         with self.assertRaises(ValueError):
             trasferimenti.trova_ente(enti, "Gela", "19")
+
+
+class ScuoleTest(unittest.TestCase):
+    def test_file_piu_recente(self):
+        pagina = 'href="EDIANAGRAFESTA202120232420250714.csv" href="EDIANAGRAFESTA202120242520250806.csv" href="EDIANAGRAFESTA20171820180925.csv"'
+        self.assertEqual(scuole.file_piu_recente(pagina, "EDIANAGRAFESTA"), "EDIANAGRAFESTA202120242520250806.csv")
+        with self.assertRaises(ValueError):
+            scuole.file_piu_recente(pagina, "EDIALTRO")
+
+    def test_ciclo_e_valore(self):
+        self.assertEqual(scuole.ciclo({"CTAA822024", "CTEE822018"}), "primo")
+        self.assertEqual(scuole.ciclo({"CTPC047012"}), "secondo")
+        self.assertEqual(scuole.ciclo({"CTPC047012", "CTMM822017"}), "misto")
+        self.assertEqual([scuole.valore(v) for v in ({"SI"}, {"NO"}, {"SI", "NO"}, {"NON DEFINITO"}, set())], ["si", "no", "discorde", "non-definito", "non-definito"])
+
+    def test_raggruppa_e_conta(self):
+        riga = lambda edificio, scuola: {"CODICEEDIFICIO": edificio, "CODICESCUOLA": scuola, "CODICECOMUNE": "1"}  # noqa: E731
+        sic = lambda edificio, ag, cpi: {"CODICEEDIFICIO": edificio, "CERTIFICATOSEGNALAZIONEAGIBILITA": ag, "CERTIFICATOPREVENZIONEINCENDI": cpi}  # noqa: E731
+        e = scuole.raggruppa([riga("A", "CTAA1"), riga("A", "CTEE1"), riga("B", "CTPC1"), riga("C", "CTMM1")], [sic("A", "SI", "NO"), sic("A", "SI", "SI"), sic("B", "SI", "SI"), sic("C", "NO", "SI")])
+        self.assertEqual(e["A"]["prevenzione"], "discorde")
+        self.assertEqual(scuole.conta(list(e.values())), {"edifici": 2, "conAgibilita": 1, "conPrevenzioneIncendi": 1})
 
 
 if __name__ == "__main__":

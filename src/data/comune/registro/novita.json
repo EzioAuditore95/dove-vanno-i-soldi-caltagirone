@@ -4,6 +4,16 @@
   "spiegazione": "Registro settimanale dei cambiamenti nei dati del sito, generato dal confronto con la versione precedente.",
   "voci": [
     {
+      "data": "2027-01-02",
+      "cambiamenti": [
+        {
+          "area": "Dati",
+          "testo": "Nuovi dati: Edifici delle scuole statali (anno scolastico 2024/25).",
+          "link": "/dati"
+        }
+      ]
+    },
+    {
       "data": "2026-12-28",
       "cambiamenti": [
         {

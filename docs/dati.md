@@ -21,6 +21,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 | `npm run dati:entrate` | Incassi per voce (IMU, TARI, addizionale IRPEF, trasferimenti) | SIOPE open data |
 | `npm run dati:rifiuti` | Raccolta differenziata e costi del servizio rifiuti | ISPRA, Catasto rifiuti |
 | `npm run dati:differenziata` | Raccolta differenziata mese per mese, ultimo anno e quello prima. Solo se in `comune.config.json` c'è `citta.rifiutiMensili`; legge il formato della SRR Kalat Ambiente. I link dei mesi si prendono dall'indice, perché un indirizzo sbagliato rimanda al mese di un altro anno | Società d'ambito dei rifiuti (SRR) |
+| `npm run dati:scuole` | Edifici delle scuole statali: certificati di agibilità e prevenzione incendi, età, e il conto nei Comuni di confronto (circa 15 MB, prende da solo l'anno più recente). Il file non dice il proprietario: la competenza si ricava dal tipo di scuola | Ministero dell'Istruzione, edilizia scolastica |
 | `npm run dati:rendiconti` | Quota incassata di IMU, TARI e multe e spesa per missione, dai rendiconti degli ultimi tre anni. Di ogni archivio annuale (350 MB) legge solo i due file che servono, e solo se sono cambiati | MEF-RGS, OpenBDAP |
 | `npm run dati:trasferimenti` | Soldi assegnati e versati dallo Stato (dal 2023, con il totale dei Comuni di confronto) e proventi delle multe stradali dichiarati dal Comune, letti dai PDF delle relazioni | Ministero dell'Interno, finanza locale |
 | `npm run dati:mappa` | Sede legale delle imprese che vincono gli appalti, età della popolazione e pagina `/mappa` (indicatori e confini di tutti i Comuni della regione), dai file della mappa nazionale dei Comuni (circa 3 MB) | DoveVannoINostriSoldi, da ANAC, Consip e ISTAT |
@@ -34,7 +35,7 @@ Servono anche Python 3 e `pip install -r requirements.txt`. Su Windows gli scrip
 
 Ogni file registra fonte ufficiale, licenza e provenienza (commit del repository originale oppure impronta SHA-256 del file scaricato) e viene riscritto solo se i dati cambiano.
 
-Quando OpenCoesione, ISPRA, la società d'ambito dei rifiuti, la Ragioneria, il Ministero dell'Interno, OpenBDAP o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
+Quando OpenCoesione, ISPRA, la società d'ambito dei rifiuti, la Ragioneria, il Ministero dell'Interno, OpenBDAP, il Ministero dell'Istruzione o ANAC non rispondono, il workflow del lunedì tiene i dati precedenti e lo registra in `src/data/comune/registro/stato-fonti.json` (`scripts/stato-fonti.mjs`): la home, il riquadro "Fonte" e la pagina `/fonti` dicono da quando. Il file cambia solo quando una fonte smette o ricomincia di aggiornarsi.
 
 ## Aliquote e tariffe del calcolatore
 
@@ -71,6 +72,8 @@ Le sezioni `/appalti#proroga-<servizio>`, `/amministratori#indennita`, `/traspar
 La sezione `/comune#programma` viene da `src/data/comune/registro/previsioni-bilancio.json`, compilato a mano dagli schemi di bilancio e di DUP approvati dalla Giunta (registro degli atti degli organi politici). Quando il Consiglio vota, metti la data in `approvatoConsiglio`, ricontrolla gli importi sul testo approvato e aggiungi il bilancio in `trasparenza-verifica.json`. L'allegato del DUP sulle alienazioni contiene nomi di privati: non va riportato.
 
 ### Canone dell'illuminazione nella voce dell'energia
+
+La sezione `/comune#contributi` viene da `src/data/comune/registro/contributi.json`, compilato a mano dalle schede di Amministrazione trasparente (Sovvenzioni, contributi, sussidi). L'elenco contiene nomi di persone aiutate dai servizi sociali: **non vanno mai riportati**, nemmeno nei commit. Si scrivono i nomi solo di associazioni, parrocchie e cooperative; per tutto il resto il totale del gruppo.
 
 L'avvertenza in `/comune#energia` e nel punto «energia-elettrica» viene da `energia` in `src/data/comune/registro/atti-verifica.json`: il canone del concessionario, letto nelle determine. Resta da controllare mese per mese in `SIOPE_USCITE` quante rate sono nella voce 1.03.02.05.004. Senza quel campo l'avvertenza non compare.
 
