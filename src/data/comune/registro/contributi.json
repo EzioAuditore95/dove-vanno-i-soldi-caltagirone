@@ -1,0 +1,74 @@
+{
+  "titolo": "Contributi dati dal Comune, dall'elenco in Amministrazione trasparente",
+  "verificatoIl": "2027-01-02",
+  "prossimoControllo": "2027-03-31",
+  "fonte": {
+    "nome": "Comune, Amministrazione trasparente: Sovvenzioni, contributi, sussidi",
+    "url": "https://servizi.comune.caltagirone.ct.it/openweb/trasparenza/pagina.php?id=52"
+  },
+  "anno": 2025,
+  "nota": "Elenco letto a mano, scheda per scheda. I nomi dei beneficiari sono riportati solo per associazioni, parrocchie e cooperative: per le persone e per i fornitori che incassano un aiuto al posto loro c'è solo il totale.",
+  "gruppi": [
+    {
+      "id": "antiviolenza",
+      "nome": "Centri antiviolenza",
+      "spiegazione": "Contributi della Regione che il Comune gira a chi gestisce i centri.",
+      "contributi": 4,
+      "centesimi": 10594608,
+      "beneficiari": [
+        { "nome": "Cooperativa sociale Genesis", "contributi": 2, "centesimi": 8565958 },
+        { "nome": "Cooperativa Zeno Saltini", "contributi": 1, "centesimi": 1346434 },
+        { "nome": "Associazione Alba Nuova", "contributi": 1, "centesimi": 682216 }
+      ]
+    },
+    {
+      "id": "socio-educative",
+      "nome": "Attività socio-educative",
+      "spiegazione": "Contributi a parrocchie, associazioni e società sportive, tutti del 27 febbraio 2025.",
+      "contributi": 8,
+      "centesimi": 3378917,
+      "beneficiari": [
+        { "nome": "Parrocchia Madonna della Via", "contributi": 1, "centesimi": 1448917 },
+        { "nome": "Parrocchia San Francesco di Paola", "contributi": 1, "centesimi": 750000 },
+        { "nome": "Associazione sportiva I Calatini Calcio a 5", "contributi": 1, "centesimi": 400000 },
+        { "nome": "Asn Academy", "contributi": 1, "centesimi": 300000 },
+        { "nome": "One Free Time Center", "contributi": 1, "centesimi": 204000 },
+        { "nome": "Cooperativa Zeno Saltini", "contributi": 1, "centesimi": 126000 },
+        { "nome": "Cooperativa sociale Agape", "contributi": 1, "centesimi": 100000 },
+        { "nome": "Associazione MCL Don Luigi Sturzo", "contributi": 1, "centesimi": 50000 }
+      ]
+    },
+    {
+      "id": "non-abbienti",
+      "nome": "Aiuti a persone non abbienti",
+      "spiegazione": "Somme pagate per utenti che non possono sostenere la spesa.",
+      "contributi": 5,
+      "centesimi": 3114388,
+      "beneficiari": []
+    },
+    {
+      "id": "altri-sociali",
+      "nome": "Altri sostegni sociali",
+      "spiegazione": "Interventi previsti dalla legge 328 del 2000 o dal regolamento comunale.",
+      "contributi": 3,
+      "centesimi": 1976805,
+      "beneficiari": []
+    },
+    {
+      "id": "affido",
+      "nome": "Affido di minori",
+      "spiegazione": "Contributi per l'affido, decisi con il tribunale per i minorenni.",
+      "contributi": 7,
+      "centesimi": 480000,
+      "beneficiari": []
+    },
+    {
+      "id": "piano-zona",
+      "nome": "Piano di zona",
+      "spiegazione": "Il programma dei servizi sociali fatto insieme ai Comuni del distretto.",
+      "contributi": 1,
+      "centesimi": 300000,
+      "beneficiari": [{ "nome": "Parrocchia San Giacomo", "contributi": 1, "centesimi": 300000 }]
+    }
+  ]
+}

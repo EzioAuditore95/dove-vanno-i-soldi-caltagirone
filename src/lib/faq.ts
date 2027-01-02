@@ -509,6 +509,16 @@ export const FAQ: Gruppo[] = [
         ],
         vedi: { href: "/patrimonio", testo: "Il patrimonio" },
       },
+      {
+        id: "certificati-scuole",
+        domanda: "Cosa sono il certificato di agibilità e quello di prevenzione incendi?",
+        risposta: [
+          "L'agibilità attesta che un edificio rispetta le condizioni di sicurezza, igiene e salubrità per essere usato; oggi la segnala il tecnico incaricato. Il certificato di prevenzione incendi riguarda le norme antincendio ed è rilasciato dai Vigili del fuoco.",
+          "Se un certificato non risulta nell'anagrafe degli edifici scolastici può mancare davvero, oppure esistere e non essere stato registrato. Da solo non dice che la scuola è pericolosa: dice che conviene chiedere.",
+          "Per legge (n. 23 del 1996) il Comune si occupa degli edifici di infanzia, primaria e media, la Provincia o la Città metropolitana di quelli delle superiori.",
+        ],
+        vedi: { href: "/scuole", testo: "Gli edifici scolastici" },
+      },
     ],
   },
   {

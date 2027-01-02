@@ -33,6 +33,10 @@ import amministratoriJson from "@/data/comune/amministratori.json";
 import incarichiJson from "@/data/comune/incarichi.json";
 import personaleJson from "@/data/comune/personale.json";
 import pnrrJson from "@/data/comune/pnrr.json";
+import edificiScolasticiJson from "@/data/comune/edifici-scolastici.json";
+import contributiJson from "@/data/comune/registro/contributi.json";
+import type { EdificiScolastici } from "./scuole";
+import type { RegistroContributi } from "./contributi";
 import scuoleJson from "@/data/comune/scuole.json";
 import siopeJson from "@/data/comune/siope.json";
 import vociJson from "@/data/comune/voci.json";
@@ -287,6 +291,8 @@ export const patrimonio = patrimonioJson as unknown as Dataset & {
   fabbricatiFermi: { ente: string; tipologiaBene: string; utilizzo: string; fabbricati: number | null; superficieMq: number | null }[];
 };
 export const scuole = scuoleJson as unknown as Dataset & { annoScolastico: string; sedi: number };
+/** Edifici delle scuole statali con i certificati dichiarati, e il conto nei Comuni di confronto. */
+export const edificiScolastici = edificiScolasticiJson as unknown as Dataset & EdificiScolastici;
 
 
 // ------------------------------------------------------------------ Pagamenti ai fornitori (RGS)
@@ -440,8 +446,10 @@ export const rendiconto = rendicontoVerificaJson as unknown as VerificaRendicont
 export const incarichiLegali = incarichiLegaliJson as unknown as RegistroLegali;
 /** Proroghe, indennità, atti in regime di dissesto e transazioni, letti nel registro degli atti. */
 export const attiVerifica = attiVerificaJson as unknown as VerificaAtti;
+/** Contributi dati dal Comune, letti in Amministrazione trasparente (niente nomi di persone). */
+export const contributi = contributiJson as unknown as RegistroContributi;
 
-export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, trasferimenti, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, mappa, personale, patrimonio, rifiuti, ...(differenziata ? [differenziata] : []), amministratori, incarichi, dissesto, corteConti, scuole];
+export const TUTTI_I_DATASET: Dataset[] = [siope, entrate, voci, trasferimenti, rendiconti, pagamenti, irpef, pnrr, opencoesione, appalti, sedeAppalti, eta, mappa, personale, patrimonio, rifiuti, ...(differenziata ? [differenziata] : []), amministratori, incarichi, dissesto, corteConti, scuole, edificiScolastici];
 
 // ------------------------------------------------------------------ Freschezza dei dati
 /** Ultima volta in cui sono cambiati i dati: la data di generazione più recente tra i file. */

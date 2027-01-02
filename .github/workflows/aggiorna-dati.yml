@@ -58,6 +58,12 @@ jobs:
         continue-on-error: true
         run: npm run dati:differenziata
 
+      # Edifici scolastici: un anno nuovo all'anno. Se il Ministero non risponde restano i dati precedenti.
+      - name: Edifici scolastici dal Ministero dell'Istruzione
+        id: scuole
+        continue-on-error: true
+        run: npm run dati:scuole
+
       # Rendiconti dei Comuni: si leggono solo i due file che servono, e solo se sono cambiati.
       - name: Rendiconti da OpenBDAP
         id: rendiconti
@@ -145,6 +151,7 @@ jobs:
           coesione=${{ steps.coesione.outcome == 'failure' && 'skipped' || steps.coesione.outcome }}
           rifiuti=${{ steps.rifiuti.outcome }}
           differenziata=${{ steps.differenziata.outcome }}
+          scuole=${{ steps.scuole.outcome }}
           pagamenti=${{ steps.pagamenti.outcome }}
           rendiconti=${{ steps.rendiconti.outcome }}
           trasferimenti=${{ steps.trasferimenti.outcome }}
