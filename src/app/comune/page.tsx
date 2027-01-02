@@ -10,7 +10,7 @@ import { data, euro, euroCompatto, euroMln, finoAlMese, frase, nomeMese, numero,
 import { debitiFuoriBilancio } from "@/lib/dati";
 import { debitiPerAnno, SOGLIA_DEBITI_ANNO } from "@/lib/debiti-fuori-bilancio";
 import { adesione } from "@/lib/controlli-appalti";
-import { cassaTesoreria, OGGETTO_ENERGIA, REGOLE_CONTI, speseSenzaVoce, VOCE_ENERGIA } from "@/lib/controlli-conti";
+import { cassaTesoreria, OGGETTO_ENERGIA, REGOLE_CONTI, speseSenzaVoce, VOCE_ENERGIA, voceConfrontata } from "@/lib/controlli-conti";
 import { VoceConfrontata } from "@/components/voce-confrontata";
 import { entrataConfrontata, entrateSparite, REGOLE_ENTRATE, sanzioniConcentrate } from "@/lib/controlli-entrate";
 import { attiVerifica } from "@/lib/dati";
@@ -1570,6 +1570,42 @@ function VociConfrontate() {
   );
 }
 
+/** Avvertenza: la voce SIOPE dell'energia comprende anche il canone per gestire l'illuminazione. */
+function CanoneIlluminazione() {
+  const e = attiVerifica.energia;
+  if (!e) return null;
+  const c = e.canoneIlluminazione;
+  const r = voceConfrontata(voci.anni, VOCE_ENERGIA).find((x) => x.anno === c.anno);
+  const senza = r && (r.euro - c.centesimi / 100) / (r.euro / r.perAbitante);
+  return (
+    <div className="callout">
+      <p>
+        <strong>Questa voce non è tutta energia.</strong> Il Comune paga a un concessionario anche un canone per gestire gli impianti di illuminazione pubblica, senza i consumi:{" "}
+        {euro(c.mensileCentesimi / 100, true)} al mese, {euro(c.centesimi / 100)} nel {c.anno}. Almeno una rata risulta registrata qui: tra i dati SIOPE del {data(c.riscontro.datiPrima)} e del {data(c.riscontro.datiDopo)} la
+        voce è cresciuta esattamente di {euro(c.mensileCentesimi / 100, true)}, l&apos;importo della fattura di {c.riscontro.mese}.
+      </p>
+      {r && senza !== undefined && (
+        <p>
+          Se ci fosse dentro tutto il canone del {c.anno}, la sola energia costerebbe circa {euro(senza)} per abitante invece di {euro(r.perAbitante)}, contro una mediana di{" "}
+          {euro(r.mediana)}. È una nostra stima: non abbiamo ancora controllato gli altri mesi, e non sappiamo se anche altri Comuni registrino canoni simili in questa voce.
+        </p>
+      )}
+      <p className="note">
+        Fonte:{" "}
+        {c.atti.map((a, i) => (
+          <span key={a.url}>
+            {i > 0 && "; "}
+            <a href={a.url}>
+              {a.tipo} n. {a.numero} del {data(a.data)}
+            </a>
+          </span>
+        ))}
+        . Letti il {data(e.verificatoIl)}.
+      </p>
+    </div>
+  );
+}
+
 function Energia() {
   const cig = appalti.aggiudicazioni.filter((a) => OGGETTO_ENERGIA.test(a.oggetto ?? "")).sort((a, b) => (a.data ?? "").localeCompare(b.data ?? ""));
   const perAnno = new Map<string, { n: number; centesimi: number; adesioni: number }>();
@@ -1591,6 +1627,7 @@ function Energia() {
         </p>
       </div>
       <VoceConfrontata codice={VOCE_ENERGIA} />
+      <CanoneIlluminazione />
       {cig.length > 0 && (
         <>
           <h3>Le forniture registrate in ANAC</h3>
@@ -1611,7 +1648,7 @@ function Energia() {
           </p>
         </>
       )}
-      <p className="note">Domanda per il Comune: quanto pesa l&apos;illuminazione pubblica sulla bolletta, e quali interventi sono previsti per ridurla?</p>
+      <p className="note">Domanda per il Comune: quanto di questa voce è energia e quanto è canone di gestione, quanto pesa l&apos;illuminazione pubblica sulla bolletta, e quali interventi sono previsti per ridurla?</p>
       <Fonte dataset={voci} avvertenze={false} />
     </section>
   );

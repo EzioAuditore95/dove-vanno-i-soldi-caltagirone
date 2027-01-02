@@ -14,7 +14,7 @@ import { cigLegali, legaliPerAnno, legaliPubblicati, SOGLIA_LEGALI_ANNO, type Re
 import { cassaTesoreria, debitoNonComunicato, REGOLE_CONTI, speseSenzaVoce } from "./controlli-conti.ts";
 import { inScadenza, REGOLE_COESIONE, vecchiCicli } from "./coesione.ts";
 import { storiaServizio, type VerificaAtti } from "./atti-verifica.ts";
-import { voceConfrontata } from "./controlli-conti.ts";
+import { voceConfrontata, VOCE_ENERGIA } from "./controlli-conti.ts";
 import { entrataConfrontata, entrateSparite, perequativi, REGOLE_ENTRATE, type AnnoEntrataControllo } from "./controlli-entrate.ts";
 import { bilanciInRitardo, durata, obblighiDaGuardare, TOLLERANZA_BILANCI_GIORNI, type VerificaTrasparenza } from "./trasparenza.ts";
 
@@ -454,6 +454,10 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   }
 
   // ---------------------------------------------------------------- Voci confrontate una per una
+  const canone = d.attiVerifica?.energia?.canoneIlluminazione;
+  const avvertenzaCanone =
+    canone &&
+    `Attenzione: nel ${canone.anno} in questa voce è finita almeno una rata del canone per la gestione degli impianti di illuminazione, che non è energia. Se succede ogni mese, la spesa per la sola energia è molto più bassa. Non sappiamo se gli altri Comuni registrino canoni simili nella stessa voce.`;
   const VOCI_SINGOLE: Record<string, { id: string; titolo: string; spiegazione: string; domanda: string; link: string }> = {
     "1.03.02.01.001": {
       id: "indennita-amministratori",
@@ -490,14 +494,15 @@ export function calcolaSegnali(d: DatiSegnali): Segnale[] {
   for (const [codice, t] of Object.entries(VOCI_SINGOLE)) {
     const v = voceConfrontata(d.voci.anni, codice).filter((x) => x.completo).at(-1);
     if (!v || v.scarto < SOGLIE.sopraMediana) continue;
+    const conCanone = codice === VOCE_ENERGIA && avvertenzaCanone !== undefined;
     out.push({
       id: t.id,
       area: "Spesa",
-      titolo: t.titolo,
+      titolo: conCanone ? "La voce «energia elettrica» è più alta che nei Comuni simili" : t.titolo,
       dato: `${euro(v.perAbitante)} per abitante nel ${v.anno} (${euroMln(v.euro)})`,
       confronto: `mediana di ${numero(v.enti - 1)} Comuni di confronto ${euro(v.mediana)} (${percentualeConSegno(v.scarto)}) · ${v.posizione}° su ${v.enti}`,
-      spiegazione: t.spiegazione,
-      domanda: t.domanda,
+      spiegazione: conCanone ? `${t.spiegazione} ${avvertenzaCanone}` : t.spiegazione,
+      domanda: conCanone ? "Quanto di questa voce è energia e quanto è il canone per gestire l'illuminazione pubblica?" : t.domanda,
       fonte: `SIOPE ${v.anno}`,
       link: t.link,
     });

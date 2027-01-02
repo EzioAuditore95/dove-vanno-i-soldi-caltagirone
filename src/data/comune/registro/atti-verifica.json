@@ -47,6 +47,19 @@
       }
     }
   },
+  "energia": {
+    "verificatoIl": "2027-01-02",
+    "canoneIlluminazione": {
+      "anno": 2026,
+      "centesimi": 93940008,
+      "mensileCentesimi": 7828334,
+      "riscontro": { "datiPrima": "2026-12-19", "datiDopo": "2026-12-24", "mese": "novembre" },
+      "atti": [
+        { "tipo": "Determina", "numero": 22, "data": "2026-01-23", "oggetto": "Impegno per il canone 2026 della gestione dell'illuminazione pubblica", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?id=36894" },
+        { "tipo": "Determina", "numero": 1959, "data": "2026-12-10", "oggetto": "Pagamento del canone di novembre 2026, al netto dei consumi di energia", "url": "https://servizi.comune.caltagirone.ct.it/openweb/pratiche/dett_registri.php?id=70869" }
+      ]
+    }
+  },
   "indennita": {
     "voce": "1.03.02.01.001",
     "norma": "Art. 13, comma 51, della legge regionale 25 maggio 2022, n. 13",
